@@ -483,6 +483,10 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'a380', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
     steer: 38, climb: 13.5, dive: 19, bombs: 70, gunMs: 120, lives: 6, stick: 8,
     body: 0xf5f6f5, wing: 0xcfd5d7, detail: 0x173a5e, xp: 145000 },
+  { id: 'an225', label: 'Antonov An-225', year: 1988, era: 'civil', desc: 'The heaviest aircraft ever built: six engines, ten crates at a time and 6 lives',
+    form: { airframe: 'an225', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 35, climb: 12.5, dive: 18.5, bombs: 75, gunMs: 120, lives: 6, stick: 10,
+    body: 0xf3f4f2, wing: 0xcdd3d5, detail: 0x1f5fa8, xp: 170000 },
 ];
 
 /** One era's aircraft, in unlock order. */
@@ -528,6 +532,7 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   comet: { whine: 3200, hiss: 0.85, roar: 0.8, burner: 0 },
   b707: { whine: 2900, hiss: 0.85, roar: 0.95, burner: 0 },
   a380: { whine: 2300, hiss: 0.8, roar: 0.85, burner: 0 },
+  an225: { whine: 2150, hiss: 0.9, roar: 1, burner: 0 },
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */

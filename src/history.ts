@@ -884,4 +884,13 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['In a test in 2006, 873 people got out in the dark in 78 seconds, with half the doors blocked.', 'The test pilot said that flying it was "like handling a bicycle".', 'The wings would be better if they were 90 metres across, but airports only have room for 80.'],
   },
+  an225: {
+    maker: 'Antonov', country: 'Soviet Union, later Ukraine', role: 'Giant cargo aircraft', mark: 'An-225 Mriya', flew: 'December 1988', built: '1', crew: '6',
+    engine: '6 × Progress D-18T turbofans, 51,600 lbf each', kmh: 850, span: 88.4, wiki: 'Antonov_An-225_Mriya',
+    story: [
+      'It was built to carry the Soviet space shuttle, Buran, on its back. When the space programme ended it had no work, and it stood for years without its engines. In 2001 it came back as a cargo aircraft, for things that nothing else could lift: generators, wind turbine blades, even railway engines.',
+      'Mriya means "dream" in Ukrainian. There was only one, and crowds came to airports just to see it. It was destroyed in its hangar near Kyiv in February 2022, in the first days of the Russian invasion. Ukraine has said that it wants to finish a second one, begun in the 1980s.',
+    ],
+    facts: ['It is the heaviest aircraft ever built: up to 640 tonnes at take-off, on 32 wheels.', 'The hold is 43 metres long, longer than the first flight of the Wright brothers.', 'It has two fins, far apart, because a shuttle on its back would spoil the air for one in the middle.'],
+  },
 };

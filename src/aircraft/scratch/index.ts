@@ -95,6 +95,7 @@ import { TWINOTTER } from './twinotter';
 import { SR22 } from './sr22';
 import { CL415 } from './cl415';
 import { A380 } from './a380';
+import { AN225 } from './an225';
 import { aced } from './ace';
 
 /** Every scratch-built aircraft, in every style. */
@@ -193,6 +194,7 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   sr22: (s) => assemble(SR22, s),
   cl415: (s) => assemble(CL415, s),
   a380: (s) => assemble(A380, s),
+  an225: (s) => assemble(AN225, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */
