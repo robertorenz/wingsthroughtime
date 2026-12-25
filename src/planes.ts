@@ -10,6 +10,7 @@ export const ERAS = [
   { id: 'coldwar', label: 'Korea to Vietnam', short: 'COLD WAR', years: '1947–1973' },
   { id: 'modern', label: 'Modern Jets', short: 'MODERN', years: '1974 on' },
   { id: 'record', label: 'Record Breakers', short: 'RECORDS', years: 'First, fastest, farthest' },
+  { id: 'proto', label: 'Prototypes', short: 'PROTOTYPES', years: 'Strange ideas that really flew' },
   { id: 'civil', label: 'Civil Aircraft', short: 'CIVIL', years: 'Light, business and airline' },
 ] as const;
 export type Era = (typeof ERAS)[number]['id'];
@@ -36,6 +37,10 @@ export interface PlaneDef {
   siren?: boolean;
   /** Swivelling nozzles: it can set down on any open ground. */
   hover?: boolean;
+  /** Lands and rises standing on its tail: the height of its middle above the ground then. */
+  tailsit?: number;
+  /** Built to carry people or freight, though it stands in another section: it flies the civil jobs. */
+  carrier?: boolean;
   /** A flying boat: it can set down on the sea, lakes and rivers. */
   floats?: boolean;
   /** A famous sea crossing it can fly again: its length on the map, and in this world's metres. */
@@ -487,9 +492,93 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'an225', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
     steer: 35, climb: 12.5, dive: 18.5, bombs: 75, gunMs: 120, lives: 6, stick: 10,
     body: 0xf3f4f2, wing: 0xcdd3d5, detail: 0x1f5fa8, xp: 170000 },
+  // Prototypes
+  { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
+    form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
+    steer: 52, climb: 13, dive: 16, bombs: 14, gunMs: 140,
+    body: 0xefe6cc, wing: 0xefe6cc, detail: 0x4f86b5, xp: 5000 },
+  { id: 'ca60', label: 'Caproni Ca.60', year: 1921, era: 'proto', desc: 'Nine wings, eight engines and seats for a hundred: a houseboat that flew twice',
+    form: { airframe: 'ca60', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 36, climb: 10.5, dive: 13, bombs: 30, gunMs: 150, lives: 5, stick: 3, floats: true, carrier: true,
+    body: 0xe6dcc0, wing: 0xe2d3a8, detail: 0x8a5a2f, xp: 7000 },
+  { id: 'v173', label: 'Flying Pancake', year: 1942, era: 'proto', desc: 'All wing and nearly round: turns on a coin, and will not stall',
+    form: { airframe: 'v173', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 74, climb: 15, dive: 18, bombs: 14, gunMs: 130,
+    body: 0xe9b52c, wing: 0xe9b52c, detail: 0xc3c8c9, xp: 15000 },
+  { id: 'bv141', label: 'BV 141', year: 1938, era: 'proto', desc: 'The lopsided one: engine on the left, crew on the right, half a tail',
+    form: { airframe: 'bv141', fuselage: 'slim', nose: 'radial', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 55, climb: 14.5, dive: 21, bombs: 26, gunMs: 120,
+    body: 0x5f6b4c, wing: 0x48543f, detail: 0x9db4bf, xp: 22000 },
+  { id: 'k7', label: 'Kalinin K-7', year: 1933, era: 'proto', desc: 'A flying fortress in earnest: seven engines, and gunners in the undercarriage',
+    form: { airframe: 'k7', fuselage: 'slim', nose: 'flat', nation: 'ussr', era: 'ww2', gear: 'spat', wings: [] },
+    steer: 37, climb: 11, dive: 14, bombs: 80, gunMs: 120, lives: 5,
+    body: 0x5e6f4e, wing: 0x52623f, detail: 0x9fb3ba, xp: 30000 },
+  { id: 'xp55', label: 'XP-55 Ascender', year: 1943, era: 'proto', desc: 'Back to front: the propeller at the tail and the elevator on the nose',
+    form: { airframe: 'xp55', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 62, climb: 17, dive: 23, bombs: 20, gunMs: 95,
+    body: 0x5a5a3c, wing: 0x5a5a3c, detail: 0x8d9599, xp: 34000 },
+  { id: 'avrocar', label: 'Avrocar', year: 1959, era: 'proto', desc: 'A real flying saucer: hovers, lands anywhere, and wobbles',
+    form: { airframe: 'avrocar', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 72, climb: 13, dive: 15, bombs: 12, gunMs: 120, lives: 2, hover: true,
+    body: 0xc5cbcc, wing: 0xc5cbcc, detail: 0x33393d, xp: 40000 },
+  { id: 'ad1', label: 'NASA AD-1', year: 1979, era: 'proto', desc: 'One straight wing on a pivot, swung round like a pair of scissors',
+    form: { airframe: 'ad1', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 60, climb: 15, dive: 20, bombs: 14, gunMs: 125, thirst: 0.6,
+    body: 0xf1f2f0, wing: 0xf1f2f0, detail: 0x23528f, xp: 47000 },
+  { id: 'xf85', label: 'XF-85 Goblin', year: 1948, era: 'proto', desc: 'The smallest jet fighter ever: it lived inside a bomber',
+    form: { airframe: 'xf85', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 80, climb: 18, dive: 24, bombs: 8, gunMs: 85, lives: 2, thirst: 1.4,
+    body: 0xc4c9cb, wing: 0xc4c9cb, detail: 0xb5271e, xp: 52000 },
+  { id: 'coleoptere', label: 'Coléoptère', year: 1959, era: 'proto', desc: 'The beetle: a ring for a wing, and it lands standing on its tail',
+    form: { airframe: 'coleoptere', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 58, climb: 21, dive: 24, bombs: 14, gunMs: 95, lives: 2, hover: true, tailsit: 4,
+    body: 0xc7cccd, wing: 0xc7cccd, detail: 0xb52a20, xp: 58000 },
+  { id: 'pogo', label: 'XFY Pogo', year: 1954, era: 'proto', desc: 'Stands on its tail, goes straight up, and lands the same way',
+    form: { airframe: 'pogo', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 63, climb: 21, dive: 24, bombs: 20, gunMs: 90, hover: true, tailsit: 4.3,
+    body: 0xbcc3c7, wing: 0xbcc3c7, detail: 0x1f2f4c, xp: 64000 },
+  { id: 'h4', label: 'H-4 Spruce Goose', year: 1947, era: 'proto', desc: 'The giant wooden flying boat: eight engines, nine crates at a time and 6 lives',
+    form: { airframe: 'h4', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 33, climb: 10.5, dive: 15, bombs: 60, gunMs: 140, lives: 6, stick: 9, floats: true, carrier: true,
+    body: 0xcfd4d6, wing: 0xcfd4d6, detail: 0x22262a, xp: 72000 },
+  { id: 'x3', label: 'X-3 Stiletto', year: 1952, era: 'proto', desc: 'The sharpest nose in the sky, and hardly any wings behind it',
+    form: { airframe: 'x3', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 47, climb: 19, dive: 29, bombs: 16, gunMs: 95,
+    body: 0xeef0ef, wing: 0xc4cacd, detail: 0x1d2f55, xp: 82000 },
+  { id: 'hl10', label: 'Northrop HL-10', year: 1966, era: 'proto', desc: 'No wings at all: a spaceship practising how to land',
+    form: { airframe: 'hl10', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 56, climb: 22, dive: 31, bombs: 12, gunMs: 100, thirst: 1.5,
+    body: 0xe9ebea, wing: 0xe9ebea, detail: 0xe0b52e, xp: 95000 },
+  { id: 'xf84h', label: 'Thunderscreech', year: 1955, era: 'proto', desc: 'The loudest aeroplane ever built: its propeller breaks the sound barrier',
+    form: { airframe: 'xf84h', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 19, dive: 27, bombs: 26, gunMs: 90,
+    body: 0xc3c9cc, wing: 0xc3c9cc, detail: 0xb5271e, xp: 105000 },
+  { id: 'yb49', label: 'Northrop YB-49', year: 1947, era: 'proto', desc: 'Eight jets in a wing, and nothing else: the B-2, forty years early',
+    form: { airframe: 'yb49', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 16, dive: 22, bombs: 80, gunMs: 110, lives: 4,
+    body: 0xc0c6ca, wing: 0xc0c6ca, detail: 0x22262a, xp: 115000 },
+  { id: 'vva14', label: 'Bartini VVA-14', year: 1972, era: 'proto', desc: 'Three hulls, for hunting submarines: it lands on water as well',
+    form: { airframe: 'vva14', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 46, climb: 15, dive: 19, bombs: 48, gunMs: 105, lives: 4, floats: true,
+    body: 0xeff1ef, wing: 0xdfe3e2, detail: 0x2a5f9e, xp: 130000 },
+  { id: 'tacitblue', label: 'Tacit Blue', year: 1982, era: 'proto', desc: 'The whale: a secret box with wings that taught the B-2 how to hide',
+    form: { airframe: 'tacitblue', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 15, dive: 20, bombs: 40, gunMs: 105, lives: 4,
+    body: 0xd5dadb, wing: 0xd5dadb, detail: 0xb1b8bb, xp: 155000 },
+  { id: 'x29', label: 'Grumman X-29', year: 1984, era: 'proto', desc: 'Wings on back to front, and too twitchy to fly without a computer',
+    form: { airframe: 'x29', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 84, climb: 22, dive: 29, bombs: 22, gunMs: 85,
+    body: 0xf0f1ee, wing: 0xf0f1ee, detail: 0x23528f, xp: 170000 },
+  { id: 'xb70', label: 'XB-70 Valkyrie', year: 1964, era: 'proto', desc: 'Six engines, three times the speed of sound, and its wingtips fold down',
+    form: { airframe: 'xb70', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 47, climb: 20, dive: 28, bombs: 70, gunMs: 95, lives: 4, thirst: 1.3,
+    body: 0xf2f3f1, wing: 0xf2f3f1, detail: 0x1d2f55, xp: 210000 },
 ];
 
 /** One era's aircraft, in unlock order. */
+/** Flies the civil jobs instead of fighting. */
+export const isCivil = (def: PlaneDef): boolean => def.era === 'civil' || !!def.carrier;
+
 export const planesOf = (era: Era): PlaneDef[] => PLANES.filter((p) => p.era === era).sort((a, b) => a.xp - b.xp);
 
 export const PLANE_MAP: Record<string, PlaneDef> =
@@ -533,20 +622,31 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   b707: { whine: 2900, hiss: 0.85, roar: 0.95, burner: 0 },
   a380: { whine: 2300, hiss: 0.8, roar: 0.85, burner: 0 },
   an225: { whine: 2150, hiss: 0.9, roar: 1, burner: 0 },
+  yb49: { whine: 1850, hiss: 0.95, roar: 1.2, burner: 0 },
+  xf85: { whine: 2900, hiss: 0.85, roar: 0.7, burner: 0 },
+  x3: { whine: 2700, hiss: 1, roar: 0.9, burner: 0.7 },
+  coleoptere: { whine: 2100, hiss: 1.05, roar: 1.2, burner: 0 },
+  avrocar: { whine: 3700, hiss: 1.2, roar: 0.5, burner: 0 }, // a fan blowing through a ring of slots
+  xb70: { whine: 2300, hiss: 1.15, roar: 1.5, burner: 1.3 },
+  hl10: { whine: 850, hiss: 1.4, roar: 1.3, burner: 1.3 }, // the X-1's rocket again
+  vva14: { whine: 2600, hiss: 0.8, roar: 0.8, burner: 0 },
+  ad1: { whine: 4400, hiss: 0.6, roar: 0.35, burner: 0 }, // two engines meant for a kit plane
+  tacitblue: { whine: 2400, hiss: 0.55, roar: 0.6, burner: 0 },
+  x29: { whine: 3600, hiss: 1, roar: 1, burner: 0.9 },
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
 const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15' };
-const AXIS = ['bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229'];
-const RACERS = ['geebee', 's6b', 'vega'];
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229'];
+const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1'];
 /** Types that fought over Europe rather than the Pacific. */
 const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'lancaster'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';
   if (EUROPE.includes(def.id)) return 'bf109';
-  if (def.era === 'civil' || def.year < 1930 || RACERS.includes(def.id)) return null; // civil types and racers meet only the easy ones
+  if (isCivil(def) || def.year < 1930 || UNARMED.includes(def.id)) return null; // civil types, racers and research aircraft meet only the easy ones
   return def.year < 1947 ? 'zero' : def.year < 1958 ? 'mig15' : def.year < 1973 ? 'mig21' : 'su27';
 }
 

@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 import type { Builder, Role } from './assemble';
-import { V, ribsAt, tipCurve, type Pt, type SectionFn } from './kit';
+import { V, ribsAt, tipCurve, type Pt, type Section, type SectionFn } from './kit';
 import type { Region } from './paint';
 
 /** Shapes and fittings several types share. */
@@ -239,4 +239,22 @@ export function turboPod(b: Builder, x: number, y: number, z: number, k: number,
 export function centreFin(b: Builder, outline: [number, number][], half: number, skin: Role): void {
   b.facets([outline.map(([z, y]) => V(half, y, z))], skin);
   outline.slice(0, -2).forEach(([z, y], i) => b.strut(V(0, y, z), V(0, outline[i + 1][1], outline[i + 1][0]), half, skin));
+}
+
+/** One coat of paint all over. */
+export const coat = (c: string, rough = 0.4, metal = 0) => (r: Region): void => r.base({ c, r: rough, m: metal });
+
+/** Fuselage station from its half-width, top and bottom; `kt` and `kb` square off the corners above and below. */
+export const oval = (z: number, w: number, top: number, bot: number, mid = (top + bot) / 2, kt = 2, kb = kt): Section => ({ z, w, top, mid, bot, kt, kb });
+
+/** Round station of radius r, centred at height y. */
+export const ring = (z: number, r: number, y = 0): Section => oval(z, r, y + r, y - r);
+
+/** Jet pod from its lip at z: intake, fan and hot tail. */
+export function jetPod(b: Builder, x: number, y: number, z: number, len: number, r: number, skin: Role): void {
+  b.fairing([ring(z, r * 0.86, y), ring(z + len * 0.12, r, y), ring(z + len * 0.6, r, y), ring(z + len, r * 0.66, y)], skin, x);
+  b.rod(r * 0.8, 0.03, 'inside', 'z', x, y, z);
+  b.blob(r * 0.26, r * 0.26, r * 0.4, 'alu', x, y, z + 0.02);
+  b.rod(r * 0.58, len * 0.05, 0x5d5a57, 'z', x, y, z + len * 1.02);
+  b.flame(x, y, z + len * 1.05, len * 0.4, r * 0.36);
 }

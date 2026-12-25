@@ -20,7 +20,7 @@ import {
   riverXAt, RIVER_LEN,
   type AAGunModel, type RiverParams, type PlaneShape,
 } from './models';
-import { PLANE_MAP, DEFAULT_PLANE, JET_VOICES, bomberOf, foeOf, type Foe, type PlaneDef, type PlaneType } from './planes';
+import { PLANE_MAP, DEFAULT_PLANE, JET_VOICES, bomberOf, foeOf, isCivil, type Foe, type PlaneDef, type PlaneType } from './planes';
 import { SPECIALS } from './specials';
 import { Warmup } from './warm';
 import { halfSpan, Wear } from './wear';
@@ -330,6 +330,8 @@ export class Game {
   private maxBombs = 30;
   private mode: 'flying' | 'landing' | 'takeoff' = 'flying';
   private speedFactor = 1;
+  /** How much higher a tail-sitter's middle comes to rest than other aircraft's. */
+  private get perch(): number { return this.pad === 'hover' ? this.def.tailsit ?? 0 : 0; }
   /** Down, or on the way down, away from a runway: hovering over open ground, or afloat. */
   private pad: 'hover' | 'water' | 'deck' | null = null;
   /** How quickly the ground comes to rest under it, per second. */
@@ -914,7 +916,7 @@ export class Game {
   }
 
   private pickObjective(fresh = false): void {
-    if (this.run || (!this.daily && this.def.era === 'civil')) {
+    if (this.run || (!this.daily && isCivil(this.def))) {
       this.objective = null;
       this.updateObjectiveHud();
       return;
@@ -1082,7 +1084,7 @@ export class Game {
 
   /** Civil aircraft carry supplies where others have a special weapon. */
   private dropSupplies(): void {
-    if (this.def.era !== 'civil' || this.alt < 4) return;
+    if (!isCivil(this.def) || this.alt < 4) return;
     const next = this.giftsLeft > 0 && this.now >= this.nextGiftAt;
     if (!next && (!this.keys.has('x') || this.giftsLeft > 0 || this.now < this.nextGiftAt)) return;
     this.giftsLeft = (next ? this.giftsLeft : this.def.stick ?? 1) - 1;
@@ -1174,7 +1176,7 @@ export class Game {
       this.nextBossAt = this.now + 90000;
       this.bossDue = this.daily.boss;
     }
-    this.jobs.reset(this.run || this.daily ? [] : this.def.crossing ? ['crossing'] : this.def.era === 'civil' ? (this.def.floats ? ['rescue', 'supply', 'mail'] : ['supply', 'mail']) : this.def.floats ? ['rescue'] : [], this.def.crossing);
+    this.jobs.reset(this.run || this.daily ? [] : this.def.crossing ? ['crossing'] : isCivil(this.def) ? (this.def.floats ? ['rescue', 'supply', 'mail'] : ['supply', 'mail']) : this.def.floats ? ['rescue'] : [], this.def.crossing);
     this.pickObjective(true);
     document.getElementById('objective')?.classList.remove('hidden');
     this.player.position.set(0, this.alt, PLAYER_Z);
@@ -1279,7 +1281,7 @@ export class Game {
     for (const q of this.airframe.propsOuter ?? []) q.rotation.z = this.playerProp.rotation.z;
 
     // A hovering plane rises clear before it moves off; the gunship holds its target in view while it circles.
-    const still = this.pad && (this.mode === 'landing' || (this.pad === 'hover' && this.alt < 5));
+    const still = this.pad && (this.mode === 'landing' || (this.pad === 'hover' && this.alt < 5 + this.perch));
     if (this.orbit) this.speedFactor = THREE.MathUtils.clamp((PLAYER_Z - this.orbit.group.position.z) / 40, 0, 1);
     else this.speedFactor = THREE.MathUtils.damp(this.speedFactor, still ? (this.pad === 'deck' ? SHIP_SPEED / WORLD_SPEED : 0) : this.mode === 'landing' ? 0.35 : this.mode === 'flying' ? this.ordnance.pace : 1, still ? this.padBrake : 2.5, dt);
     if (still || this.orbit || this.ordnance.pace !== 1) this.delaySpawns(dt * 1000 * (1 - this.speedFactor));
@@ -1377,7 +1379,7 @@ export class Game {
 
     if (this.mode === 'landing') {
       // Rolling down the runway: wheels on, level attitude, tanks filling.
-      if (this.pad === 'hover') this.alt = THREE.MathUtils.damp(this.alt, 0.45, 1.9, dt);
+      if (this.pad === 'hover') this.alt = THREE.MathUtils.damp(this.alt, 0.45 + this.perch, 1.9, dt);
       else if (this.pad === 'water') this.alt = THREE.MathUtils.damp(this.alt, -0.1 + Math.sin(this.now * 0.002) * 0.07, 6, dt);
       else if (this.pad === 'deck' && this.activeRunway) {
         this.alt = DECK.h + 0.45 + this.activeRunway.group.position.y;
@@ -1387,7 +1389,7 @@ export class Game {
       if (this.pad && this.pad !== 'deck') this.kickUp(this.pad);
       p.y = this.alt;
       this.player.rotation.z = THREE.MathUtils.lerp(this.player.rotation.z, 0, 0.15);
-      this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, 0, 0.15);
+      this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, this.perch ? Math.PI / 2 : 0, this.perch ? 0.06 : 0.15);
       const runwayEnding =
         !this.activeRunway || this.activeRunway.group.position.z > this.player.position.z + 18;
       // Away from a runway it stays put until fully loaded, or until told to climb.
@@ -1407,7 +1409,7 @@ export class Game {
       if (!rolling) this.alt += 10 * dt;
       p.y = this.alt;
       if (this.pad && this.pad !== 'deck' && this.alt < 6) this.kickUp(this.pad);
-      this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, rolling ? 0 : this.pad === 'hover' ? 0.05 : 0.24, 0.1);
+      this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, rolling ? 0 : this.pad !== 'hover' ? 0.24 : this.perch && this.alt < 9 ? Math.PI / 2 : 0.05, 0.1);
       if (this.alt >= 12) {
         this.mode = 'flying';
         this.activeRunway = null;
@@ -1798,7 +1800,7 @@ export class Game {
 
   private updateFuel(dt: number): void {
     if (this.mode === 'landing') {
-      if (this.pad && this.pad !== 'deck' && this.alt > 1) return; // not down yet
+      if (this.pad && this.pad !== 'deck' && this.alt > 1 + this.perch) return; // not down yet
       this.fuel = Math.min(100, this.fuel + 45 * dt);
       this.ordnance.rearm();
       this.repairT += dt;
@@ -3389,7 +3391,7 @@ export class Game {
     this.hud.bombs.textContent = `💣 ${bombCount}`;
     this.hud.bombs.style.color = bombCount <= Math.min(5, this.maxBombs / 6) ? 'var(--danger)' : 'var(--text)';
     const special = SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
-    const armed = !!special && special.kind !== 'gunners', civil = this.def.era === 'civil';
+    const armed = !!special && special.kind !== 'gunners', civil = isCivil(this.def);
     this.hud.special.classList.toggle('hidden', !armed && !civil);
     if (civil) {
       this.hud.special.textContent = '📦 X';

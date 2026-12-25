@@ -7,7 +7,7 @@ import {
   makeBalloon, makeEnemyBomber, makeLocomotive, makeTrainCar, makeWarship,
   makeHangar, makeLighthouse, makeControlTower,
 } from './models';
-import { ERAS, PLANES, PLANE_MAP, DEFAULT_PLANE, planesOf, type PlaneDef, type PlaneType } from './planes';
+import { ERAS, PLANES, PLANE_MAP, DEFAULT_PLANE, planesOf, isCivil, type PlaneDef, type PlaneType } from './planes';
 import { PLANE_STYLES, getPlaneStyle, setPlaneStyle, type PlaneStyle } from './aircraft';
 import { SPECIALS } from './specials';
 import { HISTORY } from './history';
@@ -255,7 +255,7 @@ function talent(def: PlaneDef): [string, string] | null {
   const special = SPECIALS[def.id]?.blurb;
   if (special) return ['Special', def.floats ? `${special}. Rescues crews at sea` : special];
   if (def.crossing) return ['Job', `${def.crossing.from} to ${def.crossing.to}, ${def.crossing.km.toLocaleString()} km non-stop over the sea`];
-  return def.era === 'civil' ? ['Jobs', `${def.floats ? 'water rescues, ' : ''}supply drops, storm mail`] : null;
+  return isCivil(def) ? ['Jobs', `${def.floats ? 'water rescues, ' : ''}supply drops, storm mail`] : null;
 }
 
 /** Describe an aircraft in the panel beside the list, and say whether it can take off. */
@@ -275,7 +275,7 @@ function look(id: PlaneType): void {
   tag.textContent = can ? `${can[0]}: ` : '';
   $('lookSpecial').replaceChildren(...(can ? [tag, can[1]] : []));
   const figures: [string, string][] = h ? [
-    [h.pace ?? 'Top speed', `${h.kmh.toLocaleString()} km/h`], ['Wingspan', `${h.span} m`], ['Crew', h.crew], ['First flight', h.flew],
+    [h.pace ?? 'Top speed', h.kmh ? `${h.kmh.toLocaleString()} km/h` : 'Unknown'], ['Wingspan', `${h.span} m`], ['Crew', h.crew], ['First flight', h.flew],
   ] : [];
   $('lookFigures').replaceChildren(...figures.map(([name, value]) => {
     const cell = document.createElement('div');
@@ -725,7 +725,7 @@ function showAbout(id: PlaneType): void {
   $('aboutEra').textContent = `${ERAS.find((e) => e.id === def.era)!.label.toUpperCase()} · ${SHELF.indexOf(id) + 1} OF ${SHELF.length}`;
   $('aboutName').textContent = def.label;
   $('aboutRole').textContent = `${h.role} by ${h.maker}, ${h.country}`;
-  const speed = `${h.kmh.toLocaleString()} km/h (${Math.round(h.kmh / 1.609344).toLocaleString()} mph)${h.mach ? `, Mach ${h.mach}` : ''}`;
+  const speed = h.kmh ? `${h.kmh.toLocaleString()} km/h (${Math.round(h.kmh / 1.609344).toLocaleString()} mph)${h.mach ? `, Mach ${h.mach}` : ''}` : 'Unknown';
   const figures: [string, string][] = [
     ['First flight', h.flew], ['Built', h.built], ['Crew', h.crew],
     [h.pace ?? 'Top speed', speed], ['Wingspan', `${h.span} m (${Math.round(h.span / 0.3048)} ft)`], ['Engine', h.engine],
@@ -800,7 +800,7 @@ let touchEnabled = false;
 /** Joystick and buttons appear only on touch devices, and only while flying. */
 function updateTouchVisibility(): void {
   touchEl.classList.toggle('hidden', !(touchEnabled && game.state === 'playing'));
-  $('specialBtn').classList.toggle('hidden', (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && PLANE_MAP[flownPlane()].era !== 'civil');
+  $('specialBtn').classList.toggle('hidden', (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && !isCivil(PLANE_MAP[flownPlane()]));
 }
 
 function enableTouch(): void {

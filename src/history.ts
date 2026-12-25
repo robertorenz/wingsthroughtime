@@ -12,6 +12,7 @@ export interface History {
   built: string;
   crew: string;
   engine: string;
+  /** 0 when it never flew fast enough for anyone to know. */
   kmh: number;
   /** What `kmh` is, unless it is the top speed. */
   pace?: 'Cruising speed' | 'Estimated speed';
@@ -892,5 +893,185 @@ export const HISTORY: Record<string, History> = {
       'Mriya means "dream" in Ukrainian. There was only one, and crowds came to airports just to see it. It was destroyed in its hangar near Kyiv in February 2022, in the first days of the Russian invasion. Ukraine has said that it wants to finish a second one, begun in the 1980s.',
     ],
     facts: ['It is the heaviest aircraft ever built: up to 640 tonnes at take-off, on 32 wheels.', 'The hold is 43 metres long, longer than the first flight of the Wright brothers.', 'It has two fins, far apart, because a shuttle on its back would spoil the air for one in the middle.'],
+  },
+  stipa: {
+    maker: 'Caproni', country: 'Italy', role: 'Experimental aircraft', mark: 'Stipa-Caproni', flew: 'October 1932', built: '1', crew: '1 or 2',
+    engine: 'de Havilland Gipsy III, 120 hp', kmh: 133, span: 14.3, wiki: 'Stipa-Caproni',
+    story: [
+      'Luigi Stipa had a simple idea: put the propeller inside a tube, and shape the tube so that it squeezes the air and throws it out faster. So the whole body of his aeroplane was a barrel, open at both ends, with the engine in the middle and the crew in a hump on top.',
+      'It worked, in its way. The tube did make the propeller pull better, and the aircraft was quiet and very steady. But a barrel that fat has a lot of drag, so it was no faster than an ordinary aeroplane. The air force lost interest, and only one was ever made.',
+    ],
+    facts: ['It came down so slowly that it could land at only 68 km/h.', 'The rudder and elevators sit in the blast from the tube, which made it very steady.', 'Stipa wanted the tubes for a huge flying wing with many engines. This one was only the test.'],
+  },
+  ca60: {
+    maker: 'Caproni', country: 'Italy', role: 'Flying boat airliner', mark: 'Ca.60 Transaereo', flew: 'Early 1921', built: '1', crew: '8, and 100 passengers',
+    engine: '8 × Liberty L-12, 400 hp each', kmh: 130, pace: 'Cruising speed', span: 30.5, wiki: 'Caproni_Ca.60',
+    story: [
+      'Gianni Caproni wanted to carry a hundred people across the Atlantic. His answer was a houseboat with big windows, hung under three sets of triple wings taken from his bombers: nine wings and eight engines in all. It was built beside Lake Maggiore, in northern Italy.',
+      'On its first flight it only just left the water. On the second, on 4 March 1921, it climbed, dropped its nose and hit the lake. The great machine broke up, and it was too expensive to build again.',
+    ],
+    facts: ['Sandbags stood in for the passengers. They may have slid to the back and made it crash.', 'Four engines pull and four push.', 'A few pieces survive in museums in Italy, with one of the engines.'],
+  },
+  v173: {
+    maker: 'Vought', country: 'United States', role: 'Experimental aircraft', mark: 'V-173', flew: 'November 1942', built: '1', crew: '1',
+    engine: '2 × Continental A-80, 80 hp each', kmh: 222, span: 7.1, wiki: 'Vought_V-173',
+    story: [
+      'Charles Zimmerman thought that a nearly round wing could fly very slowly if huge propellers at its corners blew air over all of it. The US Navy liked that, because such an aircraft could work from small ships. The V-173 proved him right in 190 flights.',
+      'Pilots found it almost impossible to stall. A much stronger fighter version, the XF5U, was built next, but by then the jets had come, and that was the end of it. The V-173 itself was kept, and volunteers have restored it.',
+    ],
+    facts: ['People in Connecticut who saw it overhead reported a flying saucer.', 'Charles Lindbergh, of the Spirit of St. Louis, flew it and found it easy.', 'Once it had to land on a beach. The pilot braked hard to miss two bathers, and it flipped onto its back, hardly damaged.'],
+  },
+  bv141: {
+    maker: 'Blohm & Voss', country: 'Germany', role: 'Reconnaissance aircraft', mark: 'BV 141 B', flew: 'February 1938', built: 'About 28', crew: '3',
+    engine: 'BMW 801, 1,540 hp', kmh: 368, span: 17.45, wiki: 'Blohm_%26_Voss_BV_141',
+    story: [
+      'The German air force asked for a single-engined aircraft with a view in every direction. An engine in the nose blocks the view, so Richard Vogt moved the crew out to one side, into a glass cabin of their own. The engine and the tail stayed on the other side.',
+      'It looks as if it should fly in circles, but the twist of the propeller helped to balance the weight, and it handled well. The air force still chose the more ordinary Focke-Wulf Fw 189, and only about 28 were built.',
+    ],
+    facts: ['The tailplane is missing on one side, to give the rear gunner a clear view.', 'The ministry was so doubtful that the company had to pay for the first one itself.', 'None are left, though the Allies captured some and studied them.'],
+  },
+  k7: {
+    maker: 'Kalinin', country: 'Soviet Union', role: 'Heavy bomber and transport', mark: 'K-7', flew: 'August 1933', built: '1', crew: 'At least 11',
+    engine: '7 × Mikulin AM-34, 750 hp each', kmh: 225, span: 53, wiki: 'Kalinin_K-7',
+    story: [
+      'The K-7 was one of the biggest aircraft of its time. The wing was more than two metres thick, with room inside for passengers. Six engines pulled and one pushed, and the wheels sat in two huge pods below the wing, together with some of the gunners.',
+      'From the start it shook badly in flight. On 21 November 1933 one of the tail booms broke, and it crashed near Kharkiv. Fourteen people on board died, and one on the ground. Two more were ordered, but the work was stopped in 1935.',
+    ],
+    facts: ['As an airliner it would have had seats for 120 people inside the wing.', 'It shook because the frame hummed along with its engines, which few people understood then.', 'Its designer, Konstantin Kalinin, built it in Kharkiv, in Ukraine.'],
+  },
+  xp55: {
+    maker: 'Curtiss-Wright', country: 'United States', role: 'Experimental fighter', mark: 'XP-55 Ascender', flew: 'July 1943', built: '3', crew: '1',
+    engine: 'Allison V-1710, 1,275 hp', kmh: 628, span: 12.37, wiki: 'Curtiss-Wright_XP-55_Ascender',
+    story: [
+      'In 1940 the US Army asked for fighters that broke with the usual shape. Curtiss-Wright put the engine and propeller at the back, the elevator on the nose, and the fins out on swept wings. That left the nose free for four heavy guns.',
+      'It was not fast enough, and it could stall without warning. On 15 November 1943 the first one flipped onto its back and fell 16,000 feet before the pilot, Harvey Gray, got out by parachute. The jets were coming, and the idea was dropped.',
+    ],
+    facts: ['The pilot had a lever to throw off the propeller before jumping out, so as not to hit it.', 'The pilots soon found a ruder way to say Ascender.', 'One of the three survives, in a museum in Kalamazoo, Michigan.'],
+  },
+  avrocar: {
+    maker: 'Avro Canada', country: 'Canada, for the United States', role: 'Experimental flying saucer', mark: 'VZ-9 Avrocar', flew: 'November 1959', built: '2', crew: '2',
+    engine: '3 × Continental J69 jets, 660 lbf each', kmh: 56, span: 5.5, wiki: 'Avro_Canada_VZ-9_Avrocar',
+    story: [
+      'This one is real. Three small jets spin a fan in the middle, and the air is led out to a ring of slots round the edge. The US Army hoped for a flying jeep, and the Air Force for a supersonic saucer that needed no runway.',
+      'A metre above the ground it sat on a cushion of air. Any higher, and it began to rock and roll in a way that nobody could stop; the crew called it hubcapping. It was supposed to reach 480 km/h and managed about 56. The project ended in 1961.',
+    ],
+    facts: ['The two crew sit far apart, each under a bubble of their own.', 'The figure for top speed is what it really did, not what was promised.', 'Both of them survive, and both are in museums in the United States.'],
+  },
+  ad1: {
+    maker: 'Ames Industrial for NASA', country: 'United States', role: 'Research aircraft', mark: 'AD-1', flew: 'December 1979', built: '1', crew: '1',
+    engine: '2 × Microturbo TRS18 jets, 220 lbf each', kmh: 322, span: 9.85, wiki: 'NASA_AD-1',
+    story: [
+      'A swept wing is good for going fast, and a straight one for going slowly. Robert Jones of NASA had an odd way to have both: one straight wing on a pivot, which turns until one tip points forward and the other back.',
+      'The AD-1 was a small, cheap aircraft to try it out. In 79 flights the wing was turned little by little, up to 60 degrees. It flew, but beyond 45 degrees it became hard to handle. Nobody has yet built an airliner that way.',
+    ],
+    facts: ['The right wingtip is the one that goes forward.', 'It is made of fibreglass and plastic with a core of foam.', 'Richard Vogt, who drew the lopsided BV 141, had drawn a jet with a wing like this during the war.'],
+  },
+  xf85: {
+    maker: 'McDonnell', country: 'United States', role: 'Parasite fighter', mark: 'XF-85 Goblin', flew: 'August 1948', built: '2', crew: '1',
+    engine: 'Westinghouse J34 jet, 3,000 lbf', kmh: 1046, pace: 'Estimated speed', span: 6.43, wiki: 'McDonnell_XF-85_Goblin',
+    story: [
+      'Bombers of the 1940s flew much further than any fighter that could protect them. So a B-36 was to carry its own fighter in the bomb bay. The Goblin would drop out, fight, and then hook itself back onto a trapeze under the bomber.',
+      'Dropping it was easy. Hooking on again was not: the air under the big bomber threw the little jet about, and on the first try it smashed its canopy on the trapeze. If test pilots found it so hard, others would have no chance. It was cancelled in 1949.',
+    ],
+    facts: ['It is under five metres long, so that a whole fighter could hang inside a bomber.', 'It has no wheels, only a steel skid for emergencies.', 'When it missed the hook, the pilot had to land it on its belly on a dry lake.'],
+  },
+  coleoptere: {
+    maker: 'SNECMA', country: 'France', role: 'Experimental vertical take-off aircraft', mark: 'C.450 Coléoptère', flew: 'May 1959', built: '1', crew: '1',
+    engine: 'SNECMA Atar 101E jet, 8,200 lbf', kmh: 0, span: 4.51, wiki: 'SNECMA_Col%C3%A9opt%C3%A8re',
+    story: [
+      'Coléoptère means beetle. The wing is a ring round the body, and the whole aircraft stands on its tail, to go straight up on the thrust of its jet. In the air it was meant to tip forward and fly on like any other aircraft.',
+      'Hovering went quite well, up to 800 metres. On its ninth flight, on 25 July 1959, the pilot Auguste Morel began to lean it over. It started to swing about and lost height, and he ejected close to the ground, badly hurt. The only Coléoptère was destroyed.',
+    ],
+    facts: ['The seat tilts, so that the pilot can sit nearly upright while hovering.', 'On one flight it hovered in front of an audience.', 'It never flew forwards properly, so nobody knows its top speed.'],
+  },
+  pogo: {
+    maker: 'Convair', country: 'United States', role: 'Experimental vertical take-off fighter', mark: 'XFY-1 Pogo', flew: 'August 1954', built: '1 flown', crew: '1',
+    engine: 'Allison YT40 turboprop, 5,100 hp', kmh: 982, pace: 'Estimated speed', span: 8.43, wiki: 'Convair_XFY_Pogo',
+    story: [
+      'The US Navy wanted a fighter that could live on any small ship. The Pogo stands on its tail on four little castors. Two big propellers, turning opposite ways, pull it straight up, and then it leans over and flies away.',
+      'James "Skeets" Coleman did all of that, and landed on the tail again. But coming down he had to look back over his shoulder and feel for the ground, and few ordinary pilots could have learned it on a moving deck. The jets were also much faster, and the project ended.',
+    ],
+    facts: ['At first it was tried out inside a huge airship hangar, held by safety cables.', 'The seat tips forward by 45 degrees when the aircraft stands up.', 'It could not slow down quickly: it had no air brakes at all.'],
+  },
+  h4: {
+    maker: 'Hughes Aircraft', country: 'United States', role: 'Transport flying boat', mark: 'H-4 Hercules', flew: '2 November 1947', built: '1', crew: '3',
+    engine: '8 × Pratt & Whitney R-4360, 3,000 hp each', kmh: 402, pace: 'Cruising speed', span: 97.5, wiki: 'Hughes_H-4_Hercules',
+    story: [
+      'In 1942 submarines were sinking the ships that carried soldiers to Europe. The answer was to be a flying boat for 750 of them. Metal was scarce, so Howard Hughes built it of wood, and the newspapers called it the Spruce Goose. He hated that. It is mostly birch.',
+      'It was not ready until the war was over, and politicians asked where the money had gone. Hughes took it out on the water off California, to taxi, he said. Then he lifted it off, flew for 26 seconds and about a mile, and put it down. It never flew again.',
+    ],
+    facts: ['No aircraft with a wider wing flew until the Stratolaunch in 2019.', 'Hughes had told the politicians that if it failed to fly, he would leave the country.', 'It is in a museum in McMinnville, Oregon, still in good condition.'],
+  },
+  x3: {
+    maker: 'Douglas', country: 'United States', role: 'Research aircraft', mark: 'X-3 Stiletto', flew: 'October 1952', built: '1', crew: '1',
+    engine: '2 × Westinghouse J34 jets, 4,900 lbf each', kmh: 1136, mach: 0.987, span: 6.91, wiki: 'Douglas_X-3_Stiletto',
+    story: [
+      'It looks like the fastest aircraft of its day, and it was meant to be: it was to cruise at twice the speed of sound. But the engines it was designed for grew too big to fit, and it had to fly with much weaker ones.',
+      'In level flight it could not even reach Mach 1; it needed a dive for that. It was still useful. It showed how a long, thin aircraft can suddenly tumble in a roll, and its short, sharp wings helped Lockheed to design the F-104 Starfighter.',
+    ],
+    facts: ['It needed 420 km/h to leave the ground, so better tyres had to be invented.', 'It was among the first aircraft with large parts made of titanium.', 'Joe Walker, who later flew the X-15 into space, nearly lost control of it in 1954.'],
+  },
+  hl10: {
+    maker: 'Northrop, for NASA', country: 'United States', role: 'Lifting body', mark: 'HL-10', flew: 'December 1966', built: '1', crew: '1',
+    engine: 'Reaction Motors XLR11 rocket, 8,000 lbf', kmh: 1976, mach: 1.86, span: 4.15, wiki: 'Northrop_HL-10',
+    story: [
+      'Can something shaped to come back from space also land like an aircraft? NASA built several fat machines without wings to find out. The body itself makes the lift. The HL-10 was carried up under the wing of a B-52 and dropped.',
+      'Of the three heavy ones that NASA tried, it was judged the best to fly. In 1970 it became both the fastest and the highest of its kind: Mach 1.86, and more than 27 kilometres up. Shapes like it were among the first ideas for the Space Shuttle.',
+    ],
+    facts: ['Its rocket burned for about 100 seconds; after that it was a glider.', 'In The Six Million Dollar Man it is the aircraft that Steve Austin crashes.', 'HL stands for horizontal landing.'],
+  },
+  xf84h: {
+    maker: 'Republic', country: 'United States', role: 'Experimental turboprop fighter', mark: 'XF-84H', flew: 'July 1955', built: '2', crew: '1',
+    engine: 'Allison XT40 turboprop, 5,850 hp', kmh: 837, span: 10.18, wiki: 'Republic_XF-84H_Thunderscreech',
+    story: [
+      'Early jets needed long runways and drank a lot of fuel, so Republic tried a jet fighter with a propeller. To keep up with the speed, the short, wide blades had to turn very fast. Their tips went faster than sound even with the aircraft standing still.',
+      'Each blade sent out one sonic boom after another. The noise is said to have been heard 40 kilometres away, and it made people on the ground sick. The engine broke down again and again: one pilot flew it 11 times, and 10 of those ended in a forced landing.',
+    ],
+    facts: ['It may be the loudest aircraft ever built.', 'A small fin behind the cockpit was there to fight the twist of the propeller.', 'Another pilot flew it once and refused ever to do it again.'],
+  },
+  yb49: {
+    maker: 'Northrop', country: 'United States', role: 'Jet bomber', mark: 'YB-49', flew: 'October 1947', built: '2, and one YRB-49A', crew: '6',
+    engine: '8 × Allison J35 jets, 4,000 lbf each', kmh: 793, span: 52.4, wiki: 'Northrop_YB-49',
+    story: [
+      'Jack Northrop believed all his life that an aircraft should be nothing but wing: no body and no tail, only the part that lifts. The YB-49 was his propeller-driven flying wing with eight jets put in. It was fast and beautiful, but hard to hold steady while aiming bombs.',
+      'In June 1948 one broke up in the air and killed its crew of five. One of them was Glen Edwards, and Edwards Air Force Base is named after him. The flying wings were cancelled and scrapped. Forty years later the B-2 took up the same shape, with the same span.',
+    ],
+    facts: ['Radar had trouble seeing it, though nobody had planned that.', 'In the film The War of the Worlds, of 1953, it drops an atomic bomb on the Martians.', 'The four small fins do the job that the propeller housings had done before.'],
+  },
+  vva14: {
+    maker: 'Bartini and Beriev', country: 'Soviet Union', role: 'Experimental amphibious aircraft', mark: 'VVA-14', flew: 'September 1972', built: '2', crew: '3',
+    engine: '2 × Soloviev D-30M turbofans, 15,000 lbf each', kmh: 760, span: 30, wiki: 'Bartini_Beriev_VVA-14',
+    story: [
+      'Robert Bartini, born in Austria-Hungary, designed it to hunt American submarines. It was to do everything: rise straight up from the sea on twelve lift engines, skim the waves on a cushion of air, or fly high like a normal aircraft.',
+      'The lift engines never came, so it never went straight up. It did fly 107 times, with pontoons that made it a boat. After Bartini died in 1974 the work slowed down and then stopped. What is left lies in pieces in a museum near Moscow.',
+    ],
+    facts: ['It was painted like an Aeroflot airliner, so that nobody would suspect a military aircraft.', 'The housing on its back was made for the lift engines that never arrived.', 'Its number, CCCP-10687, can still be read on what is left of it.'],
+  },
+  tacitblue: {
+    maker: 'Northrop', country: 'United States', role: 'Secret stealth research aircraft', mark: 'Tacit Blue', flew: 'February 1982', built: '1', crew: '1',
+    engine: '2 × Garrett ATF3 turbofans, 5,440 lbf each', kmh: 463, span: 14.7, wiki: 'Northrop_Tacit_Blue',
+    story: [
+      'The first stealth aircraft were all flat panels. Tacit Blue was the first to hide from radar with curves. It carried a radar of its own to watch a battlefield from close by, and the box shape is there to hold its big antenna.',
+      'People who worked on it called it the whale, or the alien school bus. It flew 135 times in the Nevada desert, and nobody outside knew that it existed until 1996. What was learned went into the B-2 bomber and into the E-8 radar aircraft.',
+    ],
+    facts: ['It was so unsteady that it could only fly with the help of computers.', 'Both engines breathe through one opening in the roof.', 'It is now in the US Air Force museum in Dayton, Ohio.'],
+  },
+  x29: {
+    maker: 'Grumman', country: 'United States', role: 'Research aircraft', mark: 'X-29A', flew: 'December 1984', built: '2', crew: '1',
+    engine: 'General Electric F404 turbofan, 16,000 lbf', kmh: 1770, mach: 1.6, span: 8.29, wiki: 'Grumman_X-29',
+    story: [
+      'Wings swept forward keep a grip on the air when an aircraft is pulled up steeply, where ordinary ones let go. The trouble is that the air tries to twist them off. Only with carbon fibre could they be made stiff enough.',
+      'The X-29 was so unstable that no human could fly it alone. Three computers corrected it up to 40 times a second, and voted if they did not agree. The two of them flew 242 times by 1991, and could still be controlled with the nose pointing very steeply up.',
+    ],
+    facts: ['The front end comes from an old F-5 fighter, and the main wheels from an F-16.', 'The small wings in front share the work of lifting.', 'If all three computers had failed at once, it would have broken up in an instant.'],
+  },
+  xb70: {
+    maker: 'North American', country: 'United States', role: 'Supersonic bomber', mark: 'XB-70A Valkyrie', flew: 'September 1964', built: '2', crew: '2',
+    engine: '6 × General Electric YJ93 jets, 28,000 lbf each', kmh: 3310, mach: 3.1, span: 32, wiki: 'North_American_XB-70_Valkyrie',
+    story: [
+      'It was to fly so high and so fast that nothing could catch it: over 20 kilometres up, at three times the speed of sound. At that speed it folds its wingtips down and rides on its own shock wave, like a surfer.',
+      'By the time it flew, missiles could reach it, and it had already been cancelled as a bomber. The two aircraft were used for research. In 1966 the second was lost with two pilots\' lives when an F-104 touched it during a flight for photographs. The first is in a museum in Ohio.',
+    ],
+    facts: ['It once flew at Mach 3.05, 22 kilometres up.', 'The shock wave gives it about five per cent of its lift for nothing.', 'It is one of the reasons why the Soviet Union built the very fast MiG-25.'],
   },
 };

@@ -96,6 +96,26 @@ import { SR22 } from './sr22';
 import { CL415 } from './cl415';
 import { A380 } from './a380';
 import { AN225 } from './an225';
+import { CA60 } from './ca60';
+import { STIPA } from './stipa';
+import { K7 } from './k7';
+import { BV141 } from './bv141';
+import { V173 } from './v173';
+import { XP55 } from './xp55';
+import { H4 } from './h4';
+import { YB49 } from './yb49';
+import { XF85 } from './xf85';
+import { X3 } from './x3';
+import { POGO } from './pogo';
+import { XF84H } from './xf84h';
+import { COLEOPTERE } from './coleoptere';
+import { AVROCAR } from './avrocar';
+import { XB70 } from './xb70';
+import { HL10 } from './hl10';
+import { VVA14 } from './vva14';
+import { AD1 } from './ad1';
+import { TACITBLUE } from './tacitblue';
+import { X29 } from './x29';
 import { aced } from './ace';
 
 /** Every scratch-built aircraft, in every style. */
@@ -195,6 +215,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   cl415: (s) => assemble(CL415, s),
   a380: (s) => assemble(A380, s),
   an225: (s) => assemble(AN225, s),
+  ca60: (s) => assemble(CA60, s),
+  stipa: (s) => assemble(STIPA, s),
+  k7: (s) => assemble(K7, s),
+  bv141: (s) => assemble(BV141, s),
+  v173: (s) => assemble(V173, s),
+  xp55: (s) => assemble(XP55, s),
+  h4: (s) => assemble(H4, s),
+  yb49: (s) => assemble(YB49, s),
+  xf85: (s) => assemble(XF85, s),
+  x3: (s) => assemble(X3, s),
+  pogo: (s) => assemble(POGO, s),
+  xf84h: (s) => assemble(XF84H, s),
+  coleoptere: (s) => assemble(COLEOPTERE, s),
+  avrocar: (s) => assemble(AVROCAR, s),
+  xb70: (s) => assemble(XB70, s),
+  hl10: (s) => assemble(HL10, s),
+  vva14: (s) => assemble(VVA14, s),
+  ad1: (s) => assemble(AD1, s),
+  tacitblue: (s) => assemble(TACITBLUE, s),
+  x29: (s) => assemble(X29, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

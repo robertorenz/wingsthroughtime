@@ -57,6 +57,8 @@ export interface WingSpec {
   sheet: number;
   /** Metal skin: no sag, panel lines instead of rib tapes. */
   taut?: boolean;
+  /** Metres each wing lies further aft per metre of span to starboard: one straight wing turned askew. */
+  skew?: number;
   /** Marks on the port upper and starboard lower surfaces only, as on American types from 1941. */
   split?: boolean;
   /** Extra low-poly stations, for a root cut-out. */
@@ -94,7 +96,7 @@ export interface Airframe {
   /** Extra muzzle-flash positions, for guns modelled in `fit`. */
   muzzles?: THREE.Vector3[];
   /** Two wooden blades unless `blades` asks for a metal propeller; `x` gives one each side, `outer` a second pair. */
-  prop?: { radius: number; z: number; x?: number; y?: number; outer?: { x: number; y: number; z: number }; rotary?: number; blades?: number; tip?: number };
+  prop?: { radius: number; z: number; x?: number; y?: number; outer?: { x: number; y: number; z: number }; /** Any beyond those four: a pair each, or a single one at x = 0. */ more?: { x: number; y: number; z: number }[]; rotary?: number; blades?: number; tip?: number };
   side?: SideMark;
   rudderMark?: SideMark;
   insignia: Insignia;
@@ -127,6 +129,8 @@ export interface Airframe {
 
 /** What `fit` may use; each style supplies its own version. */
 export interface Builder {
+  /** Building the low-poly version, whose bodies are a little slimmer between corners. */
+  low: boolean;
   /** Propeller groups, port first. */
   props: THREE.Group[];
   /** Attach what follows to a half of the first wing (so it flexes with it), or 0 for the airframe. */
@@ -150,8 +154,10 @@ export interface Builder {
   glow: (x: number, y: number, z: number, r: number) => void;
   /** Whatever `draw` adds goes on a nozzle that turns about (x, y, z), its new origin. */
   swivel: (x: number, y: number, z: number, draw: () => void) => void;
-  /** Flat polygons on the starboard side, mirrored to port; each is turned to face outward. */
-  facets: (polygons: THREE.Vector3[][], role: Role) => void;
+  /** Flat polygons on the starboard side, mirrored to port; each is turned to face outward. `x` moves the pair of them sideways. */
+  facets: (polygons: THREE.Vector3[][], role: Role, x?: number) => void;
+  /** Whatever `draw` adds turns with the first propeller, about its hub. */
+  onProp: (draw: () => void) => void;
   /** Flat plate facing forward. */
   face: (shape: THREE.Shape, z: number, role: Role) => void;
   wire: (a: THREE.Vector3, b: THREE.Vector3) => void;
@@ -159,8 +165,9 @@ export interface Builder {
 
 // ---------------------------------------------------------------- paint helpers
 
-const zLE = (w: WingSpec) => (x: number) => w.le + w.lead(x);
-const zTE = (w: WingSpec) => (x: number) => w.le + w.trail(x);
+const slew = (w: WingSpec, side: Side, x: number) => side * x * (w.skew ?? 0);
+const zLE = (w: WingSpec, side: Side) => (x: number) => w.le + w.lead(x) + slew(w, side, x);
+const zTE = (w: WingSpec, side: Side) => (x: number) => w.le + w.trail(x) + slew(w, side, x);
 const yAt = (w: WingSpec) => (x: number) => w.y + x * (w.rise ?? 0) + (w.bend?.(x) ?? 0);
 
 /** Wavy camouflage bands crossing the u axis; `lean` slants them. */
@@ -365,7 +372,7 @@ function frame(d: Airframe): { group: THREE.Group; a: THREE.Group; props: THREE.
   group.add(a);
   const p = d.prop;
   const spots = !p ? [] : (p.x ? [-p.x, p.x] : [0]).map((x) => V(x, p.y ?? 0, p.z));
-  if (p?.outer) for (const s of [-1, 1]) spots.push(V(s * p.outer.x, p.outer.y, p.outer.z));
+  for (const q of [...(p?.outer ? [p.outer] : []), ...(p?.more ?? [])]) for (const s of q.x ? [-1, 1] : [1]) spots.push(V(s * q.x, q.y, q.z));
   const props = spots.map((at) => {
     const g = new THREE.Group();
     g.position.copy(at);
@@ -491,8 +498,8 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
   const wings = d.wings.map((w, i) => ([-1, 1] as const).map((side) => {
     const n = w.split && side > 0 ? 1 : 0, mat = M[`wing${i}${n}`];
     const g = fabricWing({
-      side, taut: w.taut, zLE: zLE(w), zTE: zTE(w), y: yAt(w), ribs: w.ribs, tip: w.tip, thick: w.thick, camber: w.camber,
-      uv: (x, z, up) => (up ? R.wings[i][n].top : R.wings[i][n].under).uv(x, w.le - z),
+      side, taut: w.taut, zLE: zLE(w, side), zTE: zTE(w, side), y: yAt(w), ribs: w.ribs, tip: w.tip, thick: w.thick, camber: w.camber,
+      uv: (x, z, up) => (up ? R.wings[i][n].top : R.wings[i][n].under).uv(x, w.le - z + slew(w, side, x)),
       upper: mat, lower: mat, aileron: w.aileron,
     });
     g.group.userData.side = side;
@@ -516,6 +523,7 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
   });
 
   d.fit({
+    low: false,
     props,
     on: (side) => { into = side ? wings[0][side < 0 ? 0 : 1].group : a; },
     at: (i, side, x, f, upper) => wings[i][side < 0 ? 0 : 1].at(x, f, upper),
@@ -556,7 +564,8 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
       if (role === 'metal') for (let i = 0; i < p.count; i++) t.setXY(i, ...R.plate.uv(p.getZ(i), Math.atan2(p.getX(i), p.getY(i)) * 0.31 * ((d.girth ?? GIRTH) / GIRTH)));
       parent.add(stat(new THREE.Mesh(g, role === 'metal' ? M.metal : smooth(role))));
     },
-    facets: (polygons, role) => a.add(part(facetGeometry(polygons), typeof role === 'number' && d.faceted ? matte(role) : smooth(role))),
+    facets: (polygons, role, x = 0) => a.add(part(facetGeometry(polygons), typeof role === 'number' && d.faceted ? matte(role) : smooth(role), x)),
+    onProp: (draw) => { into = props[0]; draw(); into = a; },
     face: (shape, z, role) => a.add(part(new THREE.ShapeGeometry(shape, 24), smooth(role), 0, 0, z, 0, Math.PI)),
     wire: (p, q) => rig.push([p, q]),
   });
@@ -725,7 +734,7 @@ function buildLow(d: Airframe): PlaneModel {
   const depth = (w: WingSpec) => Math.max(0.085, w.thick * w.chord * SLAB);
   /** Slab plan; a symmetrical metal wing is centred on its chord line rather than sitting on it. */
   const planOf = (w: WingSpec, side: Side): low.Plan => {
-    const p: low.Plan = { side, zLE: zLE(w), zTE: zTE(w), y: yAt(w), thick: depth(w), chord: w.chord };
+    const p: low.Plan = { side, zLE: zLE(w, side), zTE: zTE(w, side), y: yAt(w), thick: depth(w), chord: w.chord };
     if (w.taut) p.y = (x) => yAt(w)(x) - low.depthAt(p, x) / 2;
     return p;
   };
@@ -788,6 +797,7 @@ function buildLow(d: Airframe): PlaneModel {
   };
 
   d.fit({
+    low: true,
     props,
     on: (side) => { into = side ? halves[0][side] : a; },
     at: (i, side, x, f, upper) => {
@@ -826,7 +836,8 @@ function buildLow(d: Airframe): PlaneModel {
       const p = profile.length > 5 ? profile.filter((_, i) => i % 2 === 0 || i === profile.length - 1) : profile;
       parent.add(low.cowl(p, gap, role === 'metal' ? c(L.hull[0][1]) : col(role)));
     },
-    facets: (polygons, role) => a.add(low.mesh(facetGeometry(polygons), col(role))),
+    facets: (polygons, role, x = 0) => a.add(low.mesh(facetGeometry(polygons), col(role), x)),
+    onProp: (draw) => { into = props[0]; draw(); into = a; },
     face: (shape, z, role) => a.add(low.mesh(new THREE.ShapeGeometry(shape, 5), col(role), 0, 0, z, 0, Math.PI)),
     wire: (p, q) => rig.push([p, q]),
   });
