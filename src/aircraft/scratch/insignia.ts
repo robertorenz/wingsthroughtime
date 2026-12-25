@@ -1,7 +1,7 @@
 /** National markings as stacked polygons, bottom layer first, centred on the origin with +v up (or forward on a wing). */
 export type Insignia =
   | 'cross' | 'french' | 'rfc' | 'balken'
-  | 'rafB' | 'rafA' | 'rafA1'
+  | 'rafB' | 'rafA' | 'rafA1' | 'rafPale'
   | 'star30' | 'star42' | 'star43' | 'star47' | 'starGrey' | 'china' | 'soviet' | 'hinomaru';
 
 type Pts = [number, number][];
@@ -32,6 +32,7 @@ export function layers(kind: Insignia, r: number): Layer[] {
     case 'rafB': return of([ring(r), 0x24365f], [ring(r * 0.4), 0x9c3226]);
     case 'rafA': return of([ring(r), 0x24365f], [ring(r * 0.6), WHITE], [ring(r * 0.22), 0x9c3226]);
     case 'rafA1': return of([ring(r), 0xd0a63a], [ring(r * 0.72), 0x24365f], [ring(r * 0.43), WHITE], [ring(r * 0.15), 0x9c3226]);
+    case 'rafPale': return of([ring(r), 0x6f83a3], [ring(r * 0.5), 0xb5736c]);
     case 'star30': return of([ring(r), 0x24406f], [star(r), WHITE], [ring(r * 0.3), 0xb0352a]);
     case 'star42': return of([ring(r), 0x24406f], [star(r * 0.98), WHITE]);
     case 'star43': return of([rect(r * 2.1, r * 0.36, r * 0.05), 0x1f3560], [ring(r * 1.1), 0x1f3560], [rect(r * 2, r * 0.25, r * 0.05), WHITE], [ring(r), 0x1f3560], [star(r * 0.98), WHITE]);

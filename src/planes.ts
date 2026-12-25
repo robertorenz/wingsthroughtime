@@ -363,6 +363,46 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'learjet', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 64, climb: 20.5, dive: 27, bombs: 28, gunMs: 95,
     body: 0xf3f4f3, wing: 0xdfe3e4, detail: 0xb3261e, xp: 65000 },
+  { id: 'nieuport17', label: 'Nieuport 17', year: 1916, era: 'ww1', desc: 'Light, silver and quick to climb: half the aces of France flew one',
+    form: { airframe: 'nieuport17', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 57, climb: 16.5, dive: 14.5, bombs: 22, gunMs: 140,
+    body: 0xbdc1bc, wing: 0xa9aeaa, detail: 0x1b1a1c, xp: 3000 },
+  { id: 'swordfish', label: 'Fairey Swordfish', year: 1936, era: 'interwar', desc: 'The Stringbag: too slow to survive, and it crippled the Bismarck',
+    form: { airframe: 'swordfish', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'open', wings: [] },
+    steer: 47, climb: 13, dive: 17, bombs: 40, gunMs: 145, lives: 4,
+    body: 0xb3c1bc, wing: 0x606b73, detail: 0x7a5a34, xp: 22500 },
+  { id: 'fw190', label: 'Focke-Wulf Fw 190', year: 1941, era: 'ww2', desc: 'The butcher bird: rolls faster than anything else in the sky',
+    form: { airframe: 'fw190', fuselage: 'slim', nose: 'radial', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 65, climb: 16.5, dive: 25, bombs: 32, gunMs: 86,
+    body: 0x606970, wing: 0x7f8890, detail: 0xdab133, xp: 48000 },
+  { id: 'b25', label: 'B-25 Mitchell', year: 1941, era: 'ww2', desc: 'Doolittle’s bomber, with a nose full of machine guns that rakes the ground',
+    form: { airframe: 'b25', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 49, climb: 14, dive: 21, bombs: 50, gunMs: 80, lives: 4, cannon: true,
+    body: 0x696e50, wing: 0x5e6346, detail: 0xd8b23c, xp: 57000 },
+  { id: 'vulcan', label: 'Avro Vulcan', year: 1960, era: 'coldwar', desc: 'A delta as big as a church roof that handles like a fighter',
+    form: { airframe: 'vulcan', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 54, climb: 18.5, dive: 23, bombs: 66, gunMs: 115, lives: 4,
+    body: 0x697277, wing: 0x566449, detail: 0x26282b, xp: 120000 },
+  { id: 'typhoon', label: 'Eurofighter Typhoon', year: 2003, era: 'modern', desc: 'Four nations’ dogfighter: a delta wing steered from the front',
+    form: { airframe: 'typhoon', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 74, climb: 22.5, dive: 28.5, bombs: 38, gunMs: 72,
+    body: 0x909aa0, wing: 0x838d93, detail: 0x24365f, xp: 180000 },
+  { id: 'geebee', label: 'Gee Bee R-1', year: 1932, era: 'record', desc: 'The flying barrel: a huge engine, hardly any wings, and no patience',
+    form: { airframe: 'geebee', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 68, climb: 17, dive: 25, bombs: 14, gunMs: 110, lives: 2,
+    body: 0xf3efe4, wing: 0xbb2a21, detail: 0x1d1c1e, xp: 26000 },
+  { id: 'x15', label: 'North American X-15', year: 1959, era: 'record', desc: 'A rocket with a seat in it: the fastest aircraft anyone has ever flown',
+    form: { airframe: 'x15', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 52, climb: 25, dive: 31, bombs: 14, gunMs: 95,
+    body: 0x303338, wing: 0x26282d, detail: 0xe0b52e, xp: 190000 },
+  { id: 'ju52', label: 'Junkers Ju 52', year: 1932, era: 'civil', desc: 'Auntie Ju: three engines, a corrugated skin and three crates at a time',
+    form: { airframe: 'ju52', fuselage: 'slim', nose: 'radial', nation: 'de', era: 'ww2', gear: 'open', wings: [] },
+    steer: 43, climb: 12.5, dive: 17, bombs: 42, gunMs: 135, lives: 4, stick: 3,
+    body: 0xbfc5c8, wing: 0xa9b0b4, detail: 0x26282c, xp: 12000 },
+  { id: 'b747', label: 'Boeing 747', year: 1970, era: 'civil', desc: 'The jumbo jet: six crates at a time, and it hardly notices a hit',
+    form: { airframe: 'b747', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 41, climb: 14, dive: 20, bombs: 60, gunMs: 120, lives: 5, stick: 6,
+    body: 0xf4f4f0, wing: 0xe2e4e3, detail: 0x14607a, xp: 110000 },
 ];
 
 /** One era's aircraft, in unlock order. */
@@ -398,19 +438,23 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   x1: { whine: 900, hiss: 1.4, roar: 1.35, burner: 1.3 }, // a rocket: all roar, no turbine
   concorde: { whine: 2500, hiss: 1.1, roar: 1.35, burner: 1.1 },
   b2: { whine: 2200, hiss: 0.6, roar: 0.75, burner: 0 }, // buried and muffled
+  vulcan: { whine: 1450, hiss: 1.05, roar: 1.4, burner: 0 }, // the famous howl of its intakes
+  typhoon: { whine: 3300, hiss: 1.05, roar: 1.15, burner: 1.1 },
+  x15: { whine: 700, hiss: 1.5, roar: 1.5, burner: 1.5 }, // a bigger rocket still
+  b747: { whine: 2600, hiss: 0.75, roar: 0.95, burner: 0 }, // four great fans
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
 const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15' };
-const AXIS = ['bf109', 'stuka', 'he111', 'zero', 'me262', 'ho229'];
+const AXIS = ['bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'ho229'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'lancaster'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'lancaster'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';
   if (EUROPE.includes(def.id)) return 'bf109';
-  if (def.era === 'civil' || def.year < 1930) return null; // civil types meet only the easy ones
+  if (def.era === 'civil' || def.year < 1930 || def.id === 'geebee') return null; // civil types and racers meet only the easy ones
   return def.year < 1947 ? 'zero' : def.year < 1958 ? 'mig15' : def.year < 1973 ? 'mig21' : 'su27';
 }
 

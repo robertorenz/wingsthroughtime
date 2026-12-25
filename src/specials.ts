@@ -10,7 +10,7 @@ export type Special = { name: string; /** Shown on the hangar card. */ blurb: st
     | { kind: 'guided'; salvo: number }
     | { kind: 'carpet'; salvo: number }
     | { kind: 'boom' }
-    | { kind: 'pace'; /** How fast the world goes by meanwhile: over 1 is a dash behind a shock wave, under 1 slows everything but you. */ factor: number; lasts: number }
+    | { kind: 'pace'; /** How fast the world goes by meanwhile: over 1 is a dash behind a shock wave, under 1 slows everything but you. */ factor: number; lasts: number; /** Too slow for a shock wave: a slipstream does the work. */ subsonic?: boolean }
     | { kind: 'wingmen'; /** How many join you, and for how many seconds. */ salvo: number; lasts: number }
     | { kind: 'rounds'; /** Seconds the guns fire hotter for. */ lasts: number }
   ))
@@ -48,9 +48,11 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   d7: rounds('Incendiary rounds'),
   camel: airRockets('Le Prieur rockets', 4, 2, 12, 120),
   spad: airRockets('Le Prieur rockets', 6, 2, 12, 120),
+  nieuport17: wingmen('Lafayette Escadrille', 3),
   bristol: gunners('Rear gunner', 400),
   p26: bombs('Fragmentation bombs', 16),
   gladiator: wingmen('Faith, Hope and Charity', 2),
+  swordfish: { kind: 'guided', name: 'Torpedo runs', salvo: 1, charges: 4, reload: 7, blurb: 'Torpedo runs: one at a time, each steered to its target' },
   i16: airRockets('RS-82 rockets', 6),
   stuka: gunners('Rear gunner', 380),
   he111: gunners('Gunners', 320),
@@ -61,6 +63,8 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   il2: groundRockets('RS-132 rockets', 8),
   spitfire: rounds('De Wilde rounds'),
   bf109: wingmen('Schwarm', 3),
+  fw190: airRockets('Werfer mortars', 2, 4, 7, 150),
+  b25: bombs('Skip bombs', 18),
   zero: shells('20 mm cannon', 4),
   p40: bombs('Parafrag bombs', 20),
   p51: wingmen('Mustang flight', 3),
@@ -83,9 +87,13 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   f22: missiles('AMRAAM', 4, 2, 9),
   harrier: groundRockets('Hydra rockets', 14),
   f117: guided('Laser-guided bombs', 2),
+  typhoon: missiles('Meteor', 4, 2, 9),
   f35: guided('Small Diameter Bombs', 4),
   b2: guided('Satellite-guided bombs', 8),
   b52: { kind: 'carpet', name: 'Carpet bombing', salvo: 44, charges: 1, reload: 20, blurb: 'Carpet bombing: 44 extra bombs in one long run' },
+  vulcan: { kind: 'carpet', name: 'Black Buck', salvo: 21, charges: 2, reload: 14, blurb: 'Black Buck: a stick of 21 thousand-pounders, as dropped on Stanley' },
+  geebee: { kind: 'pace', name: 'Thompson Trophy', factor: 1.6, lasts: 7, charges: 1, reload: 15, subsonic: true, blurb: 'Thompson Trophy: 7 seconds flat out, with a slipstream that throws aside whatever you pass' },
+  x15: { kind: 'pace', name: 'Mach 6.7', factor: 3, lasts: 7, charges: 1, reload: 22, blurb: 'Mach 6.7: 7 seconds of the fastest flight there is, behind a shock wave that clears the way' },
   x1: { kind: 'pace', name: 'Rocket burn', factor: 2.3, lasts: 6, charges: 1, reload: 15, blurb: 'Rocket burn: 6 seconds of supersonic flight behind a shock wave that clears the way' },
   concorde: { kind: 'pace', name: 'Mach 2', factor: 1.9, lasts: 10, charges: 1, reload: 20, blurb: 'Mach 2: 10 seconds of supersonic flight behind a shock wave that clears the way' },
   sr71: { kind: 'boom', name: 'Sonic boom', charges: 1, reload: 14, blurb: 'Sonic boom: a shock wave that downs every aircraft in sight' },

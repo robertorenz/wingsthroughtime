@@ -58,6 +58,8 @@ const BLAST = { rocket: 8, guided: 15 };
 const BOOM = { reach: 340, speed: 420, ground: 60, damage: 10 };
 /** At supersonic speed: the wave it sets out with, and how close to it aircraft and rounds are swept away. */
 const SHOCK = { reach: 130, foes: 46, rounds: 30, damage: 10 };
+/** A racer's slipstream reaches less far, and makes no wave to see. */
+const WASH = { foes: 26, rounds: 16 };
 const flat = (color: number) => new THREE.MeshLambertMaterial({ color });
 
 /** Where something at `at`, carried towards the camera at `drift`, will be when a shot from `from` can reach it. */
@@ -232,8 +234,9 @@ export class Ordnance<E extends Foe, G extends Mark> {
         return true;
       case 'pace':
         this.until = now + s.lasts * 1000;
-        w.say(s.factor > 1 ? `${s.name.toUpperCase()}: THROUGH THE SOUND BARRIER!` : `${s.name.toUpperCase()}: TIME SLOWS DOWN`);
-        if (s.factor > 1) {
+        w.say(`${s.name.toUpperCase()}: ${s.factor < 1 ? 'TIME SLOWS DOWN' : s.subsonic ? 'FLAT OUT!' : 'THROUGH THE SOUND BARRIER!'}`);
+        if (s.subsonic) w.sound('rocket');
+        else if (s.factor > 1) {
           this.nextWaveAt = now + 450;
           w.shockwave(w.plane().clone(), SHOCK.reach, 0.5);
           w.sound('boom');
@@ -334,17 +337,18 @@ export class Ordnance<E extends Foe, G extends Mark> {
     }
   }
 
-  /** A supersonic dash sweeps aside whatever comes near. Landing ends it. */
+  /** A dash sweeps aside whatever comes near. Landing ends it. */
   private cleave(flying: boolean): void {
     const w = this.world, p = w.plane();
     if (!flying) this.until = 0;
     if (this.pace <= 1) return;
-    if (w.now() > this.nextWaveAt) {
+    const wash = this.special?.kind === 'pace' && this.special.subsonic, { foes, rounds } = wash ? WASH : SHOCK;
+    if (!wash && w.now() > this.nextWaveAt) {
       this.nextWaveAt = w.now() + 450;
-      w.shockwave(p.clone(), SHOCK.foes, 0.5); // as wide as what it sweeps away
+      w.shockwave(p.clone(), foes, 0.5); // as wide as what it sweeps away
     }
-    w.hush(p, SHOCK.rounds);
-    for (const e of [...w.enemies()]) if (e.group.position.distanceTo(p) < SHOCK.foes + e.hitR) w.hit(e, SHOCK.damage, e.group.position.clone());
+    w.hush(p, rounds);
+    for (const e of [...w.enemies()]) if (e.group.position.distanceTo(p) < foes + e.hitR) w.hit(e, SHOCK.damage, e.group.position.clone());
   }
 
   /** The boom strikes each aircraft as its front passes. */

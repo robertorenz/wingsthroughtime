@@ -611,4 +611,95 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['The air heated it so much that it grew by up to 30 centimetres in flight.', 'The long nose tilts down for landing, so that the pilots can see the runway.', 'The record from New York to London is 2 hours, 52 minutes and 59 seconds, set in 1996.'],
   },
+  // ------------------------------------------------------------------ Ten more famous aircraft
+  nieuport17: {
+    maker: 'Nieuport', country: 'France', role: 'Fighter', mark: '17 C.1', flew: 'January 1916', built: 'About 3,600', crew: '1',
+    engine: 'Le Rhône 9J rotary, 110 hp', kmh: 170, span: 8.16, wiki: 'Nieuport_17',
+    story: [
+      'The lower wing is only half as wide as the upper one. That gave the pilot a better view down and helped it climb faster than its rivals. By the start of 1917 it equipped every fighter squadron in the French air service.',
+      'Almost all the great French aces flew it, among them Georges Guynemer and Charles Nungesser. The British army and navy flew it as well.',
+    ],
+    facts: ['The narrow lower wing could twist in a very fast dive, sometimes until it broke.', 'The American volunteers of the Lafayette Escadrille flew it before their country joined the war.', 'The model here wears a black heart like the one on Nungesser\'s aircraft.'],
+  },
+  swordfish: {
+    maker: 'Fairey', country: 'United Kingdom', role: 'Torpedo bomber', mark: 'Mk I', flew: 'April 1934', built: '2,391', crew: '3',
+    engine: 'Bristol Pegasus IIIM.3 radial, 690 hp', kmh: 230, span: 13.87, wiki: 'Fairey_Swordfish',
+    story: [
+      'It was an old-fashioned biplane when the war began, yet it sank a greater tonnage of Axis shipping than any other Allied aircraft. On the night of 11 November 1940 a small force from HMS Illustrious badly damaged three Italian battleships in the harbour at Taranto.',
+      'On 26 May 1941 a torpedo from a Swordfish of HMS Ark Royal jammed the rudders of the German battleship Bismarck, and the Royal Navy caught and sank her the next day. In February 1942 all six Swordfish that attacked German battleships in the Channel were shot down.',
+    ],
+    facts: ['Crews called it the "Stringbag": like a housewife\'s shopping bag, it could carry anything.', 'Some flew so low at the Bismarck that most of her guns could not point down far enough to hit them.', 'It stayed in front-line service until the war in Europe ended, longer than the biplane built to replace it.'],
+  },
+  fw190: {
+    maker: 'Focke-Wulf', country: 'Germany', role: 'Fighter', mark: 'A-8', flew: 'June 1939', built: 'Over 20,000', crew: '1',
+    engine: 'BMW 801 D-2 radial, 1,700 PS', kmh: 652, span: 10.51, wiki: 'Focke-Wulf_Fw_190',
+    story: [
+      'Designer Kurt Tank thought the Bf 109 and the Spitfire were racehorses: fast, but delicate. He wanted a cavalry horse, a fighter that could work from rough fields and take punishment.',
+      'When it appeared over France in August 1941 it beat the Spitfire Mk V in almost everything except a tight turn. The RAF had no real answer until the Spitfire Mk IX arrived in the summer of 1942.',
+    ],
+    facts: ['In June 1942 a German pilot, Armin Faber, landed one at an RAF airfield in Wales by mistake, and the British were able to test it.', 'A fan behind the propeller blows air over the tightly cowled engine.', 'Its nickname was "Würger", the shrike or butcher bird.'],
+  },
+  b25: {
+    maker: 'North American', country: 'United States', role: 'Medium bomber', mark: 'B-25J', flew: 'August 1940', built: '9,816', crew: '5',
+    engine: '2 × Wright R-2600 Twin Cyclone radials, 1,700 hp each', kmh: 438, span: 20.6, wiki: 'North_American_B-25_Mitchell',
+    story: [
+      'In April 1942 Lieutenant Colonel James Doolittle led B-25s off the deck of the carrier USS Hornet to bomb Japan. They did little damage, but it was the first raid on the Japanese home islands.',
+      'In the Pacific jungle, bombing from medium height was little use, so crews attacked at treetop height instead. The glass nose was often replaced by a solid one full of heavy machine guns; some J models had up to 18 guns, most of them firing forwards.',
+    ],
+    facts: ['It is named after Billy Mitchell, a pioneer of American military aviation.', 'In July 1945 one flew into the Empire State Building in fog, killing fourteen people.', 'One B-25, "Patches", came home with over 400 patched holes and flew slightly sideways ever after.'],
+  },
+  vulcan: {
+    maker: 'Avro', country: 'United Kingdom', role: 'Strategic bomber', mark: 'B.2', flew: 'August 1952', built: '136', crew: '5',
+    engine: '4 × Bristol Siddeley Olympus jets', kmh: 988, mach: 0.93, span: 33.83, wiki: 'Avro_Vulcan',
+    story: [
+      'The Vulcan was built to carry Britain\'s nuclear bombs. At the 1955 Farnborough air show test pilot Roly Falk took one through a barrel roll in front of the crowd, and was told never to do it again.',
+      'Its only combat came in 1982, just before it retired. On the first Black Buck raid one Vulcan flew from Ascension Island to the Falklands with 21 bombs and hit the runway at Stanley. Eleven tanker aircraft took off with it to keep it, and each other, in fuel.',
+    ],
+    facts: ['Crowds nicknamed it the "Tin Triangle".', 'At about 90 per cent power its engines give a famous howl.', 'At 16 hours there and back, the Black Buck raids were the longest bombing raids in history at the time.'],
+  },
+  typhoon: {
+    maker: 'Eurofighter', country: 'United Kingdom, Germany, Italy and Spain', role: 'Multirole fighter', mark: 'Typhoon', flew: 'March 1994', built: '611 by June 2026', crew: '1 or 2',
+    engine: '2 × Eurojet EJ200 jets with afterburners', kmh: 2495, mach: 2.35, span: 10.95, wiki: 'Eurofighter_Typhoon',
+    story: [
+      'Britain, Germany, Italy and Spain share the work of building it. France began the project with them, but left to design its own Dassault Rafale.',
+      'The small wings near the nose and the big delta behind make it unstable on purpose, so that it turns very sharply. A computer constantly works the controls to keep it steady.',
+    ],
+    facts: ['It can fly faster than sound without using its afterburners.', 'It was the first fighter in production that the pilot can talk to: it understands spoken commands.', 'Its first combat was over Libya in 2011.'],
+  },
+  geebee: {
+    maker: 'Granville Brothers', country: 'United States', role: 'Racing aircraft', mark: 'R-1', flew: 'August 1932', built: '1, and a sister, the R-2', crew: '1',
+    engine: 'Pratt & Whitney R-1340 Wasp radial, 800 hp', kmh: 474, span: 7.62, wiki: 'Granville_Gee_Bee_Model_R_Super_Sportster',
+    story: [
+      'The Granville brothers of Springfield, Massachusetts wrapped the smallest possible aeroplane around a very big engine. In September 1932 Jimmy Doolittle won the Thompson Trophy race in it and set a world speed record for landplanes, 294 mph.',
+      'It was also very dangerous. Doolittle said that flying it was like balancing a pencil on the tip of a finger. Russell Boardman was killed in it in 1933, and Cecil Allen died in a racer rebuilt from its parts in 1935.',
+    ],
+    facts: ['"Gee Bee" is simply G.B., for Granville Brothers.', 'The body is shaped like a teardrop, wider in the middle than the engine, because a wind tunnel showed less drag that way.', 'The cockpit is right in front of the fin, so that the pilot could see better in the turns.'],
+  },
+  x15: {
+    maker: 'North American', country: 'United States', role: 'Rocket research aircraft', mark: 'X-15', flew: 'June 1959', built: '3', crew: '1',
+    engine: 'Reaction Motors XLR99 rocket, 70,400 lbf', kmh: 7274, mach: 6.7, span: 6.81, wiki: 'North_American_X-15',
+    story: [
+      'A B-52 carried it up and let it go; then its rocket took it to the edge of space. On 3 October 1967 William "Pete" Knight reached 4,520 mph, 6.7 times the speed of sound. No crewed powered aircraft has flown faster since.',
+      'Twelve pilots made 199 flights and brought back knowledge that was used in later spacecraft. Michael Adams was killed in November 1967 when his X-15 broke up on the way down.',
+    ],
+    facts: ['Neil Armstrong flew it before he walked on the Moon.', 'The skin is made of a nickel alloy, Inconel X, to stand the heat.', 'It landed on skids at the back, and had to drop its lower fin first.'],
+  },
+  ju52: {
+    maker: 'Junkers', country: 'Germany', role: 'Airliner and transport', mark: 'Ju 52/3m', flew: 'March 1932', built: '4,845', crew: '2, plus 17 passengers',
+    engine: '3 × BMW 132 radials, 690 PS each', kmh: 266, span: 29.25, wiki: 'Junkers_Ju_52',
+    story: [
+      'The first Ju 52 had only one engine. With three it became one of the great airliners of the 1930s, able to fly from Berlin to Rome in eight hours, and more than twelve airlines used it.',
+      'In World War II thousands carried troops and supplies for the German air force. It was still being built in France and Spain after the war, until 1952.',
+    ],
+    facts: ['The wavy metal skin makes it stiff and strong, but it also adds drag.', 'Its nicknames were "Tante Ju" (Aunt Ju) and "Iron Annie".', 'A Ju 52 and a DC-3 were the last aircraft to leave Berlin\'s Tempelhof Airport when it closed in 2008.'],
+  },
+  b747: {
+    maker: 'Boeing', country: 'United States', role: 'Wide-body airliner', mark: '747-100', flew: 'February 1969', built: '1,574, all versions', crew: '3, plus about 366 passengers',
+    engine: '4 × Pratt & Whitney JT9D turbofans', kmh: 903, pace: 'Cruising speed', mach: 0.85, span: 59.6, wiki: 'Boeing_747',
+    story: [
+      'Pan American wanted an airliner two and a half times the size of the Boeing 707. Joe Sutter\'s team had only 28 months to design it, and it cost so much that Boeing was said to have "bet the company" on it.',
+      'Many people expected supersonic airliners to take over, so the 747 was made easy to turn into a freighter. That is why the cockpit sits up in the hump: the nose can open below it. It stayed in production for more than 50 years, until the last one was delivered in 2023.',
+    ],
+    facts: ['In 1991 one carried 1,087 people out of Ethiopia on a single flight, a world record.', 'The factory built for it at Everett is the largest building in the world by volume.', 'The people who built the first one were called "The Incredibles".'],
+  },
 };
