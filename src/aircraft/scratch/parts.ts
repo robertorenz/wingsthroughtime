@@ -196,3 +196,47 @@ export const spat = (b: Builder, x: number, y: number, z: number, r: number, ski
   { z: z + r * 0.6, w: r * 0.55, top: y + r * 0.95, mid: y, bot: y - r * 0.55, kt: 2.2, kb: 2.6 },
   { z: z + r * 2.6, w: 0.03, top: y + r * 0.4, mid: y + r * 0.25, bot: y + r * 0.1, kt: 2, kb: 2 },
 ], skin, x);
+
+/** Corrugated duralumin: a light and a dark line for each ridge, wide enough to read at half size. */
+export function ridges(r: Region, across: boolean, step: number): void {
+  const { u0, u1, v0, v1 } = r.m, lo = across ? Math.min(u0, u1) : v0, hi = across ? Math.max(u0, u1) : v1;
+  for (let q = lo; q < hi; q += step) for (const [d, c, h] of [[0, 'rgba(24,28,32,0.34)', 0.3], [step / 2, 'rgba(255,255,255,0.16)', 0.66]] as const) {
+    r.line((k) => { if (across) { k.moveTo(q + d, v0); k.lineTo(q + d, v1); } else { k.moveTo(u0, q + d); k.lineTo(u1, q + d); } }, step * 0.42, { c, h });
+  }
+}
+
+/** Fan engine under a wing whose underside is at `wy`, its lip at z; `k` scales a 747's 2.8 m cowl. */
+export function fanPod(b: Builder, x: number, y: number, z: number, k: number, wy: number, skin: Role, core: Role, pylon: Role): void {
+  const ring = (dz: number, r: number) => ({ z: z + dz * k, w: r * k, top: y + r * k, mid: y, bot: y - r * k, kt: 2, kb: 2 });
+  b.fairing([ring(0, 1.2), ring(0.5, 1.36), ring(1.8, 1.38), ring(3.6, 1.16)], skin, x);
+  b.fairing([ring(3.3, 0.92), ring(5.0, 0.8), ring(6.4, 0.56)], core, x); // engine core behind the fan duct
+  b.rod(1.24 * k, 0.3 * k, 'alu', 'z', x, y, z + 0.1 * k, 1.16 * k);
+  b.rod(1.08 * k, 0.05, 'inside', 'z', x, y, z - 0.06 * k);
+  b.blob(0.36 * k, 0.36 * k, 0.5 * k, 'alu', x, y, z - 0.06 * k);
+  for (let i = 0; i < 14; i++) {
+    const a = (i * Math.PI) / 7, p = (r: number, t: number, dz: number) => V(x + r * k * Math.cos(t), y + r * k * Math.sin(t), z + dz * k);
+    b.strut(p(0.34, a, -0.12), p(1.04, a + 0.16, -0.1), 0.035 * k, 'steel', 2);
+  }
+  b.rod(0.4 * k, k, 0x5d5a57, 'z', x, y, z + 6.7 * k, 0.52 * k);
+  b.flame(x, y, z + 7.2 * k, 2.4 * k, 0.3 * k);
+  b.fairing([
+    { z: z + 1.4 * k, w: 0.12 * k, top: y + 1.5 * k, mid: y + 1.3 * k, bot: y + k, kt: 3, kb: 3 }, { z: z + 4.4 * k, w: 0.24 * k, top: wy + 0.1, mid: y + 1.3 * k, bot: y + 0.7 * k, kt: 4, kb: 4 }, { z: z + 8.0 * k, w: 0.16 * k, top: wy, mid: wy - 0.5 * k, bot: wy - 0.9 * k, kt: 3, kb: 3 },
+  ], pylon, x);
+}
+
+/** Turboprop nacelle with a chin intake and a pair of exhausts, the spinner's back plate at z; `k` scales an 0.8 m nacelle. */
+export function turboPod(b: Builder, x: number, y: number, z: number, k: number, skin: Role): void {
+  const n = (dz: number, w: number, top: number, bot: number) => ({ z: z + dz * k, w: w * k, top: y + top * k, mid: y, bot: y - bot * k, kt: 2.2, kb: 2.4 });
+  b.fairing([n(0, 0.24, 0.24, 0.3), n(0.3, 0.33, 0.32, 0.5), n(1.2, 0.4, 0.38, 0.52), n(2.6, 0.4, 0.38, 0.46), n(3.8, 0.24, 0.24, 0.28), n(4.6, 0.04, 0.05, 0.05)], skin, x);
+  b.box(0.34 * k, 0.14 * k, 0.03, 'inside', x, y - 0.37 * k, z + 0.13 * k);
+  for (const q of [-1, 1]) {
+    b.strut(V(x + q * 0.28 * k, y + 0.02 * k, z + 0.5 * k), V(x + q * 0.52 * k, y - 0.02 * k, z + 0.95 * k), 0.085 * k, 0x4a3c32, 1.2);
+    b.flame(x + q * 0.54 * k, y - 0.03 * k, z + 1.05 * k, 0.5 * k, 0.06 * k);
+  }
+}
+
+/** An extra fin standing on the centreline: a flat plate from its [z, y] outline, with rounded edges but for the last two sides. */
+export function centreFin(b: Builder, outline: [number, number][], half: number, skin: Role): void {
+  b.facets([outline.map(([z, y]) => V(half, y, z))], skin);
+  outline.slice(0, -2).forEach(([z, y], i) => b.strut(V(0, y, z), V(0, outline[i + 1][1], outline[i + 1][0]), half, skin));
+}

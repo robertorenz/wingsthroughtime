@@ -1,6 +1,6 @@
 import { type Airframe } from './assemble';
 import { V, sections } from './kit';
-import { cranked, pane, seams, sharp, stripeArt, stripes, type Stripe } from './parts';
+import { cranked, fanPod, pane, seams, sharp, stripeArt, stripes, type Stripe } from './parts';
 
 /**
  * Boeing 747-100 (1969): 59.6 m span, 70.6 m long. The jumbo: ten seats
@@ -94,18 +94,7 @@ export const B747: Airframe = {
       b.on(s);
       for (const x of [IN, OUT]) {
         const wy = Y + RISE * x, y = wy - 2.35, z = LE + x * SLOPE - 4.6;
-        const ring = (dz: number, r: number) => ({ z: z + dz, w: r, top: y + r, mid: y, bot: y - r, kt: 2, kb: 2 });
-        b.fairing([ring(0, 1.2), ring(0.5, 1.36), ring(1.8, 1.38), ring(3.6, 1.16)], white, s * x);
-        b.fairing([ring(3.3, 0.92), ring(5.0, 0.8), ring(6.4, 0.56)], bare, s * x); // engine core behind the fan duct
-        b.rod(1.24, 0.3, 'alu', 'z', s * x, y, z + 0.1, 1.16);
-        b.rod(1.08, 0.05, 'inside', 'z', s * x, y, z - 0.06);
-        b.blob(0.36, 0.36, 0.5, 'alu', s * x, y, z - 0.06);
-        for (let i = 0; i < 14; i++) { const a = (i * Math.PI) / 7; b.strut(V(s * x + 0.34 * Math.cos(a), y + 0.34 * Math.sin(a), z - 0.12), V(s * x + 1.04 * Math.cos(a + 0.16), y + 1.04 * Math.sin(a + 0.16), z - 0.1), 0.035, 'steel', 2); }
-        b.rod(0.4, 1.0, 0x5d5a57, 'z', s * x, y, z + 6.7, 0.52);
-        b.flame(s * x, y, z + 7.2, 2.4, 0.3);
-        b.fairing([ // pylon
-          { z: z + 1.4, w: 0.12, top: y + 1.5, mid: y + 1.3, bot: y + 1.0, kt: 3, kb: 3 }, { z: z + 4.4, w: 0.24, top: wy + 0.1, mid: y + 1.3, bot: y + 0.7, kt: 4, kb: 4 }, { z: z + 8.0, w: 0.16, top: wy, mid: wy - 0.5, bot: wy - 0.9, kt: 3, kb: 3 },
-        ], shade, s * x);
+        fanPod(b, s * x, y, z, 1, wy, white, bare, shade);
       }
       for (const x of [7.6, 16.4, 23.6]) { // flap-track fairings
         const p = b.at(0, s, x, 0.86, false);

@@ -1,6 +1,6 @@
 import { type Airframe } from './assemble';
 import { V, sections } from './kit';
-import { pane, radialPod, seams, stripeArt, stripes, tapered, type Stripe } from './parts';
+import { centreFin, pane, radialPod, seams, stripeArt, stripes, tapered, type Stripe } from './parts';
 import { ribsAt } from './kit';
 
 /**
@@ -83,10 +83,9 @@ export const CONSTELLATION: Airframe = {
       ...Array.from({ length: 3 }, (_, i) => pane(body, 25 + i * 1.0, 25.42 + i * 1.0, 1.18, 1.45, 2)).flat(),
     ], WINDOW);
     // ---- the middle one of the three fins
-    const half = 0.11, side = (pts: [number, number][]) => pts.map(([z, y]) => V(half, y, z));
+    const half = 0.11;
     const fin: [number, number][] = [[29.4, 2.1], [30.5, 3.3], [31.5, 4.2], [32.3, 4.5], [33.3, 4.4], [34.0, 3.4], [34.1, 2.1], [33.6, 1.8]];
-    b.facets([side(fin)], white);
-    fin.slice(0, 6).forEach(([z, y], i) => b.strut(V(0, y, z), V(0, fin[i + 1][1], fin[i + 1][0]), half, white));
+    centreFin(b, fin, half, white);
     for (const y of [3.7, 2.95]) { const cut = y > 3.5 ? [31.05, 33.7] : [30.3, 34.0]; b.facets([[[cut[0], y], [cut[1], y], [cut[1] - 0.15, y + 0.45], [cut[0] + 0.35, y + 0.45]].map(([z, h]) => V(half + 0.015, h, z))], red); }
     b.blob(0.3, 0.3, 0.7, bare, 0, 1.82, 33.9);
     b.fairing([ // where the wing meets the belly

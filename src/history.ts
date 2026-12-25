@@ -793,4 +793,95 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['It has three small fins instead of one tall one, so that it could fit into the hangars airlines already had.', 'President Eisenhower\'s Constellation, Columbine II, was the first aircraft called Air Force One.', 'In 1957 a later version flew from Los Angeles to London in 18 hours and 32 minutes.'],
   },
+  // ------------------------------------------------------------------ Ten more civil aircraft
+  trimotor: {
+    maker: 'Ford', country: 'United States', role: 'Airliner', mark: '4-AT', flew: 'June 1926', built: '199', crew: '3, plus 11 passengers',
+    engine: '3 × Wright J-6 Whirlwind radials, 300 hp each', kmh: 212, span: 22.56, wiki: 'Ford_Trimotor',
+    story: [
+      'Henry Ford made aeroplanes as well as cars. His was all metal, with a ribbed skin like a washboard, and he called it the safest airliner around. People called it the "Tin Goose".',
+      'In November 1929 Richard Byrd and his crew used one for the first flight over the South Pole. In 1932 Franklin Roosevelt used one in his campaign for president, instead of going everywhere by train.',
+    ],
+    facts: ['In 1930 a cow named Elm Farm Ollie flew in one, and was milked on the way. She was the first cow to fly.', 'Some instruments are outside, on the engines. The pilot reads them through the window.', 'The design was so close to the Junkers aircraft of the time that Junkers took Ford to court, and won.'],
+  },
+  rapide: {
+    maker: 'De Havilland', country: 'United Kingdom', role: 'Small airliner', mark: 'DH.89', flew: 'April 1934', built: '727', crew: '1, plus 8 passengers',
+    engine: '2 × de Havilland Gipsy Six, 200 hp each', kmh: 253, span: 14.63, wiki: 'De_Havilland_Dragon_Rapide',
+    story: [
+      'It was made of plywood when others were turning to metal, but it was strong and cheap to run, and small airlines loved it. After the war British airlines used it to reach the islands off Scotland, the Scilly Isles and the Channel Islands.',
+      'Edward, Prince of Wales, had one of his own. When he became king in 1936 he flew to London in it, and so became the first British monarch to fly.',
+    ],
+    facts: ['In the war the RAF called it the Dominie, a Scottish word for a schoolteacher, because it trained navigators and radio operators.', 'In July 1936 one carried General Franco to Morocco, at the start of the Spanish Civil War. It is now in a museum in Madrid.', 'Some still take passengers on pleasure flights.'],
+  },
+  clipper: {
+    maker: 'Boeing', country: 'United States', role: 'Long-range flying boat', mark: '314', flew: 'June 1938', built: '12', crew: '10 to 16, plus 68 passengers, or 36 in beds',
+    engine: '4 × Wright R-2600 Twin Cyclone radials, 1,600 hp each', kmh: 338, span: 46.3, wiki: 'Boeing_314_Clipper',
+    story: [
+      'It crossed oceans like a small ship, with beds, a dining room with silver cutlery, and a private suite at the back. A return ticket from New York to Southampton cost 675 dollars, a fortune at the time.',
+      'In December 1941 the Pacific Clipper was on its way to New Zealand when Japan attacked Pearl Harbor. It was too dangerous to go back the same way, so the crew went home westwards, by Asia and Africa: more than 31,500 miles. They reached New York on 6 January 1942.',
+    ],
+    facts: ['Engineers could reach the engines and repair them in the air. They did it 431 times in two years.', 'In January 1943 it carried Franklin Roosevelt, the first American president to fly while in office.', 'None is left: all twelve were gone by 1951.'],
+  },
+  an2: {
+    maker: 'Antonov', country: 'Soviet Union', role: 'Transport and farm aircraft', mark: 'An-2', flew: 'August 1947', built: 'More than 18,000', crew: '1 or 2, plus 12 passengers',
+    engine: 'Shvetsov ASh-62 radial, 1,000 hp', kmh: 258, span: 18.18, wiki: 'Antonov_An-2',
+    story: [
+      'It was designed for forests and farms, when biplanes already looked old-fashioned. But it could carry a big load out of a short, rough field, and that is what people needed. It has sprayed crops, fought fires, carried patients and dropped parachutists.',
+      'It flies very slowly indeed. In a strong wind it can even go backwards over the ground, still under control.',
+    ],
+    facts: ['It was built for 45 years, a record for any aircraft at the time.', 'The manual gives no stalling speed. If the engine fails in the dark, the pilot pulls the stick right back and it sinks about as fast as a parachute.', 'Slats on the front of the wing open by themselves when it slows down. Springs push them out.'],
+  },
+  comet: {
+    maker: 'De Havilland', country: 'United Kingdom', role: 'Jet airliner', mark: 'Comet 4', flew: 'July 1949', built: '114, all versions', crew: '4, plus 56 to 116 passengers',
+    engine: '4 × Rolls-Royce Avon jets, 10,500 lbf each', kmh: 840, pace: 'Cruising speed', span: 35.05, wiki: 'De_Havilland_Comet',
+    story: [
+      'On 2 May 1952 a Comet took off from London for Johannesburg with the first passengers ever to pay for a flight in a jet airliner. It was faster, smoother and quieter than anything else.',
+      'Then two of them broke up in the air in 1954. Engineers put a whole fuselage in a tank of water and filled and emptied it again and again until it split. The cause was metal fatigue: the skin had worn out from being stretched on every flight. Everybody who builds airliners learned from it.',
+    ],
+    facts: ['The stronger Comet 4 opened the first regular jet service across the Atlantic, on 4 October 1958.', 'The engines are hidden inside the wing, next to the body.', 'The RAF\'s Nimrod, made from it, flew until 2011.'],
+  },
+  b707: {
+    maker: 'Boeing', country: 'United States', role: 'Jet airliner', mark: '707-320B', flew: 'December 1957', built: '1,010, with the smaller 720', crew: '3, plus up to 194 passengers',
+    engine: '4 × Pratt & Whitney JT3D turbofans, 19,000 lbf each', kmh: 885, pace: 'Cruising speed', span: 44.42, wiki: 'Boeing_707',
+    story: [
+      'It was not the first jet airliner, but it was the first that went everywhere, and it is often said to have begun the Jet Age. It dominated air travel all through the 1960s.',
+      'In August 1955, showing off the prototype over Lake Washington near Seattle, the test pilot Tex Johnston rolled it right over. He told the head of Boeing that he was selling aeroplanes. He was told not to do it again.',
+    ],
+    facts: ['Presidents of the United States flew in special ones from 1962 to 1990.', 'The body is as wide as that of the later 727 and 737: three seats each side of the aisle.', 'Two of the presidents\' 707s are in museums, one near Dayton, Ohio, and one at the Reagan library in California.'],
+  },
+  twinotter: {
+    maker: 'De Havilland Canada', country: 'Canada', role: 'Bush plane and small airliner', mark: 'DHC-6-300', flew: 'May 1965', built: 'About 1,000, and still in production', crew: '1 or 2, plus 20 passengers',
+    engine: '2 × Pratt & Whitney Canada PT6A turboprops, 620 hp each', kmh: 337, pace: 'Cruising speed', span: 19.8, wiki: 'De_Havilland_Canada_DHC-6_Twin_Otter',
+    story: [
+      'It goes where there is hardly a runway: gravel, snow, water or sand. On the Scottish island of Barra the airliner from Glasgow lands on the beach.',
+      'Production ended in 1988, but nothing else could do the same job so well. Another Canadian company, Viking Air, bought the rights and began to build it again twenty years later.',
+    ],
+    facts: ['In June 2016 Twin Otters flew to the South Pole in the middle of winter to bring out two sick people.', 'It can wear wheels, skis or floats.', 'When the flaps go down the ailerons droop with them, to help it fly slowly.'],
+  },
+  sr22: {
+    maker: 'Cirrus', country: 'United States', role: 'Light aircraft', mark: 'SR22', flew: 'Approved in November 2000', built: '8,785 by 2025', crew: '1, plus 3 or 4 passengers',
+    engine: 'Continental IO-550-N flat six, 310 hp', kmh: 339, pace: 'Cruising speed', span: 11.68, wiki: 'Cirrus_SR22',
+    story: [
+      'Behind the cabin is a parachute for the whole aeroplane. If everything goes wrong, the pilot pulls a handle, a rocket pulls the parachute out, and the aircraft floats down with everybody in it. By September 2018 pilots of the SR22 and its sister had used it 79 times, and 163 people had lived.',
+      'It has been the best-selling aircraft of its kind every year since 2003.',
+    ],
+    facts: ['It is moulded from composite materials, not built from metal sheets.', 'In 2003 it was the first light aircraft with screens in place of dials as standard.', 'The pilot steers with a handle at the side, not with a wheel in front.'],
+  },
+  cl415: {
+    maker: 'Canadair', country: 'Canada', role: 'Water bomber', mark: 'CL-415', flew: 'December 1993', built: '95', crew: '2',
+    engine: '2 × Pratt & Whitney Canada PW123AF turboprops, 2,380 hp each', kmh: 359, span: 28.4, wiki: 'Canadair_CL-415',
+    story: [
+      'It is made to fight forest fires. It skims over a lake without stopping, scoops up 6,137 litres of water in twelve seconds, climbs away and drops it on the flames. Then it goes back for more.',
+      'Its older brother, the CL-215 of the 1960s, was the first aircraft designed from the start as a water bomber. Italy, France, Greece, Spain, Croatia and Canada all depend on these yellow aircraft in summer.',
+    ],
+    facts: ['It can mix foam into the water, to make it work better.', 'It needs only 410 metres of water to fill up, and it can turn while it scoops.', 'A new version, the DHC-515, is being built in Calgary.'],
+  },
+  a380: {
+    maker: 'Airbus', country: 'France, Germany, Spain and the United Kingdom', role: 'Double-deck airliner', mark: 'A380-800', flew: 'April 2005', built: '254', crew: '2, plus about 525 passengers',
+    engine: '4 × Rolls-Royce Trent 900 or Engine Alliance GP7200 turbofans', kmh: 903, pace: 'Cruising speed', mach: 0.85, span: 79.75, wiki: 'Airbus_A380',
+    story: [
+      'It is the largest airliner in the world, and the only jet with two full decks from front to back. Pieces came from four countries by ship, by barge and then in huge road convoys, to be put together in Toulouse.',
+      'Production ended in 2021 after 254 aircraft, and Airbus never got back what it had cost. By then the A380 had made more than 800,000 flights without a single death.',
+    ],
+    facts: ['In a test in 2006, 873 people got out in the dark in 78 seconds, with half the doors blocked.', 'The test pilot said that flying it was "like handling a bicycle".', 'The wings would be better if they were 90 metres across, but airports only have room for 80.'],
+  },
 };

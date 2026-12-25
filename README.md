@@ -1,7 +1,7 @@
 # Wings Through Time
 
 Fly from the Wright Flyer of 1903 to the F-35, in one arcade game. It is an isometric 3D
-shooter with 84 real aircraft, each with its own hand-made model, its own history page and
+shooter with 94 real aircraft, each with its own hand-made model, its own history page and
 its own way of flying. Built with **Three.js + TypeScript + Vite**: a tilted chase camera,
 dynamic shadows and distance fog over a landscape that never repeats. All models are built
 in code (zero external assets), in three selectable styles, from simple blocks to lofted,
@@ -16,7 +16,7 @@ past it. Progress saved at the old address, `robertorenz.github.io/bluemax3`, ca
 ## Gameplay
 
 **Career progression:** every point you score adds to your career XP, which
-unlocks new aircraft. The hangar holds 84 aircraft spanning 1903–2015, grouped by
+unlocks new aircraft. The hangar holds 94 aircraft spanning 1903–2015, grouped by
 era, with tabs above the list that jump to each one. Beside the list (under it on a narrow
 screen) is the aircraft you are looking at: what it does, its special, its figures. Click a
 locked one to read about it before you have earned it. The arrow keys walk the hangar and
@@ -32,7 +32,7 @@ unlock order (XP in brackets; those without a number are free):
 | **Korea to Vietnam** | F-86 Sabre (73,000), MiG-15 (76,000), F-4 Phantom II (78,000), MiG-21 (79,000), F-104 Starfighter (88,000), Mirage III (98,000), Saab 37 Viggen (108,000), Avro Vulcan (120,000), AC-130 Spectre (140,000), SR-71 Blackbird (150,000), B-52 Stratofortress (175,000) |
 | **Modern Jets** | F-14 Tomcat (80,000), A-10 Warthog (85,000), F-15 Eagle (90,000), AV-8B Harrier (95,000), F-16 Fighting Falcon (100,000), Su-27 Flanker (106,000), F/A-18 Hornet (112,000), F-117A Nighthawk (125,000), Eurofighter Typhoon (180,000), B-2 Spirit (200,000), F-35B Lightning II (215,000), F-22 Raptor (225,000) |
 | **Record Breakers** | Spirit of St. Louis (8,000), Lockheed Vega (17,000), Gee Bee R-1 (26,000), Supermarine S.6B (29,000), Bell X-1 (60,000), Concorde (140,000), X-15 (190,000) |
-| **Civil Aircraft** | Grumman AA-1, Piper J-3 Cub, Cessna 172 Skyhawk (3,000), Piper Cherokee (5,500), Beechcraft Bonanza (10,500), Junkers Ju 52 (12,000), DHC-2 Beaver (14,000), Cessna 208 Caravan (18,000), Douglas DC-3 (22,000), Beechcraft King Air (27,000), Lockheed Constellation (45,000), Learjet 35 (65,000), Boeing 747 (110,000) |
+| **Civil Aircraft** | Grumman AA-1, Piper J-3 Cub, Cessna 172 Skyhawk (3,000), Piper Cherokee (5,500), Ford Trimotor (7,500), DH.89 Dragon Rapide (9,000), Beechcraft Bonanza (10,500), Junkers Ju 52 (12,000), DHC-2 Beaver (14,000), Antonov An-2 (16,000), Cessna 208 Caravan (18,000), Cirrus SR22 (20,000), Douglas DC-3 (22,000), DHC-6 Twin Otter (25,000), Beechcraft King Air (27,000), Boeing 314 Clipper (32,000), Canadair CL-415 (38,000), Lockheed Constellation (45,000), De Havilland Comet (55,000), Learjet 35 (65,000), Boeing 707 (80,000), Boeing 747 (110,000), Airbus A380 (145,000) |
 
 **Aircraft with tricks of their own:**
 
@@ -43,15 +43,19 @@ unlock order (XP in brackets; those without a number are free):
 - **F-35B Lightning II** — lands and rises the same way, with its tail pipe turned down.
 - **Blériot XI**, **Spirit of St. Louis** and **Lockheed Vega** — fly their famous sea crossings again (see *Jobs* below), and
   use little fuel.
-- **Douglas DC-3** and **Junkers Ju 52** — drop supplies three at a time.
-- **Lockheed Constellation** — drops four at a time.
+- **Ford Trimotor**, **Dragon Rapide** and **Antonov An-2** — drop supplies two at a time.
+- **Douglas DC-3**, **Junkers Ju 52**, **Twin Otter** and **Comet** — three at a time.
+- **Lockheed Constellation** and **Boeing 707** — four at a time.
 - **Boeing 747** — drops six at a time, and starts with 5 lives.
+- **Airbus A380** — drops eight at a time, and starts with 6 lives, more than anything else.
+- **Cirrus SR22** — has a parachute for the whole aeroplane, and so 4 lives instead of 3.
 - **Me 163 Komet** — climbs almost like an X-15 and burns fuel nearly twice as fast as most, with 2 lives.
 - **Santos-Dumont Demoiselle** — the smallest thing in the sky: nimble, but only 2 lives.
 - **Gee Bee R-1** — turns and climbs like a fighter, but starts with only 2 lives.
 - **Il-2 Sturmovik** — armoured like a tank: it starts with 5 lives.
 - **PBY Catalina** — sets down on the sea, lakes and rivers in the same way, as well as on runways.
 - **DHC-2 Beaver** — a floatplane that does the same, with wheels in its floats for runways.
+- **Boeing 314 Clipper** and **Canadair CL-415** — big flying boats that land on water as well; the Clipper drops four crates at a time, the CL-415 three.
 - **Supermarine S.6B** — a racing seaplane: it sets down on water too, and is very quick, but starts with only 2 lives.
 - **Avro Lancaster** — carries only 8 bombs, but each is a ten-ton Grand Slam that flattens a village.
 - **AC-130 Spectre** — its guns point out of the port side. Hold SPACE (or B for the howitzer) and it
@@ -98,7 +102,7 @@ the catapult sends you off. Every deck landing scores 500.
 
 **History of every aircraft:** press **History and facts** beside any aircraft in the hangar, locked ones included, for the real story:
 who built it, when it flew, how many were made, speed, size, crew and engine, what it was known
-for, and a few surprises. The arrows leaf through all 84. The campaign and daily challenge have
+for, and a few surprises. The arrows leaf through all 94. The campaign and daily challenge have
 the same page for the aircraft they lend you. The texts are in `src/history.ts`, checked against
 the Wikipedia articles they link to.
 
@@ -115,7 +119,7 @@ another. The Blériot, the Spirit of St. Louis and the Vega have one of their ow
 
 - **Supplies:** drop crates with X on the canvas crosses. A cross turns green when a crate let go now would land on it.
 - **Storm mail:** land to collect the mail, carry it 2.7 km through gusts and lightning, and land again within 100 seconds.
-- **Rescues** (Beaver, and the Catalina and S.6B between fights): land on the water near an orange raft and wait while the crew paddles over.
+- **Rescues** (Beaver, Clipper and CL-415, and the Catalina and S.6B between fights): land on the water near an orange raft and wait while the crew paddles over.
 - **Sea crossings:** Calais to Dover (Blériot, 37 km), New York to Paris (Spirit of St. Louis, 5,800 km) or Newfoundland to Northern Ireland (Vega, 3,230 km), shortened to a minute or so of open sea. The top of the screen counts down the real distance. Land on the airfield on the far side; the next crossing is the way back.
 
 **Battle damage:** the first hit leaves you trailing smoke, the next takes off a wingtip, and
@@ -235,7 +239,7 @@ A switch at the top right of the hangar gives three looks for every aircraft
 because a graphics card can hold the game up for 50 to 400 ms the first time it meets a new kind of
 surface. When you add a new object or effect, add it to the list there.
 
-**Scratch-built aircraft.** All 84 aircraft have their own hand-modelled airframe
+**Scratch-built aircraft.** All 94 aircraft have their own hand-modelled airframe
 (`src/aircraft/scratch/`), used by every style. They are laid out in metres from
 the real types' dimensions, still entirely in code with no asset files:
 
@@ -341,6 +345,16 @@ the real types' dimensions, still entirely in code with no asset files:
 - **F-104 Starfighter** — bare-metal tube, tiny drooped wings with tip tanks, tailplane on top of the fin.
 - **Saab 37 Viggen** — foreplanes, kinked delta, tandem wheels, four-colour splinter camouflage.
 - **Lockheed Super Constellation** — dolphin body, three fins, tip tanks, four eighteen-cylinder radials.
+- **Ford Trimotor** — corrugated skin, three bare radials, wheels hung below the outer two.
+- **DH.89 Dragon Rapide** — pointed biplane wings, a glazed nose, wheels in trousers, green and silver.
+- **Boeing 314 Clipper** — two-deck boat hull with stub wings to float on, three fins, orange upper wings.
+- **Antonov An-2** — biplane with one wide strut a side, four-bladed propeller, bulging cockpit windows.
+- **De Havilland Comet 4** — smooth nose, four jets buried in the wing roots, fuel pods on the leading edges.
+- **Boeing 707** — four fans on pylons, bare metal and red stripes, the aerial pointing forward from the fin.
+- **DHC-6 Twin Otter** — long nose, braced high wing, two turboprops, red and yellow for the snow.
+- **Cirrus SR22** — smooth composite shape, wheels in spats, turned-up wingtips.
+- **Canadair CL-415** — boat hull, engines on top of the wing, tip floats, extra fins on the tailplane, yellow and red.
+- **Airbus A380** — two rows of windows, wingtip fences, rows of wheels under the belly.
 
 The modern jets have all-moving tailplanes, afterburner flames, and pilots in helmets and visors.
 

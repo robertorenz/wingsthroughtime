@@ -1,7 +1,6 @@
 import { type Airframe } from './assemble';
 import { V, sections } from './kit';
-import type { Region } from './paint';
-import { cranked, pane, radialPod } from './parts';
+import { cranked, pane, radialPod, ridges } from './parts';
 
 /**
  * Junkers Ju 52/3m (1932): 29.25 m span, 18.9 m long. "Auntie Ju": three
@@ -22,13 +21,6 @@ const body = sections([
   { z: POST, w: 0.1, top: 1.0, mid: 0.6, bot: 0.25, kt: 2, kb: 2.6 },
 ]);
 const W = cranked([[0, LE], [ENG, LE + 0.35], [13.9, LE + 2.35], [14.62, LE + 2.75]], [[0, LE + 4.0], [ENG, LE + 4.0], [13.9, LE + 3.95], [14.62, LE + 3.75]], 0.8);
-/** The corrugations: a light and a dark line for each ridge, wide enough to read at half size. */
-const ridges = (r: Region, across: boolean, step: number): void => {
-  const { u0, u1, v0, v1 } = r.m, lo = across ? Math.min(u0, u1) : v0, hi = across ? Math.max(u0, u1) : v1;
-  for (let q = lo; q < hi; q += step) for (const [d, c, h] of [[0, 'rgba(24,28,32,0.34)', 0.3], [step / 2, 'rgba(255,255,255,0.16)', 0.66]] as const) {
-    r.line((k) => { if (across) { k.moveTo(q + d, v0); k.lineTo(q + d, v1); } else { k.moveTo(u0, q + d); k.lineTo(u1, q + d); } }, step * 0.42, { c, h });
-  }
-};
 const HULL: [number, number][] = [[0.95, black], [NOSE, black], [2.2, alu], [3.1, shade], [3.9, alu], [6.4, shade], [9.0, alu], [11.6, shade], [14.6, alu], [16.4, shade]];
 
 export const JU52: Airframe = {
