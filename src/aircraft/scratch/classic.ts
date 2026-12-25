@@ -298,6 +298,7 @@ function frame(scale: number, offset: THREE.Vector3): { group: THREE.Group; a: T
   const group = new THREE.Group();
   const a = new THREE.Group();
   a.scale.setScalar(scale);
+  group.userData.metre = 1 / scale;
   a.position.copy(offset);
   group.add(a);
   return { group, a };

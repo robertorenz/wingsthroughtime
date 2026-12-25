@@ -23,6 +23,7 @@ import {
 import { PLANE_MAP, DEFAULT_PLANE, JET_VOICES, bomberOf, foeOf, isCivil, type Foe, type PlaneDef, type PlaneType } from './planes';
 import { SPECIALS } from './specials';
 import { Warmup } from './warm';
+import { fitPlayer, isTrueSize, sized, touches, type Fit } from './truesize';
 import { halfSpan, Wear } from './wear';
 
 export type { PlaneType };
@@ -141,6 +142,7 @@ const ZOOM_IN = 0.45;       // seconds to close in, hold, and pull back out
 const ZOOM_HOLD = 3;
 const ZOOM_OUT = 0.7;
 const PLAYER_Z = -48;     // plane sits well ahead of the camera so bomb impacts land mid-screen
+const CAMERA_BACK = 92;   // from the plane back to the camera
 const MAX_ALT = 38;
 const MIN_SAFE_ALT = 0.6; // below this off-runway = crash
 const GRAVITY = 25;
@@ -327,11 +329,15 @@ export class Game {
 
   private audio = new AudioFx();
   private planeType: PlaneType = DEFAULT_PLANE;
+  /** Size of the aircraft being flown, and what depends on it. */
+  private fit!: Fit;
+  /** How much higher it stands just now than one of the usual size. */
+  private sit = 0;
   private maxBombs = 30;
   private mode: 'flying' | 'landing' | 'takeoff' = 'flying';
   private speedFactor = 1;
   /** How much higher a tail-sitter's middle comes to rest than other aircraft's. */
-  private get perch(): number { return this.pad === 'hover' ? this.def.tailsit ?? 0 : 0; }
+  private get perch(): number { return this.pad === 'hover' ? ((this.def.tailsit ?? 0) * this.fit.scale) / 1.25 : 0; }
   /** Down, or on the way down, away from a runway: hovering over open ground, or afloat. */
   private pad: 'hover' | 'water' | 'deck' | null = null;
   /** How quickly the ground comes to rest under it, per second. */
@@ -388,6 +394,7 @@ export class Game {
   private pickups = new Pickups({
     scene: this.scene,
     plane: () => this.player.position,
+    wide: () => (this.fit.large ? this.fit.half * 0.5 : 0),
     drop: (o) => this.drop(o),
     take: (prize, at) => this.takePrize(prize, at),
   });
@@ -620,6 +627,7 @@ export class Game {
       this.renderer.setSize(w, h);
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
+      this.fit.back = fitPlayer(this.player, this.camera.aspect).back;
     });
 
     this.buildSky();
@@ -800,15 +808,17 @@ export class Game {
     paintSky(w, d, dusk, fog);
     setNight(Math.max(1 - d, w * 0.5));
     // Haze starts just beyond the player's plane, so aircraft stand out from the fields behind them.
-    fog.near = THREE.MathUtils.lerp(105, 90, w);
-    fog.far = THREE.MathUtils.lerp(640, 430, w);
+    const off = this.setBack;
+    fog.near = THREE.MathUtils.lerp(105, 90, w) + off;
+    fog.far = THREE.MathUtils.lerp(640, 430, w) + off;
     for (const m of this.cloudMats) {
       m.color.set(0xffffff).lerp(new THREE.Color(0xf2a679), dusk * 0.75).lerp(new THREE.Color(0x4b525c), w * 0.85).lerp(new THREE.Color(0x1d2735), (1 - d) * 0.92);
     }
     // Rain streaks fade in past the overcast stage.
     const rainAmount = Math.max(this.snowy ? 0.6 : 0, THREE.MathUtils.clamp((w - 0.6) / 0.4, 0, 1));
     this.rain.visible = rainAmount > 0.02;
-    this.rain.position.x = this.camera.position.x;
+    this.rain.position.set(this.camera.position.x, 0, off);
+    this.rain.scale.y = this.fit.back;
     (this.rain.material as THREE.PointsMaterial).opacity = 0.55 * rainAmount;
     if (this.rain.visible) {
       for (let i = 0; i < this.rainPos.length; i += 3) {
@@ -860,7 +870,8 @@ export class Game {
     const model = makePlane(def.form, def.body, def.wing, def.detail, def.id);
     const { group, prop, prop2 } = model;
     group.position.copy(pos ?? new THREE.Vector3(0, this.alt, PLAYER_Z));
-    group.scale.setScalar(1.25); // offset the extra camera distance
+    this.fit = fitPlayer(group, this.camera.aspect);
+    group.scale.setScalar(this.fit.scale);
     this.player = group;
     this.playerProp = prop;
     this.playerProp2 = prop2;
@@ -1227,12 +1238,12 @@ export class Game {
 
   private makeBomber(): PlaneModel {
     const heavy = bomberOf(this.foe);
-    return heavy ? makeFoe(heavy) : makeEnemyBomber();
+    return sized(heavy ? makeFoe(heavy) : makeEnemyBomber());
   }
 
   /** An enemy escort or parked fighter. */
   private makeEscort(): PlaneModel {
-    return this.foe ? makeFoe(this.foe) : makePlane(ENEMY_FORMS.bi, 0x8c4a45, 0xc47a6e, 0xeed8d4, 'enemy-bi');
+    return sized(this.foe ? makeFoe(this.foe) : makePlane(ENEMY_FORMS.bi, 0x8c4a45, 0xc47a6e, 0xeed8d4, 'enemy-bi'));
   }
 
   /** Current ground-scroll speed; the world slows while rolling down a runway. */
@@ -1264,11 +1275,11 @@ export class Game {
       if (this.keys.has('ArrowDown')) this.photoPitch = Math.max(0.05, this.photoPitch - rot);
       if (this.keys.has('w')) this.photoDist = Math.max(14, this.photoDist - 45 * dt);
       if (this.keys.has('s')) this.photoDist = Math.min(220, this.photoDist + 45 * dt);
-      const t = this.player.position;
+      const t = this.player.position, away = this.photoDist * this.fit.back;
       this.camera.position.set(
-        t.x + Math.sin(this.photoYaw) * Math.cos(this.photoPitch) * this.photoDist,
-        t.y + Math.sin(this.photoPitch) * this.photoDist,
-        t.z + Math.cos(this.photoYaw) * Math.cos(this.photoPitch) * this.photoDist,
+        t.x + Math.sin(this.photoYaw) * Math.cos(this.photoPitch) * away,
+        t.y + Math.sin(this.photoPitch) * away,
+        t.z + Math.cos(this.photoYaw) * Math.cos(this.photoPitch) * away,
       );
       this.camera.up.set(0, 1, 0);
       this.camera.lookAt(t);
@@ -1376,6 +1387,9 @@ export class Game {
 
   private updatePlayer(dt: number): void {
     const p = this.player.position;
+    // On its wheels a large aircraft stands higher; afloat or on its tail it does not.
+    const afloat = this.def.floats && (!this.airframe.gear || this.pad === 'water' || this.waterRun(p.x, p.z) > 0);
+    this.sit = THREE.MathUtils.damp(this.sit, afloat || this.def.tailsit ? 0 : this.fit.sit, 6, dt);
 
     if (this.mode === 'landing') {
       // Rolling down the runway: wheels on, level attitude, tanks filling.
@@ -1387,7 +1401,7 @@ export class Game {
         this.deckX = this.activeRunway.group.position.x - (this.activeRunway.homeX ?? 0);
       } else this.alt = 0.45;
       if (this.pad && this.pad !== 'deck') this.kickUp(this.pad);
-      p.y = this.alt;
+      p.y = this.alt + this.sit;
       this.player.rotation.z = THREE.MathUtils.lerp(this.player.rotation.z, 0, 0.15);
       this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, this.perch ? Math.PI / 2 : 0, this.perch ? 0.06 : 0.15);
       const runwayEnding =
@@ -1407,7 +1421,7 @@ export class Game {
       // Off a carrier it is catapulted to the bows before it climbs.
       const rolling = this.pad === 'deck' && this.activeRunway && p.z > this.activeRunway.group.position.z - DECK.l + 6;
       if (!rolling) this.alt += 10 * dt;
-      p.y = this.alt;
+      p.y = this.alt + this.sit;
       if (this.pad && this.pad !== 'deck' && this.alt < 6) this.kickUp(this.pad);
       this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, rolling ? 0 : this.pad !== 'hover' ? 0.24 : this.perch && this.alt < 9 ? Math.PI / 2 : 0.05, 0.1);
       if (this.alt >= 12) {
@@ -1448,7 +1462,7 @@ export class Game {
 
     const reach = LATERAL_RANGE + (this.orbit ? ORBIT_R * 1.5 : 0);
     p.x = THREE.MathUtils.clamp(p.x, -reach, reach);
-    p.y = Math.max(0.2, this.alt);
+    p.y = Math.max(0.2, this.alt) + this.sit;
     this.player.rotation.z = THREE.MathUtils.lerp(this.player.rotation.z, bank, 0.12);
     this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, pitch, 0.12);
 
@@ -1502,7 +1516,7 @@ export class Game {
       if (stats.broadside) this.fireBroadside(false);
       else for (const gx of [-1.1, 1.1]) {
         this.spawnBullet(
-          new THREE.Vector3(p.x + gx, p.y + 1.1, p.z - 3.2),
+          this.fit.large ? new THREE.Vector3(p.x + gx * 1.6, p.y + this.fit.heart, p.z - this.fit.nose) : new THREE.Vector3(p.x + gx, p.y + 1.1, p.z - 3.2),
           new THREE.Vector3(0, 0, -230),
           false,
           hot ? 0xffffff : undefined,
@@ -2081,8 +2095,7 @@ export class Game {
     const parts = dressEnemy(
       kind === 'blimp' ? makeBlimp() :
       kind === 'balloon' ? makeBalloon() :
-      foe ? makeFoe(foe) :
-      makePlane(ENEMY_FORMS[info.shape as PlaneShape], info.body, info.wing, 0xeed8d4, `enemy-${kind}`),
+      sized(foe ? makeFoe(foe) : makePlane(ENEMY_FORMS[info.shape as PlaneShape], info.body, info.wing, 0xeed8d4, `enemy-${kind}`)),
     );
     const { group, prop } = parts;
 
@@ -2092,7 +2105,7 @@ export class Game {
       6 + Math.random() * 30;
     if (fromBehind) {
       group.rotation.y = 0; // flying away from the camera, faster than you
-      group.position.set(this.nearX(26), alt, 70);
+      group.position.set(this.nearX(26), alt, 70 + this.setBack); // behind the camera
     } else {
       group.rotation.y = Math.PI; // heading toward the player
       group.position.set(this.nearX(40), alt, -480);
@@ -2259,18 +2272,19 @@ export class Game {
     bomberModel.group.rotation.y = Math.PI;
     bomberModel.group.position.set(cx, alt, -480);
     this.scene.add(bomberModel.group);
-    const info = ENEMY_INFO.bomber;
+    // At its true size a bomber is a bigger target, and its escorts keep clear of the wings.
+    const info = ENEMY_INFO.bomber, half = isTrueSize() ? halfSpan(bomberModel.group) * bomberModel.group.scale.x : 0;
     this.enemies.push({
       group: bomberModel.group, prop: bomberModel.prop, prop2: bomberModel.prop2, parts: bomberModel,
       kind: 'bomber', mode: 'attack', alt,
       speed: 22 + Math.random() * 8, wobble: Math.random() * 6,
-      hp: info.hp, hitR: info.hitR, score: info.score,
+      hp: info.hp, hitR: Math.max(info.hitR, half * 0.5), score: info.score,
       fireAt: this.now + 2000,
     });
     for (const side of [-1, 1]) {
       const esc = dressEnemy(this.makeEscort());
       esc.group.rotation.y = Math.PI;
-      esc.group.position.set(cx + side * 13, alt + 2, -470);
+      esc.group.position.set(cx + side * Math.max(13, half + 7), alt + 2, -470);
       this.scene.add(esc.group);
       const bi = { ...ENEMY_INFO.bi, ...(this.foe && FOES[this.foe]) };
       this.enemies.push({
@@ -2287,7 +2301,7 @@ export class Game {
   private spawnAce(): void {
     const foe = this.foe, names = foe ? FOES[foe].aces : ACE_NAMES;
     const name = names[Math.floor(Math.random() * names.length)];
-    const model = dressEnemy(foe ? makeFoe(foe, true) : makePlane(ENEMY_FORMS.tri, 0x8c1f1f, 0x1f1f22, 0xeed8d4, 'enemy-ace'));
+    const model = dressEnemy(sized(foe ? makeFoe(foe, true) : makePlane(ENEMY_FORMS.tri, 0x8c1f1f, 0x1f1f22, 0xeed8d4, 'enemy-ace')));
     model.group.rotation.y = Math.PI;
     const alt = 10 + Math.random() * 20;
     model.group.position.set(this.nearX(26), alt, -480);
@@ -2572,8 +2586,19 @@ export class Game {
 
   // ------------------------------------------------------------- entities
 
+  /** Nobody flies into a wall of aluminium on purpose: at the last moment fighters flick over or under a large aircraft, clear of its fin. */
+  private giveWay(e: AirEnemy, dt: number): void {
+    const pos = e.group.position, p = this.player.position, f = this.fit;
+    if (Math.abs(pos.z - p.z) > 65 + (f.nose + f.tail) / 2 || Math.abs(pos.x - p.x) > f.half + 8) return;
+    const middle = p.y + f.heart, clear = 9 + f.half * 0.06;
+    const under = middle - clear > 3 && e.alt < middle;
+    const to = under ? middle - clear : middle + clear;
+    e.alt += THREE.MathUtils.clamp(to - e.alt, -1, 1) * 36 * dt;
+    if (!under && Math.abs(pos.x - p.x) < 8) pos.x += (pos.x < p.x ? -1 : 1) * 20 * dt;
+  }
+
   private updateEnemies(dt: number): void {
-    const p = this.player.position;
+    const p = this.player.position, heart = this.heart;
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       const e = this.enemies[i];
       if (e.boss) continue;
@@ -2611,7 +2636,8 @@ export class Game {
         const aside = p.x - pos.x;
         pos.x += (THREE.MathUtils.clamp(aside, -1, 1) * (track + Math.min(40, Math.max(0, Math.abs(aside) - 15) * 0.6)) * pursuing +
           Math.sin(e.wobble) * (blimp ? 0.6 : e.ace ? 6 : 3)) * dt;
-        e.alt += THREE.MathUtils.clamp(p.y - e.alt, -1, 1) * 2.4 * pursuing * dt;
+        e.alt += THREE.MathUtils.clamp(heart.y - e.alt, -1, 1) * 2.4 * pursuing * dt;
+        if (this.fit.large && !blimp && !bomber) this.giveWay(e, dt);
         pos.y = e.alt;
         e.group.rotation.z = Math.sin(e.wobble) * (blimp ? 0.03 : 0.15);
 
@@ -2623,21 +2649,21 @@ export class Game {
             1500 + Math.random() * 1400
           );
           const muzzle = blimp ? pos.clone().setY(pos.y - 3.5) : pos.clone();
-          const dir = new THREE.Vector3().subVectors(p, muzzle).normalize()
+          const dir = new THREE.Vector3().subVectors(heart, muzzle).normalize()
             .multiplyScalar(blimp || bomber ? 65 : 85);
           this.spawnBullet(muzzle, dir, true, blimp || bomber ? P.flak : undefined);
         }
       }
 
       // Mid-air collision.
-      if (pos.distanceTo(p) < e.hitR) {
+      if (this.fit.large ? touches(this.fit, this.player, pos, e.hitR * 0.6) : pos.distanceTo(p) < e.hitR) {
         this.explode(pos, blimp ? 40 : 16);
         this.removeEnemy(i);
         this.playerHit(false);
         continue;
       }
 
-      if (pos.z > 120) this.removeEnemy(i);
+      if (pos.z > 120 + this.setBack) this.removeEnemy(i);
     }
   }
 
@@ -2665,7 +2691,7 @@ export class Game {
       if (o.kind === 'warship' && !o.damaged && this.now > o.fireAt && pos.z > -320 && pos.z < PLAYER_Z && Math.abs(pos.x - p.x) < 110) {
         o.fireAt = this.now + 2300 + Math.random() * 1500;
         const muzzle = pos.clone().setY(4);
-        this.spawnBullet(muzzle, p.clone().sub(muzzle).normalize().multiplyScalar(68), true, P.flak);
+        this.spawnBullet(muzzle, this.heart.sub(muzzle).normalize().multiplyScalar(68), true, P.flak);
       }
 
       // Windmill sails turn until the mill is knocked out.
@@ -2769,7 +2795,7 @@ export class Game {
           o.fireAt = this.now + (tank ? 3400 + Math.random() * 1600 : (2000 + Math.random() * 1400) * lit);
           const muzzle = pos.clone().setY(2.5);
           const dir = new THREE.Vector3()
-            .subVectors(p, muzzle)
+            .subVectors(this.heart, muzzle)
             .normalize()
             .multiplyScalar(tank ? 58 : 70);
           this.spawnBullet(muzzle, dir, true, P.flak);
@@ -2788,6 +2814,7 @@ export class Game {
     mesh.position.copy(pos);
     mesh.lookAt(pos.clone().add(vel));
     this.bullets.push({ mesh, vel, hostile, dieAt: this.now + 2600 });
+    if (this.fit.back > 1) mesh.scale.setScalar(Math.min(this.fit.back, 2)); // still to be seen from further off
     this.scene.add(mesh);
   }
 
@@ -2798,7 +2825,7 @@ export class Game {
       const pos = b.mesh.position;
       pos.addScaledVector(b.vel, dt);
 
-      let dead = this.now > b.dieAt || pos.z < -520 || pos.z > 130 || Math.abs(pos.x) > LATERAL_RANGE + 250;
+      let dead = this.now > b.dieAt || pos.z < -520 || pos.z > 130 + this.setBack || Math.abs(pos.x) > LATERAL_RANGE + 250;
 
       if (!dead && b.strafe && pos.y <= 0.6) {
         if (b.shell) this.detonate(pos);
@@ -2806,7 +2833,7 @@ export class Game {
         dead = true;
       }
       if (!dead && b.hostile) {
-        if (this.now > this.invulnUntil && pos.distanceTo(p) < 2.6) {
+        if (this.now > this.invulnUntil && (this.fit.large ? touches(this.fit, this.player, pos, 0) : pos.distanceTo(p) < 2.6)) {
           this.playerHit(false);
           dead = true;
         }
@@ -2964,7 +2991,7 @@ export class Game {
       drop: (o) => this.drop(o),
       wingman: () => {
         const def = this.def, model = dressEnemy(makePlane(def.form, def.body, def.wing, def.detail, def.id));
-        model.group.scale.setScalar(1.25);
+        model.group.scale.setScalar(this.fit.scale);
         this.scene.add(model.group);
         let t = Math.random() * 6;
         return {
@@ -3206,17 +3233,29 @@ export class Game {
     }
   }
 
+  /** How much further back the camera stands than usual. */
+  private get setBack(): number {
+    return Math.max(0, CAMERA_BACK * (this.fit.back - 1));
+  }
+
+  /** Middle of the aircraft: what the enemy flies at and aims for. */
+  private get heart(): THREE.Vector3 {
+    return this.player.position.clone().setY(this.player.position.y + this.fit.heart);
+  }
+
   private updateCamera(dt: number): void {
     const p = this.player.position;
     // Follow the player across country; the lag lets the plane swing out to the side in a turn.
     const focus = this.orbit ? this.orbit.group.position.x : p.x; // steady on the target while the gunship circles it
     this.camera.position.x = THREE.MathUtils.damp(this.camera.position.x, focus, this.orbit ? 1.4 : 2.6, dt);
-    this.camera.position.y = 38 + p.y * 0.22;
-    this.camera.position.z = 44;
+    // A large aircraft at its true size is watched from further off, along the same line.
+    const back = this.fit.back;
+    this.camera.position.y = 38 * back + p.y * 0.22;
+    this.camera.position.z = PLAYER_Z + CAMERA_BACK * back;
     // Roll the horizon gently with the player's bank.
     this.cameraRoll = THREE.MathUtils.damp(this.cameraRoll, -this.player.rotation.z * 0.35, 4, dt);
     this.camera.up.set(Math.sin(this.cameraRoll), Math.cos(this.cameraRoll), 0);
-    this.camera.lookAt(THREE.MathUtils.lerp(this.camera.position.x, focus, 0.45), 2 + p.y * 0.35, -90);
+    this.camera.lookAt(THREE.MathUtils.lerp(this.camera.position.x, focus, 0.45), 2 * back + p.y * 0.35, PLAYER_Z - 42 * back);
     this.applyZoom(dt);
   }
 
@@ -3242,8 +3281,8 @@ export class Game {
     // Size on screen goes with depth along the view axis, so that is what gets divided by ZOOM.
     const depth = -back.dot(cam.getWorldDirection(new THREE.Vector3()));
     // On narrow (portrait) screens stop where the wings still fit.
-    const fit = 20 / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect);
-    const near = Math.min(dist, Math.max(depth / ZOOM, fit));
+    const fit = (isTrueSize() ? Math.max(this.fit.half * 2.8, 12) : 20) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect);
+    const near = Math.min(dist, Math.max(depth / ZOOM, fit + (this.fit.large ? this.fit.tail * 0.7 : 0)));
     const wide = cam.quaternion.clone();
     cam.position.copy(p).addScaledVector(back, Math.pow(near / dist, k)); // even-looking growth
     cam.lookAt(p);
@@ -3306,7 +3345,7 @@ export class Game {
     if (this.now < this.nextTrailAt) return;
     this.nextTrailAt = this.now + (this.burning ? 45 : 75);
     const p = this.player.position, jitter = () => (Math.random() - 0.5) * 0.9;
-    const at = new THREE.Vector3(p.x + 0.8 + jitter(), p.y + 1.5 + jitter() * 0.5, p.z + 0.5);
+    const at = new THREE.Vector3(p.x + 0.8 + jitter(), p.y + Math.max(1.5, this.fit.heart + 1) + jitter() * 0.5, p.z + 0.5);
     const shade = (lost > 1 || this.burning ? 0.09 : 0.42) * (0.3 + 0.7 * this.dayness);
     this.addPuff(at, new THREE.Color().setScalar(shade).getHex(), lost > 1 || this.burning ? 2.3 : 1.5, 1.5, new THREE.Vector3(0, 2.2, -8));
     if (this.burning) for (let i = 0; i < 2; i++) this.addPuff(at.clone().add(new THREE.Vector3(jitter(), jitter() - 0.2, jitter())), i ? 0xffb43a : 0xff6a1f, 1.35, 0.3, new THREE.Vector3(0, 2, -36)); // clings to the engine
@@ -3325,7 +3364,7 @@ export class Game {
 
   /** Bits of skin in the aircraft's own colours, flung off by a hit. */
   private shedPieces(): void {
-    const half = halfSpan(this.player) * 0.6, def = this.def;
+    const half = halfSpan(this.player) * 0.6 * (this.fit.large ? this.fit.scale : 1), def = this.def;
     for (let i = 0; i < 8; i++) {
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.7 + Math.random() * 1.1, 0.07, 0.5 + Math.random() * 0.8), new THREE.MeshLambertMaterial({ color: i % 2 ? def.wing : def.body }));
       mesh.position.copy(this.player.position).add(new THREE.Vector3((Math.random() - 0.5) * 2 * half, 1, 0));

@@ -240,6 +240,18 @@ night — when AA searchlights sweep the sky, lock onto you, and shoot faster.
 **Photo mode:** press P in flight to freeze the world and orbit the camera
 (arrows orbit, W/S zoom).
 
+## Game size or true size
+
+A second switch in the hangar sets how big the aircraft are in flight. It is remembered.
+
+- **Game size** (as always): every aircraft comes out about as large as the next, so each is easy to see and fair to fly.
+- **True size:** one unit is one metre for every aeroplane, yours and the enemy's. A Boeing 747 is six times as wide as
+  the fighters around it, and the camera moves further back for the big ones. Fighters flick over or under a large
+  aircraft at the last moment. Its real wings and fuselage count in a collision, but bullets only count in the middle of the
+  fuselage, so that a jumbo is not shot down much sooner than usual. Balloons, airships, buildings and the giant bosses stay as they are.
+
+The rules are in `src/truesize.ts`. Each model carries its own scale (`userData.metre`), so a new aircraft needs nothing extra.
+
 ## Aircraft models
 
 A switch at the top right of the hangar gives three looks for every aircraft

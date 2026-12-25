@@ -161,6 +161,7 @@ export function makeEindecker(tier: Tier): PlaneModel {
   const group = new THREE.Group();
   const a = new THREE.Group();
   a.scale.setScalar(SCALE);
+  group.userData.metre = 1 / SCALE;
   a.position.copy(OFFSET);
   group.add(a);
   const steel = mats.steel(), tubeM = mats.tube(), gunM = mats.gun(), leather = mats.leather();

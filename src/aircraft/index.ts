@@ -56,8 +56,8 @@ export function makePlane(
 
 export function makeEnemyBomber(override?: PlaneStyle): PlaneModel {
   const s = override ?? style;
-  if (s === 'classic') return makeEnemyBomberClassic();
-  const model = makeEnemyBomberDetailed(s);
+  const model = s === 'classic' ? makeEnemyBomberClassic() : makeEnemyBomberDetailed(s);
+  model.group.userData.metre = 23.7 / 16; // a Gotha's span, over that of the model
   if (s === 'photoreal') {
     rememberFit(model);
     upgradeToRealModel('enemy-bomber', model);

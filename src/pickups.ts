@@ -72,6 +72,8 @@ export function makeCrate(prize: Prize): THREE.Group {
 export interface PickupWorld {
   scene: THREE.Scene;
   plane(): THREE.Vector3;
+  /** How far to either side a large aircraft can catch one. */
+  wide(): number;
   drop(o: THREE.Object3D): void;
   take(prize: Prize, at: THREE.Vector3): void;
 }
@@ -96,7 +98,7 @@ export class Pickups {
   }
 
   update(dt: number, flying: boolean): void {
-    const p = this.world.plane();
+    const p = this.world.plane(), wide = this.world.wide();
     for (let i = this.crates.length - 1; i >= 0; i--) {
       const c = this.crates[i], pos = c.group.position;
       c.t += dt;
@@ -105,7 +107,7 @@ export class Pickups {
       // The slipstream draws it in a little for a pilot who is nearly there.
       if (Math.abs(pos.z - p.z) < 60 && Math.abs(pos.x - p.x) < 22) pos.x += THREE.MathUtils.clamp(p.x - pos.x, -1, 1) * 7 * dt;
       c.group.rotation.set(Math.sin(c.t * 1.3) * 0.12, c.t * 0.5, Math.cos(c.t * 1.1) * 0.14);
-      const taken = flying && Math.hypot(pos.x - p.x, (pos.y - p.y) * 0.75, (pos.z - p.z) * 0.8) < REACH;
+      const taken = flying && Math.hypot(Math.max(0, Math.abs(pos.x - p.x) - wide), (pos.y - p.y) * 0.75, (pos.z - p.z) * 0.8) < REACH;
       if (taken) this.world.take(c.prize, pos);
       if (!taken && pos.z < 60) continue;
       this.world.drop(c.group);

@@ -368,6 +368,7 @@ const bladeChord = (t: number) => (0.09 + 0.12 * Math.sin(Math.PI * Math.min(1, 
 function frame(d: Airframe): { group: THREE.Group; a: THREE.Group; props: THREE.Group[] } {
   const group = new THREE.Group(), a = new THREE.Group();
   a.scale.setScalar(d.scale);
+  group.userData.metre = 1 / d.scale;
   a.position.copy(d.offset);
   group.add(a);
   const p = d.prop;

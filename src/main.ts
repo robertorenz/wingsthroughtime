@@ -8,6 +8,7 @@ import {
   makeHangar, makeLighthouse, makeControlTower,
 } from './models';
 import { ERAS, PLANES, PLANE_MAP, DEFAULT_PLANE, planesOf, isCivil, type PlaneDef, type PlaneType } from './planes';
+import { isTrueSize, setTrueSize, SIZES } from './truesize';
 import { PLANE_STYLES, getPlaneStyle, setPlaneStyle, type PlaneStyle } from './aircraft';
 import { SPECIALS } from './specials';
 import { HISTORY } from './history';
@@ -376,6 +377,26 @@ function buildStyleBar(): void {
   }
 }
 buildStyleBar();
+
+/** Every aircraft about equally big, or each at its real size. */
+function buildSizeBar(): void {
+  $('sizeBar').replaceChildren(...SIZES.map((size) => {
+    const on = size.real === isTrueSize(), btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'style-btn' + (on ? ' selected' : '');
+    btn.textContent = size.label;
+    btn.title = size.desc;
+    btn.setAttribute('aria-pressed', String(on));
+    btn.addEventListener('click', () => {
+      if (size.real === isTrueSize()) return;
+      setTrueSize(size.real);
+      buildSizeBar();
+      game.choosePlane(selectedPlane);
+    });
+    return btn;
+  }));
+}
+buildSizeBar();
 
 // ---------------------------------------------------------------- high scores
 
