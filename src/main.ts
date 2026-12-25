@@ -253,7 +253,7 @@ $('planeGrid').addEventListener('scroll', markEra, { passive: true });
 /** What an aircraft can do beyond guns and bombs, in a few words. */
 function talent(def: PlaneDef): [string, string] | null {
   const special = SPECIALS[def.id]?.blurb;
-  if (special) return ['Special', def.id === 'catalina' ? `${special}. Rescues crews at sea` : special];
+  if (special) return ['Special', def.floats ? `${special}. Rescues crews at sea` : special];
   if (def.crossing) return ['Job', `${def.crossing.from} to ${def.crossing.to}, ${def.crossing.km.toLocaleString()} km non-stop over the sea`];
   return def.era === 'civil' ? ['Jobs', `${def.floats ? 'water rescues, ' : ''}supply drops, storm mail`] : null;
 }

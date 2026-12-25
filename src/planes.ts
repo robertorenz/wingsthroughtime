@@ -403,6 +403,46 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'b747', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 41, climb: 14, dive: 20, bombs: 60, gunMs: 120, lives: 5, stick: 6,
     body: 0xf4f4f0, wing: 0xe2e4e3, detail: 0x14607a, xp: 110000 },
+  { id: 'demoiselle', label: 'Demoiselle', year: 1909, era: 'pioneer', desc: 'Bamboo, silk and a lawn chair: tiny, twitchy and easily broken',
+    form: { airframe: 'demoiselle', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 60, climb: 12.5, dive: 14, bombs: 10, gunMs: 165, lives: 2, thirst: 0.6,
+    body: 0xb08a4a, wing: 0xead9ab, detail: 0xe9d9a8, xp: 2500 },
+  { id: 'se5a', label: 'S.E.5a', year: 1917, era: 'ww1', desc: 'Fast, strong and steady: the gun platform the aces asked for',
+    form: { airframe: 'se5a', fuselage: 'slim', nose: 'flat', nation: 'uk', era: 'ww2', gear: 'open', wings: [] },
+    steer: 55, climb: 17, dive: 19, bombs: 20, gunMs: 115,
+    body: 0x625c3b, wing: 0x56512f, detail: 0xe9e4d6, xp: 7500 },
+  { id: 'gotha', label: 'Gotha G.IV', year: 1917, era: 'ww1', desc: 'Twin-engined heavy bomber: slow to turn, hard to bring down',
+    form: { airframe: 'gotha', fuselage: 'slim', nose: 'flat', nation: 'de', era: 'ww2', gear: 'open', wings: [] },
+    steer: 38, climb: 11, dive: 14, bombs: 58, gunMs: 145, lives: 4,
+    body: 0xbac4c6, wing: 0xa9b4b7, detail: 0x1b1a1c, xp: 10500 },
+  { id: 's6b', label: 'Supermarine S.6B', year: 1931, era: 'record', desc: 'The racing seaplane that led to the Spitfire: first past 400 mph',
+    form: { airframe: 's6b', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 18, dive: 26, bombs: 12, gunMs: 105, lives: 2, floats: true, thirst: 1.3,
+    body: 0x24508c, wing: 0xc5cbce, detail: 0xf1eee4, xp: 29000 },
+  { id: 'vega', label: 'Lockheed Vega', year: 1932, era: 'record', desc: 'Amelia Earhart’s red Vega: smooth, fast and made for long distances',
+    form: { airframe: 'vega', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 52, climb: 14.5, dive: 18, bombs: 22, gunMs: 140, thirst: 0.45, crossing: { from: 'Newfoundland', to: 'Northern Ireland', km: 3230, run: 4200 },
+    body: 0xb3211c, wing: 0xa01c18, detail: 0xd8a52f, xp: 17000 },
+  { id: 'sbd', label: 'SBD Dauntless', year: 1941, era: 'ww2', desc: 'Slow But Deadly: near-vertical dives with bombs that hit',
+    form: { airframe: 'sbd', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 14, dive: 29, bombs: 40, gunMs: 105, lives: 4,
+    body: 0x557183, wing: 0x4b6576, detail: 0xb8bdb9, xp: 51000 },
+  { id: 'me163', label: 'Me 163 Komet', year: 1944, era: 'ww2', desc: 'Rocket fighter: climbs like nothing else, and drinks fuel like nothing else',
+    form: { airframe: 'me163', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 24, dive: 27, bombs: 12, gunMs: 120, lives: 2, thirst: 1.7,
+    body: 0x5f6b55, wing: 0x6b716e, detail: 0xa8301f, xp: 66000 },
+  { id: 'f104', label: 'F-104 Starfighter', year: 1958, era: 'coldwar', desc: 'The missile with a man in it: very fast, and in no mood to turn',
+    form: { airframe: 'f104', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 52, climb: 24, dive: 29, bombs: 26, gunMs: 62,
+    body: 0xbac0c3, wing: 0xe6e6e0, detail: 0x24406f, xp: 88000 },
+  { id: 'viggen', label: 'Saab 37 Viggen', year: 1971, era: 'coldwar', desc: 'Sweden’s thunderbolt: built to fly from forest roads',
+    form: { airframe: 'viggen', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 68, climb: 21, dive: 28, bombs: 40, gunMs: 80,
+    body: 0x526d45, wing: 0x92784f, detail: 0xe2b93b, xp: 108000 },
+  { id: 'constellation', label: 'Lockheed Constellation', year: 1954, era: 'civil', desc: 'The most graceful airliner of the propeller age: four crates at a time',
+    form: { airframe: 'constellation', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 44, climb: 13.5, dive: 19, bombs: 50, gunMs: 130, lives: 4, stick: 4,
+    body: 0xe9ebe9, wing: 0xc2c8cb, detail: 0xa8241d, xp: 45000 },
 ];
 
 /** One era's aircraft, in unlock order. */
@@ -441,20 +481,24 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   vulcan: { whine: 1450, hiss: 1.05, roar: 1.4, burner: 0 }, // the famous howl of its intakes
   typhoon: { whine: 3300, hiss: 1.05, roar: 1.15, burner: 1.1 },
   x15: { whine: 700, hiss: 1.5, roar: 1.5, burner: 1.5 }, // a bigger rocket still
+  me163: { whine: 800, hiss: 1.45, roar: 1.3, burner: 1.2 }, // a rocket once more
+  f104: { whine: 2650, hiss: 1.05, roar: 1.15, burner: 1 }, // one J79, and a moan of its own
+  viggen: { whine: 2750, hiss: 1.1, roar: 1.2, burner: 1.1 },
   b747: { whine: 2600, hiss: 0.75, roar: 0.95, burner: 0 }, // four great fans
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
 const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15' };
-const AXIS = ['bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'ho229'];
+const AXIS = ['bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229'];
+const RACERS = ['geebee', 's6b', 'vega'];
 /** Types that fought over Europe rather than the Pacific. */
 const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'lancaster'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';
   if (EUROPE.includes(def.id)) return 'bf109';
-  if (def.era === 'civil' || def.year < 1930 || def.id === 'geebee') return null; // civil types and racers meet only the easy ones
+  if (def.era === 'civil' || def.year < 1930 || RACERS.includes(def.id)) return null; // civil types and racers meet only the easy ones
   return def.year < 1947 ? 'zero' : def.year < 1958 ? 'mig15' : def.year < 1973 ? 'mig21' : 'su27';
 }
 

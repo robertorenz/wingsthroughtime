@@ -75,6 +75,16 @@ import { VULCAN } from './vulcan';
 import { X15 } from './x15';
 import { B747 } from './b747';
 import { TYPHOON } from './typhoon';
+import { DEMOISELLE } from './demoiselle';
+import { SE5A } from './se5a';
+import { GOTHA } from './gotha';
+import { S6B } from './s6b';
+import { VEGA } from './vega';
+import { SBD } from './sbd';
+import { ME163 } from './me163';
+import { F104 } from './f104';
+import { VIGGEN } from './viggen';
+import { CONSTELLATION } from './constellation';
 import { aced } from './ace';
 
 /** Every scratch-built aircraft, in every style. */
@@ -153,6 +163,16 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   x15: (s) => assemble(X15, s),
   b747: (s) => assemble(B747, s),
   typhoon: (s) => assemble(TYPHOON, s),
+  demoiselle: (s) => assemble(DEMOISELLE, s),
+  se5a: (s) => assemble(SE5A, s),
+  gotha: (s) => assemble(GOTHA, s),
+  s6b: (s) => assemble(S6B, s),
+  vega: (s) => assemble(VEGA, s),
+  sbd: (s) => assemble(SBD, s),
+  me163: (s) => assemble(ME163, s),
+  f104: (s) => assemble(F104, s),
+  viggen: (s) => assemble(VIGGEN, s),
+  constellation: (s) => assemble(CONSTELLATION, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

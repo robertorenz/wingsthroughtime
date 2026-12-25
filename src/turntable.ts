@@ -52,20 +52,23 @@ export class Turntable {
     const { group } = this.model;
     group.updateMatrixWorld(true);
     const mid = new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3());
-    let reach = 0;
+    const from = new THREE.Vector3(-0.64, 0.33, -0.71).normalize(); // ahead, to the left and a little above; models face -z
+    const sin = from.y, cos = Math.hypot(from.x, from.z), half = Math.tan(THREE.MathUtils.degToRad(this.cam.fov / 2)) * 0.96;
+    let reach = 0, tall = 0; // how far out it goes, and how far back the camera must be for its height
     const p = new THREE.Vector3();
     group.traverseVisible((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       const at = o.geometry.getAttribute('position');
       for (let i = 0; i < at.count; i++) {
         p.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld);
-        reach = Math.max(reach, Math.hypot(p.x - mid.x, p.z - mid.z));
+        const out = Math.hypot(p.x - mid.x, p.z - mid.z), up = p.y - mid.y;
+        reach = Math.max(reach, out);
+        for (const away of [-out, out]) tall = Math.max(tall, Math.abs(up * cos + away * sin) / half - away * cos + up * sin);
       }
     });
     group.position.sub(mid);
     this.table.add(group);
-    // From ahead, to the left and a little above; models face -z.
-    this.cam.position.set(-0.64, 0.33, -0.71).normalize().multiplyScalar(reach * 2.85);
+    this.cam.position.copy(from).multiplyScalar(Math.max(reach * 2.85, tall));
     this.cam.lookAt(0, 0, 0);
   }
 

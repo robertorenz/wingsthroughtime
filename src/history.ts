@@ -702,4 +702,95 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['In 1991 one carried 1,087 people out of Ethiopia on a single flight, a world record.', 'The factory built for it at Everett is the largest building in the world by volume.', 'The people who built the first one were called "The Incredibles".'],
   },
+  // ------------------------------------------------------------------ And ten more
+  demoiselle: {
+    maker: 'Santos-Dumont', country: 'France', role: 'Light sporting aeroplane', mark: 'No. 20', flew: 'November 1907', built: '50', crew: '1',
+    engine: 'Darracq flat twin, 30 hp', kmh: 90, span: 5.49, wiki: 'Santos-Dumont_Demoiselle',
+    story: [
+      'Alberto Santos-Dumont, a Brazilian living in Paris, wanted an aeroplane anybody could own. He made it from bamboo and silk, put the engine on top of the wing and sat underneath, between the wheels. It was the first practical light aircraft, and the last aeroplane he built.',
+      'He did not keep the design to himself. In June 1910 the American magazine Popular Mechanics printed the drawings, and said no machine was better for people who wanted results at the least possible expense.',
+    ],
+    facts: ['The name means "young lady", and also "damselfly".', 'To steer the wings, the pilot leaned. A lever sat in a pocket sewn onto the back of his jacket.', 'Roland Garros, who later gave his name to the French tennis stadium, learned to fly in one.'],
+  },
+  se5a: {
+    maker: 'Royal Aircraft Factory', country: 'United Kingdom', role: 'Fighter', mark: 'S.E.5a', flew: 'November 1916', built: 'About 5,200', crew: '1',
+    engine: 'Hispano-Suiza 8 or Wolseley Viper V8, 200 hp', kmh: 222, span: 8.11, wiki: 'Royal_Aircraft_Factory_S.E.5',
+    story: [
+      'It was one of the fastest fighters of the war and also one of the kindest. It was steadier than the Sopwith Camel and much safer for a new pilot, yet strong enough to dive hard. It has been called the "Spitfire of World War One".',
+      'Many of the great British Empire aces flew it: Billy Bishop, Edward Mannock, Albert Ball and James McCudden. There were never enough engines, though, and for months it was in short supply.',
+    ],
+    facts: ['One gun fired through the propeller. The other sat on a rail above the wing and could be pulled down to reload it, or to shoot upwards.', 'McCudden tuned his own aircraft until it was 9 mph faster and could reach 20,000 feet.', 'In 1922 one of them wrote the first advertisement in the sky: "London Daily Mail", in smoke, above the Derby.'],
+  },
+  gotha: {
+    maker: 'Gothaer Waggonfabrik', country: 'Germany', role: 'Heavy bomber', mark: 'G.IV', flew: '1916', built: '230', crew: '3',
+    engine: '2 × Mercedes D.IVa, 260 hp each', kmh: 135, span: 23.7, wiki: 'Gotha_G.IV',
+    story: [
+      'In 1917 Gothas crossed the North Sea to bomb London, in a campaign the Germans called Operation Türkenkreuz. About 30 more were built for Austria-Hungary.',
+      'Fighters usually attacked bombers from below and behind, where nobody could shoot back. The Gotha had an answer: a tunnel through the body that let the rear gunner fire down through the floor.',
+    ],
+    facts: ['The body was covered in plywood, so it could float for a while if it came down in the sea.', 'The two engines pushed from behind the wings instead of pulling from the front.', 'After the war the treaty ordered every Gotha destroyed. The only one known to escape had been captured by Poland, which used it.'],
+  },
+  s6b: {
+    maker: 'Supermarine', country: 'United Kingdom', role: 'Racing seaplane', mark: 'S.6B', flew: '1931', built: '2', crew: '1',
+    engine: 'Rolls-Royce R V12, 2,350 hp', kmh: 656, span: 9.14, wiki: 'Supermarine_S.6B',
+    story: [
+      'On 13 September 1931 John Boothman flew it round the Schneider Trophy course at 340 mph. No other country was ready to race, and Britain kept the trophy for good. Shortly afterwards George Stainforth took one to 407.5 mph, a world record.',
+      'The government had withdrawn its money for the race. After a public outcry Lady Houston offered £100,000, the government changed its mind, and the team had less than nine months left to get ready.',
+    ],
+    facts: ['Its designer, R. J. Mitchell, went on to create the Spitfire.', 'The engine ran so hot that much of the skin was a radiator, even the floats. Mitchell called it a "flying radiator".', 'It was a seaplane because the Schneider Trophy was a race for seaplanes only.'],
+  },
+  vega: {
+    maker: 'Lockheed', country: 'United States', role: 'Fast passenger and record aircraft', mark: 'Vega 5B', flew: 'July 1927', built: '132', crew: '1, plus 6 passengers',
+    engine: 'Pratt & Whitney R-1340 Wasp radial, 450 hp', kmh: 298, span: 12.5, wiki: 'Lockheed_Vega',
+    story: [
+      'On 20 May 1932 Amelia Earhart took off from Newfoundland alone in her red Vega. After almost 15 hours of ice, strong wind and mechanical trouble she landed in a field in Northern Ireland. She was the first woman to fly the Atlantic by herself.',
+      'Wiley Post flew another, the "Winnie Mae", around the world twice, and later used it to show that the jet stream exists.',
+    ],
+    facts: ['Each half of the body was pressed from plywood in a concrete mould, with a rubber balloon blown up inside to squeeze the layers together.', 'The wing has no struts or wires outside, which was rare at the time and made it fast.', 'At the National Air Races of 1929, Vegas won every speed award.'],
+  },
+  sbd: {
+    maker: 'Douglas', country: 'United States', role: 'Naval dive bomber and scout', mark: 'SBD-5', flew: 'May 1940', built: '5,936', crew: '2',
+    engine: 'Wright R-1820 Cyclone radial, 1,200 hp', kmh: 410, span: 12.66, wiki: 'Douglas_SBD_Dauntless',
+    story: [
+      'In June 1942, at the Battle of Midway, Dauntlesses dived on the Japanese fleet and put three aircraft carriers out of action in about six minutes. A fourth followed later that day. It changed the course of the war in the Pacific.',
+      'The Navy brought in a newer dive bomber, the Helldiver, to replace it. Experience showed that the old Dauntless did the job better, and the two fought side by side.',
+    ],
+    facts: ['Crews said SBD stood for "Slow But Deadly".', 'The flaps are full of holes. They slow the dive without shaking the tail.', 'Its wings do not fold, unusual for a carrier aircraft. The designers chose strength instead.'],
+  },
+  me163: {
+    maker: 'Messerschmitt', country: 'Germany', role: 'Rocket interceptor', mark: 'Me 163 B', flew: 'September 1941', built: 'About 370', crew: '1',
+    engine: 'Walter HWK 109-509 rocket, 3,307 lbf', kmh: 900, span: 9.3, wiki: 'Messerschmitt_Me_163_Komet',
+    story: [
+      'It is the only rocket fighter that has ever gone into service. It could climb to 12,000 metres in about three minutes, and nothing the Allies had could catch it. But the fuel was gone within eight minutes at most, and then it was a glider.',
+      'It shot down only about 9 to 18 aircraft, and 10 were lost in return. Many more pilots died in accidents, because the two fuels were extremely dangerous together.',
+    ],
+    facts: ['It dropped its wheels right after take-off and landed on a skid.', 'It was the first piloted aircraft to fly level at more than 1,000 km/h.', 'The tiny propeller on the nose does not pull it along. It turns a generator.'],
+  },
+  f104: {
+    maker: 'Lockheed', country: 'United States', role: 'Interceptor and fighter-bomber', mark: 'F-104G', flew: 'March 1954', built: '2,578', crew: '1',
+    engine: 'General Electric J79 jet with afterburner', kmh: 2459, mach: 2, span: 6.63, wiki: 'Lockheed_F-104_Starfighter',
+    story: [
+      'Kelly Johnson asked pilots back from Korea what they wanted. They said something small, simple and very fast. In 1958 his Starfighter became the first aircraft to hold the world records for speed, height and climb at the same time.',
+      'Air forces around the world bought it, but it landed very fast and turned badly. West Germany lost 292 of its 916, and 116 pilots died. The German public called it the "Widowmaker".',
+    ],
+    facts: ['The front edge of the wing is so thin that ground crews put guards on it so nobody got hurt.', 'It was the first aircraft to carry the Vulcan, a cannon with six spinning barrels.', 'On the first ones the ejection seat fired downwards, because of the high tail.'],
+  },
+  viggen: {
+    maker: 'Saab', country: 'Sweden', role: 'Strike fighter', mark: 'JA 37', flew: 'February 1967', built: '329', crew: '1',
+    engine: 'Volvo RM8B turbofan with afterburner', kmh: 2231, mach: 2.1, span: 10.6, wiki: 'Saab_37_Viggen',
+    story: [
+      'Sweden expected its air bases to be bombed in the first hours of a war. So the Viggen was made to work from 500-metre strips of ordinary road, with only a few people to look after it.',
+      'The small wings in front help it fly slowly. When the nose wheel touches the ground the engine turns its thrust round and blows forwards, and the aircraft stops very quickly.',
+    ],
+    facts: ['The name means both "thunderbolt" and "tufted duck". The French word for duck, "canard", is also the word for its small front wings.', 'Its computer was the first in any aircraft to use integrated circuits.', 'It is the only aircraft known to have locked its radar onto an SR-71 Blackbird.'],
+  },
+  constellation: {
+    maker: 'Lockheed', country: 'United States', role: 'Long-range airliner', mark: 'L-1049G Super Constellation', flew: 'January 1943', built: '856, all versions', crew: '5, plus 62 to 95 passengers',
+    engine: '4 × Wright R-3350 radials, 3,250 hp each', kmh: 607, span: 38.5, wiki: 'Lockheed_Constellation',
+    story: [
+      'The "Connie" was the first widely used airliner with a pressurised cabin, so it could fly above most of the bad weather. It began in 1939 with a request from Howard Hughes and the airline TWA, but World War II came first and the earliest ones went to the Army.',
+      'In April 1944 Hughes himself helped fly one from California to Washington in under seven hours. On the way home it gave Orville Wright his last flight. He remarked that its wings were longer than his whole first flight.',
+    ],
+    facts: ['It has three small fins instead of one tall one, so that it could fit into the hangars airlines already had.', 'President Eisenhower\'s Constellation, Columbine II, was the first aircraft called Air Force One.', 'In 1957 a later version flew from Los Angeles to London in 18 hours and 32 minutes.'],
+  },
 };
