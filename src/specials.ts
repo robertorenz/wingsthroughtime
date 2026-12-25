@@ -122,5 +122,11 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   tacitblue: guided('Battlefield radar', 6),
   x29: { kind: 'pace', name: 'Forty corrections a second', factor: 0.42, lasts: 8, charges: 1, reload: 20, blurb: 'Forty corrections a second: slows everything but you for 8 seconds' },
   xb70: { kind: 'pace', name: 'Mach 3', factor: 2.4, lasts: 10, charges: 1, reload: 22, blurb: 'Mach 3: 10 seconds behind a shock wave that clears the way' },
+  hellcat: wingmen('Turkey shoot', 3),
+  b24: bombs('Low-level run', 24),
+  b29: gunners('Robot turrets', 240, true),
+  mig29: missiles('Look-and-shoot Archers', 3, 3, 9),
+  u2: { kind: 'pace', name: 'Seventy thousand feet', factor: 0.42, lasts: 10, charges: 1, reload: 22, blurb: 'Seventy thousand feet: slows everything but you for 10 seconds' },
+  b1b: { kind: 'carpet', name: 'Low and fast', salvo: 48, charges: 1, reload: 20, blurb: 'Low and fast: 48 extra bombs in one long run' },
   sr71: { kind: 'boom', name: 'Sonic boom', charges: 1, reload: 14, blurb: 'Sonic boom: a shock wave that downs every aircraft in sight' },
 };

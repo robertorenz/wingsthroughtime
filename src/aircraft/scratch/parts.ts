@@ -205,12 +205,13 @@ export function ridges(r: Region, across: boolean, step: number): void {
   }
 }
 
-/** Fan engine under a wing whose underside is at `wy`, its lip at z; `k` scales a 747's 2.8 m cowl. */
-export function fanPod(b: Builder, x: number, y: number, z: number, k: number, wy: number, skin: Role, core: Role, pylon: Role): void {
-  const ring = (dz: number, r: number) => ({ z: z + dz * k, w: r * k, top: y + r * k, mid: y, bot: y - r * k, kt: 2, kb: 2 });
-  b.fairing([ring(0, 1.2), ring(0.5, 1.36), ring(1.8, 1.38), ring(3.6, 1.16)], skin, x);
+/** Fan engine under a wing whose underside is at `wy`, its lip at z; `k` scales a 747's 2.8 m cowl, and `flat` under 1 squashes the bottom of it. */
+export function fanPod(b: Builder, x: number, y: number, z: number, k: number, wy: number, skin: Role, core: Role, pylon: Role, flat = 1): void {
+  const ring = (dz: number, r: number, f = 1) => ({ z: z + dz * k, w: r * k, top: y + r * k, mid: y, bot: y - r * k * f, kt: 2, kb: f < 1 ? 2.5 : 2 });
+  b.fairing([ring(0, 1.2, flat), ring(0.5, 1.36, flat), ring(1.8, 1.38, flat), ring(3.6, 1.16)], skin, x);
   b.fairing([ring(3.3, 0.92), ring(5.0, 0.8), ring(6.4, 0.56)], core, x); // engine core behind the fan duct
-  b.rod(1.24 * k, 0.3 * k, 'alu', 'z', x, y, z + 0.1 * k, 1.16 * k);
+  if (flat < 1) b.fairing([ring(-0.05, 1.16, flat), ring(0.05, 1.23, flat), ring(0.28, 1.33, flat)], 'alu', x);
+  else b.rod(1.24 * k, 0.3 * k, 'alu', 'z', x, y, z + 0.1 * k, 1.16 * k);
   b.rod(1.08 * k, 0.05, 'inside', 'z', x, y, z - 0.06 * k);
   b.blob(0.36 * k, 0.36 * k, 0.5 * k, 'alu', x, y, z - 0.06 * k);
   for (let i = 0; i < 14; i++) {

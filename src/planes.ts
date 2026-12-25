@@ -492,6 +492,47 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'an225', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
     steer: 35, climb: 12.5, dive: 18.5, bombs: 75, gunMs: 120, lives: 6, stick: 10,
     body: 0xf3f4f2, wing: 0xcdd3d5, detail: 0x1f5fa8, xp: 170000 },
+  // Ten that everyone knows
+  { id: 'hellcat', label: 'F6F Hellcat', year: 1943, era: 'ww2', desc: 'The carrier fighter that beat the Zero: tough, steady and easy to fly',
+    form: { airframe: 'hellcat', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 63, climb: 18.5, dive: 26, bombs: 32, gunMs: 88,
+    body: 0x3f5a77, wing: 0x4a6683, detail: 0xefeee6, xp: 54200 },
+  { id: 'b24', label: 'B-24 Liberator', year: 1943, era: 'ww2', desc: 'The most-built bomber of all: long thin wings, 64 bombs and 4 lives',
+    form: { airframe: 'b24', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 40, climb: 12.5, dive: 17, bombs: 64, gunMs: 76, lives: 4,
+    body: 0x6b7050, wing: 0x5d6345, detail: 0xe4e1d5, xp: 59000 },
+  { id: 'b29', label: 'B-29 Superfortress', year: 1944, era: 'ww2', desc: 'The biggest bomber of the war: 80 bombs, robot gun turrets and 4 lives',
+    form: { airframe: 'b29', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 38, climb: 13.5, dive: 18, bombs: 80, gunMs: 82, lives: 4,
+    body: 0xc3c9cd, wing: 0xb3babf, detail: 0xd3a335, xp: 68000 },
+  { id: 'c130', label: 'C-130 Hercules', year: 1956, era: 'coldwar', desc: 'Carries anything, lands anywhere: a transport that flies the civil jobs, five crates at a time',
+    form: { airframe: 'c130', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 45, climb: 14, dive: 18, bombs: 44, gunMs: 120, lives: 4, stick: 5, carrier: true,
+    body: 0x61724e, wing: 0x9c8762, detail: 0xe4e1d5, xp: 75000 },
+  { id: 'u2', label: 'U-2 Dragon Lady', year: 1956, era: 'coldwar', desc: 'The spyplane with glider wings: it soars for ages, and hates to come down',
+    form: { airframe: 'u2', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 48, climb: 24, dive: 13, bombs: 16, gunMs: 125, thirst: 0.45,
+    body: 0x4d555e, wing: 0x565f69, detail: 0xc0453a, xp: 84000 },
+  { id: 'mig29', label: 'MiG-29', year: 1983, era: 'modern', desc: 'The Falcon’s rival from Moscow: small, strong and very quick to turn',
+    form: { airframe: 'mig29', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 80, climb: 21, dive: 28, bombs: 28, gunMs: 82,
+    body: 0x9ca8a7, wing: 0x71866f, detail: 0x2a5f9e, xp: 103000 },
+  { id: 'b1b', label: 'B-1B Lancer', year: 1986, era: 'modern', desc: 'The Bone: a bomber with swinging wings that runs in low and fast, 90 bombs',
+    form: { airframe: 'b1b', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 52, climb: 18.5, dive: 26, bombs: 90, gunMs: 100, lives: 4, thirst: 1.2,
+    body: 0x68717a, wing: 0x5f6870, detail: 0x3d444b, xp: 190000 },
+  { id: 'b737', label: 'Boeing 737', year: 1968, era: 'civil', desc: 'The little airliner that went everywhere: four crates at a time',
+    form: { airframe: 'b737', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 53, climb: 17.5, dive: 23, bombs: 44, gunMs: 115, stick: 4,
+    body: 0xf4f5f3, wing: 0xc9cfd3, detail: 0x1d4f91, xp: 95000 },
+  { id: 'a320', label: 'Airbus A320', year: 1988, era: 'civil', desc: 'The best-selling airliner of all, flown with a side-stick: four crates at a time',
+    form: { airframe: 'a320', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 57, climb: 17, dive: 23, bombs: 44, gunMs: 115, stick: 4,
+    body: 0xf6f5f1, wing: 0xc9cfd3, detail: 0xc8502b, xp: 102000 },
+  { id: 'b787', label: 'Boeing 787', year: 2011, era: 'civil', desc: 'The Dreamliner: a plastic airliner that sips its fuel, six crates at a time',
+    form: { airframe: 'b787', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 47, climb: 16.5, dive: 22, bombs: 58, gunMs: 115, lives: 4, stick: 6, thirst: 0.55,
+    body: 0xf5f7f6, wing: 0xccd2d4, detail: 0x1c5a4a, xp: 128000 },
   // Prototypes
   { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
     form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
@@ -633,15 +674,21 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   ad1: { whine: 4400, hiss: 0.6, roar: 0.35, burner: 0 }, // two engines meant for a kit plane
   tacitblue: { whine: 2400, hiss: 0.55, roar: 0.6, burner: 0 },
   x29: { whine: 3600, hiss: 1, roar: 1, burner: 0.9 },
+  b737: { whine: 3000, hiss: 0.8, roar: 0.8, burner: 0 },
+  a320: { whine: 2800, hiss: 0.75, roar: 0.75, burner: 0 },
+  b787: { whine: 2250, hiss: 0.65, roar: 0.7, burner: 0 }, // the saw-toothed cowlings hush it
+  mig29: { whine: 3250, hiss: 1.1, roar: 1.1, burner: 1.05 },
+  u2: { whine: 3100, hiss: 0.7, roar: 0.75, burner: 0 },
+  b1b: { whine: 2350, hiss: 1.05, roar: 1.45, burner: 1.2 },
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
-const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15' };
+const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15' };
 const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229'];
-const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1'];
+const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'lancaster'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';

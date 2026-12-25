@@ -116,6 +116,16 @@ import { VVA14 } from './vva14';
 import { AD1 } from './ad1';
 import { TACITBLUE } from './tacitblue';
 import { X29 } from './x29';
+import { B737 } from './b737';
+import { A320 } from './a320';
+import { B787 } from './b787';
+import { B29 } from './b29';
+import { HELLCAT } from './hellcat';
+import { B24 } from './b24';
+import { MIG29 } from './mig29';
+import { C130 } from './c130';
+import { U2 } from './u2';
+import { B1B } from './b1b';
 import { aced } from './ace';
 
 /** Every scratch-built aircraft, in every style. */
@@ -235,6 +245,16 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   ad1: (s) => assemble(AD1, s),
   tacitblue: (s) => assemble(TACITBLUE, s),
   x29: (s) => assemble(X29, s),
+  b737: (s) => assemble(B737, s),
+  a320: (s) => assemble(A320, s),
+  b787: (s) => assemble(B787, s),
+  b29: (s) => assemble(B29, s),
+  hellcat: (s) => assemble(HELLCAT, s),
+  b24: (s) => assemble(B24, s),
+  mig29: (s) => assemble(MIG29, s),
+  c130: (s) => assemble(C130, s),
+  u2: (s) => assemble(U2, s),
+  b1b: (s) => assemble(B1B, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

@@ -46,7 +46,8 @@ export type Airframe =
   | 'demoiselle' | 'se5a' | 'gotha' | 's6b' | 'vega' | 'sbd' | 'me163' | 'f104' | 'viggen' | 'constellation'
   | 'trimotor' | 'rapide' | 'clipper' | 'an2' | 'comet' | 'b707' | 'twinotter' | 'sr22' | 'cl415' | 'a380' | 'an225'
   | 'ca60' | 'stipa' | 'k7' | 'bv141' | 'v173' | 'xp55' | 'h4' | 'yb49' | 'xf85' | 'x3'
-  | 'pogo' | 'xf84h' | 'coleoptere' | 'avrocar' | 'xb70' | 'hl10' | 'vva14' | 'ad1' | 'tacitblue' | 'x29';
+  | 'pogo' | 'xf84h' | 'coleoptere' | 'avrocar' | 'xb70' | 'hl10' | 'vva14' | 'ad1' | 'tacitblue' | 'x29'
+  | 'b737' | 'a320' | 'b787' | 'b29' | 'hellcat' | 'b24' | 'mig29' | 'c130' | 'u2' | 'b1b';
 
 /** Geometry recipe for one aircraft — enough knobs to make each type recognizable. */
 export interface PlaneForm {

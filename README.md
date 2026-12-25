@@ -1,7 +1,7 @@
 # Wings Through Time
 
 Fly from the Wright Flyer of 1903 to the F-35, in one arcade game. It is an isometric 3D
-shooter with 115 real aircraft, each with its own hand-made model, its own history page and
+shooter with 125 real aircraft, each with its own hand-made model, its own history page and
 its own way of flying. Built with **Three.js + TypeScript + Vite**: a tilted chase camera,
 dynamic shadows and distance fog over a landscape that never repeats. All models are built
 in code (zero external assets), in three selectable styles, from simple blocks to lofted,
@@ -16,7 +16,7 @@ past it. Progress saved at the old address, `robertorenz.github.io/bluemax3`, ca
 ## Gameplay
 
 **Career progression:** every point you score adds to your career XP, which
-unlocks new aircraft. The hangar holds 115 aircraft spanning 1903–2015, grouped by
+unlocks new aircraft. The hangar holds 125 aircraft spanning 1903–2015, grouped by
 era, with tabs above the list that jump to each one. Beside the list (under it on a narrow
 screen) is the aircraft you are looking at: what it does, its special, its figures. Click a
 locked one to read about it before you have earned it. The arrow keys walk the hangar and
@@ -28,12 +28,12 @@ unlock order (XP in brackets; those without a number are free):
 | **The Pioneers** | Wright Flyer, Blériot XI (1,500), Santos-Dumont Demoiselle (2,500) |
 | **World War I** | Fokker Eindecker, Sopwith Camel, Fokker Dr.I, Albatros D.III (2,000), Nieuport 17 (3,000), SPAD S.XIII (4,000), Sopwith Triplane (6,500), S.E.5a (7,500), Bristol F.2 (9,000), Gotha G.IV (10,500), Fokker D.VII (12,000) |
 | **Between the Wars** | P-26 Peashooter (16,000), Gloster Gladiator (20,000), Fairey Swordfish (22,500), Polikarpov I-16 (25,000) |
-| **World War II** | Hawker Hurricane (27,500), Spitfire Mk I (30,000), PBY Catalina (33,000), Bf 109 E (36,000), He 111 (38,000), A6M Zero (40,000), Ju 87 Stuka (41,500), Il-2 Sturmovik (42,000), P-40 Flying Tiger (43,000), P-38 Lightning (46,000), Fw 190 (48,000), P-51 Mustang (50,000), SBD Dauntless (51,000), F4U Corsair (52,000), P-47 Thunderbolt (53,500), TBF Avenger (55,000), DH Mosquito (56,500), B-25 Mitchell (57,000), B-17 Flying Fortress (58,000), Avro Lancaster (60,000), Me 262 Schwalbe (62,000), Me 163 Komet (66,000), Horten Ho 229 (70,000) |
-| **Korea to Vietnam** | F-86 Sabre (73,000), MiG-15 (76,000), F-4 Phantom II (78,000), MiG-21 (79,000), F-104 Starfighter (88,000), Mirage III (98,000), Saab 37 Viggen (108,000), Avro Vulcan (120,000), AC-130 Spectre (140,000), SR-71 Blackbird (150,000), B-52 Stratofortress (175,000) |
-| **Modern Jets** | F-14 Tomcat (80,000), A-10 Warthog (85,000), F-15 Eagle (90,000), AV-8B Harrier (95,000), F-16 Fighting Falcon (100,000), Su-27 Flanker (106,000), F/A-18 Hornet (112,000), F-117A Nighthawk (125,000), Eurofighter Typhoon (180,000), B-2 Spirit (200,000), F-35B Lightning II (215,000), F-22 Raptor (225,000) |
+| **World War II** | Hawker Hurricane (27,500), Spitfire Mk I (30,000), PBY Catalina (33,000), Bf 109 E (36,000), He 111 (38,000), A6M Zero (40,000), Ju 87 Stuka (41,500), Il-2 Sturmovik (42,000), P-40 Flying Tiger (43,000), P-38 Lightning (46,000), Fw 190 (48,000), P-51 Mustang (50,000), SBD Dauntless (51,000), F4U Corsair (52,000), P-47 Thunderbolt (53,500), F6F Hellcat (54,200), TBF Avenger (55,000), DH Mosquito (56,500), B-25 Mitchell (57,000), B-17 Flying Fortress (58,000), B-24 Liberator (59,000), Avro Lancaster (60,000), Me 262 Schwalbe (62,000), Me 163 Komet (66,000), B-29 Superfortress (68,000), Horten Ho 229 (70,000) |
+| **Korea to Vietnam** | F-86 Sabre (73,000), C-130 Hercules (75,000), MiG-15 (76,000), F-4 Phantom II (78,000), MiG-21 (79,000), U-2 Dragon Lady (84,000), F-104 Starfighter (88,000), Mirage III (98,000), Saab 37 Viggen (108,000), Avro Vulcan (120,000), AC-130 Spectre (140,000), SR-71 Blackbird (150,000), B-52 Stratofortress (175,000) |
+| **Modern Jets** | F-14 Tomcat (80,000), A-10 Warthog (85,000), F-15 Eagle (90,000), AV-8B Harrier (95,000), F-16 Fighting Falcon (100,000), MiG-29 (103,000), Su-27 Flanker (106,000), F/A-18 Hornet (112,000), F-117A Nighthawk (125,000), Eurofighter Typhoon (180,000), B-1B Lancer (190,000), B-2 Spirit (200,000), F-35B Lightning II (215,000), F-22 Raptor (225,000) |
 | **Record Breakers** | Spirit of St. Louis (8,000), Lockheed Vega (17,000), Gee Bee R-1 (26,000), Supermarine S.6B (29,000), Bell X-1 (60,000), Concorde (140,000), X-15 (190,000) |
 | **Prototypes** | Stipa-Caproni (5,000), Caproni Ca.60 (7,000), Flying Pancake (15,000), BV 141 (22,000), Kalinin K-7 (30,000), XP-55 Ascender (34,000), Avrocar (40,000), NASA AD-1 (47,000), XF-85 Goblin (52,000), SNECMA Coléoptère (58,000), XFY Pogo (64,000), H-4 Spruce Goose (72,000), X-3 Stiletto (82,000), Northrop HL-10 (95,000), XF-84H Thunderscreech (105,000), Northrop YB-49 (115,000), Bartini VVA-14 (130,000), Tacit Blue (155,000), Grumman X-29 (170,000), XB-70 Valkyrie (210,000) |
-| **Civil Aircraft** | Grumman AA-1, Piper J-3 Cub, Cessna 172 Skyhawk (3,000), Piper Cherokee (5,500), Ford Trimotor (7,500), DH.89 Dragon Rapide (9,000), Beechcraft Bonanza (10,500), Junkers Ju 52 (12,000), DHC-2 Beaver (14,000), Antonov An-2 (16,000), Cessna 208 Caravan (18,000), Cirrus SR22 (20,000), Douglas DC-3 (22,000), DHC-6 Twin Otter (25,000), Beechcraft King Air (27,000), Boeing 314 Clipper (32,000), Canadair CL-415 (38,000), Lockheed Constellation (45,000), De Havilland Comet (55,000), Learjet 35 (65,000), Boeing 707 (80,000), Boeing 747 (110,000), Airbus A380 (145,000), Antonov An-225 (170,000) |
+| **Civil Aircraft** | Grumman AA-1, Piper J-3 Cub, Cessna 172 Skyhawk (3,000), Piper Cherokee (5,500), Ford Trimotor (7,500), DH.89 Dragon Rapide (9,000), Beechcraft Bonanza (10,500), Junkers Ju 52 (12,000), DHC-2 Beaver (14,000), Antonov An-2 (16,000), Cessna 208 Caravan (18,000), Cirrus SR22 (20,000), Douglas DC-3 (22,000), DHC-6 Twin Otter (25,000), Beechcraft King Air (27,000), Boeing 314 Clipper (32,000), Canadair CL-415 (38,000), Lockheed Constellation (45,000), De Havilland Comet (55,000), Learjet 35 (65,000), Boeing 707 (80,000), Boeing 737 (95,000), Airbus A320 (102,000), Boeing 747 (110,000), Boeing 787 (128,000), Airbus A380 (145,000), Antonov An-225 (170,000) |
 
 **Aircraft with tricks of their own:**
 
@@ -46,7 +46,9 @@ unlock order (XP in brackets; those without a number are free):
   use little fuel.
 - **Ford Trimotor**, **Dragon Rapide** and **Antonov An-2** — drop supplies two at a time.
 - **Douglas DC-3**, **Junkers Ju 52**, **Twin Otter** and **Comet** — three at a time.
-- **Lockheed Constellation** and **Boeing 707** — four at a time.
+- **Lockheed Constellation**, **Boeing 707**, **Boeing 737** and **Airbus A320** — four at a time.
+- **C-130 Hercules** — a military transport that flies the civil jobs: five crates at a time, and 4 lives.
+- **Boeing 787** — six at a time, on little more than half the usual fuel, and starts with 4 lives.
 - **Boeing 747** — drops six at a time, and starts with 5 lives.
 - **Airbus A380** — drops eight at a time, and starts with 6 lives.
 - **Antonov An-225** — drops ten at a time, more than anything else, and starts with 6 lives.
@@ -55,6 +57,8 @@ unlock order (XP in brackets; those without a number are free):
 - **Avrocar** — a flying saucer that hovers down and up again the same way, but starts with only 2 lives.
 - **Caproni Ca.60** and **H-4 Spruce Goose** — prototypes that fly the civil jobs. Both land on water; the Ca.60 drops
   crates three at a time and has 5 lives, the H-4 nine at a time and 6 lives.
+- **U-2 Dragon Lady** — climbs like a fighter and sips fuel, but those long wings make it slow to come down.
+- **B-24 Liberator**, **B-29 Superfortress** and **B-1B Lancer** — heavy bombers with 64, 80 and 90 bombs, and 4 lives.
 - **Bartini VVA-14** — lands on water too, and starts with 4 lives.
 - **XF-85 Goblin** — the smallest jet fighter: very nimble, thirsty, and only 2 lives.
 - **Kalinin K-7** — seven engines, 80 bombs, gunners all round, and 5 lives.
@@ -72,26 +76,26 @@ unlock order (XP in brackets; those without a number are free):
   circles the nearest target on the left, moving to the next when that one is gone; let go
   or steer to break away. It also picks off fighters that pass to port.
 
-**Special weapons (X):** 83 aircraft carry one, named beside them in the hangar. Each has a few
+**Special weapons (X):** 89 aircraft carry one, named beside them in the hangar. Each has a few
 shots that recharge in flight and refill whenever you land; the 🚀 counter shows what is ready.
 
 | Weapon | Aircraft |
 |--------|----------|
-| Homing missiles, each to its own target | F-4, MiG-21, Mirage III, F-14 (six Phoenixes at once), F-15, F-16, F/A-18, Su-27, Typhoon, F-22 |
+| Homing missiles, each to its own target | F-4, MiG-21, Mirage III, F-14 (six Phoenixes at once), F-15, F-16, F/A-18, Su-27, Typhoon, F-22, MiG-29 (three at a time) |
 | Rockets fired straight ahead at aircraft | Camel, Sopwith Triplane, SPAD, I-16, Me 262 (24 at once), F-86, Fw 190 (two heavy mortars); Pogo (twelve Mighty Mouse) |
 | Rockets aimed at the ground ahead | P-38, Corsair, P-47, Mosquito, Il-2, Harrier, Viggen |
 | Guided bombs that steer to their targets | Dauntless (three), F-117A (two), F-35 (four), B-2 (eight), Tacit Blue (six, found by its radar) |
 | Torpedoes steered to their targets, one at a time | Swordfish, VVA-14 (three) |
-| Carpet bombing: a long stick of extra bombs | B-52 (44), Vulcan (21), YB-49 (26) |
+| Carpet bombing: a long stick of extra bombs | B-52 (44), Vulcan (21), YB-49 (26), B-1B (48), B-24 (24) |
 | Heavy shells that burst near their target | MiG-15, Zero, Ho 229 |
-| Wingmen who join you for 11 seconds and shoot | Demoiselle (three home-built copies), Fokker Dr.I, Nieuport 17, Gladiator, Bf 109, P-51, Hurricane (four of them), Avrocar (an invasion of four saucers), Coléoptère |
+| Wingmen who join you for 11 seconds and shoot | Demoiselle (three home-built copies), Fokker Dr.I, Nieuport 17, Gladiator, Bf 109, P-51, Hurricane (four of them), Avrocar (an invasion of four saucers), Coléoptère, Hellcat |
 | Special rounds: 8 seconds of fast, deadly gunfire that cannot overheat | Albatros, Fokker D.VII, S.E.5a, Spitfire, F-104, XP-55, XF-85 |
 | A stick of small bombs in one run | Eindecker, P-26, P-40, B-25 |
 | Sonic boom: a shock wave that downs every aircraft in sight, with their bullets | SR-71, Thunderscreech (its propeller does it) |
 | Supersonic dash: 6 to 10 seconds at two to three times the speed, behind a shock wave that clears aircraft and bullets out of the way | Bell X-1, Concorde, X-15 (the fastest), X-3, HL-10, XB-70 |
 | Flat-out dash below the speed of sound: a slipstream throws aside whatever you pass closely | Gee Bee, S.6B, Me 163, Stipa-Caproni, AD-1 |
-| Slows everything but you for 8 seconds | Wright Flyer (a headwind), V-173 (hanging on its propellers), X-29 (its computers) |
-| Gunners who fire by themselves, no key needed | Bristol, Gotha, Stuka, He 111, Avenger, Catalina, B-17 |
+| Slows everything but you for 8 to 10 seconds | Wright Flyer (a headwind), V-173 (hanging on its propellers), X-29 (its computers), U-2 (seventy thousand feet up) |
+| Gunners who fire by themselves, no key needed | Bristol, Gotha, Stuka, He 111, Avenger, Catalina, B-17, B-29 (robot turrets, the quickest of all) |
 
 `src/specials.ts` lists what each aircraft carries; `src/ordnance.ts` fires, steers and bursts it.
 
@@ -112,7 +116,7 @@ the catapult sends you off. Every deck landing scores 500.
 
 **History of every aircraft:** press **History and facts** beside any aircraft in the hangar, locked ones included, for the real story:
 who built it, when it flew, how many were made, speed, size, crew and engine, what it was known
-for, and a few surprises. The arrows leaf through all 115. The campaign and daily challenge have
+for, and a few surprises. The arrows leaf through all 125. The campaign and daily challenge have
 the same page for the aircraft they lend you. The texts are in `src/history.ts`, checked against
 the Wikipedia articles they link to.
 
@@ -124,7 +128,7 @@ aircraft are lent to you, so nothing needs unlocking first. Winning a mission op
 changing at midnight UTC. You have four minutes. Scores go on the day's own board: yours on this
 device, and everybody's when the shared leaderboard is online.
 
-**Jobs:** instead of targets to destroy, the civil aircraft (and the two passenger-carrying prototypes) get work to do, one job after
+**Jobs:** instead of targets to destroy, the civil aircraft (with the C-130 and the two passenger-carrying prototypes) get work to do, one job after
 another. The Blériot, the Spirit of St. Louis and the Vega have one of their own between fights:
 
 - **Supplies:** drop crates with X on the canvas crosses. A cross turns green when a crate let go now would land on it.
@@ -149,15 +153,15 @@ aircraft and red-and-black aces:
 
 | You fly | You meet | Their heavy bomber |
 |---------|----------|--------------------|
-| Types that fought over Europe (Swordfish, Spitfire, Hurricane, Il-2, P-47, P-51, Lancaster…) | Bf 109 (140 pts) | He 111 |
-| Pacific types (P-40, Corsair, Avenger, Dauntless, Catalina, B-25…) | Zero (130 pts) | generic |
+| Types that fought over Europe (Swordfish, Spitfire, Hurricane, Il-2, P-47, P-51, B-24, Lancaster…) | Bf 109 (140 pts) | He 111 |
+| Pacific types (P-40, Corsair, Hellcat, B-29, Avenger, Dauntless, Catalina, B-25…) | Zero (130 pts) | generic |
 | Bf 109, Fw 190, Stuka, He 111, Zero, Me 262, Me 163, Ho 229 | Corsair (140 pts) | B-17 |
 | F-86 Sabre | MiG-15 (160 pts) | generic |
 | MiG-15 | F-86 Sabre (160 pts) | B-17 |
 | Jets of the 1960s, the F-104, Viggen, Vulcan, X-15 and AC-130 | MiG-21 (180 pts) | generic |
 | MiG-21 | F-4 Phantom (180 pts) | B-52 |
 | Jets from the F-14 on | Su-27 (200 pts) | generic |
-| Su-27 | F-15 Eagle (200 pts) | B-52 |
+| Su-27, MiG-29 | F-15 Eagle (200 pts) | B-52 |
 
 Early enemy air traffic is mixed too: biplanes (100 pts), fast monoplanes (120 pts),
 tough triplanes (150 pts), and, in every era, huge slow **zeppelins** (300 pts, 7 hits) that lob
@@ -249,7 +253,7 @@ A switch at the top right of the hangar gives three looks for every aircraft
 because a graphics card can hold the game up for 50 to 400 ms the first time it meets a new kind of
 surface. When you add a new object or effect, add it to the list there.
 
-**Scratch-built aircraft.** All 115 aircraft have their own hand-modelled airframe
+**Scratch-built aircraft.** All 125 aircraft have their own hand-modelled airframe
 (`src/aircraft/scratch/`), used by every style. They are laid out in metres from
 the real types' dimensions, still entirely in code with no asset files:
 
@@ -386,6 +390,16 @@ the real types' dimensions, still entirely in code with no asset files:
 - **Tacit Blue** — a smooth box with a sharp edge all round, V-tail, one intake in the roof.
 - **X-29** — wings swept forward, canards in front, strakes behind.
 - **XB-70 Valkyrie** — long white neck, canard, delta wing with drooped tips, six engines in one box.
+- **Boeing 737** — engines flattened underneath, kinked fin, wingtips that curl up, two blues.
+- **Airbus A320** — blunt nose, round engines, arrow-shaped fences on the wingtips, a sun on the tail.
+- **Boeing 787** — wings that bow upward to long raked tips, saw-toothed cowlings, dark green belly.
+- **B-29 Superfortress** — round glass nose, long thin wings, four-bladed propellers, four turrets with nobody in them.
+- **F6F Hellcat** — deep hump-backed body, wings flat in the middle and raised outboard, three-tone blue.
+- **B-24 Liberator** — slab-sided, thin high wing, two oval fins, turrets at both ends.
+- **MiG-29** — broad root extensions with louvres in them, canted twin fins, grey and green.
+- **C-130 Hercules** — black nose, wheels in bulges, tanks between the engines, brown and green camouflage.
+- **U-2 Dragon Lady** — black, enormous wings with sensor pods, wheels in a line, props under the wings on landing.
+- **B-1B Lancer** — body blended into the wing, four engines in pairs, small vanes at the nose.
 
 The modern jets have all-moving tailplanes, afterburner flames, and pilots in helmets and visors.
 

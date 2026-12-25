@@ -1074,4 +1074,94 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['It once flew at Mach 3.05, 22 kilometres up.', 'The shock wave gives it about five per cent of its lift for nothing.', 'It is one of the reasons why the Soviet Union built the very fast MiG-25.'],
   },
+  b737: {
+    maker: 'Boeing', country: 'United States', role: 'Airliner', mark: '737-800', flew: 'April 1967', built: 'More than 12,800 of all 737s', crew: '2, plus up to 189 passengers',
+    engine: '2 × CFM56-7B turbofans, 27,000 lbf each', kmh: 837, pace: 'Cruising speed', mach: 0.785, span: 35.79, wiki: 'Boeing_737',
+    story: [
+      'Boeing wanted a small jet for short trips, and drew it round the same six-seat rows as its big 707. The engines went close under the wings, so that the aircraft could sit low and be easy to load. It first flew in 1967 and has been built ever since, in four generations.',
+      'For decades nothing sold better. Then the Airbus A320 overtook it, first in orders and in 2025 in deliveries. The newest version, the 737 MAX, was grounded around the world for twenty months after two crashes that killed everyone on board.',
+    ],
+    facts: ['It is so low that bigger engines did not fit. They were moved forward and flattened underneath, and people call the shape a hamster pouch.', 'The main wheels have no full doors. You can see the tyres from below in flight.', 'There was a kit for landing on gravel, used in Alaska and northern Canada.'],
+  },
+  a320: {
+    maker: 'Airbus', country: 'France, Germany, Spain and the United Kingdom', role: 'Airliner', mark: 'A320-200', flew: 'February 1987', built: 'More than 13,000 of the family', crew: '2, plus 150 to 186 passengers',
+    engine: '2 × CFM56-5 or IAE V2500 turbofans', kmh: 829, pace: 'Cruising speed', mach: 0.78, span: 34.1, wiki: 'Airbus_A320_family',
+    story: [
+      'Airbus had to beat the Boeing 737, which was twenty years older, so it made the cabin a little wider and the cockpit completely new. The pilot moves a small stick at the side, and computers work out what the wings and tail should do.',
+      'It was the first airliner flown that way by digital computers. They also keep the pilot from asking for something dangerous. Today it is the best-selling airliner ever built, with a shorter A318 and A319 and a longer A321.',
+    ],
+    facts: ['The Prince and Princess of Wales were there when the first one was shown in 1987.', 'Its first flight lasted 3 hours and 23 minutes.', 'India bought a special version with extra wheels, for simple airfields.'],
+  },
+  b787: {
+    maker: 'Boeing', country: 'United States', role: 'Long-range airliner', mark: '787-8 Dreamliner', flew: 'December 2009', built: 'More than 1,300', crew: '2, plus about 248 passengers',
+    engine: '2 × General Electric GEnx or Rolls-Royce Trent 1000 turbofans', kmh: 903, pace: 'Cruising speed', mach: 0.85, span: 60.12, wiki: 'Boeing_787_Dreamliner',
+    story: [
+      'Most airliners are made of aluminium. Half the weight of this one is carbon fibre and other composites, the first airliner built mainly that way. It was planned to burn a fifth less fuel than a Boeing 767, so that airlines could link distant cities without a stop.',
+      'It was more than three years late, and in January 2013 all of them had to stop flying for three months because batteries had caught fire. Since then it has opened many long routes, such as Perth to London without a stop.',
+    ],
+    facts: ['People voted on the name: Dreamliner won against eLiner, Global Cruiser and Stratoclimber.', 'The windows have no blinds. A button makes the glass darker.', 'In a test the wings were bent upwards by about 7.6 metres, and held.'],
+  },
+  b29: {
+    maker: 'Boeing', country: 'United States', role: 'Long-range heavy bomber', mark: 'B-29 Superfortress', flew: 'September 1942', built: '3,970', crew: '11',
+    engine: '4 × Wright R-3350 Duplex-Cyclone, 2,200 hp each', kmh: 575, span: 43.05, wiki: 'Boeing_B-29_Superfortress',
+    story: [
+      'It was one of the largest aircraft of the war, and the crew sat in pressurised cabins, so they could work without heavy masks high up. The gun turrets had nobody in them: gunners aimed from windows elsewhere, and computers worked out where to shoot.',
+      'From late 1944 it bombed Japan from the Mariana Islands. One night of fire raids on Tokyo in March 1945 was the most destructive air raid in history. In August two B-29s dropped the atomic bombs on Hiroshima and Nagasaki. No other type has ever used nuclear weapons in war.',
+    ],
+    facts: ['The programme cost more than the project that made the atomic bomb.', 'The crew crawled through a long tunnel over the bomb bays to get from front to back.', 'The Soviet Union copied it and built 847 of the copy, the Tupolev Tu-4.', 'Two still fly: FIFI and Doc.'],
+  },
+  hellcat: {
+    maker: 'Grumman', country: 'United States', role: 'Carrier fighter', mark: 'F6F-5 Hellcat', flew: 'June 1942', built: '12,275', crew: '1',
+    engine: 'Pratt & Whitney R-2800 Double Wasp, 2,200 hp', kmh: 629, span: 13.06, wiki: 'Grumman_F6F_Hellcat',
+    story: [
+      'The Hellcat was made to beat the Zero, and to be easy to fly from a ship. It had the same engine as the Corsair in a simpler, bigger aircraft that new pilots could manage. It was built to be hit and still bring its pilot home.',
+      'It first fought in August 1943. Navy and Marine pilots claimed 5,163 victories in it, more than half of all theirs in the war. In June 1944, in the Philippine Sea, so many Japanese aircraft fell that crews called it the Great Marianas Turkey Shoot.',
+    ],
+    facts: ['All 12,275 were built in just over two years.', 'David McCampbell, the US Navy\'s best ace, won all 34 of his victories in one.', 'The Blue Angels display team started with Hellcats in 1946.', 'Its wings fold back along the body, to save room on the ship.'],
+  },
+  b24: {
+    maker: 'Consolidated', country: 'United States', role: 'Heavy bomber', mark: 'B-24J Liberator', flew: 'December 1939', built: 'More than 18,000', crew: '11',
+    engine: '4 × Pratt & Whitney R-1830 Twin Wasp, 1,200 hp each', kmh: 478, span: 33.53, wiki: 'Consolidated_B-24_Liberator',
+    story: [
+      'The army asked Consolidated to build B-17s. The company offered a newer design instead, with a long, thin wing that let it fly farther and faster. It was harder to fly than the B-17 and less able to take damage, and many crews liked the older one better.',
+      'But it reached places that others could not. Over the middle of the Atlantic it hunted the submarines that had been safe there. On 1 August 1943, 177 of them flew at treetop height to the oil refineries of Ploiești in Romania, and 54 were lost.',
+    ],
+    facts: ['No other bomber, and no other American military aircraft, was built in such numbers.', 'At its busiest, Ford\'s factory at Willow Run finished one every hour.', 'The bomb doors roll up the sides like the lid of an old desk.', 'The film star James Stewart led a squadron of them.'],
+  },
+  mig29: {
+    maker: 'Mikoyan', country: 'Soviet Union', role: 'Fighter', mark: 'MiG-29A', flew: 'October 1977', built: 'More than 1,600', crew: '1',
+    engine: '2 × Klimov RD-33, 18,300 lbf each with afterburner', kmh: 2450, mach: 2.3, span: 11.36, wiki: 'Mikoyan_MiG-29',
+    story: [
+      'The Soviet Union wanted an answer to the new American F-15 and F-16, and ordered two: the big Su-27, and this smaller, cheaper one to work close to the front. The pilot could aim a missile just by looking at the target, with a sight on the helmet.',
+      'When it was first shown in the West, in the late 1980s, people were amazed at how tightly it turned. After Germany was reunited, the West German air force found itself with 24 of them, and flew them in practice fights against American jets.',
+    ],
+    facts: ['On rough airfields it shuts its intakes and breathes through slots on top of the wing roots, so that it does not swallow stones.', 'NATO calls it Fulcrum.', 'More than 30 countries have flown it.'],
+  },
+  c130: {
+    maker: 'Lockheed', country: 'United States', role: 'Transport', mark: 'C-130H Hercules', flew: 'August 1954', built: 'More than 2,700', crew: '5',
+    engine: '4 × Allison T56 turboprops, 4,590 hp each', kmh: 593, span: 40.41, wiki: 'Lockheed_C-130_Hercules',
+    story: [
+      'The US Air Force needed a truck that could fly: a big square hold with a ramp at the back, and wheels that could cope with a rough strip. Lockheed\'s most famous designer, Kelly Johnson, hated the plan, and said that it would destroy the company. He signed it anyway.',
+      'It has been built for more than seventy years, longer than any other military aircraft. It has carried soldiers, food, patients and fire-fighting water, flown into hurricanes, and landed on ice on skis. The AC-130 gunship is one of its many relatives.',
+    ],
+    facts: ['In 1963 one landed on the aircraft carrier Forrestal 21 times, without a hook. It is still the largest aircraft to have done it.', 'In 1975 one took off from Saigon with 452 people on board.', 'The Blue Angels have one, called Fat Albert, to carry their gear.'],
+  },
+  u2: {
+    maker: 'Lockheed', country: 'United States', role: 'High-altitude spyplane', mark: 'U-2S Dragon Lady', flew: 'August 1955', built: '104', crew: '1',
+    engine: 'General Electric F118 turbofan, 17,000 lbf', kmh: 765, pace: 'Cruising speed', span: 31.4, wiki: 'Lockheed_U-2',
+    story: [
+      'It is a glider with a jet engine. The long wings carry it above 21 kilometres, about twice as high as airliners, where the pilot needs a space suit. From 1956 it photographed the Soviet Union. In 1960 a missile brought down Francis Gary Powers, and the secret was out.',
+      'In 1962 its photographs showed the Soviet missiles in Cuba, and another pilot, Rudolf Anderson, was shot down and killed. The U-2 has outlived many aircraft meant to replace it, and has flown for the CIA, the US Air Force and NASA.',
+    ],
+    facts: ['On landing, a second pilot races behind it in a car and calls out the height.', 'It balances on two sets of wheels in a line. Little props called pogos hold up the wings and fall off at take-off.', 'High up, the early ones had only 19 km/h between too fast and too slow.', 'The CIA says that it and other secret aircraft were behind more than half of all UFO reports in the late 1950s and most of the 1960s.'],
+  },
+  b1b: {
+    maker: 'Rockwell', country: 'United States', role: 'Supersonic bomber', mark: 'B-1B Lancer', flew: 'December 1974', built: '104, with the prototypes', crew: '4',
+    engine: '4 × General Electric F101, 30,780 lbf each with afterburner', kmh: 1335, mach: 1.25, span: 41.8, wiki: 'Rockwell_B-1_Lancer',
+    story: [
+      'The first B-1 was meant to fly at twice the speed of sound. President Carter stopped it in 1977, partly because it cost so much. In 1981 it came back, changed: slower up high, but faster close to the ground, where radar has trouble seeing it.',
+      'The wings swing forward for take-off and back for speed. It was built to carry nuclear weapons, but gave them up in the 1990s and first went to war in 1998, over Iraq, with ordinary bombs. About 45 are still flying.',
+    ],
+    facts: ['Its crews call it the Bone. A newspaper seems to have written B-ONE and left out the hyphen.', 'The two small fins by the nose move by themselves, to smooth out the bumps down low.', 'It holds 61 world records for speed, load and distance.'],
+  },
 };
