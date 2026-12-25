@@ -124,11 +124,8 @@
       .modal h1 { font-size: 30px; letter-spacing: 6px; }
       #menu .modal h1 { font-size: min(24px, 5.8vw); letter-spacing: 0.11em; }
       .modal h2 { font-size: 24px; }
-      /* #menu: outranks the desktop rules further down */
-      #menu .planes { grid-template-columns: repeat(2, 1fr); max-height: 38vh; }
-      #menu .controls { grid-template-columns: auto auto; font-size: 12px; gap: 4px 12px; }
-      #menu .eras { gap: 4px; }
-      #menu .era-btn { font-size: 10px; padding: 4px 7px; letter-spacing: 0.5px; }
+      /* #keys: outranks the desktop rules further down */
+      #keys .controls { grid-template-columns: auto auto; font-size: 12px; gap: 4px 12px; }
       .hint { font-size: 11px; }
     }
     #app canvas { display: block; }
@@ -314,7 +311,6 @@
       color: var(--accent);
       margin-bottom: 6px;
     }
-    #menu h1 { font-size: 36px; letter-spacing: 5px; }
     .modal h2 { font-size: 32px; letter-spacing: 3px; color: var(--danger); margin-bottom: 12px; }
     .modal .sub { color: var(--text-dim); font-size: 14px; margin-bottom: 22px; }
     .controls {
@@ -414,116 +410,154 @@
     #aboutFacts li { margin-top: 4px; }
     #aboutMore { font-size: 13px; margin-bottom: 18px; }
     #aboutMore a { color: var(--steel); }
-    .about-btn {
-      position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; padding: 0; margin: 0;
-      font: italic 700 15px/26px Georgia, serif; letter-spacing: 0; text-align: center;
-      color: var(--steel); background: var(--panel); border: 1px solid var(--panel-border); border-radius: 50%;
+    /* ---------- The hangar: header, eras, the aircraft beside the one being looked at, and the buttons ---------- */
+    #menu .modal {
+      display: flex; flex-direction: column;
+      width: min(1280px, calc(100vw - 32px)); height: calc(100vh - 32px); height: calc(100dvh - 32px); max-height: 1000px;
+      padding: 0; overflow: hidden; text-align: left;
     }
-    .about-btn:hover { color: var(--accent); border-color: var(--accent); filter: none; }
-
-    /* ---------- Plane selection ---------- */
-    #menu .modal { width: 680px; }
-    #career { color: var(--accent) !important; font-weight: 700; letter-spacing: 1px; }
-    .planes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-      max-height: 262px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    /* Hangar sections: jump buttons, and headings that stay in view while their aircraft scroll */
-    .eras { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 10px; }
+    .hangar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 24px 14px; }
+    #menu h1 { font-size: 28px; line-height: 1.15; letter-spacing: 3px; margin: 0; }
+    .hangar-head p { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+    .hangar-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+    #career { font-size: 13px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .styles { display: flex; border: 1px solid var(--panel-border); border-radius: 6px; overflow: hidden; }
+    .style-btn { font-size: 12px; letter-spacing: 0; padding: 6px 13px; margin: 0; border-radius: 0; background: transparent; color: var(--text-dim); }
+    .style-btn + .style-btn { border-left: 1px solid var(--panel-border); }
+    .style-btn:hover { color: var(--text); filter: none; }
+    .style-btn.selected { color: var(--accent); background: rgba(232, 163, 61, 0.12); }
+    .eras { display: flex; gap: 2px; padding: 0 16px; border-bottom: 1px solid var(--panel-border); overflow-x: auto; scrollbar-width: none; flex: none; }
+    .eras::-webkit-scrollbar { display: none; }
     .era-btn {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 4px 10px;
-      margin: 0;
-      background: transparent;
-      color: var(--text-dim);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
-      transition: border-color 0.15s, color 0.15s;
+      font-size: 13px; letter-spacing: 0; white-space: nowrap; padding: 9px 10px 8px; margin: 0;
+      background: transparent; color: var(--text-dim); border-radius: 0; border-bottom: 2px solid transparent;
     }
-    .era-btn:hover { border-color: var(--steel); filter: none; }
-    .era-btn.selected { border-color: var(--accent); color: var(--accent); }
+    .era-btn span { font-weight: 400; font-size: 11px; margin-left: 5px; opacity: 0.8; }
+    .era-btn:hover { color: var(--text); filter: none; }
+    .era-btn.selected { color: var(--accent); border-bottom-color: var(--accent); }
+    .hangar-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 308px; }
+    .planes { position: relative; overflow-y: auto; padding: 0 16px 12px 24px; scrollbar-width: thin; scrollbar-color: var(--panel-border) transparent; }
     .era-head {
-      grid-column: 1 / -1;
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 6px 2px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--panel-border);
-      text-align: left;
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      padding: 10px 2px 7px; background: var(--panel);
     }
-    .era-head b { font-size: 12px; letter-spacing: 1.5px; color: var(--accent); }
-    .era-head span { font-size: 11px; color: var(--text-dim); }
-    .planes::-webkit-scrollbar { width: 8px; }
-    .planes::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 4px; }
+    .era-head b { font-size: 14px; color: var(--accent); }
+    .era-head span { font-size: 12px; color: var(--text-dim); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; padding-bottom: 6px; }
     .plane-card {
-      position: relative;
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
-      padding: 10px 8px 8px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      font: inherit; letter-spacing: 0; color: var(--text); background: transparent; margin: 0; min-width: 0; text-align: center;
+      border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 8px 8px; transition: border-color 0.15s, background 0.15s;
     }
-    .plane-card.locked { cursor: not-allowed; }
-    .plane-card.locked > :not(.about-btn) { opacity: 0.65; }
-    .plane-card.locked .p-name::before { content: '🔒 '; font-size: 10px; }
-    .p-special { font-size: 11px; color: var(--steel); line-height: 1.35; margin-top: 3px; }
-    .p-lock { font-size: 10px; color: var(--accent); margin-top: 3px; letter-spacing: 0.5px; }
-    .plane-card:hover { border-color: var(--steel); }
-    .plane-card.selected {
-      border-color: var(--accent);
-      background: rgba(232, 163, 61, 0.08);
+    .plane-card:hover { border-color: var(--steel); filter: none; }
+    .plane-card.selected { border-color: var(--accent); background: rgba(232, 163, 61, 0.1); }
+    .plane-card.shown:not(.selected) { border-color: var(--steel); background: rgba(127, 168, 201, 0.1); }
+    .plane-card:focus-visible, .era-btn:focus-visible, .style-btn:focus-visible { outline: 2px solid var(--steel); outline-offset: -2px; }
+    .p-thumb { display: block; width: 100%; height: 68px; object-fit: contain; user-select: none; }
+    .plane-card.locked .p-thumb { filter: grayscale(1); opacity: 0.6; }
+    .p-name, .p-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-name { font-size: 13px; font-weight: 700; line-height: 1.35; }
+    .p-desc { font-size: 11.5px; font-weight: 400; color: var(--text-dim); line-height: 1.35; }
+    .plane-card.locked .p-name { color: var(--text-dim); }
+
+    /* The aircraft being looked at */
+    .looking { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--panel-border); background: #1a2733; padding: 16px 20px; overflow-y: auto; }
+    #lookThumb { display: block; width: 100%; height: 152px; object-fit: contain; flex: none; }
+    #lookEra { font-size: 12px; color: var(--steel); margin-top: 8px; }
+    #lookName { font-size: 21px; line-height: 1.2; letter-spacing: 0; color: var(--text); margin: 2px 0 6px; }
+    #lookDesc { font-size: 14px; line-height: 1.45; color: var(--text-dim); }
+    #lookSpecial { font-size: 14px; line-height: 1.45; margin-top: 10px; }
+    #lookSpecial b { color: var(--accent); }
+    #lookFigures { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; border-top: 1px solid var(--panel-border); margin-top: 14px; padding-top: 12px; }
+    #lookFigures dt { font-size: 12px; color: var(--text-dim); }
+    #lookFigures dd { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    #lookAbout { flex: none; margin: 16px 0 0; padding: 9px 14px; font-size: 13px; letter-spacing: 0; }
+
+    #menu .menu-buttons { position: static; margin: 0; padding: 12px 24px 14px; justify-content: flex-start; align-items: center; border-top: 1px solid var(--panel-border); box-shadow: none; flex: none; }
+    #menu .menu-buttons button { padding: 11px 16px; font-size: 14px; letter-spacing: 0.5px; white-space: nowrap; }
+    #menu .menu-buttons span { margin-right: 8px; }
+    #menu .menu-buttons #startBtn { min-width: 164px; padding: 11px 24px; font-size: 15px; }
+    #menu .menu-buttons #startBtn:disabled { opacity: 1; background: var(--panel-border); color: var(--text); }
+    .keys { margin-left: auto; font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+    .keys b { color: var(--accent); margin-left: 10px; }
+    @media (max-width: 1239px) { .keys { display: none; } }
+    /* Narrower: the aircraft being looked at lies in a strip under the list */
+    @media (max-width: 959px) {
+      .hangar-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+      .planes { padding: 0 16px 8px; }
+      .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .hangar-head { padding: 14px 18px 10px; }
+      #menu h1 { font-size: 24px; letter-spacing: 2px; }
+      .looking { display: grid; grid-template-columns: 158px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; border-left: 0; border-top: 1px solid var(--panel-border); padding: 10px 18px; }
+      #lookThumb { height: 92px; }
+      #lookName { font-size: 18px; margin: 0 0 2px; }
+      #lookEra { margin: 0; }
+      .looking { min-height: 114px; }
+      #lookDesc, #lookSpecial { font-size: 13px; line-height: 1.35; margin-top: 0; }
+      #lookSpecial { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+      #lookFigures { display: none; }
+      #lookAbout { margin: 0; }
+      #menu .menu-buttons { flex-wrap: nowrap; gap: 8px; padding: 10px 18px 12px; }
+      #menu .menu-buttons button { padding: 11px 12px; }
+      #menu .menu-buttons #startBtn { min-width: 150px; }
     }
-    .p-thumb {
-      display: block;
-      width: 100%;
-      height: 70px;
-      object-fit: contain;
-      margin-bottom: 6px;
-      user-select: none;
+    /* Phones held upright */
+    @media (max-width: 640px) {
+      #menu .modal { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+      .hangar-head { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px 8px; }
+      #menu h1 { font-size: 20px; }
+      .hangar-head p { display: none; }
+      .hangar-side { flex-direction: row; align-items: center; justify-content: space-between; white-space: nowrap; }
+      #career { font-size: 12px; }
+      .style-btn { padding: 5px 9px; }
+      .eras { padding: 0 6px; }
+      .planes { padding: 0 10px 8px; }
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .plane-card { padding: 3px 4px 5px; }
+      .p-thumb { height: 48px; }
+      .p-name { font-size: 11.5px; letter-spacing: -0.1px; }
+      .era-head { padding: 7px 2px 5px; }
+      .looking { grid-template-columns: 84px minmax(0, 1fr) 78px; column-gap: 10px; min-height: 98px; padding: 6px 12px; }
+      #lookName { font-size: 16px; }
+      #lookDesc { display: none; }
+      #lookSpecial { font-size: 12px; -webkit-line-clamp: 3; }
+      #lookThumb { height: 56px; }
+      #lookAbout { padding: 7px 6px; font-size: 12px; line-height: 1.3; }
+      #menu .menu-buttons { flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px 10px 10px; }
+      #menu .menu-buttons button { flex: 1 1 auto; padding: 8px 4px; font-size: 11.5px; letter-spacing: 0; }
+      #menu .menu-buttons span { display: none; }
+      #menu .menu-buttons #startBtn { flex-basis: 100%; padding: 10px; font-size: 14px; }
     }
-    .plane-card.locked .p-thumb { filter: grayscale(1); }
-    /* Model style switch: classic blocks / detailed lofts / photoreal skins */
-    .styles {
-      display: flex; flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin: 2px 0 4px;
+    /* Low screens: a phone on its side, or a short window */
+    @media (max-height: 620px) and (min-width: 641px) {
+      #menu .modal { height: calc(100vh - 12px); height: calc(100dvh - 12px); width: calc(100vw - 12px); }
+      .hangar-body { grid-template-columns: minmax(0, 1fr) 236px; grid-template-rows: minmax(0, 1fr); }
+      .hangar-head { padding: 8px 16px 4px; }
+      .hangar-head p { display: none; }
+      .hangar-side { flex-direction: row; align-items: center; gap: 14px; }
+      #menu h1 { font-size: 20px; }
+      .era-btn { padding: 5px 9px 4px; }
+      .era-head { padding: 5px 2px 4px; }
+      .cards { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; }
+      .plane-card { padding: 3px 6px 5px; }
+      .p-thumb { height: 46px; }
+      .p-name { font-size: 12px; }
+      #lookSpecial { display: block; }
+      .looking { display: flex; align-items: stretch; border-top: 0; border-left: 1px solid var(--panel-border); padding: 8px 14px; }
+      #lookThumb { height: 84px; }
+      #lookName { font-size: 16px; }
+      #lookDesc, #lookSpecial { font-size: 12.5px; }
+      #lookFigures { display: none; }
+      #lookAbout { margin-top: 10px; padding: 7px 10px; }
+      #menu .menu-buttons { padding: 6px 16px 8px; }
+      #menu .menu-buttons button, #menu .menu-buttons #startBtn { padding: 8px 14px; font-size: 13px; }
     }
-    .style-label { font-size: 11px; letter-spacing: 1px; color: var(--text-dim); margin-right: 6px; }
-    .style-btn {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 5px 12px;
-      margin: 0;
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
-      transition: border-color 0.15s, background 0.15s;
+    @media (max-height: 480px) and (min-width: 641px) {
+      .hangar-head { padding: 5px 16px 0; }
+      .style-btn { padding: 4px 10px; }
+      .p-thumb { height: 39px; }
+      .plane-card { padding: 2px 6px 4px; }
+      .p-desc { display: none; } /* the panel has the year, or the price of a locked one */
     }
-    .style-btn:hover { border-color: var(--steel); filter: none; }
-    .style-btn.selected {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(232, 163, 61, 0.08);
-    }
-    .style-desc { font-size: 11px; color: var(--text-dim); margin-bottom: 10px; }
-    .p-name { font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
-    .p-desc { font-size: 11px; color: var(--text-dim); line-height: 1.35; }
 
     /* ---------- High scores ---------- */
     #hsEntry { margin-bottom: 16px; }
@@ -592,7 +626,6 @@
       #aboutThumb { width: 190px; height: 110px; }
       #aboutName { font-size: 22px; }
       #aboutFigures { grid-template-columns: repeat(2, 1fr); }
-      .about-btn { width: 34px; height: 34px; line-height: 32px; }
       #briefing { flex-direction: column; text-align: center; padding: 10px; gap: 6px; }
       #briefGoals { text-align: left; }
       .menu-buttons { gap: 8px; margin: 0 -16px -20px; bottom: -20px; padding: 12px 10px 14px; }
@@ -658,13 +691,46 @@
 
     <div id="menu" class="overlay">
       <div class="modal">
-        <h1>WINGS THROUGH TIME</h1>
-        <div class="sub">From the Wright Flyer to the F-35: over a century of flight</div>
-        <div id="career" class="sub"></div>
-        <div id="styleBar" class="styles"></div>
-        <div id="styleDesc" class="style-desc"></div>
-        <div id="eraBar" class="eras" aria-label="Jump to an era"></div>
-        <div class="planes" id="planeGrid"></div>
+        <header class="hangar-head">
+          <div>
+            <h1>WINGS THROUGH TIME</h1>
+            <p>From the Wright Flyer to the F-35: over a century of flight</p>
+          </div>
+          <div class="hangar-side">
+            <div id="career"></div>
+            <div id="styleBar" class="styles" role="group" aria-label="Look of the models"></div>
+          </div>
+        </header>
+        <nav id="eraBar" class="eras" aria-label="Jump to an era"></nav>
+        <div class="hangar-body">
+          <div class="planes" id="planeGrid"></div>
+          <aside class="looking" aria-live="polite">
+            <img id="lookThumb" alt="" draggable="false" />
+            <div>
+              <div id="lookEra"></div>
+              <h2 id="lookName"></h2>
+              <div id="lookDesc"></div>
+              <div id="lookSpecial"></div>
+              <dl id="lookFigures"></dl>
+            </div>
+            <button id="lookAbout" class="secondary">History and facts</button>
+          </aside>
+        </div>
+        <div class="menu-buttons">
+          <button id="startBtn"></button>
+          <button id="campaignBtn" class="secondary"><span>🎖</span>CAMPAIGN</button>
+          <button id="dailyBtn" class="secondary"><span>📅</span>DAILY</button>
+          <button id="helpBtn" class="secondary"><span>🎯</span>SCORING</button>
+          <button id="keysBtn" class="secondary"><span>⌨&#xFE0E;</span>CONTROLS</button>
+          <div class="keys"><b>← → ↑ ↓</b> fly <b>Space</b> guns <b>B</b> bomb <b>X</b> special</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="keys" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="keysTitle">
+      <div class="modal">
+        <h1 id="keysTitle" class="help-title">CONTROLS</h1>
+        <div class="sub">On a phone or tablet, use the stick and buttons on the screen</div>
         <div class="controls">
           <span class="k">← →</span><span class="d">Steer</span>
           <span class="k">↑ ↓</span><span class="d">Climb / Dive</span>
@@ -678,16 +744,11 @@
           <span class="k">P</span><span class="d">Photo mode</span>
         </div>
         <div class="hint">
-          Bomb targets, dogfight at matching altitude, and watch your fuel —<br />
-          line up with a runway and dive to touch down, refuel, and take off again.<br />
-          Some aircraft have tricks of their own: read their cards. Press ⓘ on a card for its real history.
+          Bomb targets, dogfight at matching altitude, and watch your fuel.
+          Line up with a runway and dive to touch down, refuel, and take off again.
+          Some aircraft have tricks of their own: the hangar tells you what each one can do.
         </div>
-        <div class="menu-buttons">
-          <button id="startBtn">▶&nbsp;&nbsp;TAKE OFF</button>
-          <button id="campaignBtn" class="secondary">🎖&nbsp;&nbsp;CAMPAIGN</button>
-          <button id="dailyBtn" class="secondary">📅&nbsp;&nbsp;DAILY</button>
-          <button id="helpBtn" class="secondary">🎯&nbsp;&nbsp;SCORING</button>
-        </div>
+        <button id="keysClose">✕&nbsp;&nbsp;CLOSE</button>
       </div>
     </div>
 

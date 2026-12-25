@@ -17,7 +17,10 @@ past it. Progress saved at the old address, `robertorenz.github.io/bluemax3`, ca
 
 **Career progression:** every point you score adds to your career XP, which
 unlocks new aircraft. The hangar holds 74 aircraft spanning 1903–2015, grouped by
-era, with buttons above the list that jump to each one. Within a group they stand in
+era, with tabs above the list that jump to each one. Beside the list (under it on a narrow
+screen) is the aircraft you are looking at: what it does, its special, its figures. Click a
+locked one to read about it before you have earned it. The arrow keys walk the hangar and
+Enter takes off. Within a group they stand in
 unlock order (XP in brackets; those without a number are free):
 
 | Era | Aircraft |
@@ -51,7 +54,7 @@ unlock order (XP in brackets; those without a number are free):
   circles the nearest target on the left, moving to the next when that one is gone; let go
   or steer to break away. It also picks off fighters that pass to port.
 
-**Special weapons (X):** 57 aircraft carry one, named on their hangar card. Each has a few
+**Special weapons (X):** 57 aircraft carry one, named beside them in the hangar. Each has a few
 shots that recharge in flight and refill whenever you land; the 🚀 counter shows what is ready.
 
 | Weapon | Aircraft |
@@ -89,7 +92,7 @@ fire back. There are no runways out there, so land on a carrier: come in over th
 the deck, lined up left of the island. The wires stop you, the crew refuels, rearms and repairs, and
 the catapult sends you off. Every deck landing scores 500.
 
-**History of every aircraft:** press ⓘ on any hangar card, locked ones included, for the real story:
+**History of every aircraft:** press **History and facts** beside any aircraft in the hangar, locked ones included, for the real story:
 who built it, when it flew, how many were made, speed, size, crew and engine, what it was known
 for, and a few surprises. The arrows leaf through all 74. The campaign and daily challenge have
 the same page for the aircraft they lend you. The texts are in `src/history.ts`, checked against
@@ -215,7 +218,7 @@ night — when AA searchlights sweep the sky, lock onto you, and shoot faster.
 
 ## Aircraft models
 
-The hangar menu has a **MODELS** switch with three looks for every aircraft
+A switch at the top right of the hangar gives three looks for every aircraft
 (yours and the enemy's). The choice is remembered between sessions.
 
 | Style | What you get |

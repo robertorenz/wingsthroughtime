@@ -183,77 +183,128 @@ $('helpBtn').addEventListener('click', () => {
   helpEl.classList.remove('hidden');
 });
 $('helpClose').addEventListener('click', () => helpEl.classList.add('hidden'));
+$('keysBtn').addEventListener('click', () => $('keys').classList.remove('hidden'));
+$('keysClose').addEventListener('click', () => $('keys').classList.add('hidden'));
+
+/** The aircraft described beside the list. A locked one can be looked at, though not flown. */
+let shownPlane: PlaneType = selectedPlane;
 
 function rebuildPlaneCards(): void {
-  $('career').textContent = `CAREER ${careerXp.toLocaleString()} XP`;
+  $('career').textContent = `Career ${careerXp.toLocaleString()} XP`;
   const grid = $('planeGrid');
   const jump = $('eraBar');
   const kept = grid.scrollTop;
   grid.innerHTML = jump.innerHTML = '';
   for (const era of ERAS) {
     const planes = planesOf(era.id);
+    const section = document.createElement('section');
+    section.className = 'era';
     const head = document.createElement('div');
     head.className = 'era-head';
     const title = document.createElement('b');
-    title.textContent = era.label.toUpperCase();
+    title.textContent = era.label;
     const note = document.createElement('span');
     note.textContent = `${era.years} · ${planes.filter((p) => unlocked(p.id)).length} of ${planes.length} unlocked`;
     head.append(title, note);
-    grid.appendChild(head);
+    const cards = document.createElement('div');
+    cards.className = 'cards';
+    cards.append(...planes.map(planeCard));
+    section.append(head, cards);
+    grid.appendChild(section);
 
     const tab = document.createElement('button');
     tab.type = 'button';
     tab.className = 'era-btn';
     tab.textContent = era.short;
     tab.title = era.label;
-    tab.addEventListener('click', () => showInGrid(head));
+    const count = document.createElement('span');
+    count.textContent = String(planes.length);
+    tab.appendChild(count);
+    tab.addEventListener('click', () => { grid.scrollTop = section.offsetTop; });
     jump.appendChild(tab);
-    planes.forEach((def) => grid.appendChild(planeCard(def)));
   }
   if (kept) grid.scrollTop = kept; // a change of model style leaves the list where it was
   else showSelected();
+  look(shownPlane);
   markEra();
 }
 
-const showSelected = (): void => showInGrid($('planeGrid').querySelector<HTMLElement>('.plane-card.selected'));
+const cardOf = (id: PlaneType): HTMLElement | null => $('planeGrid').querySelector<HTMLElement>(`[data-plane="${id}"]`);
 
-/** Scroll the hangar list to a section heading, or to a card just below its heading. */
-function showInGrid(el: HTMLElement | null): void {
-  if (!el) return;
-  const grid = $('planeGrid');
-  const heading = el.classList.contains('era-head');
-  // Headings stick to the top, so measure a section from its first card.
-  const card = heading ? (el.nextElementSibling as HTMLElement) : el;
-  const headHeight = grid.querySelector<HTMLElement>('.era-head')!.offsetHeight;
-  grid.scrollTop += card.getBoundingClientRect().top - grid.getBoundingClientRect().top - headHeight - 8;
+/** Bring the chosen aircraft to the top of the list, just below its heading. */
+function showSelected(): void {
+  const grid = $('planeGrid'), card = cardOf(selectedPlane);
+  if (card) grid.scrollTop += card.getBoundingClientRect().top - grid.getBoundingClientRect().top - grid.querySelector<HTMLElement>('.era-head')!.offsetHeight;
 }
 
-/** Light the jump button of whichever era is at the top of the list. */
+/** Light the tab of whichever era is at the top of the list, or of the last one once the list has run out. */
 function markEra(): void {
-  const grid = $('planeGrid');
-  const top = grid.getBoundingClientRect().top + 60;
-  let at = -1;
-  grid.querySelectorAll('.era-head').forEach((h, i) => {
-    if (h.nextElementSibling!.getBoundingClientRect().top <= top) at = i;
-  });
-  $('eraBar').querySelectorAll('.era-btn').forEach((b, i) => b.classList.toggle('selected', i === Math.max(0, at)));
+  const grid = $('planeGrid'), tabs = Array.from($('eraBar').querySelectorAll<HTMLElement>('.era-btn'));
+  const starts = Array.from(grid.querySelectorAll<HTMLElement>('.era')).map((s) => s.offsetTop);
+  const end = grid.scrollHeight > grid.clientHeight && grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 2;
+  const at = end ? starts.length - 1 : Math.max(0, starts.filter((y) => y <= grid.scrollTop + 60).length - 1);
+  tabs.forEach((b, i) => b.classList.toggle('selected', i === at));
+  // The tabs scroll sideways on a phone.
+  const bar = $('eraBar'), tab = tabs[at];
+  if (tab && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
 }
 $('planeGrid').addEventListener('scroll', markEra, { passive: true });
 
+/** What an aircraft can do beyond guns and bombs, in a few words. */
+function talent(def: PlaneDef): [string, string] | null {
+  const special = SPECIALS[def.id]?.blurb;
+  if (special) return ['Special', def.id === 'catalina' ? `${special}. Rescues crews at sea` : special];
+  if (def.crossing) return ['Job', `${def.crossing.from} to ${def.crossing.to}, ${def.crossing.km.toLocaleString()} km non-stop over the sea`];
+  return def.era === 'civil' ? ['Jobs', `${def.floats ? 'water rescues, ' : ''}supply drops, storm mail`] : null;
+}
+
+/** Describe an aircraft in the panel beside the list, and say whether it can take off. */
+function look(id: PlaneType): void {
+  shownPlane = id;
+  $('planeGrid').querySelectorAll<HTMLElement>('.plane-card').forEach((c) => {
+    c.classList.toggle('selected', c.dataset.plane === selectedPlane);
+    c.classList.toggle('shown', c.dataset.plane === id);
+    c.setAttribute('aria-pressed', String(c.dataset.plane === selectedPlane));
+  });
+  const def = PLANE_MAP[id], h = HISTORY[id], open = unlocked(id);
+  showThumb($('lookThumb') as HTMLImageElement, id);
+  $('lookEra').textContent = `${ERAS.find((e) => e.id === def.era)!.label} · ${def.year}`;
+  $('lookName').textContent = def.label;
+  $('lookDesc').textContent = def.desc;
+  const can = talent(def), tag = document.createElement('b');
+  tag.textContent = can ? `${can[0]}: ` : '';
+  $('lookSpecial').replaceChildren(...(can ? [tag, can[1]] : []));
+  const figures: [string, string][] = h ? [
+    [h.pace ?? 'Top speed', `${h.kmh.toLocaleString()} km/h`], ['Wingspan', `${h.span} m`], ['Crew', h.crew], ['First flight', h.flew],
+  ] : [];
+  $('lookFigures').replaceChildren(...figures.map(([name, value]) => {
+    const cell = document.createElement('div');
+    cell.append(Object.assign(document.createElement('dt'), { textContent: name }), Object.assign(document.createElement('dd'), { textContent: value }));
+    return cell;
+  }));
+  const start = $('startBtn') as HTMLButtonElement;
+  start.disabled = !open;
+  start.textContent = open ? '▶\u00a0\u00a0TAKE OFF' : `🔒\u00a0\u00a0${def.xp.toLocaleString()} XP`;
+}
+$('lookAbout').addEventListener('click', () => showAbout(shownPlane));
+
 function pickPlane(id: PlaneType): void {
-  selectedPlane = id;
-  localStorage.setItem('bluemax-plane', id);
-  $('planeGrid').querySelectorAll<HTMLElement>('.plane-card').forEach((c) => c.classList.toggle('selected', c.dataset.plane === id));
-  game.choosePlane(id); // live preview behind the menu
+  if (unlocked(id) && id !== selectedPlane) {
+    selectedPlane = id;
+    localStorage.setItem('bluemax-plane', id);
+    game.choosePlane(id); // live preview behind the menu
+  }
+  look(id);
 }
 
 function planeCard(def: PlaneDef): HTMLElement {
-  const card = document.createElement('div');
+  const card = document.createElement('button');
   const isUnlocked = unlocked(def.id);
+  card.type = 'button';
   card.className = 'plane-card';
   card.dataset.plane = def.id;
   card.classList.toggle('locked', !isUnlocked);
-  card.classList.toggle('selected', def.id === selectedPlane);
+  card.title = def.label;
 
   const icon = document.createElement('img');
   icon.className = 'p-thumb';
@@ -263,39 +314,38 @@ function planeCard(def: PlaneDef): HTMLElement {
   icon.draggable = false;
   const name = document.createElement('div');
   name.className = 'p-name';
-  name.textContent = def.label.toUpperCase();
+  name.textContent = def.label;
   const desc = document.createElement('div');
   desc.className = 'p-desc';
-  desc.textContent = `${def.year} · ${def.desc}`;
+  desc.textContent = isUnlocked ? String(def.year) : `🔒 ${def.xp.toLocaleString()} XP`;
   card.append(icon, name, desc);
-  const special = SPECIALS[def.id]?.blurb ?? (def.crossing ? `Job: ${def.crossing.from} to ${def.crossing.to}, ${def.crossing.km.toLocaleString()} km non-stop over the sea` : def.era === 'civil' ? `Jobs: ${def.floats ? 'water rescues, ' : ''}supply drops, storm mail` : '');
-  if (special) {
-    const line = document.createElement('div');
-    line.className = 'p-special';
-    line.textContent = def.id === 'catalina' ? `${special}. Rescues crews at sea` : special;
-    card.appendChild(line);
-  }
-
-  if (!isUnlocked) {
-    const lock = document.createElement('div');
-    lock.className = 'p-lock';
-    lock.textContent = `UNLOCK AT ${def.xp.toLocaleString()} XP`;
-    card.appendChild(lock);
-  } else {
-    card.addEventListener('click', () => pickPlane(def.id));
-  }
-  const about = document.createElement('button');
-  about.type = 'button';
-  about.className = 'about-btn';
-  about.textContent = 'i';
-  about.title = 'History and facts';
-  about.setAttribute('aria-label', `History and facts: ${def.label}`);
-  about.addEventListener('click', (e) => {
-    e.stopPropagation(); // reading about an aircraft does not choose it
-    showAbout(def.id);
-  });
-  card.appendChild(about);
+  card.addEventListener('click', () => pickPlane(def.id));
+  card.addEventListener('dblclick', () => { if (unlocked(def.id)) fly({ kind: 'free' }); });
   return card;
+}
+
+/** Arrow keys walk the hangar: along the list, or straight up and down it. */
+function walkHangar(key: string): void {
+  const cards = Array.from($('planeGrid').querySelectorAll<HTMLElement>('.plane-card'));
+  const from = cardOf(shownPlane)!, i = cards.indexOf(from), here = from.getBoundingClientRect();
+  let to: HTMLElement | undefined;
+  if (key === 'ArrowLeft') to = cards[i - 1];
+  else if (key === 'ArrowRight') to = cards[i + 1];
+  else {
+    const way = key === 'ArrowUp' ? -1 : 1;
+    const gap = (c: HTMLElement): number => {
+      const r = c.getBoundingClientRect(), down = (r.top - here.top) * way;
+      return down > 4 ? down * 10 + Math.abs(r.left - here.left) : Infinity;
+    };
+    to = cards.filter((c) => gap(c) < Infinity).sort((a, b) => gap(a) - gap(b))[0];
+  }
+  if (!to) return;
+  pickPlane(to.dataset.plane as PlaneType);
+  to.focus({ preventScroll: true });
+  const grid = $('planeGrid'), view = grid.getBoundingClientRect(), r = to.getBoundingClientRect();
+  const top = view.top + grid.querySelector<HTMLElement>('.era-head')!.offsetHeight + 4;
+  if (r.top < top) grid.scrollTop += r.top - top;
+  else if (r.bottom > view.bottom - 8) grid.scrollTop += r.bottom - view.bottom + 8;
 }
 
 rebuildPlaneCards();
@@ -307,16 +357,13 @@ game.choosePlane(selectedPlane);
 function buildStyleBar(): void {
   const bar = $('styleBar');
   bar.innerHTML = '';
-  const label = document.createElement('span');
-  label.className = 'style-label';
-  label.textContent = 'MODELS';
-  bar.appendChild(label);
   for (const st of PLANE_STYLES) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'style-btn' + (st.id === getPlaneStyle() ? ' selected' : '');
-    btn.textContent = st.label.toUpperCase();
+    btn.textContent = st.label;
     btn.title = st.desc;
+    btn.setAttribute('aria-pressed', String(st.id === getPlaneStyle()));
     btn.addEventListener('click', () => {
       if (st.id === getPlaneStyle()) return;
       setPlaneStyle(st.id);
@@ -327,7 +374,6 @@ function buildStyleBar(): void {
     });
     bar.appendChild(btn);
   }
-  $('styleDesc').textContent = PLANE_STYLES.find((st) => st.id === getPlaneStyle())?.desc ?? '';
 }
 buildStyleBar();
 
@@ -659,6 +705,7 @@ function backToMenu(): void {
   overEl.classList.add('hidden');
   menuEl.classList.remove('hidden');
   game.choosePlane(selectedPlane); // hand back anything borrowed
+  look(selectedPlane);
   showSelected();
 }
 $('changeBtn').addEventListener('click', backToMenu);
@@ -731,10 +778,17 @@ window.addEventListener('keydown', (e) => {
     else if (e.key === 'ArrowRight') leaf(1);
     return;
   }
-  const sheets = [helpEl, $('campaign'), $('daily')];
+  const sheets = [helpEl, $('keys'), $('campaign'), $('daily')];
   if (e.key === 'Escape') for (const s of sheets) s.classList.add('hidden');
   if (sheets.some((s) => !s.classList.contains('hidden')) || !$('debrief').classList.contains('hidden')) return; // a dialog is open
-  if (e.key === 'Enter' && game.state !== 'playing' && (e.target as HTMLElement | null)?.tagName !== 'BUTTON') startGame();
+  const inHangar = !menuEl.classList.contains('hidden');
+  if (inHangar && e.key.startsWith('Arrow')) return walkHangar(e.key);
+  if (inHangar && e.key === 'Enter' && (e.target as HTMLElement | null)?.classList.contains('plane-card')) {
+    e.preventDefault(); // the card is chosen already, so Enter flies it
+    if (unlocked(shownPlane)) startGame();
+    return;
+  }
+  if (e.key === 'Enter' && game.state !== 'playing' && !(inHangar && !unlocked(shownPlane)) && (e.target as HTMLElement | null)?.tagName !== 'BUTTON') startGame();
   if (e.key.toLowerCase() === 'f' && !e.repeat) toggleFullscreen();
 });
 
