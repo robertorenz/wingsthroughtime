@@ -53,6 +53,7 @@ import { CHEROKEE } from './cherokee';
 import { BONANZA } from './bonanza';
 import { BEAVER } from './beaver';
 import { CARAVAN } from './caravan';
+import { AEROSTAR } from './aerostar';
 import { KINGAIR } from './kingair';
 import { LEARJET } from './learjet';
 import { WRIGHT } from './wright';
@@ -126,6 +127,16 @@ import { MIG29 } from './mig29';
 import { C130 } from './c130';
 import { U2 } from './u2';
 import { B1B } from './b1b';
+import { WILDCAT } from './wildcat';
+import { TIFFY } from './tiffy';
+import { JU88 } from './ju88';
+import { A4 } from './a4';
+import { EELIGHTNING } from './eelightning';
+import { MIG25 } from './mig25';
+import { TU95 } from './tu95';
+import { RAFALE } from './rafale';
+import { B777 } from './b777';
+import { TIGERMOTH } from './tigermoth';
 import { aced } from './ace';
 
 /** Every scratch-built aircraft, in every style. */
@@ -183,6 +194,7 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   beaver: (s) => assemble(BEAVER, s),
   caravan: (s) => assemble(CARAVAN, s),
   kingair: (s) => assemble(KINGAIR, s),
+  aerostar: (s) => assemble(AEROSTAR, s),
   learjet: (s) => assemble(LEARJET, s),
   wright: (s) => assemble(WRIGHT, s),
   bleriot: (s) => assemble(BLERIOT, s),
@@ -255,6 +267,16 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   c130: (s) => assemble(C130, s),
   u2: (s) => assemble(U2, s),
   b1b: (s) => assemble(B1B, s),
+  wildcat: (s) => assemble(WILDCAT, s),
+  tiffy: (s) => assemble(TIFFY, s),
+  ju88: (s) => assemble(JU88, s),
+  a4: (s) => assemble(A4, s),
+  eelightning: (s) => assemble(EELIGHTNING, s),
+  mig25: (s) => assemble(MIG25, s),
+  tu95: (s) => assemble(TU95, s),
+  rafale: (s) => assemble(RAFALE, s),
+  b777: (s) => assemble(B777, s),
+  tigermoth: (s) => assemble(TIGERMOTH, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

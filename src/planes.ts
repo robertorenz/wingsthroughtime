@@ -360,6 +360,10 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'kingair', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 53, climb: 17, dive: 23, bombs: 40, gunMs: 115,
     body: 0xf2f2ef, wing: 0xdfe2e2, detail: 0x18324f, xp: 27000 },
+  { id: 'aerostar', label: 'Piper Aerostar', year: 1967, era: 'civil', desc: 'The fastest of the piston twins: slippery, quick to climb and lightly loaded',
+    form: { airframe: 'aerostar', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 55, climb: 18, dive: 25, bombs: 30, gunMs: 110,
+    body: 0xf3f3ef, wing: 0xe0e3e1, detail: 0x1f5a48, xp: 24000 },
   { id: 'dc3', label: 'Douglas DC-3', year: 1935, era: 'civil', desc: 'The airliner that made flying pay: drops supplies three at a time',
     form: { airframe: 'dc3', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 44, climb: 13, dive: 18, bombs: 44, gunMs: 130, lives: 4, stick: 3,
@@ -533,6 +537,47 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'b787', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 47, climb: 16.5, dive: 22, bombs: 58, gunMs: 115, lives: 4, stick: 6, thirst: 0.55,
     body: 0xf5f7f6, wing: 0xccd2d4, detail: 0x1c5a4a, xp: 128000 },
+  // Ten more that people ask for
+  { id: 'ju88', label: 'Junkers Ju 88', year: 1939, era: 'ww2', desc: 'Germany’s do-everything twin: bomber, dive-bomber and night fighter in one',
+    form: { airframe: 'ju88', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 53, climb: 15, dive: 25, bombs: 46, gunMs: 100,
+    body: 0x45544a, wing: 0x5a6c53, detail: 0xa3bcc5, xp: 39000 },
+  { id: 'wildcat', label: 'F4F Wildcat', year: 1940, era: 'ww2', desc: 'The little barrel that held the line against the Zero: slower, but very hard to break',
+    form: { airframe: 'wildcat', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 61, climb: 14.5, dive: 24, bombs: 24, gunMs: 92,
+    body: 0x5f788e, wing: 0x526a80, detail: 0xefeee6, xp: 44500 },
+  { id: 'tiffy', label: 'Hawker Typhoon', year: 1941, era: 'ww2', desc: 'A 24-cylinder brute with four cannon: a fast dive, and rockets for the ground',
+    form: { airframe: 'tiffy', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 16.5, dive: 28.5, bombs: 38, gunMs: 80,
+    body: 0x7e8890, wing: 0x5b6a50, detail: 0xb7c6b4, xp: 55500 },
+  { id: 'a4', label: 'A-4 Skyhawk', year: 1956, era: 'coldwar', desc: 'The Scooter: a tiny, nimble jet that lifts a big bomber’s load',
+    form: { airframe: 'a4', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 75, climb: 19, dive: 26, bombs: 46, gunMs: 98,
+    body: 0xafb5b6, wing: 0x9ea5a7, detail: 0xb5322a, xp: 77000 },
+  { id: 'eelightning', label: 'English Electric Lightning', year: 1960, era: 'coldwar', desc: 'Two engines, one on top of the other: climbs like a rocket, and is always short of fuel',
+    form: { airframe: 'eelightning', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 27, dive: 29, bombs: 18, gunMs: 90, thirst: 1.5,
+    body: 0xc0c6c9, wing: 0xadb4b8, detail: 0xb3282a, xp: 92000 },
+  { id: 'mig25', label: 'MiG-25 Foxbat', year: 1970, era: 'coldwar', desc: 'The fastest interceptor ever put in service: all engine, and it hates to turn',
+    form: { airframe: 'mig25', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 47, climb: 25, dive: 28, bombs: 26, gunMs: 105, thirst: 1.3,
+    body: 0xa7afb1, wing: 0x98a1a4, detail: 0xb5322a, xp: 118000 },
+  { id: 'tu95', label: 'Tupolev Tu-95 Bear', year: 1956, era: 'coldwar', desc: 'Eight propellers and swept wings: loud, long-legged, 78 bombs and 4 lives',
+    form: { airframe: 'tu95', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 40, climb: 14, dive: 19, bombs: 78, gunMs: 95, lives: 4, thirst: 0.7,
+    body: 0xc3c9cc, wing: 0xb1b9be, detail: 0xb5322a, xp: 160000 },
+  { id: 'rafale', label: 'Dassault Rafale', year: 2001, era: 'modern', desc: 'The squall: a French delta that does every job, and lands on ships too',
+    form: { airframe: 'rafale', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 81, climb: 22, dive: 28, bombs: 42, gunMs: 78,
+    body: 0x7a868f, wing: 0x6c7881, detail: 0xc9a43c, xp: 185000 },
+  { id: 'tigermoth', label: 'DH.82 Tiger Moth', year: 1932, era: 'civil', desc: 'The biplane that taught an air force to fly: gentle, slow and open to the wind',
+    form: { airframe: 'tigermoth', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'open', wings: [] },
+    steer: 60, climb: 9.5, dive: 14, bombs: 14, gunMs: 135, thirst: 0.6,
+    body: 0xab322b, wing: 0xcfd2d0, detail: 0xf0e9d8, xp: 4200 },
+  { id: 'b777', label: 'Boeing 777', year: 1995, era: 'civil', desc: 'The Triple Seven: the biggest twin-engined airliner, seven crates at a time',
+    form: { airframe: 'b777', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 44, climb: 16, dive: 22, bombs: 64, gunMs: 115, lives: 5, stick: 7, thirst: 0.75,
+    body: 0xf5f4ef, wing: 0xc9cfd2, detail: 0xd19a3a, xp: 136000 },
   // Prototypes
   { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
     form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
@@ -680,15 +725,20 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   mig29: { whine: 3250, hiss: 1.1, roar: 1.1, burner: 1.05 },
   u2: { whine: 3100, hiss: 0.7, roar: 0.75, burner: 0 },
   b1b: { whine: 2350, hiss: 1.05, roar: 1.45, burner: 1.2 },
+  a4: { whine: 3450, hiss: 1, roar: 0.8, burner: 0 },
+  eelightning: { whine: 3050, hiss: 1.1, roar: 1.3, burner: 1.2 },
+  mig25: { whine: 2500, hiss: 1.15, roar: 1.5, burner: 1.25 },
+  rafale: { whine: 3500, hiss: 1.05, roar: 1.05, burner: 1 },
+  b777: { whine: 2050, hiss: 0.75, roar: 0.95, burner: 0 }, // slow fans as wide as a small airliner
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
-const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15' };
-const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229'];
+const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4' };
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88'];
 const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';

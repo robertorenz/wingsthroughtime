@@ -1164,4 +1164,103 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['Its crews call it the Bone. A newspaper seems to have written B-ONE and left out the hyphen.', 'The two small fins by the nose move by themselves, to smooth out the bumps down low.', 'It holds 61 world records for speed, load and distance.'],
   },
+  ju88: {
+    maker: 'Junkers', country: 'Germany', role: 'Bomber, dive-bomber and night fighter', mark: 'Ju 88A-4', flew: 'December 1936', built: 'More than 15,000', crew: '4',
+    engine: '2 × Junkers Jumo 211J, 1,340 hp each', kmh: 470, span: 20.0, wiki: 'Junkers_Ju_88',
+    story: [
+      'It was meant to be a bomber so fast that fighters could not catch it. Then the air ministry decided that it should dive-bomb too. That made it stronger, and heavier. Steep dives still strained the airframe, and in 1943 they were given up.',
+      'It turned out to be good at almost everything. It fought from the first weeks of the war to the last as a bomber, torpedo carrier, scout and heavy fighter. As a night fighter with radar it hunted British bombers in the dark.',
+    ],
+    facts: ['Only one bomber was built in greater numbers: the B-24 Liberator.', 'In May 1943 a crew who had changed sides flew a night fighter to Scotland, with its secret radar on board. It is now in the RAF Museum.', 'Near the end of the war some were packed with explosives and steered to the target by a fighter riding on top.'],
+  },
+  wildcat: {
+    maker: 'Grumman', country: 'United States', role: 'Carrier fighter', mark: 'F4F-3 Wildcat', flew: 'September 1937', built: 'Nearly 7,900', crew: '1',
+    engine: 'Pratt & Whitney R-1830 Twin Wasp, 1,200 hp', kmh: 533, span: 11.58, wiki: 'Grumman_F4F_Wildcat',
+    story: [
+      'When Japan attacked Pearl Harbor, this was the best fighter the US Navy had. The Zero was faster, climbed better and turned tighter. But the Wildcat was hard to shoot down, and its pilots learned to work in pairs that guarded each other.',
+      'That trick was the Thach Weave, named after the pilot who invented it, John Thach. He used it at the Battle of Midway in 1942. Over the whole war, Wildcat pilots claimed almost seven victories for each Wildcat lost in a dogfight.',
+    ],
+    facts: ['The pilot wound the wheels up and down by hand, with a crank.', 'It started on paper as a biplane.', 'The British called it the Martlet. On Christmas Day 1940 one shot down a Ju 88, the first victory for an American-built fighter in British service.', 'In February 1942 Edward O\'Hare shot down several bombers in minutes to save the carrier Lexington, and became the Navy\'s first ace in a day.'],
+  },
+  tiffy: {
+    maker: 'Hawker', country: 'United Kingdom', role: 'Fighter-bomber', mark: 'Typhoon Mk IB', flew: 'February 1940', built: '3,317', crew: '1',
+    engine: 'Napier Sabre IIA, 2,180 hp', kmh: 679, span: 12.67, wiki: 'Hawker_Typhoon',
+    story: [
+      'It was planned as a high-altitude fighter to follow the Hurricane, and began badly. Exhaust fumes leaked into the cockpit, and tails broke off in flight. But low down it was the only RAF fighter that could catch the new Fw 190.',
+      'Then it got rockets, and found its real work. In the summer of 1944 Typhoons attacked German tanks and lorries in Normandy ahead of the Allied armies. The rockets hit less often than people thought, but crews were so afraid of them that many left their tanks.',
+    ],
+    facts: ['Pilots breathed oxygen from start-up to shut-down, because the fumes were never completely cured.', 'Its engine has 24 cylinders, laid out like a letter H.', 'It wore black and white stripes long before D-Day, because Allied gunners kept taking it for an Fw 190.', 'Only one complete Typhoon is left.'],
+  },
+  a4: {
+    maker: 'Douglas', country: 'United States', role: 'Carrier attack jet', mark: 'A-4E Skyhawk', flew: 'June 1954', built: '2,960', crew: '1',
+    engine: 'Pratt & Whitney J52 turbojet, 8,500 lbf', kmh: 1083, span: 8.38, wiki: 'Douglas_A-4_Skyhawk',
+    story: [
+      'The US Navy asked for an attack jet and set a limit on its weight. Ed Heinemann designed one that weighed half as much. It was simple, cheap and tough, and could still carry as heavy a bomb load as a B-17 of the Second World War.',
+      'It flew from carriers all through the war in Vietnam, where 362 were lost. Israel, Argentina and other countries flew it too. In 1982 Argentine Skyhawks sank British ships in the Falklands War, and 22 of the Skyhawks were lost.',
+    ],
+    facts: ['The wings are so short that they never needed to fold.', 'Its nicknames were Scooter, Tinker Toy Bomber and Heinemann\'s Hot-Rod.', 'It led the way in "buddy" refuelling: one Skyhawk carries a hose and fills up another.', 'The Blue Angels flew it from the 1970s to 1986, and at TOPGUN it played the part of the MiG-17.'],
+  },
+  eelightning: {
+    maker: 'English Electric', country: 'United Kingdom', role: 'Interceptor', mark: 'Lightning F.6', flew: 'August 1954', built: '337, with the prototypes', crew: '1',
+    engine: '2 × Rolls-Royce Avon 301R, 16,360 lbf each with afterburner', kmh: 2414, mach: 2.27, span: 10.62, wiki: 'English_Electric_Lightning',
+    story: [
+      'Britain needed something that could reach Soviet bombers before they reached its airfields. The answer had two engines, one above the other, so that it was thin from the front, and wings swept back by 60 degrees. Pilots said it was like being saddled to a skyrocket.',
+      'It guarded Britain from 1960 to 1988. The price of all that speed was fuel: it could not stay up for long. Later ones carried more in a bulge under the belly, and in tanks on top of the wings.',
+    ],
+    facts: ['In 1958 it was the first British aircraft to reach twice the speed of sound.', 'It could climb to 11 kilometres in less than three minutes.', 'In a trial in 1985 one overtook Concorde from behind.', 'In 1966 an engineer who was not a pilot took off in one by accident, while testing it on the ground, and got it down again.'],
+  },
+  mig25: {
+    maker: 'Mikoyan-Gurevich', country: 'Soviet Union', role: 'Interceptor and spyplane', mark: 'MiG-25P', flew: 'March 1964', built: '1,186', crew: '1',
+    engine: '2 × Tumansky R-15B-300, 22,500 lbf each with afterburner', kmh: 3000, mach: 2.83, span: 14.01, wiki: 'Mikoyan-Gurevich_MiG-25',
+    story: [
+      'The United States was planning bombers and spyplanes that flew at three times the speed of sound. The Soviet Union built this to catch them. Most of it is steel, because aluminium would go soft in the heat, and titanium was too hard to weld.',
+      'The West knew little about it until 6 September 1976, when Viktor Belenko landed his in Japan and changed sides. Experts took it to pieces. They found a heavy machine, with old-fashioned vacuum tubes in its radar, made to go fast in a straight line.',
+    ],
+    facts: ['Pilots had to stay below Mach 2.83. Once one was tracked at Mach 3.2, and it ruined the engines.', 'In 1977 one zoomed up to more than 37 kilometres, still the record for a jet.', 'Its radar was enormously powerful: about 600 kilowatts.', 'In 2003 several were found in Iraq, buried in the sand.', 'The number 31 on this one is from the aircraft that Belenko flew.'],
+  },
+  tu95: {
+    maker: 'Tupolev', country: 'Soviet Union', role: 'Long-range bomber', mark: 'Tu-95MS', flew: 'November 1952', built: 'More than 500', crew: '7',
+    engine: '4 × Kuznetsov NK-12 turboprops, about 15,000 hp each', kmh: 925, span: 50.1, wiki: 'Tupolev_Tu-95',
+    story: [
+      'The Soviet Union wanted a bomber that could reach America. Jet engines of the time were too thirsty, so it was given turboprops, with swept wings like a jet\'s. Each engine turns two propellers in opposite directions.',
+      'For decades these aircraft, called Bear by NATO, flew long patrols over the oceans, and Western fighters came up to meet them. They were first used in a war in 2015, in Syria. Since 2022 Russia has fired cruise missiles from them at Ukraine.',
+    ],
+    facts: ['It is one of the loudest aircraft there is, because the tips of the propellers go faster than sound.', 'In 1961 a specially changed one dropped the most powerful bomb ever exploded, the Tsar Bomba.', 'In 2010 two of them stayed in the air for more than 43 hours.', 'An airliner, the Tu-114, was made from it.'],
+  },
+  rafale: {
+    maker: 'Dassault', country: 'France', role: 'Fighter for every job', mark: 'Rafale C', flew: 'July 1986', built: 'More than 300', crew: '1',
+    engine: '2 × Snecma M88 turbofans, 16,860 lbf each with afterburner', kmh: 1912, mach: 1.8, span: 10.9, wiki: 'Dassault_Rafale',
+    story: [
+      'In the 1980s five countries tried to design a fighter together. France wanted one that could fly from its aircraft carrier too, and went its own way in 1985. The others built the Eurofighter Typhoon. Almost everything in the Rafale is French.',
+      'It took over from a whole row of older types. It can fight other aircraft, bomb and scout, and Dassault says it can do several of those in one flight. It has been in action over Afghanistan, Libya, Mali, Iraq and Syria.',
+    ],
+    facts: ['The name means a gust of wind, or a burst of fire.', 'The pilot can give it some orders by voice.', 'The one for ships has a longer nose leg and a hook to catch the deck wires. Its wings do not fold.', 'Countries from Egypt to India and Greece have bought it.'],
+  },
+  tigermoth: {
+    maker: 'De Havilland', country: 'United Kingdom', role: 'Training biplane', mark: 'DH.82A Tiger Moth', flew: 'October 1931', built: '8,868', crew: '2',
+    engine: 'De Havilland Gipsy Major, 130 hp', kmh: 175, span: 8.94, wiki: 'De_Havilland_Tiger_Moth',
+    story: [
+      'Thousands of pilots from Britain, Canada, Australia and other countries made their first flights in one of these before they went on to faster aircraft. People say it is easy to fly, but difficult to fly well, which is just what a teacher wants.',
+      'After the war many were sold to civilians. They towed gliders and pulled banners, and in New Zealand they spread fertiliser from a hopper in the front seat. Many still fly, and some take visitors up for a ride.',
+    ],
+    facts: ['The wings are swept back because the upper one was moved forward, to let the person in front climb out with a parachute.', 'A pilotless one, the Queen Bee, was a target for gunners. That is probably why we call such aircraft drones.', 'In 1940 one was tried with a blade like a scythe, to cut the parachutes of invaders.', 'Three of them played German aircraft in the film Lawrence of Arabia.'],
+  },
+  b777: {
+    maker: 'Boeing', country: 'United States', role: 'Long-range airliner', mark: '777-300ER', flew: 'June 1994', built: 'About 1,800', crew: '2, plus about 365 passengers',
+    engine: '2 × General Electric GE90-115B turbofans, 115,300 lbf each', kmh: 892, pace: 'Cruising speed', mach: 0.84, span: 64.8, wiki: 'Boeing_777',
+    story: [
+      'Boeing asked eight airlines to help to design it, which was new at the time. It was also the first airliner drawn entirely on computers. The parts were put together on the screen first, to see if they fitted.',
+      'It started work in June 1995, between London and Washington. With only two engines it could do the work of a 747 for less money, and airlines sent it on the longest routes. In 2018 it passed the 747 as the wide-bodied airliner built in the greatest numbers.',
+    ],
+    facts: ['The engine casings are more than four metres across.', 'In 2005 one flew from Hong Kong to London the long way round, 21,600 kilometres without landing.', 'Each main leg has six wheels.', 'The tail ends in a flat blade, not a point.'],
+  },
+  aerostar: {
+    maker: 'Ted Smith, later Piper', country: 'United States', role: 'Fast private and business twin', mark: 'PA-60-700P', flew: 'November 1966', built: '1,010, of all kinds', crew: '1, plus 5 passengers',
+    engine: '2 × Lycoming TIO-540-U2A, turbocharged, 350 hp each', kmh: 492, span: 11.18, wiki: 'Piper_Aerostar',
+    story: [
+      'Ted Smith had already designed the Aero Commander twins. In 1963 he started his own company to build something faster. He kept the wing small and stiff, put it through the middle of the body, and smoothed every detail.',
+      'It became the fastest piston-engined twin of its kind. The company changed hands several times, and Piper bought it in 1978, two years after Smith died. The last one was built in Florida in 1984.',
+    ],
+    facts: ['There is one door, beside the pilot. The passengers climb in over the pilot\'s folded seat.', 'The small wing gives a smooth ride in rough air. It also needs a long runway and a careful pilot.', 'Smith dreamed of a jet version. In 2010 the firm that looks after the Aerostar flew one.', 'The 700P was the most powerful one that Piper sold. Only 26 were made.'],
+  },
 };
