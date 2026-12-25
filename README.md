@@ -9,9 +9,9 @@ textured, weathered airframes.
 
 The game was called Blue Max until December 2026. It began as a homage to **Blue Max**
 (Synapse Software, 1983), the classic isometric WWI biplane shooter, and has long since flown
-past it. The address and the saved progress are the same as before.
+past it. Progress saved at the old address, `robertorenz.github.io/bluemax3`, carries over.
 
-**▶ Play it now: [robertorenz.github.io/bluemax3](https://robertorenz.github.io/bluemax3/)**
+**▶ Play it now: [robertorenz.github.io/wingsthroughtime](https://robertorenz.github.io/wingsthroughtime/)**
 
 ## Gameplay
 
