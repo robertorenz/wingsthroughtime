@@ -135,6 +135,13 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   mig25: { kind: 'pace', name: 'Mach 2.83', factor: 2.3, lasts: 9, charges: 1, reload: 20, blurb: 'Mach 2.83: 9 seconds behind a shock wave that clears the way' },
   tu95: guided('Cruise missiles', 6),
   rafale: missiles('MICA', 5, 2, 10),
+  yak3: wingmen('Normandie-Niemen', 3),
+  beaufighter: groundRockets('Rockbeau rockets', 8),
+  hunter: wingmen('Black Arrows', 4),
+  mig17: shells('37 mm cannon', 3),
+  f105: bombs('Heavier than a B-17', 28),
+  f111: guided('Laser-guided bombs', 4),
+  tornado: bombs('Runway busters', 34),
   b1b: { kind: 'carpet', name: 'Low and fast', salvo: 48, charges: 1, reload: 20, blurb: 'Low and fast: 48 extra bombs in one long run' },
   sr71: { kind: 'boom', name: 'Sonic boom', charges: 1, reload: 14, blurb: 'Sonic boom: a shock wave that downs every aircraft in sight' },
 };

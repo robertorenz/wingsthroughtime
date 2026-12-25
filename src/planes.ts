@@ -578,6 +578,47 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'b777', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 44, climb: 16, dive: 22, bombs: 64, gunMs: 115, lives: 5, stick: 7, thirst: 0.75,
     body: 0xf5f4ef, wing: 0xc9cfd2, detail: 0xd19a3a, xp: 136000 },
+  // Ten more: strike jets, trijets and two old favourites
+  { id: 'yak3', label: 'Yak-3', year: 1944, era: 'ww2', desc: 'One of the smallest fighters of the war: light, quick and deadly low down',
+    form: { airframe: 'yak3', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 69, climb: 18.5, dive: 24, bombs: 20, gunMs: 92,
+    body: 0x74818a, wing: 0x4f5b65, detail: 0xb0281f, xp: 47000 },
+  { id: 'beaufighter', label: 'Bristol Beaufighter', year: 1940, era: 'ww2', desc: 'All engines and no nose: four cannon, six guns, eight rockets and 4 lives',
+    form: { airframe: 'beaufighter', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 52, climb: 15.5, dive: 24, bombs: 34, gunMs: 76, lives: 4,
+    body: 0x606c75, wing: 0x55616a, detail: 0xc6d1c4, xp: 53000 },
+  { id: 'hunter', label: 'Hawker Hunter', year: 1954, era: 'coldwar', desc: 'Black and beautiful: a smooth, honest jet with four big cannon',
+    form: { airframe: 'hunter', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 74, climb: 20, dive: 27, bombs: 30, gunMs: 80,
+    body: 0x24272d, wing: 0x1d2025, detail: 0xd9b13a, xp: 74500 },
+  { id: 'mig17', label: 'MiG-17', year: 1952, era: 'coldwar', desc: 'Slower than anything it met over Vietnam, and it could out-turn the lot',
+    form: { airframe: 'mig17', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 82, climb: 18.5, dive: 24, bombs: 18, gunMs: 96,
+    body: 0x637856, wing: 0x485c44, detail: 0xb3281f, xp: 77500 },
+  { id: 'f105', label: 'F-105 Thunderchief', year: 1958, era: 'coldwar', desc: 'The Thud: huge, heavy and very fast down low, with 62 bombs',
+    form: { airframe: 'f105', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 52, climb: 20, dive: 30, bombs: 62, gunMs: 84, thirst: 1.2,
+    body: 0x60724d, wing: 0xa28c66, detail: 0xe4e2d8, xp: 82000 },
+  { id: 'f111', label: 'F-111 Aardvark', year: 1967, era: 'coldwar', desc: 'The first with swinging wings: long-legged, low and fast, 72 bombs',
+    form: { airframe: 'f111', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 56, climb: 20, dive: 28, bombs: 72, gunMs: 100, thirst: 0.8,
+    body: 0x5a6b45, wing: 0x9e8862, detail: 0x27292b, xp: 105000 },
+  { id: 'tornado', label: 'Panavia Tornado', year: 1979, era: 'modern', desc: 'Three countries, one swing-wing: made to go in low, at night, in any weather',
+    form: { airframe: 'tornado', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 68, climb: 20, dive: 28, bombs: 56, gunMs: 88,
+    body: 0xcaa988, wing: 0xb9987b, detail: 0x2b2a2a, xp: 109000 },
+  { id: 'c17', label: 'C-17 Globemaster III', year: 1995, era: 'modern', desc: 'Carries a tank to a short runway: flies the civil jobs, seven crates at a time',
+    form: { airframe: 'c17', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 43, climb: 15, dive: 20, bombs: 56, gunMs: 118, lives: 5, stick: 7, carrier: true,
+    body: 0x949ea4, wing: 0x858f96, detail: 0xd5a734, xp: 130000 },
+  { id: 'b727', label: 'Boeing 727', year: 1964, era: 'civil', desc: 'Three engines at the back, and stairs under the tail: five crates at a time',
+    form: { airframe: 'b727', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 51, climb: 18, dive: 24, bombs: 46, gunMs: 115, stick: 5,
+    body: 0xf5f3ec, wing: 0xc9cfd3, detail: 0xb5291f, xp: 88000 },
+  { id: 'dc10', label: 'Douglas DC-10', year: 1971, era: 'civil', desc: 'A wide airliner with an engine through its tail: six crates at a time',
+    form: { airframe: 'dc10', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 43, climb: 15.5, dive: 21, bombs: 60, gunMs: 115, lives: 4, stick: 6,
+    body: 0xf4efe2, wing: 0xc9cfd2, detail: 0xd9691f, xp: 106000 },
   // Prototypes
   { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
     form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
@@ -730,15 +771,23 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   mig25: { whine: 2500, hiss: 1.15, roar: 1.5, burner: 1.25 },
   rafale: { whine: 3500, hiss: 1.05, roar: 1.05, burner: 1 },
   b777: { whine: 2050, hiss: 0.75, roar: 0.95, burner: 0 }, // slow fans as wide as a small airliner
+  b727: { whine: 3100, hiss: 0.9, roar: 0.95, burner: 0 }, // three in a row, and loud with it
+  dc10: { whine: 2500, hiss: 0.75, roar: 0.95, burner: 0 },
+  c17: { whine: 2200, hiss: 0.8, roar: 1, burner: 0 },
+  hunter: { whine: 2850, hiss: 0.85, roar: 0.9, burner: 0 }, // the blue note of its intakes
+  mig17: { whine: 1950, hiss: 0.85, roar: 1, burner: 0.7 },
+  f105: { whine: 2400, hiss: 1.05, roar: 1.3, burner: 1.1 },
+  f111: { whine: 2700, hiss: 1.05, roar: 1.25, burner: 1.1 },
+  tornado: { whine: 3350, hiss: 1.05, roar: 1.05, burner: 1 },
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
-const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4' };
+const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4' };
 const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88'];
 const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';

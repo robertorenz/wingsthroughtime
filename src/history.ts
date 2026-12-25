@@ -1263,4 +1263,94 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['There is one door, beside the pilot. The passengers climb in over the pilot\'s folded seat.', 'The small wing gives a smooth ride in rough air. It also needs a long runway and a careful pilot.', 'Smith dreamed of a jet version. In 2010 the firm that looks after the Aerostar flew one.', 'The 700P was the most powerful one that Piper sold. Only 26 were made.'],
   },
+  yak3: {
+    maker: 'Yakovlev', country: 'Soviet Union', role: 'Fighter', mark: 'Yak-3', flew: 'February 1943', built: '4,848', crew: '1',
+    engine: 'Klimov VK-105PF2, 1,290 hp', kmh: 646, span: 9.2, wiki: 'Yakovlev_Yak-3',
+    story: [
+      'Yakovlev took the older Yak-1 and made it smaller, lighter and cleaner. The result was one of the smallest and lightest fighters of the war. Low down, where most of the fighting on the Eastern Front took place, very little could stay with it.',
+      'It reached the front in the summer of 1944. German pilots were told to avoid fights below 5,000 metres with Yaks that had no oil cooler under the nose, which is how this one could be recognised.',
+    ],
+    facts: ['The Normandie-Niemen regiment, French pilots who fought beside the Soviets, scored their last 99 victories in it.', 'Its ace Marcel Albert thought it better than the P-51D and the Spitfire.', 'Part of the skin was plywood, and it could come unstuck in a very fast dive.', 'New ones were built after 1991, with American engines.'],
+  },
+  beaufighter: {
+    maker: 'Bristol', country: 'United Kingdom', role: 'Night fighter and strike aircraft', mark: 'TF Mk.X', flew: 'July 1939', built: '5,928', crew: '2',
+    engine: '2 × Bristol Hercules, 1,600 hp each', kmh: 515, span: 17.63, wiki: 'Bristol_Beaufighter',
+    story: [
+      'Bristol needed a heavy fighter quickly, so it took the wings and tail of its Beaufort torpedo bomber and gave them a new, thin body. There was room for radar as well as guns. In November 1940 a Beaufighter shot down a bomber that it had found by radar, the first for the type.',
+      'Later ones hunted ships with rockets and torpedoes. In the Battle of the Bismarck Sea in 1943, Australian Beaufighters flew in at mast height to silence the guns of a Japanese convoy, so that the bombers could follow.',
+    ],
+    facts: ['With four cannon and six machine guns it was called the most heavily armed fighter in the world.', 'In 1942 one flew to Paris in daylight and dropped a French flag on the Arc de Triomphe.', 'The story that the Japanese called it "whispering death" comes from a British journalist. No Japanese source agrees.', 'The last ones towed targets for the RAF until 1960.'],
+  },
+  hunter: {
+    maker: 'Hawker', country: 'United Kingdom', role: 'Fighter and ground attack', mark: 'F.6', flew: 'July 1951', built: '1,972', crew: '1',
+    engine: 'Rolls-Royce Avon 207 jet, 10,145 lbf', kmh: 1003, mach: 0.94, span: 10.26, wiki: 'Hawker_Hunter',
+    story: [
+      'Sydney Camm, who had designed the Hurricane, drew this one too. In September 1953 Neville Duke flew the first prototype, with a stronger engine, at 1,171 km/h, a world record. A Supermarine Swift beat it less than three weeks later.',
+      'It was easy to fly and strongly made. When faster fighters replaced it, it went on for years as a ground attack aircraft and a trainer. Twenty-one air forces outside Britain flew it, and Lebanon still did in 2014.',
+    ],
+    facts: ['This is the black of the RAF team the Black Arrows, who once looped 22 Hunters together.', 'All four cannon came out in one pack with their ammunition, and a full one went in.', 'The two bulges under the nose catch the empty links from the guns. Pilots named them Sabrinas, after an actress.', 'In 1971 a few Indian Hunters stopped a column of tanks in the desert at Longewala.'],
+  },
+  mig17: {
+    maker: 'Mikoyan-Gurevich', country: 'Soviet Union', role: 'Fighter', mark: 'MiG-17F', flew: 'January 1950', built: '10,649, with those made under licence', crew: '1',
+    engine: 'Klimov VK-1F jet, 7,600 lbf with afterburner', kmh: 1100, span: 9.63, wiki: 'Mikoyan-Gurevich_MiG-17',
+    story: [
+      'The MiG-15 was hard to control close to the speed of sound. This is the cure: thinner wings, swept back further, on a longer body. It came too late for the war in Korea.',
+      'Over Vietnam it met jets that were twice as fast. In April 1965 MiG-17s shot down two F-105s, which shocked the Americans. It could turn inside all of them, and it had guns when many of them had only missiles. The Americans changed their training because of it.',
+    ],
+    facts: ['It has one 37 mm cannon and two of 23 mm, with enough shells for about five seconds.', 'Some North Vietnamese pilots preferred it to the newer MiG-21.', 'Nguyen Van Bay won seven victories in one.', 'NATO called it Fresco.'],
+  },
+  f105: {
+    maker: 'Republic', country: 'United States', role: 'Fighter-bomber', mark: 'F-105D', flew: 'October 1955', built: '833', crew: '1',
+    engine: 'Pratt & Whitney J75 jet, 26,500 lbf with afterburner and water injection', kmh: 2241, mach: 2.1, span: 10.65, wiki: 'Republic_F-105_Thunderchief',
+    story: [
+      'It was designed to carry one atomic bomb a long way, low and very fast. It is the largest combat aircraft ever made with one seat and one engine. Then came Vietnam, and it was sent with ordinary bombs, sometimes a heavier load than a B-17 took.',
+      'In the first years it did most of the bombing of the North, more than 20,000 flights. The price was terrible: 382 were lost, nearly half of all that were built. It had to be taken off that work, and the F-4 took over.',
+    ],
+    facts: ['Everybody called it the Thud.', 'Two-seat ones, the Wild Weasels, went in first and hunted the missile sites. Two of their pilots won the Medal of Honor.', 'It has a bomb bay in the body, which usually held a fuel tank.', 'It shot down 27 MiGs and shared another.'],
+  },
+  f111: {
+    maker: 'General Dynamics', country: 'United States', role: 'Low-level strike aircraft', mark: 'F-111F', flew: 'December 1964', built: '563', crew: '2, side by side',
+    engine: '2 × Pratt & Whitney TF30 turbofans, 25,100 lbf each with afterburner', kmh: 2656, mach: 2.5, span: 19.2, wiki: 'General_Dynamics_F-111_Aardvark',
+    story: [
+      'It was the first aircraft built in numbers with wings that swing: straight for take-off, swept back for speed. Its radar could follow the hills by itself, 60 metres above the ground, at night or in cloud. The US Navy was to have one too, but that version was cancelled.',
+      'In April 1986 F-111s flew from England to Libya and back, 13 hours, the longest mission that fighters had ever made. In the Gulf War of 1991 they were credited with more than 1,500 tanks and other armoured vehicles, mostly hit one at a time with laser-guided bombs.',
+    ],
+    facts: ['There are no ejection seats. The whole cockpit comes off and goes down by parachute.', 'The name comes from its long nose, and its habit of feeding near the ground.', 'Australia called it the Pig, and flew it until 2010.', 'At air shows the Australians let out fuel and lit it, for a flame longer than the aircraft.'],
+  },
+  tornado: {
+    maker: 'Panavia', country: 'United Kingdom, West Germany and Italy', role: 'Low-level strike aircraft', mark: 'GR1', flew: 'August 1974', built: '990', crew: '2',
+    engine: '2 × Turbo-Union RB199 turbofans, 17,270 lbf each with afterburner', kmh: 2400, mach: 2.2, span: 13.91, wiki: 'Panavia_Tornado',
+    story: [
+      'Three countries needed the same thing: an aircraft that could go in under the radar, in the dark and in bad weather, and hit an airfield. None of them could pay for it alone. They built it together, with wings that swing.',
+      'In the Gulf War of 1991 the RAF painted theirs pink for the desert. They flew very low over Iraqi airfields in the first nights, and six were lost in the war. The RAF flew its last ones in 2019. Germany kept some longer.',
+    ],
+    facts: ['The two long boxes underneath are the JP233, which scattered small bombs and mines along a runway.', 'When the wings swing, the pylons turn, so that everything on them still points forward.', 'It can throw its engines into reverse to stop quickly after landing.', 'Outside the three countries, only Saudi Arabia bought it.'],
+  },
+  c17: {
+    maker: 'McDonnell Douglas, later Boeing', country: 'United States', role: 'Heavy transport', mark: 'C-17A', flew: 'September 1991', built: '279', crew: '3',
+    engine: '4 × Pratt & Whitney F117 turbofans, 40,440 lbf each', kmh: 833, pace: 'Cruising speed', span: 51.75, wiki: 'Boeing_C-17_Globemaster_III',
+    story: [
+      'Big transports need big airports, and the small ones that can land anywhere cannot carry much. The C-17 does both. It can take a 60-ton tank, or 77 tons of anything, and land on a runway little more than a kilometre long.',
+      'It has carried soldiers, aid, field hospitals and presidents\' cars. On 15 August 2021 one left Kabul with 823 people on board, most of them sitting on the floor. The last one was built in 2015.',
+    ],
+    facts: ['It can back up by itself, with its engines in reverse.', 'Crews call it the Moose, from the sound its vents make when it is being refuelled.', 'In 1998 one flew Keiko, the orca from the film Free Willy, to Iceland.', 'It flies to Antarctica and lands there on ice.'],
+  },
+  b727: {
+    maker: 'Boeing', country: 'United States', role: 'Short and medium-range airliner', mark: '727-200', flew: 'February 1963', built: '1,832', crew: '3, plus about 134 passengers',
+    engine: '3 × Pratt & Whitney JT8D turbofans, 14,000 lbf each', kmh: 960, pace: 'Cruising speed', span: 32.92, wiki: 'Boeing_727',
+    story: [
+      'It was made to bring jets to smaller airports with shorter runways. The engines are at the back, so the wings are free for large flaps. The middle one sits in the tail and breathes through a duct shaped like an S.',
+      'For years more of these were built than of any other jet airliner, until the 737 passed it in the 1990s. It is the only airliner with three engines that Boeing ever built. The last airline flight with passengers was in Iran, in January 2019.',
+    ],
+    facts: ['It has its own stairs, under the tail.', 'In 1971 a hijacker known as D. B. Cooper jumped from those stairs with a parachute and the ransom, and was never found. After that a small vane kept them shut in flight.', 'On its first take-off the middle engine coughed: the air did not like the bend in the duct.', 'The first one ever built is in a museum in Seattle.'],
+  },
+  dc10: {
+    maker: 'McDonnell Douglas', country: 'United States', role: 'Long-range airliner', mark: 'DC-10-30', flew: 'August 1970', built: '446, with 60 tankers', crew: '3, plus about 270 passengers',
+    engine: '3 × General Electric CF6-50C turbofans, 51,000 lbf each', kmh: 871, pace: 'Cruising speed', mach: 0.82, span: 50.39, wiki: 'McDonnell_Douglas_DC-10',
+    story: [
+      'It started work with American Airlines in August 1971. It was wide enough for two aisles, and meant for routes that could not fill a 747. The third engine is in the tail, and the air goes straight through.',
+      'It had a bad start. A cargo door that could look shut when it was not brought one down near Paris in 1974, and 346 people died. After another crash, in Chicago in 1979, the whole type was grounded for a time. The faults were put right, and over its whole life its record was about as good as that of others of its age.',
+    ],
+    facts: ['In 1989 one lost all its controls. The crew steered it to Sioux City with the engines alone, and 184 people lived.', 'The US Air Force bought 60 as flying tankers, the KC-10.', 'One was an eye hospital that flew from country to country.', 'Others dropped water on forest fires.'],
+  },
 };

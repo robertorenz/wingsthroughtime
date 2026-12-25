@@ -137,6 +137,16 @@ import { TU95 } from './tu95';
 import { RAFALE } from './rafale';
 import { B777 } from './b777';
 import { TIGERMOTH } from './tigermoth';
+import { B727 } from './b727';
+import { DC10 } from './dc10';
+import { MIG17 } from './mig17';
+import { F105 } from './f105';
+import { F111 } from './f111';
+import { TORNADO } from './tornado';
+import { HUNTER } from './hunter';
+import { YAK3 } from './yak3';
+import { BEAUFIGHTER } from './beaufighter';
+import { C17 } from './c17';
 import { aced } from './ace';
 
 /** Every scratch-built aircraft, in every style. */
@@ -277,6 +287,16 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   rafale: (s) => assemble(RAFALE, s),
   b777: (s) => assemble(B777, s),
   tigermoth: (s) => assemble(TIGERMOTH, s),
+  b727: (s) => assemble(B727, s),
+  dc10: (s) => assemble(DC10, s),
+  mig17: (s) => assemble(MIG17, s),
+  f105: (s) => assemble(F105, s),
+  f111: (s) => assemble(F111, s),
+  tornado: (s) => assemble(TORNADO, s),
+  hunter: (s) => assemble(HUNTER, s),
+  yak3: (s) => assemble(YAK3, s),
+  beaufighter: (s) => assemble(BEAUFIGHTER, s),
+  c17: (s) => assemble(C17, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */
