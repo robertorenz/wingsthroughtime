@@ -315,6 +315,7 @@ export interface Hud {
   bombs: HTMLElement;
   special: HTMLElement;
   fuelbar: HTMLElement;
+  fuellabel: HTMLElement;
   altbar: HTMLElement;
   heatbar: HTMLElement;
   altval: HTMLElement;
@@ -1294,8 +1295,8 @@ export class Game {
     // A hovering plane rises clear before it moves off; the gunship holds its target in view while it circles.
     const still = this.pad && (this.mode === 'landing' || (this.pad === 'hover' && this.alt < 5 + this.perch));
     if (this.orbit) this.speedFactor = THREE.MathUtils.clamp((PLAYER_Z - this.orbit.group.position.z) / 40, 0, 1);
-    else this.speedFactor = THREE.MathUtils.damp(this.speedFactor, still ? (this.pad === 'deck' ? SHIP_SPEED / WORLD_SPEED : 0) : this.mode === 'landing' ? 0.35 : this.mode === 'flying' ? this.ordnance.pace : 1, still ? this.padBrake : 2.5, dt);
-    if (still || this.orbit || this.ordnance.pace !== 1) this.delaySpawns(dt * 1000 * (1 - this.speedFactor));
+    else this.speedFactor = THREE.MathUtils.damp(this.speedFactor, still ? (this.pad === 'deck' ? SHIP_SPEED / WORLD_SPEED : 0) : this.mode === 'landing' ? 0.35 : this.mode === 'flying' ? this.ordnance.pace * (this.def.cruise ?? 1) : 1, still ? this.padBrake : 2.5, dt);
+    if (still || this.orbit || this.ordnance.pace !== 1 || this.def.cruise) this.delaySpawns(dt * 1000 * (1 - this.speedFactor));
 
     if (this.state === 'playing') {
       const throttle =
@@ -1412,7 +1413,7 @@ export class Game {
         : (this.fuel >= 100 && !this.repairing) || runwayEnding;
       if (leave) {
         this.mode = 'takeoff';
-        this.hud.refuel.textContent = 'TAKING OFF';
+        this.hud.refuel.textContent = this.def.energy?.off ?? 'TAKING OFF';
       }
       return;
     }
@@ -1448,7 +1449,7 @@ export class Game {
     }
     if (this.orbit) {
       this.alt = THREE.MathUtils.damp(this.alt, Math.max(this.alt, ORBIT_ALT), 1.6, dt);
-    } else if (this.keys.has('ArrowUp')) {
+    } else if (this.keys.has('ArrowUp') && !(stats.energy && this.fuel <= 0)) {
       this.alt = Math.min(MAX_ALT, this.alt + stats.climb * dt);
       pitch = 0.28; // nose up
     } else if (this.keys.has('ArrowDown')) {
@@ -1630,7 +1631,7 @@ export class Game {
     this.mode = 'landing';
     this.pad = pad;
     this.padBrake = this.scroll / run;
-    this.hud.refuel.textContent = 'REFUELING';
+    this.hud.refuel.textContent = this.def.energy?.resting ?? 'REFUELING';
     this.hud.refuel.classList.remove('hidden');
   }
 
@@ -1654,7 +1655,7 @@ export class Game {
     this.activeRunway = ship;
     this.deckX = ship.group.position.x - (ship.homeX ?? 0);
     this.padBrake = (this.scroll - SHIP_SPEED) / THREE.MathUtils.clamp(this.player.position.z - ship.group.position.z + DECK.l * 0.45, 9, 42);
-    this.hud.refuel.textContent = 'REFUELING';
+    this.hud.refuel.textContent = this.def.energy?.resting ?? 'REFUELING';
     this.hud.refuel.classList.remove('hidden');
     this.award(500);
     this.showAlert('⚓ DECK LANDING!  +500');
@@ -1828,13 +1829,17 @@ export class Game {
       return;
     }
     if (this.mode === 'flying') this.hud.refuel.classList.add('hidden');
-    this.fuel -= (this.burning ? 1.7 : 1.3) * (this.def.thirst ?? 1) * dt; // a holed tank leaks
+    const E = this.def.energy;
+    if (E) {
+      const up = this.mode === 'flying' && this.keys.has('ArrowUp') && this.alt < MAX_ALT, down = this.mode === 'flying' && this.keys.has('ArrowDown');
+      this.fuel = Math.min(100, this.fuel - (up ? E.climb : down ? -E.dive : E.level) * dt);
+    } else this.fuel -= (this.burning ? 1.7 : 1.3) * (this.def.thirst ?? 1) * dt; // a holed tank leaks
 
     if (this.fuel <= 0) {
       this.fuel = 0;
       this.alt -= 6 * dt; // engine out, forced descent — a runway can still save you
       if (this.alt <= 0.3 && !this.runwayUnder()) {
-        this.gameOver('OUT OF FUEL');
+        this.gameOver(this.def.energy?.empty ?? 'OUT OF FUEL');
       }
     }
   }
@@ -1922,7 +1927,7 @@ export class Game {
     this.mode = 'landing';
     this.activeRunway = runway;
     this.alt = 0.45;
-    this.hud.refuel.textContent = 'REFUELING';
+    this.hud.refuel.textContent = this.def.energy?.resting ?? 'REFUELING';
     this.hud.refuel.classList.remove('hidden');
     this.jobs.touchdown();
     this.note('land', ['runway']);
@@ -3441,6 +3446,7 @@ export class Game {
       this.hud.special.textContent = left ? `🔥 ${Math.ceil(left)}s` : ready ? `🚀 ${ready}` : `🚀 ${Math.floor((this.ordnance.ready % 1) * 100)}%`;
       this.hud.special.style.color = ready || left ? 'var(--accent)' : 'var(--text-dim)';
     }
+    this.hud.fuellabel.textContent = this.def.energy?.label ?? 'FUEL';
     (this.hud.fuelbar as HTMLElement).style.width = `${Math.max(0, this.fuel)}%`;
     (this.hud.fuelbar as HTMLElement).style.background =
       this.fuel < 25 ? 'var(--danger)' : 'var(--good)';

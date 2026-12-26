@@ -15,7 +15,7 @@ export interface History {
   /** 0 when it never flew fast enough for anyone to know. */
   kmh: number;
   /** What `kmh` is, unless it is the top speed. */
-  pace?: 'Cruising speed' | 'Estimated speed';
+  pace?: 'Cruising speed' | 'Estimated speed' | 'Speed in orbit';
   mach?: number;
   /** Wingspan in metres. */
   span: number;
@@ -1352,5 +1352,185 @@ export const HISTORY: Record<string, History> = {
       'It had a bad start. A cargo door that could look shut when it was not brought one down near Paris in 1974, and 346 people died. After another crash, in Chicago in 1979, the whole type was grounded for a time. The faults were put right, and over its whole life its record was about as good as that of others of its age.',
     ],
     facts: ['In 1989 one lost all its controls. The crew steered it to Sioux City with the engines alone, and 184 people lived.', 'The US Air Force bought 60 as flying tankers, the KC-10.', 'One was an eye hospital that flew from country to country.', 'Others dropped water on forest fires.'],
+  },
+  taube: {
+    maker: 'Etrich, then Rumpler and others', country: 'Austria-Hungary and Germany', role: 'Scout and trainer', mark: 'Rumpler Taube', flew: '1910', built: 'Many, by 14 companies', crew: '2',
+    engine: 'Mercedes, 100 hp', kmh: 100, span: 14.3, wiki: 'Etrich_Taube',
+    story: [
+      'Taube means dove, but Igo Etrich copied the wings from a seed. The seed of a tropical climbing plant glides a long way from its parent, and he wanted an aircraft just as steady. It had no ailerons: the pilot pulled wires that bent the wing tips.',
+      'On 1 November 1911 an Italian pilot, Giulio Gavotti, dropped a bomb by hand from his Taube over Ain Zara in Libya. It was the first bomb ever dropped from an aeroplane. In 1914 Taubes scouted for the German army, but they turned slowly and were soon only good for training.',
+    ],
+    facts: ['Its thin wings let the light through: above 400 metres it was hard to see from the ground.', 'Late in 1914 Taubes dropped small bombs and leaflets on Paris.', 'Gunther Plüschow flew one alone from the German port of Tsingtao in China, while it was under siege.', 'There was no licence fee to pay, so 14 companies made their own versions.'],
+  },
+  deperdussin: {
+    maker: 'Deperdussin', country: 'France', role: 'Racing aircraft', mark: '1913 racer', flew: '1912', built: 'A few', crew: '1',
+    engine: 'Gnome rotary, 160 hp', kmh: 210, span: 6.65, wiki: 'Deperdussin_Monocoque',
+    story: [
+      'Other aircraft of 1912 were boxes of sticks and wire. Louis Béchereau made this one as a hollow shell of thin tulip wood, glued up in three layers. The shell was only about four millimetres thick, and strong enough to need almost nothing inside it.',
+      'It won the Gordon Bennett Trophy in 1912 with Jules Védrines, and again in 1913 with Maurice Prévost. In the second race Prévost flew 200 kilometres in 59 minutes and 45 seconds.',
+    ],
+    facts: ['Monocoque means “single shell”. Most aircraft are still built that way.', 'The great round cap over the propeller hub was there to cut the drag.', 'The company later became SPAD, which built the famous fighters of the war.', 'One is in the museum at Le Bourget, near Paris.'],
+  },
+  jenny: {
+    maker: 'Curtiss', country: 'United States', role: 'Trainer, then barnstormer', mark: 'JN-4D', flew: '1915, as the first JN', built: '6,813 of all kinds', crew: '2',
+    engine: 'Curtiss OX-5 V-8, 90 hp', kmh: 121, span: 13.3, wiki: 'Curtiss_JN_Jenny',
+    story: [
+      'JN became “Jenny”. During the First World War about 95 of every 100 American and Canadian pilots flew one in training. When the war was over the army sold them off very cheaply.',
+      'So the barnstormers began. Pilots flew from field to field, sold rides, and put on shows with people walking on the wings. Charles Lindbergh bought his Jenny in 1923 for 500 dollars, four years before he flew to Paris.',
+    ],
+    facts: ['It was on the first American air mail stamp. One sheet of 100 was printed with the aircraft upside down, and one of those stamps sold for 977,500 dollars in 2007.', 'Some were turned into the first flying ambulances.', 'Most of them never carried a gun.'],
+  },
+  fury: {
+    maker: 'Hawker', country: 'United Kingdom', role: 'Fighter', mark: 'Fury I', flew: 'March 1931', built: '275', crew: '1',
+    engine: 'Rolls-Royce Kestrel V-12, 525 hp', kmh: 333, span: 9.14, wiki: 'Hawker_Fury',
+    story: [
+      'The Fury was the first fighter in the Royal Air Force to pass 200 miles an hour in level flight. The secret was its engine: a slim V-12 in a pointed metal nose, instead of a wide round one. It climbed fast, and pilots loved it.',
+      'The first squadron to get it was No. 43, in May 1931. They painted black and white checks on theirs. Its designer, Sydney Camm, then drew a Fury with one wing. That drawing grew into the Hurricane.',
+    ],
+    facts: ['It could reach 10,000 feet in four minutes and 25 seconds.', 'On 6 April 1941 Yugoslav Furies took off against German Bf 109s. Ten were lost.', 'The Air Ministry wanted names that sounded fierce, so it became the Fury. It had been called the Hornet.'],
+  },
+  staggerwing: {
+    maker: 'Beechcraft', country: 'United States', role: 'Fast private transport', mark: 'D17S', flew: 'November 1932', built: '785', crew: '1, plus up to 4 passengers',
+    engine: 'Pratt & Whitney Wasp Junior, 450 hp', kmh: 341, span: 9.75, wiki: 'Beechcraft_Model_17_Staggerwing',
+    story: [
+      'Walter Beech started his company in 1932, in the worst of the Great Depression, and its first aircraft was a luxury one, with leather seats. In most biplanes the upper wing is in front. Here the lower wing is in front, so the pilot could see out better.',
+      'It was fast, and most had wheels that folded away. In 1936 Louise Thaden and Blanche Noyes won the Bendix race across America in one, against men in special racers.',
+    ],
+    facts: ['It was the first aircraft Beechcraft ever made.', 'Jackie Cochran flew one higher than 9,000 metres.', 'In the war it carried officers and messages for the Allies.'],
+  },
+  stearman: {
+    maker: 'Stearman, part of Boeing', country: 'United States', role: 'Trainer', mark: 'PT-17 Kaydet', flew: '1934', built: '10,626', crew: '2',
+    engine: 'Continental R-670 radial, 220 hp', kmh: 200, span: 9.8, wiki: 'Boeing-Stearman_Model_75',
+    story: [
+      'It was old-fashioned when it was new: two wings, two open seats and wheels that stayed down. But it was very strong, and it forgave mistakes. A great many American pilots of the Second World War learned to fly in one.',
+      'After the war thousands were sold off. Many had a tank put in the front seat and became crop dusters. Others went to air shows, with somebody standing on the upper wing. They still do.',
+    ],
+    facts: ['The army called it the Kaydet. Nearly everybody else calls it the Stearman.', 'It was built to take twelve times its own weight.', 'The blue and yellow made learners easy to see.'],
+  },
+  texan: {
+    maker: 'North American', country: 'United States', role: 'Advanced trainer', mark: 'SNJ-5 / T-6D', flew: 'April 1935, as the NA-16', built: '15,495', crew: '2',
+    engine: 'Pratt & Whitney Wasp radial, 600 hp', kmh: 335, span: 12.8, wiki: 'North_American_T-6_Texan',
+    story: [
+      'A pilot went to the Texan after the simple biplanes and before the fighters. It had wheels that folded and a big engine. The Army called it the Texan, the Navy the SNJ, and the British and Canadians the Harvard.',
+      'It also went to war. In Korea they were called Mosquitos: they flew low, found targets, and marked them with smoke rockets for the jets.',
+    ],
+    facts: ['The harsh rasp comes from the tips of its propeller, which come close to the speed of sound.', 'In films it often plays the Japanese Zero.', 'You can still see plenty of them at air shows.'],
+  },
+  storch: {
+    maker: 'Fieseler', country: 'Germany', role: 'Scout and liaison', mark: 'Fi 156 C', flew: 'May 1936', built: 'About 2,900', crew: '2',
+    engine: 'Argus As 10 inverted V-8, 240 hp', kmh: 175, span: 14.25, wiki: 'Fieseler_Fi_156_Storch',
+    story: [
+      'Storch means stork: look at the legs. A slat along the whole front of the wing and big flaps behind let it fly at 50 km/h, so it could use a field, a road or a clearing.',
+      'In September 1943 one landed in 30 metres on a mountain at Gran Sasso in Italy, to fetch the fallen dictator Mussolini. With three people on board it was overloaded, and it only just got off again. In April 1945 the test pilot Hanna Reitsch flew into Berlin with one, when the city was nearly lost.',
+    ],
+    facts: ['The last aircraft the Allies shot down on the Western Front was a Storch. An American Piper Cub forced down another.', 'Field Marshal Montgomery flew around in a captured one.', 'France and Czechoslovakia built it too.'],
+  },
+  meteor: {
+    maker: 'Gloster', country: 'United Kingdom', role: 'Jet fighter', mark: 'Meteor F.3', flew: 'March 1943', built: '3,947 of all kinds', crew: '1',
+    engine: '2 × Rolls-Royce Derwent turbojets', kmh: 793, span: 13.1, wiki: 'Gloster_Meteor',
+    story: [
+      'The Meteor was the first British jet fighter, and the only jet the Allies used in combat in the Second World War. It joined No. 616 Squadron in July 1944.',
+      'Its first job was to chase the flying bombs aimed at London, and it brought down 14 of them. It never met the German jet, the Me 262. After the war Meteors set speed records, and served all over the world.',
+    ],
+    facts: ['In November 1945 one set the first official speed record by a jet: 606 mph, or 975 km/h.', 'One flew with propellers in September 1945. It was the first turboprop aircraft in the world.', 'Another had a pilot lying on his stomach, to see if he could stand tighter turns.', 'A British company kept two of them flying to test ejection seats, long after the rest had gone.'],
+  },
+  pitts: {
+    maker: 'Curtis Pitts', country: 'United States', role: 'Aerobatic aircraft', mark: 'S-1S', flew: 'September 1944', built: 'Many, a lot of them at home', crew: '1',
+    engine: 'Lycoming flat-four, 180 hp', kmh: 251, span: 5.3, wiki: 'Pitts_Special',
+    story: [
+      'Curtis Pitts wanted something small, light and strong that would do whatever the pilot asked. The first flew in 1944. Betty Skelton bought the second, called it “Little Stinker”, and became famous with it.',
+      'From 1962 Pitts sold proper plans, so people could build one in a garage. In 1972 the American team won the world aerobatic championships with nothing else.',
+    ],
+    facts: ['Several of the early ones had a skunk painted on them, and were called Stinkers.', 'In 2016 a Pitts turned 98 times in one upside-down flat spin, a world record.', 'The stripes help the judges see which way up it is.'],
+  },
+  vimy: {
+    maker: 'Vickers', country: 'United Kingdom', role: 'Bomber turned record breaker', mark: 'Vimy Transatlantic', flew: 'November 1917', built: 'One like this, from a bomber built in numbers', crew: '2 on this flight',
+    engine: '2 × Rolls-Royce Eagle VIII, 360 hp each', kmh: 161, span: 20.75, wiki: 'Vickers_Vimy',
+    story: [
+      'The Vimy was made to bomb Germany, but the war ended first. A newspaper had offered 10,000 pounds for the first flight across the Atlantic without a stop. In 1919 John Alcock and Arthur Brown took a Vimy, put petrol tanks where the bombs had been, and left Newfoundland on 14 June.',
+      'They sat in an open cockpit in fog, cloud and ice, and the electric generator failed. After 15 hours and 57 minutes they saw Ireland and landed on a nice green field. It was a bog, and the Vimy tipped on its nose. Nobody was hurt.',
+    ],
+    facts: ['They carried nearly 200 letters: the first air mail across the Atlantic.', 'It was the thirteenth Vimy built. Alcock said 13 was his lucky number.', 'Winston Churchill handed them the prize, and both were knighted.', 'It was eight years before Lindbergh, who was the first to do it alone.'],
+  },
+  southerncross: {
+    maker: 'Fokker', country: 'Netherlands, flown from Australia', role: 'Long-distance record breaker', mark: 'F.VIIb/3m', flew: 'November 1924, as the F.VII', built: 'One Southern Cross', crew: '4',
+    engine: '3 × Wright Whirlwind radials', kmh: 210, span: 21.71, wiki: 'Southern_Cross_(aircraft)',
+    story: [
+      'This Fokker first went to the Arctic, crashed in Alaska, and was sold. Charles Kingsford Smith and Charles Ulm left California in it on 31 May 1928, with two Americans, Harry Lyon and James Warner.',
+      'They stopped in Hawaii, then flew 5,077 kilometres to Fiji in 34 and a half hours, through a great lightning storm. On 9 June they landed in Brisbane, where 25,000 people were waiting. Nobody had flown across the Pacific from America to Australia before.',
+    ],
+    facts: ['Later that year it made the first flight without a stop from Australia to New Zealand.', 'A little windmill in the airflow made the electricity for its radio.', 'It is kept today at Brisbane Airport.'],
+  },
+  dh88: {
+    maker: 'De Havilland', country: 'United Kingdom', role: 'Long-distance racer', mark: 'G-ACSS Grosvenor House', flew: 'September 1934', built: '5', crew: '2',
+    engine: '2 × de Havilland Gipsy Six R', kmh: 381, span: 13.41, wiki: 'De_Havilland_DH.88_Comet',
+    story: [
+      'In 1934 there was a race from England to Melbourne, half way round the world. De Havilland offered to build a special racer for 5,000 pounds, about half of what it cost. Three were ordered. The first one flew only six weeks before the start.',
+      'Charles Scott and Tom Campbell Black won in this red one, in less than 71 hours. American airliners in the same race were not far behind, and that made people think.',
+    ],
+    facts: ['Jim Mollison and Amy Johnson flew a black one in the race, called Black Magic.', 'Later this same aircraft flew to New Zealand and back in under 11 days.', 'The de Havilland Comet jet airliner, also in this hangar, took its name.', 'The Shuttleworth Collection in England restored it, and it flew again in 1987.'],
+  },
+  mc72: {
+    maker: 'Macchi', country: 'Italy', role: 'Racing seaplane', mark: 'M.C.72', flew: 'July 1931', built: '5', crew: '1',
+    engine: 'Fiat AS.6 V-24', kmh: 709, span: 9.48, wiki: 'Macchi_M.C.72',
+    story: [
+      'It was built for the Schneider Trophy race of 1931, but the engine was not ready, and Britain won for good. Italy went on anyway. The engine was really two, one behind the other. Each turned its own propeller, one to the left and one to the right.',
+      'Two test pilots died in it. Then the engine was put right. On 23 October 1934 Francesco Agello flew it at 709 km/h. No aircraft of any kind was faster for five years, and no seaplane with a piston engine has beaten it since.',
+    ],
+    facts: ['It was faster on its floats than any land aircraft of its time.', 'The brass-coloured skin on the wings is a radiator: hot water ran just under it.', 'After the record it never flew again.', 'It is in the Italian Air Force museum near Rome.'],
+  },
+  h1: {
+    maker: 'Hughes Aircraft', country: 'United States', role: 'Racing aircraft', mark: 'H-1', flew: 'August 1935', built: '1', crew: '1',
+    engine: 'Pratt & Whitney Twin Wasp Junior radial, about 1,000 hp', kmh: 566, span: 9.67, wiki: 'Hughes_H-1_Racer',
+    story: [
+      'Howard Hughes was rich, made films, and wanted the fastest aircraft in the world. The rivets in its metal skin lay flat, so that the air slid past. In September 1935 he flew it at 352 miles an hour, a record for land aircraft.',
+      'He stayed up too long, ran out of fuel, and landed in a field of beet. All he said was that it would go faster. In January 1937, with longer wings, he flew it from Los Angeles to New York in under seven and a half hours.',
+    ],
+    facts: ['It was the last aircraft built by a private person to set the world speed record.', 'Both the wheels and the tail skid folded away.', 'Hughes also built the giant Spruce Goose, which is in this hangar too.', 'It is in the Smithsonian museum.'],
+  },
+  skyrocket: {
+    maker: 'Douglas', country: 'United States', role: 'Research aircraft', mark: 'D-558-2', flew: 'February 1948', built: '3', crew: '1',
+    engine: 'Reaction Motors LR8 rocket, and at first a jet as well', kmh: 2078, mach: 2.005, span: 7.62, wiki: 'Douglas_D-558-2_Skyrocket',
+    story: [
+      'The US Navy wanted to know how swept wings behave near the speed of sound and past it. The Skyrocket began with a jet and a rocket. For the fastest flights it had only the rocket, and a bomber carried it up and let it go at about 30,000 feet.',
+      'By 1953 it was nearly at Mach 2. The team chilled the fuel so that more would fit in, and waxed the skin to make it slippery. On 20 November Scott Crossfield took it to Mach 2.005. Nobody had flown at twice the speed of sound before.',
+    ],
+    facts: ['That was 27 days before the 50th birthday of powered flight.', 'In August 1953 Marion Carl took one above 25,000 metres.', 'The three of them made 313 flights.'],
+  },
+  albatross: {
+    maker: 'Paul MacCready and team', country: 'United States', role: 'Human-powered aircraft', mark: 'Gossamer Albatross', flew: '1979', built: '2', crew: '1, pedalling',
+    engine: 'One cyclist, about 300 watts', kmh: 29, span: 29.77, wiki: 'MacCready_Gossamer_Albatross',
+    story: [
+      'Its wings are as wide as a small airliner’s, and it weighs 32 kilograms. The frame is carbon tube and the skin is clear plastic film. The engine is the pilot, who pedals the propeller round like a bicycle.',
+      'On 12 June 1979 Bryan Allen, an amateur cyclist, set off from the English coast near Folkestone. The wind grew, his radio failed, his water ran out and his legs cramped. He kept pedalling, 75 turns a minute, and landed in France after 2 hours and 49 minutes.',
+    ],
+    facts: ['It flew about a metre and a half above the waves.', 'It won a prize of 100,000 pounds.', 'The second Albatross flew inside a sports hall, the Astrodome in Houston.'],
+  },
+  voyager: {
+    maker: 'Rutan Aircraft Factory', country: 'United States', role: 'Round-the-world record breaker', mark: 'Model 76', flew: 'June 1984', built: '1', crew: '2',
+    engine: '2 × Continental piston engines, one in front and one behind', kmh: 196, span: 33.8, wiki: 'Rutan_Voyager',
+    story: [
+      'It began as a sketch on a paper napkin. Dick Rutan and Jeana Yeager wanted to fly round the world without landing or taking on fuel. It took five years to build, mostly by volunteers. The empty airframe weighed 426 kilograms. Ready to go, it weighed ten times as much, and most of that was fuel.',
+      'On 14 December 1986 it rolled along more than four kilometres of runway before it would lift. The heavy wings sagged, and scraped their tips away. It flew on for nine days and landed where it had started.',
+    ],
+    facts: ['It flew 40,212 kilometres by the official count.', 'Only about 48 kilograms of fuel were left.', 'It hangs in the Smithsonian museum.'],
+  },
+  ss1: {
+    maker: 'Scaled Composites', country: 'United States', role: 'Private spacecraft', mark: 'Model 316', flew: 'May 2003', built: '1', crew: '1, with room for 2 more',
+    engine: 'Hybrid rocket: solid rubber and nitrous oxide', kmh: 3518, mach: 3.09, span: 8.2, wiki: 'SpaceShipOne',
+    story: [
+      'A carrier aircraft took it up and let it go. Then it lit its rocket and went almost straight up. On 21 June 2004 Mike Melvill passed 100 kilometres in it. It was the first time a private company had put a person into space.',
+      'Coming back is the dangerous part. The answer was to fold the back of the wing and the tail upward, so that it fell like a shuttlecock, the right way round and slowly. Then the tail came down again, and it glided home. In October it won ten million dollars for going twice in two weeks.',
+    ],
+    facts: ['Its first supersonic flight was exactly 100 years after the Wright brothers’ first flight.', 'Paul Allen, one of the founders of Microsoft, paid for it: about 25 million dollars.', 'It is in the National Air and Space Museum in Washington.'],
+  },
+  shuttle: {
+    maker: 'Rockwell', country: 'United States', role: 'Reusable spacecraft', mark: 'Discovery', flew: '1977 as a glider, April 1981 to space', built: '6, five of which went to space', crew: 'Up to 7, sometimes 8',
+    engine: '3 × main rocket engines, all silent on the way home', kmh: 27870, pace: 'Speed in orbit', span: 23.79, wiki: 'Space_Shuttle_orbiter',
+    story: [
+      'It went up like a rocket, worked in orbit like a lorry, and came home like an aeroplane. From 1981 to 2011 the Shuttles flew 135 times. They launched the Hubble telescope and carried many of the pieces of the International Space Station.',
+      'On the way down its engines gave no help at all. It was a glider, and a steep one: for every metre it came down it went only four and a half forward. The pilot had one try at the runway. Two crews never came home: Challenger in 1986 and Columbia in 2003.',
+    ],
+    facts: ['People on the ground heard two bangs as it came in: a double sonic boom.', 'Discovery flew 39 times, more than any other.', 'It rode from place to place on the back of a Boeing 747.', 'It is about as big as a small airliner, a DC-9.', 'The first one, Enterprise, never went to space. It tested the landing.'],
   },
 };

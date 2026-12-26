@@ -47,6 +47,10 @@ export interface PlaneDef {
   crossing?: { from: string; to: string; km: number; run: number };
   /** Share of the usual fuel it burns. */
   thirst?: number;
+  /** Share of the usual cruising speed. */
+  cruise?: number;
+  /** Stays up without an engine: this is what the fuel gauge shows instead, what each second of flight takes from it and a dive gives back, and what the game says about it. */
+  energy?: { label: string; level: number; climb: number; dive: number; resting: string; off: string; empty: string };
   /** Supplies it drops at once, one behind the other. */
   stick?: number;
   /** Few bombs, but each is a ten-ton one. */
@@ -619,6 +623,87 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'dc10', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 43, climb: 15.5, dive: 21, bombs: 60, gunMs: 115, lives: 4, stick: 6,
     body: 0xf4efe2, wing: 0xc9cfd2, detail: 0xd9691f, xp: 106000 },
+  // Twenty more: record breakers and classics
+  { id: 'taube', label: 'Etrich Taube', year: 1910, era: 'pioneer', desc: 'Wings like a dove, and slow to turn: the first aircraft ever to drop a bomb',
+    form: { airframe: 'taube', fuselage: 'slim', nose: 'flat', nation: 'de', era: 'ww2', gear: 'open', wings: [] },
+    steer: 43, climb: 11, dive: 15, bombs: 14, gunMs: 165,
+    body: 0xdccfa6, wing: 0xc9ba8e, detail: 0x8f673c, xp: 2000 },
+  { id: 'deperdussin', label: 'Deperdussin Monocoque', year: 1912, era: 'pioneer', desc: 'The fastest thing in the sky before the war: a wooden shell with a big rotary',
+    form: { airframe: 'deperdussin', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 51, climb: 14.5, dive: 20, bombs: 10, gunMs: 155, lives: 2,
+    body: 0xb9793d, wing: 0xddd2b0, detail: 0xc3bfb2, xp: 4500 },
+  { id: 'jenny', label: 'Curtiss JN-4 Jenny', year: 1919, era: 'interwar', desc: 'Sold off cheap after the war: five dollars a ride, wing walker included',
+    form: { airframe: 'jenny', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 51, climb: 10.5, dive: 14, bombs: 14, gunMs: 150, thirst: 0.7,
+    body: 0x24507c, wing: 0xe0d3ac, detail: 0xb3352a, xp: 14000 },
+  { id: 'stearman', label: 'Boeing Stearman', year: 1934, era: 'interwar', desc: 'The Kaydet taught America to fly, and then it dusted the crops',
+    form: { airframe: 'stearman', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 57, climb: 12, dive: 17, bombs: 20, gunMs: 140,
+    body: 0x2c5f92, wing: 0xe8ae22, detail: 0xefeae0, xp: 18000 },
+  { id: 'fury', label: 'Hawker Fury', year: 1931, era: 'interwar', desc: 'The first RAF fighter past 200 mph: silver, slender and light as a feather',
+    form: { airframe: 'fury', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'open', wings: [] },
+    steer: 63, climb: 17.5, dive: 20, bombs: 16, gunMs: 125,
+    body: 0xcdd1d2, wing: 0xb9bec1, detail: 0x1b1c1e, xp: 21000 },
+  { id: 'texan', label: 'T-6 Texan', year: 1937, era: 'ww2', desc: 'The pilot maker, and the noisiest propeller in the sky: also called the Harvard',
+    form: { airframe: 'texan', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 14.5, dive: 20, bombs: 20, gunMs: 120,
+    body: 0xe9ab1f, wing: 0xd79a17, detail: 0x1d1d1f, xp: 31000 },
+  { id: 'storch', label: 'Fieseler Storch', year: 1937, era: 'ww2', desc: 'Flies at walking pace: dive over open ground and it lands on the spot',
+    form: { airframe: 'storch', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'open', wings: [] },
+    steer: 57, climb: 12.5, dive: 14, bombs: 14, gunMs: 140, hover: true, thirst: 0.6,
+    body: 0xc2a56f, wing: 0x7b7a4c, detail: 0xece8dc, xp: 34500 },
+  { id: 'meteor', label: 'Gloster Meteor', year: 1944, era: 'ww2', desc: 'The first British jet, and the only Allied one to fight in the war',
+    form: { airframe: 'meteor', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 62, climb: 18, dive: 25, bombs: 28, gunMs: 84,
+    body: 0x7f8a92, wing: 0x5c6b51, detail: 0xb9c6ae, xp: 64000 },
+  { id: 'vimy', label: 'Vickers Vimy', year: 1919, era: 'record', desc: 'Alcock and Brown’s bomber: the first across the Atlantic without a stop',
+    form: { airframe: 'vimy', fuselage: 'slim', nose: 'flat', nation: 'uk', era: 'ww2', gear: 'open', wings: [] },
+    steer: 39, climb: 10.5, dive: 14, bombs: 48, gunMs: 150, lives: 4, thirst: 0.5, crossing: { from: 'Newfoundland', to: 'Ireland', km: 3040, run: 4100 },
+    body: 0xddd3b4, wing: 0xc9be9c, detail: 0x8f6a41, xp: 4500 },
+  { id: 'southerncross', label: 'Southern Cross', year: 1928, era: 'record', desc: 'Kingsford Smith’s three-engined Fokker: first across the Pacific',
+    form: { airframe: 'southerncross', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 42, climb: 12, dive: 16, bombs: 36, gunMs: 140, lives: 4, thirst: 0.45, crossing: { from: 'Hawaii', to: 'Fiji', km: 5077, run: 5000 },
+    body: 0x24477a, wing: 0xcfd3d2, detail: 0xeeeade, xp: 11000 },
+  { id: 'dh88', label: 'DH.88 Comet', year: 1934, era: 'record', desc: 'The red racer that won the race from England to Australia',
+    form: { airframe: 'dh88', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 17, dive: 24, bombs: 18, gunMs: 115, thirst: 0.6,
+    body: 0xb3221e, wing: 0x9c1c19, detail: 0xf0ece1, xp: 23000 },
+  { id: 'mc72', label: 'Macchi M.C.72', year: 1934, era: 'record', desc: '709 km/h on floats: no piston seaplane has ever gone faster',
+    form: { airframe: 'mc72', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 19, dive: 28, bombs: 12, gunMs: 100, lives: 2, floats: true, thirst: 1.4,
+    body: 0xb5231d, wing: 0xb58a45, detail: 0x2f7a45, xp: 31500 },
+  { id: 'h1', label: 'Hughes H-1 Racer', year: 1935, era: 'record', desc: 'Howard Hughes’s own racer: every rivet filed flush for a little more speed',
+    form: { airframe: 'h1', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 62, climb: 18.5, dive: 26, bombs: 16, gunMs: 105,
+    body: 0xc9cdce, wing: 0x1f3a66, detail: 0xe0ac2b, xp: 34500 },
+  { id: 'albatross', label: 'Gossamer Albatross', year: 1979, era: 'record', desc: 'Pedal power! Climbing tires the pilot, and a glide gives the legs a rest',
+    form: { airframe: 'albatross', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 38, climb: 7.5, dive: 9, bombs: 6, gunMs: 190, lives: 2, cruise: 0.6, energy: { label: 'LEGS', level: 0.5, climb: 5, dive: 5, resting: 'CATCHING BREATH', off: 'PEDAL!', empty: 'LEGS GAVE OUT' }, crossing: { from: 'Folkestone', to: 'Cap Gris-Nez', km: 36, run: 2000 },
+    body: 0xdfe9ec, wing: 0xcbd8dc, detail: 0x34383c, xp: 40000 },
+  { id: 'skyrocket', label: 'Douglas Skyrocket', year: 1953, era: 'record', desc: 'A white needle with a rocket in it: the first aircraft at twice the speed of sound',
+    form: { airframe: 'skyrocket', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 55, climb: 22, dive: 29, bombs: 14, gunMs: 98, thirst: 1.3,
+    body: 0xeceeed, wing: 0xd6dadb, detail: 0xe6b422, xp: 76000 },
+  { id: 'voyager', label: 'Rutan Voyager', year: 1986, era: 'record', desc: 'Once round the world on one load of fuel: it hardly ever needs to land',
+    form: { airframe: 'voyager', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 36, climb: 10.5, dive: 14, bombs: 16, gunMs: 140, thirst: 0.12, crossing: { from: 'California', to: 'California', km: 40212, run: 8000 },
+    body: 0xf0f1ee, wing: 0xdadedd, detail: 0x1e3a68, xp: 90000 },
+  { id: 'ss1', label: 'SpaceShipOne', year: 2004, era: 'record', desc: 'The first private spaceship: rocket up, then fold the tail and float down',
+    form: { airframe: 'ss1', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 56, climb: 25, dive: 28, bombs: 12, gunMs: 98, thirst: 1.4,
+    body: 0xf2f3f0, wing: 0xdde1e0, detail: 0x1f4a8a, xp: 165000 },
+  { id: 'shuttle', label: 'Space Shuttle', year: 1981, era: 'record', desc: 'No engines on the way home: climbing spends energy, and only a dive gives some back',
+    form: { airframe: 'shuttle', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 46, climb: 21, dive: 30, bombs: 52, gunMs: 100, lives: 5, energy: { label: 'ENERGY', level: 1.2, climb: 6, dive: 7, resting: 'BACK ON THE PAD', off: 'LIFT-OFF!', empty: 'OUT OF ENERGY' },
+    body: 0xeceeed, wing: 0xdadedd, detail: 0x26282c, xp: 240000 },
+  { id: 'staggerwing', label: 'Beechcraft Staggerwing', year: 1932, era: 'civil', desc: 'A biplane built back to front, with leather seats: the business jet of the thirties',
+    form: { airframe: 'staggerwing', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 56, climb: 15, dive: 20, bombs: 28, gunMs: 125, stick: 2,
+    body: 0xa62a24, wing: 0x93241f, detail: 0xf0e6cc, xp: 29000 },
+  { id: 'pitts', label: 'Pitts Special', year: 1944, era: 'civil', desc: 'Tiny, loud and quick as a fly: nothing in the hangar steers faster',
+    form: { airframe: 'pitts', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 92, climb: 17, dive: 19, bombs: 12, gunMs: 120, lives: 2,
+    body: 0xf1eee6, wing: 0xbf2a22, detail: 0x1f3157, xp: 35000 },
   // Prototypes
   { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
     form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
@@ -779,15 +864,20 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   f105: { whine: 2400, hiss: 1.05, roar: 1.3, burner: 1.1 },
   f111: { whine: 2700, hiss: 1.05, roar: 1.25, burner: 1.1 },
   tornado: { whine: 3350, hiss: 1.05, roar: 1.05, burner: 1 },
+  skyrocket: { whine: 950, hiss: 1.4, roar: 1.3, burner: 1.3 }, // the X-1's rocket once more
+  ss1: { whine: 620, hiss: 1.3, roar: 1.5, burner: 1.4 }, // burning rubber and laughing gas
+  shuttle: { whine: 300, hiss: 0.9, roar: 0.12, burner: 0 }, // no engine at all: only the wind
+  albatross: { whine: 220, hiss: 0.35, roar: 0, burner: 0 }, // a whisper of plastic film
+  meteor: { whine: 2000, hiss: 0.8, roar: 0.8, burner: 0 }, // two centrifugal Derwents and their moan
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
 const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4' };
-const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88'];
-const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2'];
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch'];
+const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';

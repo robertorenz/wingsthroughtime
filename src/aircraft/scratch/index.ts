@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import type { Airframe, PlaneModel } from '../types';
 import { ALBATROS } from './albatros';
 import { assemble, type Style } from './assemble';
@@ -147,7 +148,36 @@ import { HUNTER } from './hunter';
 import { YAK3 } from './yak3';
 import { BEAUFIGHTER } from './beaufighter';
 import { C17 } from './c17';
+import { VIMY } from './vimy';
+import { SOUTHERNCROSS } from './southerncross';
+import { DH88 } from './dh88';
+import { MC72 } from './mc72';
+import { H1 } from './h1';
+import { SKYROCKET } from './skyrocket';
+import { ALBATROSS } from './albatross';
+import { VOYAGER } from './voyager';
+import { SS1 } from './ss1';
+import { SHUTTLE } from './shuttle';
+import { TAUBE } from './taube';
+import { DEPERDUSSIN } from './deperdussin';
+import { JENNY } from './jenny';
+import { FURY } from './fury';
+import { STAGGERWING } from './staggerwing';
+import { STEARMAN } from './stearman';
+import { TEXAN } from './texan';
+import { STORCH } from './storch';
+import { METEOR } from './meteor';
+import { PITTS } from './pitts';
 import { aced } from './ace';
+
+/** Wings covered in clear film: light comes through them, and so does the framework. */
+function sheer(m: PlaneModel): PlaneModel {
+  const film = (q: THREE.Material): THREE.Material => Object.assign(q.clone(), { transparent: true, opacity: 0.58, depthWrite: false });
+  for (const half of m.wingHalves ?? []) half.traverse((o) => {
+    if (o instanceof THREE.Mesh) o.material = Array.isArray(o.material) ? o.material.map(film) : film(o.material);
+  });
+  return m;
+}
 
 /** Every scratch-built aircraft, in every style. */
 export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
@@ -297,6 +327,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   yak3: (s) => assemble(YAK3, s),
   beaufighter: (s) => assemble(BEAUFIGHTER, s),
   c17: (s) => assemble(C17, s),
+  vimy: (s) => assemble(VIMY, s),
+  southerncross: (s) => assemble(SOUTHERNCROSS, s),
+  dh88: (s) => assemble(DH88, s),
+  mc72: (s) => assemble(MC72, s),
+  h1: (s) => assemble(H1, s),
+  skyrocket: (s) => assemble(SKYROCKET, s),
+  albatross: (s) => sheer(assemble(ALBATROSS, s)),
+  voyager: (s) => assemble(VOYAGER, s),
+  ss1: (s) => assemble(SS1, s),
+  shuttle: (s) => assemble(SHUTTLE, s),
+  taube: (s) => assemble(TAUBE, s),
+  deperdussin: (s) => assemble(DEPERDUSSIN, s),
+  jenny: (s) => assemble(JENNY, s),
+  fury: (s) => assemble(FURY, s),
+  staggerwing: (s) => assemble(STAGGERWING, s),
+  stearman: (s) => assemble(STEARMAN, s),
+  texan: (s) => assemble(TEXAN, s),
+  storch: (s) => assemble(STORCH, s),
+  meteor: (s) => assemble(METEOR, s),
+  pitts: (s) => assemble(PITTS, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

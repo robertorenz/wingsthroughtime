@@ -27,6 +27,7 @@ const hud: Hud = {
   bombs: $('bombs'),
   special: $('special'),
   fuelbar: $('fuelbar'),
+  fuellabel: $('fuellabel'),
   altbar: $('altbar'),
   heatbar: $('heatbar'),
   altval: $('altval'),

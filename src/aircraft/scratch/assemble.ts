@@ -661,7 +661,7 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
       a.add(e);
       elevators.push(e);
     }
-    if (d.flex || d.canopy) continue; // internal control runs
+    if (d.flex || d.canopy || d.sealed) continue; // internal control runs
     a.add(part(box(0.012, 0.2, 0.04), steel, side * 0.3, T.y, T.hingeZ));
     rig.push([V(side * d.cockpit.width, T.y, zc + 0.9), V(side * 0.3, T.y + 0.1, T.hingeZ)]);
   }
