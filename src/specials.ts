@@ -11,7 +11,7 @@ export type Special = { name: string; /** Shown on the hangar card. */ blurb: st
     | { kind: 'carpet'; salvo: number }
     | { kind: 'boom' }
     | { kind: 'pace'; /** How fast the world goes by meanwhile: over 1 is a dash behind a shock wave, under 1 slows everything but you. */ factor: number; lasts: number; /** Too slow for a shock wave: a slipstream does the work. */ subsonic?: boolean }
-    | { kind: 'wingmen'; /** How many join you, and for how many seconds. */ salvo: number; lasts: number }
+    | { kind: 'wingmen'; /** How many join you, and for how many seconds. */ salvo: number; lasts: number; /** Colours of their display smoke, in turn. */ smoke?: number[] }
     | { kind: 'rounds'; /** Seconds the guns fire hotter for. */ lasts: number }
   ))
 );
@@ -32,8 +32,8 @@ const bombs = (name: string, salvo: number): Special => ({ kind: 'carpet', name,
 const shells = (name: string, salvo: number, charges = 3, reload = 6): Special => ({
   kind: 'shells', name, salvo, charges, reload, blurb: `${name}: heavy shells that burst near their target`,
 });
-const wingmen = (name: string, salvo: number): Special => ({
-  kind: 'wingmen', name, salvo, lasts: 11, charges: 1, reload: 24, blurb: `${name}: ${salvo} wingmen join you and shoot`,
+const wingmen = (name: string, salvo: number, smoke?: number[]): Special => ({
+  kind: 'wingmen', name, salvo, smoke, lasts: 11, charges: 1, reload: 24, blurb: `${name}: ${salvo} wingmen join you and shoot`,
 });
 const rounds = (name: string): Special => ({
   kind: 'rounds', name, lasts: 8, charges: 1, reload: 20, blurb: `${name}: 8 seconds of fast, deadly fire that cannot overheat`,
@@ -156,6 +156,23 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   texan: groundRockets('Mosquito rockets', 6),
   storch: gunners('Rear gunner', 420),
   meteor: rounds('Flying bomb hunter'),
+  hawk: { ...wingmen('Red Arrows', 4, [0xd6303a, 0xf4f4f0, 0x2f62c4]), blurb: 'Red Arrows: 4 more join you, in red, white and blue smoke, and shoot' },
+  f5: wingmen('Aggressor squadron', 3),
+  f100: groundRockets('Wild Weasel', 10),
+  f8: missiles('Sidewinder', 2, 3, 8),
+  a6: bombs('Night run', 28),
+  p39: shells('37 mm cannon', 3),
+  sunderland: gunners('Flying Porcupine', 280, true),
+  bf110: gunners('Rear gunner', 380),
+  p61: rounds('Radar and four cannon'),
+  b26: bombs('Bridge busters', 22),
+  b36: gunners('Sixteen cannon', 230, true),
+  b47: { kind: 'pace', name: 'Rocket bottles', factor: 1.7, lasts: 7, charges: 1, reload: 16, subsonic: true, blurb: 'Rocket bottles: 7 seconds flat out, with a slipstream that throws aside whatever you pass' },
+  b58: { kind: 'boom', name: 'Window rattler', charges: 1, reload: 16, blurb: 'Window rattler: a sonic boom that downs every aircraft in sight' },
+  gripen: missiles('Meteor', 3, 2, 9),
+  mirage2000: missiles('Matra Magic', 2, 3, 8),
+  v22: gunners('Ramp gunner', 420),
+  su57: missiles('Hidden missiles', 4, 2, 9),
   b1b: { kind: 'carpet', name: 'Low and fast', salvo: 48, charges: 1, reload: 20, blurb: 'Low and fast: 48 extra bombs in one long run' },
   sr71: { kind: 'boom', name: 'Sonic boom', charges: 1, reload: 14, blurb: 'Sonic boom: a shock wave that downs every aircraft in sight' },
 };

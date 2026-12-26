@@ -2973,6 +2973,7 @@ export class Game {
         this.particles.push({ mesh, vel: new THREE.Vector3(0, 0.6, 0), grav: 0, life: 1.1, maxLife: 1.1 });
         this.scene.add(mesh);
       },
+      dye: (at, color) => this.addPuff(at, new THREE.Color(color).multiplyScalar(0.35 + 0.65 * this.dayness).getHex(), 2.4, 1.8, new THREE.Vector3(0, 0.5, 0)),
       bomb: (dx) => this.dropBomb(false, true, dx),
       tracer: (from, vel) => this.spawnBullet(from, vel, false),
       hush: (at, reach) => {

@@ -51,7 +51,9 @@ export type Airframe =
   | 'wildcat' | 'tiffy' | 'ju88' | 'a4' | 'eelightning' | 'mig25' | 'tu95' | 'rafale' | 'b777' | 'tigermoth'
   | 'b727' | 'dc10' | 'mig17' | 'f105' | 'f111' | 'tornado' | 'hunter' | 'yak3' | 'beaufighter' | 'c17'
   | 'vimy' | 'southerncross' | 'dh88' | 'mc72' | 'h1' | 'skyrocket' | 'albatross' | 'voyager' | 'ss1' | 'shuttle'
-  | 'taube' | 'deperdussin' | 'jenny' | 'fury' | 'staggerwing' | 'stearman' | 'texan' | 'storch' | 'meteor' | 'pitts';
+  | 'taube' | 'deperdussin' | 'jenny' | 'fury' | 'staggerwing' | 'stearman' | 'texan' | 'storch' | 'meteor' | 'pitts'
+  | 'hawk' | 'f5' | 'f100' | 'f8' | 'a6' | 'v22' | 'c5' | 'p39' | 'sunderland' | 'b757'
+  | 'bf110' | 'p61' | 'b26' | 'b36' | 'b58' | 'b47' | 'gripen' | 'mirage2000' | 'su57' | 'md80';
 
 /** Geometry recipe for one aircraft — enough knobs to make each type recognizable. */
 export interface PlaneForm {

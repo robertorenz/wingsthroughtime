@@ -87,7 +87,7 @@ export const B727: Airframe = {
     for (const s of [-1, 1] as const) {
       b.strut(V(s * 1.4, 0.75, 33.2), V(s * 2.2, HIGH, 33.2), 0.14, white, 11);
       jetPod(b, s * POD, HIGH, 29.7, 6.8, 0.66, white);
-      b.rod(0.62, 0.22, 'alu', 'z', s * POD, HIGH, 29.75, 0.57);
+      b.rod(0.62, 0.22, 'alu', 'z', s * POD, HIGH, 29.84, 0.59);
       b.on(s);
       for (const x of [3.4, 7.0, 10.4]) { // flap-track fairings
         const p = b.at(0, s, x, 0.88, false);

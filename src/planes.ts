@@ -704,6 +704,87 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'pitts', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
     steer: 92, climb: 17, dive: 19, bombs: 12, gunMs: 120, lives: 2,
     body: 0xf1eee6, wing: 0xbf2a22, detail: 0x1f3157, xp: 35000 },
+  // Twenty more: the popular ones still missing
+  { id: 'p39', label: 'P-39 Airacobra', year: 1941, era: 'ww2', desc: 'Engine behind the pilot, a cannon through the propeller, and a door like a car’s',
+    form: { airframe: 'p39', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 64, climb: 17, dive: 26, bombs: 18, gunMs: 92,
+    body: 0x5c6545, wing: 0x9aa3a4, detail: 0xb3261d, xp: 43500 },
+  { id: 'bf110', label: 'Messerschmitt Bf 110', year: 1939, era: 'ww2', desc: 'The twin-engined Destroyer: heavy guns in a shark’s mouth, and slow to turn',
+    form: { airframe: 'bf110', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 54, climb: 15.5, dive: 24, bombs: 30, gunMs: 88, lives: 4,
+    body: 0x4a5648, wing: 0xa2b7bd, detail: 0xd9b13a, xp: 40800 },
+  { id: 'sunderland', label: 'Short Sunderland', year: 1938, era: 'ww2', desc: 'The Flying Porcupine: guns all round, a kitchen aboard, and it lands on water',
+    form: { airframe: 'sunderland', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 42, climb: 12.5, dive: 17, bombs: 40, gunMs: 128, lives: 5, floats: true, thirst: 0.6,
+    body: 0xeceae1, wing: 0x79858c, detail: 0x33404b, xp: 44000 },
+  { id: 'b26', label: 'B-26 Marauder', year: 1941, era: 'ww2', desc: 'They called it the Widowmaker; it came home more often than any other American bomber',
+    form: { airframe: 'b26', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 15, dive: 24, bombs: 60, gunMs: 104, lives: 4,
+    body: 0x5f654a, wing: 0x8f9698, detail: 0xd8b23c, xp: 56000 },
+  { id: 'p61', label: 'P-61 Black Widow', year: 1944, era: 'ww2', desc: 'Built to hunt in the dark: radar in the nose and four cannon in the belly',
+    form: { airframe: 'p61', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 56, climb: 17, dive: 24, bombs: 28, gunMs: 86, lives: 4,
+    body: 0x26282c, wing: 0x34373c, detail: 0xc03a2c, xp: 61000 },
+  { id: 'f100', label: 'F-100 Super Sabre', year: 1954, era: 'coldwar', desc: 'The Hun: the first American fighter to pass the speed of sound in level flight',
+    form: { airframe: 'f100', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 20, dive: 29, bombs: 46, gunMs: 85,
+    body: 0xbcc3c6, wing: 0xaab2b7, detail: 0xb8291f, xp: 75500 },
+  { id: 'f8', label: 'F-8 Crusader', year: 1957, era: 'coldwar', desc: 'The last of the gunfighters: its whole wing tilts up to land on a ship',
+    form: { airframe: 'f8', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 21, dive: 29, bombs: 26, gunMs: 82,
+    body: 0xa7b0b3, wing: 0xe9e8e2, detail: 0xb62c22, xp: 79500 },
+  { id: 'a6', label: 'A-6 Intruder', year: 1963, era: 'coldwar', desc: 'Two crew side by side, a radar, and a load of bombs for the darkest nights',
+    form: { airframe: 'a6', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 54, climb: 16.5, dive: 24, bombs: 72, gunMs: 120, lives: 4,
+    body: 0xa9b1b3, wing: 0xe7e6e0, detail: 0x24604a, xp: 86000 },
+  { id: 'f5', label: 'F-5 Tiger II', year: 1973, era: 'coldwar', desc: 'Small, cheap and nimble: it plays the enemy, so that other pilots can practise',
+    form: { airframe: 'f5', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 72, climb: 20.5, dive: 28, bombs: 26, gunMs: 86,
+    body: 0x7197b0, wing: 0xb9c8cd, detail: 0xc23a2c, xp: 102000 },
+  { id: 'b47', label: 'B-47 Stratojet', year: 1951, era: 'coldwar', desc: 'Six jets under thin swept wings: the bomber that shaped every airliner since',
+    form: { airframe: 'b47', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 46, climb: 16, dive: 24, bombs: 74, gunMs: 112, lives: 4,
+    body: 0xbac1c5, wing: 0xeceae2, detail: 0xb8291f, xp: 112000 },
+  { id: 'b58', label: 'B-58 Hustler', year: 1960, era: 'coldwar', desc: 'The first bomber at Mach 2, with its fuel and its bomb in a pod underneath',
+    form: { airframe: 'b58', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 52, climb: 21, dive: 30, bombs: 60, gunMs: 98, lives: 4, thirst: 1.3,
+    body: 0xbfc6ca, wing: 0xaab3b8, detail: 0x1c1f22, xp: 130000 },
+  { id: 'b36', label: 'B-36 Peacemaker', year: 1948, era: 'coldwar', desc: 'Six turning, four burning: the longest wings any combat aircraft ever had',
+    form: { airframe: 'b36', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 36, climb: 13, dive: 19, bombs: 100, gunMs: 112, lives: 6, thirst: 0.5,
+    body: 0xb9c0c4, wing: 0xa6afb4, detail: 0x23477f, xp: 168000 },
+  { id: 'hawk', label: 'BAE Hawk', year: 1976, era: 'modern', desc: 'The Red Arrows’ jet: press X for the team, and red, white and blue smoke',
+    form: { airframe: 'hawk', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 80, climb: 20, dive: 28, bombs: 24, gunMs: 96,
+    body: 0xc2222a, wing: 0xa81a22, detail: 0xf2efe8, xp: 87000 },
+  { id: 'mirage2000', label: 'Mirage 2000', year: 1984, era: 'modern', desc: 'The old delta made new by computers: it climbs like a rocket',
+    form: { airframe: 'mirage2000', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 74, climb: 24, dive: 30, bombs: 36, gunMs: 80,
+    body: 0x4f6f8c, wing: 0x8fa9b8, detail: 0xa8301f, xp: 107500 },
+  { id: 'gripen', label: 'Saab Gripen', year: 1996, era: 'modern', desc: 'Small, sharp and cheap to run: it lives on country roads',
+    form: { airframe: 'gripen', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 78, climb: 22, dive: 29, bombs: 34, gunMs: 80, thirst: 0.8,
+    body: 0x8b969b, wing: 0xa9b3b6, detail: 0xe2b93b, xp: 115000 },
+  { id: 'c5', label: 'C-5 Galaxy', year: 1970, era: 'modern', desc: 'Its nose lifts up so that tanks can drive in: airlift from end to end',
+    form: { airframe: 'c5', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 38, climb: 13.5, dive: 18, bombs: 64, gunMs: 122, lives: 6, stick: 9, carrier: true,
+    body: 0xeeefec, wing: 0xa3abb0, detail: 0x1f3f74, xp: 140000 },
+  { id: 'v22', label: 'V-22 Osprey', year: 2007, era: 'modern', desc: 'Half helicopter: its rotors tilt up, so it can land wherever you dive',
+    form: { airframe: 'v22', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 54, climb: 16, dive: 20, bombs: 30, gunMs: 110, lives: 4, hover: true,
+    body: 0x7f8a91, wing: 0x98a2a7, detail: 0x3c444a, xp: 155000 },
+  { id: 'su57', label: 'Sukhoi Su-57', year: 2020, era: 'modern', desc: 'Russia’s stealth fighter: wide, flat, and able to turn almost on the spot',
+    form: { airframe: 'su57', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 82, climb: 23, dive: 30, bombs: 34, gunMs: 76,
+    body: 0x5f7483, wing: 0x41525f, detail: 0xb8291f, xp: 220000 },
+  { id: 'md80', label: 'MD-80', year: 1980, era: 'civil', desc: 'The Mad Dog: long, loud and polished, with both engines on the tail',
+    form: { airframe: 'md80', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 15.5, dive: 21, bombs: 44, gunMs: 118, lives: 4, stick: 4,
+    body: 0xc3cacd, wing: 0xb4bcc1, detail: 0x1f3a63, xp: 91000 },
+  { id: 'b757', label: 'Boeing 757', year: 1983, era: 'civil', desc: 'A slim body and engines to spare: half empty, it climbs like a fighter',
+    form: { airframe: 'b757', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 19, dive: 23, bombs: 46, gunMs: 118, lives: 4, stick: 5,
+    body: 0xf3f3ee, wing: 0xb7bfc3, detail: 0x1c5a48, xp: 104000 },
   // Prototypes
   { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
     form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
@@ -869,15 +950,28 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   shuttle: { whine: 300, hiss: 0.9, roar: 0.12, burner: 0 }, // no engine at all: only the wind
   albatross: { whine: 220, hiss: 0.35, roar: 0, burner: 0 }, // a whisper of plastic film
   meteor: { whine: 2000, hiss: 0.8, roar: 0.8, burner: 0 }, // two centrifugal Derwents and their moan
+  hawk: { whine: 3700, hiss: 0.85, roar: 0.65, burner: 0 }, // one small Adour
+  f5: { whine: 3500, hiss: 0.95, roar: 0.85, burner: 0.8 },
+  f100: { whine: 2250, hiss: 1, roar: 1.25, burner: 1.1 }, // the J57 and its bang of an afterburner
+  f8: { whine: 2300, hiss: 1.05, roar: 1.25, burner: 1.1 },
+  a6: { whine: 3300, hiss: 0.95, roar: 0.9, burner: 0 },
+  b47: { whine: 2150, hiss: 0.95, roar: 1.2, burner: 0 },
+  b58: { whine: 2500, hiss: 1.15, roar: 1.45, burner: 1.25 },
+  mirage2000: { whine: 2900, hiss: 1.05, roar: 1.1, burner: 1 },
+  gripen: { whine: 3650, hiss: 1.05, roar: 0.95, burner: 0.9 },
+  su57: { whine: 3050, hiss: 1.1, roar: 1.2, burner: 1.05 },
+  c5: { whine: 1900, hiss: 0.9, roar: 1, burner: 0 }, // the moan of the first really big fans
+  b757: { whine: 2450, hiss: 0.75, roar: 0.9, burner: 0 },
+  md80: { whine: 3150, hiss: 0.95, roar: 0.95, burner: 0 },
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
-const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4' };
-const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch'];
+const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15' };
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110'];
 const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';

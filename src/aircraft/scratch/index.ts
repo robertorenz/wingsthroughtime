@@ -168,6 +168,26 @@ import { TEXAN } from './texan';
 import { STORCH } from './storch';
 import { METEOR } from './meteor';
 import { PITTS } from './pitts';
+import { HAWK } from './hawk';
+import { F5 } from './f5';
+import { F100 } from './f100';
+import { F8 } from './f8';
+import { A6 } from './a6';
+import { V22 } from './v22';
+import { C5 } from './c5';
+import { P39 } from './p39';
+import { SUNDERLAND } from './sunderland';
+import { B757 } from './b757';
+import { BF110 } from './bf110';
+import { P61 } from './p61';
+import { B26 } from './b26';
+import { B36 } from './b36';
+import { B58 } from './b58';
+import { B47 } from './b47';
+import { GRIPEN } from './gripen';
+import { MIRAGE2000 } from './mirage2000';
+import { SU57 } from './su57';
+import { MD80 } from './md80';
 import { aced } from './ace';
 
 /** Wings covered in clear film: light comes through them, and so does the framework. */
@@ -347,6 +367,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   storch: (s) => assemble(STORCH, s),
   meteor: (s) => assemble(METEOR, s),
   pitts: (s) => assemble(PITTS, s),
+  hawk: (s) => assemble(HAWK, s),
+  f5: (s) => assemble(F5, s),
+  f100: (s) => assemble(F100, s),
+  f8: (s) => assemble(F8, s),
+  a6: (s) => assemble(A6, s),
+  v22: (s) => assemble(V22, s),
+  c5: (s) => assemble(C5, s),
+  p39: (s) => assemble(P39, s),
+  sunderland: (s) => assemble(SUNDERLAND, s),
+  b757: (s) => assemble(B757, s),
+  bf110: (s) => assemble(BF110, s),
+  p61: (s) => assemble(P61, s),
+  b26: (s) => assemble(B26, s),
+  b36: (s) => assemble(B36, s),
+  b58: (s) => assemble(B58, s),
+  b47: (s) => assemble(B47, s),
+  gripen: (s) => assemble(GRIPEN, s),
+  mirage2000: (s) => assemble(MIRAGE2000, s),
+  su57: (s) => assemble(SU57, s),
+  md80: (s) => assemble(MD80, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

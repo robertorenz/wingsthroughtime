@@ -152,8 +152,8 @@ export interface Builder {
   /** Exhaust flame streaming aft, and a jet pipe's glow. */
   flame: (x: number, y: number, z: number, len: number, wide: number) => void;
   glow: (x: number, y: number, z: number, r: number) => void;
-  /** Whatever `draw` adds goes on a nozzle that turns about (x, y, z), its new origin. */
-  swivel: (x: number, y: number, z: number, draw: () => void) => void;
+  /** Whatever `draw` adds goes on a nozzle that turns about (x, y, z), its new origin, and takes propeller number `prop` with it. */
+  swivel: (x: number, y: number, z: number, draw: () => void, prop?: number) => void;
   /** Flat polygons on the starboard side, mirrored to port; each is turned to face outward. `x` moves the pair of them sideways. */
   facets: (polygons: THREE.Vector3[][], role: Role, x?: number) => void;
   /** Whatever `draw` adds turns with the first propeller, about its hub. */
@@ -434,6 +434,12 @@ function swivelGroup(parent: THREE.Object3D, x: number, y: number, z: number, dr
   return g;
 }
 
+/** Hang parts placed on the airframe from a swivel group instead, so that they turn with it. */
+function carry(g: THREE.Group, ...parts: (THREE.Object3D | undefined)[]): THREE.Group {
+  for (const o of parts) if (o) { o.position.sub(g.position); g.add(o); }
+  return g;
+}
+
 /** Canopy framing: a hoop over each frame station, with rails along the sills, shoulders and crown. */
 function hoops(d: Airframe, seg: number, sides: number): THREE.BufferGeometry[] {
   const c = d.canopy!;
@@ -557,7 +563,7 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
       into.add(f);
     },
     glow: (x, y, z, r) => a.add(part(new THREE.CircleGeometry(r, 20), mats.glow(), x, y, z)),
-    swivel: (x, y, z, draw) => swivels.push(swivelGroup(a, x, y, z, (g) => { into = g; draw(); into = a; })),
+    swivel: (x, y, z, draw, prop) => swivels.push(carry(swivelGroup(a, x, y, z, (g) => { into = g; draw(); into = a; }), props[prop ?? -1], discs[prop ?? -1])),
     turned: (profile, role, gap = 0, parent = a) => {
       const g = new THREE.LatheGeometry(profile.map(([r, z]) => new THREE.Vector2(r, z)), 56, gap, Math.PI * 2 - gap * 2);
       g.rotateX(Math.PI / 2); // the gap now sits at the bottom
@@ -831,7 +837,7 @@ function buildLow(d: Airframe): PlaneModel {
       into.add(f);
     },
     glow: (x, y, z, r) => a.add(part(new THREE.CircleGeometry(r, 10), mats.glow(), x, y, z)),
-    swivel: (x, y, z, draw) => swivels.push(swivelGroup(a, x, y, z, (g) => { into = g; draw(); into = a; })),
+    swivel: (x, y, z, draw, prop) => swivels.push(carry(swivelGroup(a, x, y, z, (g) => { into = g; draw(); into = a; }), props[prop ?? -1])),
     turned: (profile, role, gap = 0, parent = a) => {
       // Every other point is enough for a faceted ring.
       const p = profile.length > 5 ? profile.filter((_, i) => i % 2 === 0 || i === profile.length - 1) : profile;

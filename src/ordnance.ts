@@ -20,6 +20,8 @@ export interface Range<E extends Foe, G extends Mark> {
   blast(at: THREE.Vector3, reach: number, damage: number): void;
   spark(at: THREE.Vector3, count: number, size: number): void;
   trail(at: THREE.Vector3, size: number): void;
+  /** Smoke in any colour, hanging where the aircraft passed. */
+  dye(at: THREE.Vector3, color: number): void;
   bomb(dx: number): void;
   tracer(from: THREE.Vector3, vel: THREE.Vector3): void;
   shockwave(at: THREE.Vector3, reach: number, seconds: number): void;
@@ -96,7 +98,7 @@ export class Ordnance<E extends Foe, G extends Mark> {
   private queue: { at: number; fire: () => void }[] = [];
   private held = false;
   private nextBurstAt = 0;
-  private wingmen: { craft: Wingman; slot: THREE.Vector3; leaveAt: number; fireAt: number }[] = [];
+  private wingmen: { craft: Wingman; slot: THREE.Vector3; leaveAt: number; fireAt: number; color?: number; nextPuffAt: number }[] = [];
   /** Until when the special rounds or the wingmen last. */
   private until = 0;
   private nextWaveAt = 0;
@@ -229,7 +231,7 @@ export class Ordnance<E extends Foe, G extends Mark> {
         ripple(s.salvo, 220, (i) => {
           const craft = w.wingman(), slot = SLOTS[i % SLOTS.length];
           craft.group.position.copy(w.plane()).add(new THREE.Vector3(slot.x * 2.2, 9, 75));
-          this.wingmen.push({ craft, slot, leaveAt: now + s.lasts * 1000, fireAt: now + 900 + i * 130 });
+          this.wingmen.push({ craft, slot, leaveAt: now + s.lasts * 1000, fireAt: now + 900 + i * 130, color: s.smoke?.[i % s.smoke.length], nextPuffAt: now + 500 });
         });
         return true;
       case 'pace':
@@ -308,6 +310,10 @@ export class Ordnance<E extends Foe, G extends Mark> {
       const m = this.wingmen[i], g = m.craft.group, pos = g.position;
       const leaving = now > m.leaveAt;
       m.craft.animate(dt);
+      if (m.color !== undefined && now > m.nextPuffAt) {
+        m.nextPuffAt = now + 45;
+        w.dye(pos.clone().add(new THREE.Vector3(0, 0.6, 5)), m.color);
+      }
       if (leaving) {
         pos.add(new THREE.Vector3(Math.sign(m.slot.x) * 20 * dt, 24 * dt, -75 * dt));
         g.rotation.x += (0.35 - g.rotation.x) * Math.min(1, 3 * dt);

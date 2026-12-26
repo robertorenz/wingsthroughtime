@@ -1533,4 +1533,184 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['People on the ground heard two bangs as it came in: a double sonic boom.', 'Discovery flew 39 times, more than any other.', 'It rode from place to place on the back of a Boeing 747.', 'It is about as big as a small airliner, a DC-9.', 'The first one, Enterprise, never went to space. It tested the landing.'],
   },
+  hawk: {
+    maker: 'Hawker Siddeley, later BAE Systems', country: 'United Kingdom', role: 'Advanced trainer and display jet', mark: 'Hawk T.1', flew: 'August 1974', built: 'More than 1,000', crew: '2',
+    engine: 'Rolls-Royce Turbomeca Adour turbofan', kmh: 1038, span: 9.39, wiki: 'BAE_Systems_Hawk',
+    story: [
+      'It is a school for fighter pilots. The student sits in front and the instructor behind, a little higher, so that both can see out. It is simple, tough and cheap to run, and air forces all over the world have bought it.',
+      'Most people know it in bright red. The Red Arrows began in 1964 with an older jet, the Gnat, and changed to the Hawk in late 1979. Nine of them fly the diamond that made the team famous, trailing red, white and blue smoke.',
+    ],
+    facts: ['The Red Arrows have flown more than 4,800 displays in 57 countries.', 'The US Navy has its own version, the T-45 Goshawk, strong enough to land on carriers.', 'The first Red Arrows team had only seven aircraft.'],
+  },
+  f5: {
+    maker: 'Northrop', country: 'United States', role: 'Light fighter', mark: 'F-5E Tiger II', flew: 'July 1959, as the N-156F', built: 'About 1,400 Tiger IIs', crew: '1',
+    engine: '2 × General Electric J85-GE-21 turbojets with afterburner', kmh: 1733, mach: 1.63, span: 8.13, wiki: 'Northrop_F-5',
+    story: [
+      'Other fighters were getting bigger and dearer. Northrop went the other way, and built a small one that a small country could afford and look after. It broke the sound barrier on its very first flight. A sister with two seats, the T-38, taught American pilots to fly fast jets.',
+      'It is about the size of a MiG-21 and flies much like one. So American pilots used it to play the enemy in practice fights, often painted in Soviet style. Many countries still fly it.',
+    ],
+    facts: ['The Tiger II won a competition for a fighter to sell to America’s friends.', 'Twelve early ones were tried out in Vietnam under the name Skoshi Tiger.', 'With the T-38, more than 3,800 of the family were built.'],
+  },
+  f100: {
+    maker: 'North American', country: 'United States', role: 'Fighter-bomber', mark: 'F-100D', flew: 'May 1953', built: '2,294', crew: '1',
+    engine: 'Pratt & Whitney J57 turbojet with afterburner', kmh: 1487, mach: 1.4, span: 11.81, wiki: 'North_American_F-100_Super_Sabre',
+    story: [
+      'It was the first American fighter that could pass the speed of sound flying level, without a dive to help it. The first one flew seven months ahead of schedule. Pilots called it the Hun, short for hundred.',
+      'The early ones could swing out of control, and some good pilots died before the cure was found: a bigger fin and longer wings. In Vietnam it escorted bombers at first. Later it did much of the work of helping soldiers on the ground.',
+    ],
+    facts: ['It was the first Wild Weasel, an aircraft sent to hunt missile sites.', 'The Thunderbirds display team flew it from 1964 to 1968.', 'French ones fought in Algeria.'],
+  },
+  f8: {
+    maker: 'Vought', country: 'United States', role: 'Carrier fighter', mark: 'F-8E', flew: 'March 1955', built: '1,219', crew: '1',
+    engine: 'Pratt & Whitney J57-P-20A turbojet with afterburner', kmh: 1974, mach: 1.8, span: 10.87, wiki: 'Vought_F-8_Crusader',
+    story: [
+      'A jet has to fly slowly to land on a ship, and that means pointing its nose up so high that the pilot cannot see the deck. The Crusader’s answer was to leave the body level and tilt the whole wing instead.',
+      'It was the last American fighter with guns as its main weapon, so it was called the Last of the Gunfighters. In Vietnam its pilots claimed 19 aircraft for three lost. Only four of those fell to the guns alone. Most were hit by missiles.',
+    ],
+    facts: ['John Glenn, later an astronaut, crossed America in one in 1957: 3 hours and 23 minutes, the first supersonic crossing.', 'Several pilots took off with the wings still folded, and landed safely.', 'Camera versions photographed the missiles in Cuba in 1962.', 'The French Navy flew it too.'],
+  },
+  a6: {
+    maker: 'Grumman', country: 'United States', role: 'All-weather carrier bomber', mark: 'A-6E', flew: 'April 1960', built: '693', crew: '2, side by side',
+    engine: '2 × Pratt & Whitney J52 turbojets', kmh: 1037, span: 16.15, wiki: 'Grumman_A-6_Intruder',
+    story: [
+      'The Navy wanted an aircraft that could find its target in rain, in cloud and in the middle of the night. The Intruder did it with radar and an early computer. The bombardier sits beside the pilot, a little lower, and the two of them share the work.',
+      'It is not fast and it is not pretty. But it carried a heavy load a long way, and it did so when other aircraft stayed on the ship. It served from the war in Vietnam to the 1990s.',
+    ],
+    facts: ['A tanker version, the KA-6D, gave fuel to other aircraft in the air.', 'The EA-6B Prowler, which jams radar, grew out of it and has four seats.', 'The US Navy retired it in February 1997.'],
+  },
+  v22: {
+    maker: 'Bell and Boeing', country: 'United States', role: 'Tiltrotor transport', mark: 'MV-22B', flew: 'March 1989', built: 'About 400', crew: '3 or 4, with up to 24 troops',
+    engine: '2 × Rolls-Royce T406 turboshafts, 6,150 hp each', kmh: 509, span: 13.97, wiki: 'Bell_Boeing_V-22_Osprey',
+    story: [
+      'A helicopter can land anywhere but is slow. An aeroplane is fast but needs a runway. The Osprey is both. It lifts off with its rotors pointing up. Then the engines tip forward, the rotors become propellers, and it flies away on its wings.',
+      'The idea came after 1980, when an attempt to rescue American hostages in Iran failed. The Osprey took a long time to get right, with fatal crashes on the way. It joined the US Marines in 2007.',
+    ],
+    facts: ['It was the first tiltrotor to serve with any armed force.', 'To fit on a ship the rotors fold, and then the whole wing turns to lie along the body.', 'A shaft through the wing joins the two engines, so one can turn both rotors.', 'Japan flies it as well.'],
+  },
+  c5: {
+    maker: 'Lockheed', country: 'United States', role: 'Heavy transport', mark: 'C-5A', flew: 'June 1968', built: '131', crew: '7',
+    engine: '4 × General Electric turbofans, 51,000 lb of thrust each on the C-5M', kmh: 856, pace: 'Cruising speed', span: 67.89, wiki: 'Lockheed_C-5_Galaxy',
+    story: [
+      'It was built to carry what nothing else could: tanks, helicopters, even parts of other aircraft. The whole nose lifts up like a helmet’s visor, and there are doors at the back as well. Lorries can drive in at one end and out at the other.',
+      'It stands on 28 wheels, to spread the load. Boeing lost the contest to build it, but used what it had learned for a passenger aircraft instead. That one was the 747.',
+    ],
+    facts: ['Its hold is one foot longer than the Wright brothers’ first flight.', 'In 1974 one dropped a Minuteman missile by parachute, and the missile lit its engine and flew.', 'The first wings wore out too soon, and all the early ones were given new ones in the 1980s.'],
+  },
+  p39: {
+    maker: 'Bell', country: 'United States', role: 'Fighter', mark: 'P-39N', flew: 'April 1938', built: '9,588', crew: '1',
+    engine: 'Allison V-1710-85, 1,200 hp, behind the pilot', kmh: 626, span: 10.36, wiki: 'Bell_P-39_Airacobra',
+    story: [
+      'Bell began with the gun and built the aircraft around it. A 37 mm cannon fires through the middle of the propeller. To make room for it, the engine moved behind the pilot and turns the propeller by a long shaft under the cockpit floor. The pilot gets in through a door, as in a car.',
+      'It had no good supercharger, so it was weak high up, and the British and Americans were not very fond of it. The Soviet pilots loved it. Their battles were fought low down, where it was at its best. About half of those built went to them.',
+    ],
+    facts: ['It was the first fighter with a nose wheel.', 'Aleksandr Pokryshkin won 47 of his 59 victories in one, and Grigoriy Rechkalov won 44.', 'Half of the ten best Soviet aces scored most of their victories in it.'],
+  },
+  sunderland: {
+    maker: 'Short Brothers', country: 'United Kingdom', role: 'Maritime patrol flying boat', mark: 'Sunderland Mk III', flew: 'October 1937', built: '749', crew: '9 to 11',
+    engine: '4 × Bristol Pegasus XVIII radials, 1,065 hp each', kmh: 338, span: 34.39, wiki: 'Short_Sunderland',
+    story: [
+      'It was half ship, half aeroplane. It had two decks, six bunks, a galley with a stove and a proper toilet. The crew needed them, for a patrol over the Atlantic could last all day. They hunted submarines, and they landed on the sea to save people from sunken ships.',
+      'It had so many guns that German airmen are said to have called it the Flying Porcupine. On 2 June 1943 eight Ju 88 fighters attacked one over the Bay of Biscay. Its crew shot down several and drove off the rest. One man died, and the pilot, Colin Walker, brought the wreck home to the beach.',
+    ],
+    facts: ['In September 1939 two of them rescued all 34 sailors of a torpedoed ship, the Kensington Court.', 'In the Berlin airlift they landed on a river, often with salt: they were already protected against rust.', 'It has no wheels. A trolley was fixed on to pull it ashore.'],
+  },
+  b757: {
+    maker: 'Boeing', country: 'United States', role: 'Narrow-body airliner', mark: '757-200', flew: 'February 1982', built: '1,050', crew: '2, with about 200 passengers',
+    engine: '2 × Rolls-Royce RB211 or Pratt & Whitney PW2000 turbofans', kmh: 850, pace: 'Cruising speed', span: 38.0, wiki: 'Boeing_757',
+    story: [
+      'It was meant to follow the 727: the same width, but longer, quieter and with two engines instead of three. It is strong for its size, so it can use short runways and airports high in the mountains. Later it carried people right across the Atlantic.',
+      'On its first flight one of the engines stopped. The pilots got it going again and carried on with the test. Eastern Air Lines flew the first passengers on New Year’s Day 1983.',
+    ],
+    facts: ['Pilots who can fly a 757 can fly the much wider 767 as well.', 'The Vice President of the United States usually travels in one, called the C-32.', 'The last of them was built in October 2004.'],
+  },
+  bf110: {
+    maker: 'Bayerische Flugzeugwerke (Messerschmitt)', country: 'Germany', role: 'Heavy fighter, then night fighter', mark: 'Bf 110 C', flew: 'May 1936', built: '6,170', crew: '2, sometimes 3',
+    engine: '2 × Daimler-Benz DB 601, about 1,050 hp each', kmh: 475, span: 16.25, wiki: 'Messerschmitt_Bf_110',
+    story: [
+      'The Germans called it the Destroyer. It had two engines, long range and a noseful of guns, and in the first months of the war it did well. Then it was sent to protect bombers over England. It could not turn with a Hurricane or a Spitfire, and it needed protection itself.',
+      'At night it found its real work. With radar on its nose it hunted British bombers in the dark, and nobody asked it to turn quickly. Most of the German night aces flew it.',
+    ],
+    facts: ['Heinz-Wolfgang Schnaufer claimed 121 victories in it, more than any other night pilot.', 'Some had guns that fired upward, to attack a bomber from underneath.', 'Rudolf Hess flew one to Scotland in 1941.'],
+  },
+  p61: {
+    maker: 'Northrop', country: 'United States', role: 'Night fighter', mark: 'P-61B', flew: 'May 1942', built: '706', crew: '2 or 3',
+    engine: '2 × Pratt & Whitney R-2800 Double Wasp radials', kmh: 589, span: 20.12, wiki: 'Northrop_P-61_Black_Widow',
+    story: [
+      'It was the first American aircraft designed from the start to hunt at night. There is a radar in the nose. A radar operator in the back guides the pilot until the target is just ahead. Then four 20 mm cannon fire from under the belly. It is named after a black spider with a deadly bite.',
+      'On 30 January 1945 one of them put on a show over a prison camp in the Philippines. It looped and rolled low overhead, and the guards stood and stared. Meanwhile American soldiers crept up to the wire, and set more than 500 prisoners free.',
+    ],
+    facts: ['One called Lady in the Dark is credited, though not officially, with the last Allied air victory of the war.', 'After the war it was flown into thunderstorms on purpose, to study them.', 'It is as wide as many medium bombers.'],
+  },
+  b26: {
+    maker: 'Martin', country: 'United States', role: 'Medium bomber', mark: 'B-26B', flew: 'November 1940', built: '5,288', crew: '7',
+    engine: '2 × Pratt & Whitney R-2800 Double Wasp radials, about 2,000 hp each', kmh: 462, span: 21.64, wiki: 'Martin_B-26_Marauder',
+    story: [
+      'It had small wings for its weight, so it had to land very fast. New pilots were not ready for that, and many crashed. They called it the Widowmaker, and at one school in Florida they said “One a day in Tampa Bay”.',
+      'Then the wings were made longer and the training better. In Europe it bombed bridges and airfields from medium height. By the end of the war it had lost a smaller share of its aircraft than any other American bomber.',
+    ],
+    facts: ['The Army ordered it from the drawings, before one had ever flown.', 'Four of them attacked Japanese carriers with torpedoes at Midway.', 'The black and white bands were painted on for D-Day, so that nobody on the same side would shoot.'],
+  },
+  b36: {
+    maker: 'Convair', country: 'United States', role: 'Intercontinental bomber', mark: 'B-36J', flew: 'August 1946', built: '384', crew: '13 to 15',
+    engine: '6 × Pratt & Whitney R-4360 pistons, 3,800 hp each, and 4 × General Electric J47 jets', kmh: 700, span: 70.1, wiki: 'Convair_B-36_Peacemaker',
+    story: [
+      'No combat aircraft has ever had longer wings. It was planned in 1941, in case bombers had to reach Germany from America. The six propellers are at the back of the wing and push. Four jets were added later. Crews said: “Six turning, four burning.”',
+      'It could stay up for 40 hours. There were bunks and a small kitchen. To get from the front to the back, people lay on a little trolley in a long tunnel and pulled themselves along on a rope. It served for ten years and never dropped a bomb in war.',
+    ],
+    facts: ['One of them carried a working nuclear reactor, to see if an aircraft could ever use one.', 'The first one stood on two main wheels as tall as a man on a chair: 9 feet 2 inches. They were changed for sets of smaller ones.', 'It was meant to carry the tiny XF-85 Goblin fighter inside it.'],
+  },
+  b58: {
+    maker: 'Convair', country: 'United States', role: 'Supersonic bomber', mark: 'B-58A', flew: 'November 1956', built: '116', crew: '3, one behind the other',
+    engine: '4 × General Electric J79 turbojets with afterburner', kmh: 2122, mach: 2, span: 17.3, wiki: 'Convair_B-58_Hustler',
+    story: [
+      'It was the first bomber that could fly at twice the speed of sound. There was no room inside for the bomb, so it hung in a big pod underneath, with extra fuel. Each of the crew sat alone in a separate little cockpit.',
+      'It broke record after record. On 5 March 1962 one flew from Los Angeles to New York and back, and set three records in a day. But it was dear to run and hard to fly. Of 116 built, 26 were lost in accidents, and it was retired after ten years.',
+    ],
+    facts: ['The seats closed like a clam shell, to protect the crew if they had to leave at Mach 2.', 'In 1963 one flew from Tokyo to London in 8 hours and 35 minutes.', 'Its sonic boom made it well known, and not well liked, on the ground.', 'The warnings in the cockpit were tapes of a woman’s voice, because young men listened to it better.'],
+  },
+  b47: {
+    maker: 'Boeing', country: 'United States', role: 'Jet bomber', mark: 'B-47E', flew: 'December 1947', built: '2,042', crew: '3',
+    engine: '6 × General Electric J47 turbojets, 7,200 lb of thrust each', kmh: 977, span: 35.4, wiki: 'Boeing_B-47_Stratojet',
+    story: [
+      'In 1945 a Boeing engineer, George Schairer, saw German research on wings that swept back. He sent word home at once: “Stop the bomber design.” The result was the Stratojet, with thin swept wings and engines in pods below them. Nearly every big jet since has the same shape.',
+      'It was so smooth that it did not want to slow down. It needed one parachute to come in and another to stop. High up, the slowest and the fastest it could safely fly were only a few knots apart. Pilots called that the coffin corner.',
+    ],
+    facts: ['Rockets on its sides helped it off the ground.', 'In May 1954 one with cameras flew over the Soviet Union. MiG-17s came after it, but it got home.', 'It never bombed anyone in a war.', 'Its main wheels stand in line, like a bicycle’s.'],
+  },
+  gripen: {
+    maker: 'Saab', country: 'Sweden', role: 'Multirole fighter', mark: 'JAS 39C', flew: 'December 1988', built: 'About 300', crew: '1',
+    engine: 'Volvo RM12 turbofan with afterburner', kmh: 2100, mach: 2, span: 8.4, wiki: 'Saab_JAS_39_Gripen',
+    story: [
+      'Sweden planned to fight from its roads. If the airfields were bombed, the fighters would land on straight pieces of highway in the forest. So the Gripen is small, needs little runway, and can go again after ten minutes. One technician and five young soldiers do the work.',
+      'It cannot balance by itself. Computers move the small wings in front many times a second. Early on they got it wrong, and in 1989 the first one crashed as it came in to land. The pilot, Lars Rådeström, walked away with a broken elbow. Four years later he had to eject from another, over Stockholm. Then the fault was found.',
+    ],
+    facts: ['The name means griffin, a beast that is half lion and half eagle.', 'JAS stands for the Swedish words for fighter, attack and reconnaissance.', 'Hungary, the Czech Republic, South Africa, Thailand and Brazil have bought it.'],
+  },
+  mirage2000: {
+    maker: 'Dassault', country: 'France', role: 'Multirole fighter', mark: 'Mirage 2000C', flew: 'March 1978', built: '601', crew: '1',
+    engine: 'SNECMA M53-P2 turbofan with afterburner', kmh: 2336, mach: 2.2, span: 9.13, wiki: 'Dassault_Mirage_2000',
+    story: [
+      'The old Mirage III was fast, but a delta wing makes a poor job of slow flight and tight turns. Dassault kept the delta and changed everything else. The new one is unstable on purpose, and four computers keep it straight. That makes it far more agile.',
+      'It guarded France from 1984. Others fly it too: India, the United Arab Emirates, Taiwan, Greece and more. Indian ones bombed posts high in the mountains in the Kargil war of 1999.',
+    ],
+    facts: ['One version, the 2000N, was made to carry a nuclear missile.', 'The last one was delivered to Greece in November 2007.', 'It is twice as quick high up as it is near the ground: 2,336 km/h against 1,110.'],
+  },
+  su57: {
+    maker: 'Sukhoi', country: 'Russia', role: 'Stealth fighter', mark: 'Su-57', flew: 'January 2010', built: 'More than 40, with 10 test aircraft', crew: '1',
+    engine: '2 × Saturn AL-41F-1 turbofans with afterburner', kmh: 2135, mach: 2, span: 14.1, wiki: 'Sukhoi_Su-57',
+    story: [
+      'It is Russia’s first stealth aircraft, and it had to be more than hard to see. Its designers wanted it to turn and tumble like the Su-27 family. So the engine nozzles swivel, the fins turn whole, and the front edge of the body bends down in a turn.',
+      'It took a long time. The first flight was in 2010, and the first one for the air force was to be delivered at the end of 2019. It crashed on Christmas Eve, before anyone could take it over. The type entered service in 2020.',
+    ],
+    facts: ['NATO calls it Felon.', 'Its weapons hide inside, in bays between and beside the engines.', 'Two of them were sent to Syria for a short trial in 2018.'],
+  },
+  md80: {
+    maker: 'McDonnell Douglas', country: 'United States', role: 'Short-haul airliner', mark: 'MD-82', flew: 'October 1979', built: '1,191', crew: '2, with about 150 passengers',
+    engine: '2 × Pratt & Whitney JT8D-200 turbofans', kmh: 811, pace: 'Cruising speed', span: 32.87, wiki: 'McDonnell_Douglas_MD-80',
+    story: [
+      'It began as a stretched DC-9, and it was a long stretch: over four metres more than the longest one before. The wings grew as well, and the engines were bigger and quieter. At first it was simply the DC-9 Super 80.',
+      'Swissair flew it first, in October 1980. American Airlines bought hundreds, and left them in bare, polished metal. With both engines at the tail, it is quiet in front and very noisy at the back. People who worked with it called it the Mad Dog.',
+    ],
+    facts: ['One flew with a new kind of engine, a jet with curved propellers on the outside.', 'Some have gone on to a second life fighting forest fires.', 'The tail ends in a flat blade, like a screwdriver.'],
+  },
 };
