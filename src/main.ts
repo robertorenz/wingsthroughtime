@@ -545,7 +545,7 @@ const KILL_LABELS: Record<string, string> = {
   aagun: 'AA guns', car: 'Trucks', ship: 'Barges', bridge: 'Bridges',
   depot: 'Fuel depots', windmill: 'Windmills', castle: 'Castles', train: 'Train cars',
   hangar: 'Hangars', tower: 'Control towers', parked: 'Parked planes',
-  lighthouse: 'Lighthouses', warship: 'Warships', boss: 'Bosses', flattop: 'Aircraft carriers', tiger: 'Tiger tanks',
+  lighthouse: 'Lighthouses', warship: 'Warships', boss: 'Bosses', flattop: 'Aircraft carriers', tiger: 'Tiger tanks', barge: 'Invasion barges',
   supply: 'Supplies delivered', mail: 'Mail runs', rescue: 'Crews rescued', crossing: 'Sea crossings',
   drops: 'Places supplied', rings: 'Rings', poles: 'Poles rounded', fires: 'Fires put out', slot: 'Seconds in place', fine: 'Perfect ones',
 };
@@ -751,7 +751,7 @@ function listBattles(list: HTMLElement): void {
   const row = chapter(list, now.name, now.years);
   row.before(Object.assign(document.createElement('div'), { className: 'battle-line', textContent: now.line }));
   now.missions.forEach((m, i) => {
-    const card = missionCard(m.id, `${i + 1}. ${m.title}`, PLANE_MAP[m.plane].label, i > 0 && !ribbonOf(now.missions[i - 1]), false, () => {
+    const card = missionCard(m.id, `${i + 1}. ${m.title}`, PLANE_MAP[m.plane].label, i > 0 && !ribbonOf(now.missions[i - 1]) && !ribbonOf(m), false, () => {
       battleAt = m;
       brief(m);
     });

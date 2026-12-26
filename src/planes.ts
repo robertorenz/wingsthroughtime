@@ -808,6 +808,26 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'lysander', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
     steer: 60, climb: 14, dive: 18, bombs: 18, gunMs: 120, thirst: 0.6, hover: true,
     body: 0x4f5f45, wing: 0x6f7b81, detail: 0x25272a, xp: 32500 },
+  { id: 'blenheim', label: 'Bristol Blenheim', year: 1937, era: 'ww2', desc: 'It began as a newspaper owner’s private transport, and outran the fighters of its day',
+    form: { airframe: 'blenheim', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 14.5, dive: 22, bombs: 38, gunMs: 122,
+    body: 0x4d5c44, wing: 0x7b6950, detail: 0xb2c5b7, xp: 26500 },
+  { id: 'defiant', label: 'Boulton Paul Defiant', year: 1939, era: 'ww2', desc: 'A fighter with all its guns in a turret behind the pilot: it shoots down whatever comes near',
+    form: { airframe: 'defiant', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 53, climb: 14.5, dive: 21, bombs: 16, gunMs: 88,
+    body: 0x4d5c44, wing: 0x7b6950, detail: 0xb4c2aa, xp: 29500 },
+  { id: 'do17', label: 'Dornier Do 17', year: 1939, era: 'ww2', desc: 'The Flying Pencil: a thin, fast bomber with the whole crew in its glass head',
+    form: { airframe: 'do17', fuselage: 'slim', nose: 'radial', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 51, climb: 14.5, dive: 22, bombs: 44, gunMs: 112,
+    body: 0x434f45, wing: 0x55654e, detail: 0xa3bcc5, xp: 36500 },
+  { id: 'yak9', label: 'Yakovlev Yak-9', year: 1942, era: 'ww2', desc: 'The most numerous of the Yaks, here with a 37 mm cannon through the spinner',
+    form: { airframe: 'yak9', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 68, climb: 17.5, dive: 25, bombs: 20, gunMs: 94,
+    body: 0x6c7950, wing: 0x837151, detail: 0xb22a20, xp: 45500 },
+  { id: 'la5', label: 'Lavochkin La-5', year: 1942, era: 'ww2', desc: 'A failed fighter rescued by a bigger engine: the Lavochkin that fought at Kursk',
+    form: { airframe: 'la5', fuselage: 'slim', nose: 'radial', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 71, climb: 19, dive: 26, bombs: 16, gunMs: 88,
+    body: 0x5b6a45, wing: 0x3b423a, detail: 0xb3281f, xp: 46500 },
   { id: 'la7', label: 'Lavochkin La-7', year: 1944, era: 'ww2', desc: 'An older fighter made smooth and fast: the mount of the Soviet Union’s top ace',
     form: { airframe: 'la7', fuselage: 'slim', nose: 'radial', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
     steer: 74, climb: 20, dive: 28, bombs: 14, gunMs: 84,
@@ -1163,10 +1183,10 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
 const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15', su25: 'f15', tu160: 'f15', j20: 'f15', skyraider: 'mig15', vampire: 'mig15' };
-const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m'];
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m', 'do17'];
 const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7', 'defiant', 'blenheim', 'la5', 'yak9'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';

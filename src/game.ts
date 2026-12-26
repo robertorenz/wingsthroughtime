@@ -1201,7 +1201,7 @@ export class Game {
     if (!g || this.now < this.nextHelpAt) return;
     this.nextHelpAt = this.now + 3500;
     const key = g.do === 'kill' ? g.key : '';
-    if (key === 'warship' || key === 'flattop' || (g.do === 'land' && g.on === 'deck')) {
+    if (key === 'warship' || (this.fight?.prize?.kind === 'warship' && key === this.fight.prize.key) || (g.do === 'land' && g.on === 'deck')) {
       if (this.currentBiome !== 'ocean') this.seaFor ||= 90000;
       else this.nextBiomeAt = Math.max(this.nextBiomeAt, this.now + 40000);
       if (this.fight?.prize && key === this.fight.prize.key) this.spawnPrize(this.fight.prize);
@@ -1298,7 +1298,7 @@ export class Game {
       group, kind: p.kind, hp: p.hp, prize: p.key, long: p.long, scoreOverride: p.score, homeX: x, fireAt: this.now + 1800,
       barrel: group.getObjectByName('barrel') as THREE.Group | undefined, vx: ship ? undefined : (Math.random() < 0.5 ? -1 : 1) * 2.4,
     });
-    if (ship) this.showAlert('⚓ CARRIER AHEAD: DIVE!');
+    if (p.cry) this.showAlert(p.cry);
   }
 
   /** Set the season of the sky and the country below it. */

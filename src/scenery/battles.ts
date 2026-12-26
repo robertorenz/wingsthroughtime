@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Kit, pooled } from './kit';
 import { waterMat } from './materials';
 import { BLOCK } from './peace';
+import { makeWake } from './carrier';
 
 /** What stands on the battlefields: London in the blackout, the white cliffs, Midway, the steppe at Kursk, Korea and the Nile delta. */
 
@@ -359,6 +360,24 @@ export const makeIzba: Build = () => pooled('izba', 4, () => {
   for (let i = 0; i < 9; i++) k.box('planks', 0.12, 1.1, 0.8, 0x8a7a62, w / 2 + 2, 0, -4 + i);
   return solid(k, 3.6, 5);
 });
+
+/** A Rhine barge taken for the invasion: bows cut open for a ramp, tanks and lorries under sheets, and one light gun. */
+export function makeBarge(): THREE.Group {
+  const g = new THREE.Group();
+  g.add(pooled('barge', 3, () => {
+    const k = new Kit(), hull = pick([0x3a3f3c, 0x4a3a30, 0x34424a]), l = 17, w = 4.2;
+    k.box('plain', w * 2, 3, l * 2 - 6, hull, 0, -0.8, 2).box('plain', w * 1.5, 2.6, 6, hull, 0, -0.6, -l + 2.5).box('plain', w * 2.05, 0.4, l * 2 - 6, 0x6d3b2c, 0, -0.2, 2);
+    for (const s of [-1, 1]) k.box('plain', 0.4, 1, l * 2 - 6, hull, s * (w - 0.2), 2.2, 2);
+    k.box('planks', w * 2 - 0.8, 0.2, l * 2 - 7, 0x8a7355, 0, 2.2, 2).box('planks', w * 1.4, 0.25, 5, 0x9a8260, 0, 2.5, -l + 1.6, 0, 0, -0.14);
+    for (const [x, z, c] of [[-1.7, -6, 0x5d6650], [1.7, -5, 0x6b6450], [-1.7, 1.5, 0x6b6450], [1.7, 2.5, 0x5d6650]] as const) k.box('plain', 2.4, 1.7, 5, c, x, 2.4, z).box('plain', 1.7, 0.7, 2.6, c, x, 4.1, z + 0.4);
+    k.box('plain', 5, 2.6, 4, 0x8d8a7c, 0, 2.2, 12.4).box('glass', 5.1, 0.7, 3, 0xffffff, 0, 3.7, 12.2).box('plain', 5.6, 0.25, 4.6, 0x4c4a44, 0, 4.8, 12.4);
+    k.cyl('plain', 1.1, 1.2, 0.7, 0x4b5253, 0, 2.6, 8.2, 'y', 12).cyl('plain', 0.1, 0.08, 2.6, 0x2b2e31, 0, 3.6, 7.2, 'z', 6);
+    return k.build();
+  }));
+  g.add(makeWake(4.6, 17));
+  g.userData.size = [6, 6];
+  return g;
+}
 
 /** A knocked-out tank, still burning. */
 export function makeWreck(): THREE.Group {

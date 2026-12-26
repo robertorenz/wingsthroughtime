@@ -51,7 +51,7 @@ export interface Fight {
   /** Heard as the raids come in. */
   radio?: string[];
   /** The ships or tanks a goal of its own kind asks for. */
-  prize?: { key: string; make: Make; kind: 'warship' | 'tank'; hp: number; score: number; long?: number };
+  prize?: { key: string; make: Make; kind: 'warship' | 'tank'; hp: number; score: number; long?: number; /** Called out as each one comes into view. */ cry?: string };
 }
 
 export interface History {
@@ -162,15 +162,23 @@ const BRITAIN: GreatBattle = {
     britain({ id: 'britain-3', title: 'The Hardest Day', date: '18 August 1940', year: 1940, plane: 'hurricane', biome: 'farmland', time: 0.16,
       brief: 'They are coming for the airfields. More aircraft will be lost today, on both sides together, than on any other day of the battle. Meet the first raid, land to refuel among the craters, and go up again.',
       goals: [raiders(9, 'A BOMBER', 'BOMBERS'), land(), raiders(9, 'A BOMBER', 'BOMBERS')], age: { landmarks: [B.makeDispersal, makeHangar] },
-      fight: { home: true, props: [{ make: B.makeDispersal, every: 8, r: 9, near: 60 }, { make: makeHangar, every: 9, r: 9, near: 80 }, { make: makeControlTower, every: 19, r: 6, near: 50 }, { make: B.makeInferno, every: 21, r: 10 }], wing: 2, thirst: 0.6, raid: { ...HEAVIES, size: 3, guard: 'THE AIRFIELDS', bear: 10 }, radio: ['SCRAMBLE! BOMBERS OVER THE HANGARS', 'HOLD THEM OFF WHILE THE OTHERS REFUEL', 'MORE OF THEM, SAME COURSE'] } }),
+      fight: { home: true, props: [{ make: B.makeDispersal, every: 8, r: 9, near: 60 }, { make: makeHangar, every: 9, r: 9, near: 80 }, { make: makeControlTower, every: 19, r: 6, near: 50 }, { make: B.makeInferno, every: 21, r: 10 }], wing: 2, thirst: 0.6, raid: { ...HEAVIES, who: ['do17', 'ju88'], size: 3, guard: 'THE AIRFIELDS', bear: 10 }, radio: ['SCRAMBLE! BOMBERS OVER THE HANGARS', 'HOLD THEM OFF WHILE THE OTHERS REFUEL', 'MORE OF THEM, SAME COURSE'] } }),
     britain({ id: 'britain-4', title: 'The Last Biplanes', date: 'August 1940', year: 1940, plane: 'gladiator', biome: 'coast', time: 0.2, weather: 0.3,
       brief: 'One squadron still flies biplanes. 247 Squadron guards Plymouth from a field too small for anything faster. In truth its Gladiators hardly met anyone. This is the raid they were waiting for.',
       goals: [raiders(8, 'A RAIDER', 'RAIDERS'), kill('plane', 2)], age: {},
       fight: { home: true, scene: 'cliffs', props: [{ ...CONVOY, every: 6 }, { make: makeWarship, every: 9, r: 18, sea: true }], wing: 2, thirst: 0.6, raid: { who: ['ju88', 'he111'], hp: 3, size: 2, speed: 20, guard: 'PLYMOUTH', bear: 6 }, radio: ['RAIDERS FOR THE DOCKYARD', 'TWO MORE, COMING UP THE SOUND'] } }),
+    britain({ id: 'britain-7', title: 'Guns Behind', date: '26 August 1940', year: 1940, plane: 'defiant', biome: 'coast', time: 0.22, weather: 0.2,
+      brief: 'Twelve Dorniers are crossing the coast of Kent, with fifty Messerschmitts above them. You fly a fighter that has all its guns in a turret. Against bombers it is deadly. Against fighters it is not, so be quick.',
+      goals: [raiders(12, 'A DORNIER', 'DORNIERS')], age: { rivals: foes(['bf109'], 'do17') },
+      fight: { home: true, scene: 'cliffs', wing: 2, thirst: 0.6, raid: { who: ['do17'], hp: 3, size: 3, speed: 23, guard: 'KENT', bear: 8 }, radio: ['DORNIERS OVER HERNE BAY', 'MESSERSCHMITTS, ABOVE AND BEHIND', 'GET ALONGSIDE THEM'] } }),
+    britain({ id: 'britain-8', title: 'The Barges', date: 'September 1940', year: 1940, plane: 'blenheim', biome: 'ocean', time: 0.43,
+      brief: 'The ports across the Channel are filling with river barges, cut open at the bow to land tanks. Without them there is no invasion. Go over in the dusk, low, and sink them on their way. Their escorts will be awake.',
+      goals: [kill('barge', 4, ['A BARGE', 'BARGES']), kill('warship', 1)], age: { rivals: foes(['bf110', 'bf109'], 'he111') },
+      fight: { thirst: 0.6, wing: 2, foes: 3, prize: { key: 'barge', make: B.makeBarge, kind: 'warship', hp: 2, score: 350, long: 16 } } }),
     britain({ id: 'britain-5', title: 'Battle of Britain Day', date: '15 September 1940', year: 1940, plane: 'spitfire', biome: 'farmland', time: 0.14,
       brief: 'Two great raids are heading for London in daylight, and every squadron in the south is up to meet them. Break up the formations over the river, then finish the one that leads them. Watch for the balloon cables.',
       goals: [raiders(14, 'A BOMBER', 'BOMBERS'), finale('fortress', 'BRING DOWN THE LEAD BOMBER')], age: { boss: giant('THE PATHFINDER', 'he111', 0.55) },
-      fight: { home: true, scene: 'london', wing: 2, thirst: 0, raid: { ...HEAVIES, size: 4, guard: 'LONDON', bear: 10 }, radio: ['TALLY-HO! BOMBERS OVER THE THAMES', 'THEY ARE FOLLOWING THE RIVER', 'WHERE ARE THEY ALL COMING FROM?'] } }),
+      fight: { home: true, scene: 'london', wing: 2, thirst: 0, raid: { ...HEAVIES, who: ['do17', 'he111'], size: 4, guard: 'LONDON', bear: 10 }, radio: ['TALLY-HO! BOMBERS OVER THE THAMES', 'THEY ARE FOLLOWING THE RIVER', 'WHERE ARE THEY ALL COMING FROM?'] } }),
     britain({ id: 'britain-6', title: 'The Blitz', date: '19 November 1940', year: 1940, plane: 'beaufighter', biome: 'farmland', time: 0.7,
       brief: 'Beaten by day, they come by night. Your Beaufighter carries one of the first radar sets that works. Tonight a crew using one brings down a Junkers in the dark. Follow the searchlights and do the same.',
       goals: [raiders(12, 'A NIGHT BOMBER', 'NIGHT BOMBERS')], age: { rivals: foes(['bf110'], 'he111') },
@@ -188,10 +196,12 @@ const BRITAIN: GreatBattle = {
       'Churchill gave the pilots their name on 20 August: “Never in the field of human conflict was so much owed by so many to so few.”',
       'About one in five of the Few came from outside Britain: Poles, New Zealanders, Canadians, Czechs, Belgians, Australians and more.',
       'Hurricanes outnumbered Spitfires and shot down more aircraft.',
+      'On 26 August the Defiants of 264 Squadron went for twelve Dorniers over Kent, and were set upon by at least 50 Bf 109s. Soon afterwards Defiants were kept for the night.',
+      'Bombers played their part too. From 6 September Blenheims and others attacked the barges gathered for the invasion, and Bomber Command lost 718 people during the battle.',
       'On the night of 19 November John Cunningham’s Beaufighter crew brought down a Ju 88 with the help of airborne radar.',
     ],
-    honest: 'The lead bomber on 15 September is invented and far too big. 247 Squadron’s Gladiators saw almost no fighting, so their battle here is a what-if. The Dornier 17, a common bomber in these raids, is not in the game yet.',
-    links: [['RAF Museum: the Hardest Day', 'https://www.rafmuseum.org.uk/research/online-exhibitions/history-of-the-battle-of-britain/the-hardest-day/'], ['Imperial War Museums: eight dates', 'https://www.iwm.org.uk/history/8-important-dates-in-the-battle-of-britain'], ['National Archives', 'https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/second-world-war/the-battle-of-britains-hardest-day'], ['RAF Benevolent Fund timeline', 'https://www.rafbf.org/battle-britain/about-battle-britain/battle-timeline'], ['247 Squadron', 'https://www.historyofwar.org/air/units/RAF/247_wwII.html'], ['John Cunningham', 'https://en.wikipedia.org/wiki/John_Cunningham_(RAF_officer)']],
+    honest: 'The lead bomber on 15 September is invented and far too big. 247 Squadron’s Gladiators saw almost no fighting, so their battle here is a what-if. The barges were mostly bombed in harbour, not at sea. A Defiant’s guns usually pointed backwards or to the side; in the game they face forward so that you can aim them.',
+    links: [['RAF Museum: the Hardest Day', 'https://www.rafmuseum.org.uk/research/online-exhibitions/history-of-the-battle-of-britain/the-hardest-day/'], ['Imperial War Museums: eight dates', 'https://www.iwm.org.uk/history/8-important-dates-in-the-battle-of-britain'], ['National Archives', 'https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/second-world-war/the-battle-of-britains-hardest-day'], ['RAF Benevolent Fund timeline', 'https://www.rafbf.org/battle-britain/about-battle-britain/battle-timeline'], ['247 Squadron', 'https://www.historyofwar.org/air/units/RAF/247_wwII.html'], ['John Cunningham', 'https://en.wikipedia.org/wiki/John_Cunningham_(RAF_officer)'], ['26 August 1940', 'https://battleofbritain1940.com/entry/monday-26-august-1940/'], ['RAF Museum: Bomber Command', 'https://rafmuseum.org.uk/research/online-exhibitions/history-of-the-battle-of-britain/bomber-command']],
   },
 };
 
@@ -201,7 +211,7 @@ const midway = (o: Order): Mission => fly('ww2', {
   rivals: foes(['zero'], 'g4m'), rival: { hp: 2, score: 130, speed: 45 }, aces: ['AKAI TORA', 'KAZE', 'RAIJIN'], boss: none, targets: [],
 }, o);
 const NAVY: Prop = { make: makeWarship, every: 6, r: 24 };
-const FLATTOP: Fight['prize'] = { key: 'flattop', make: makeFlattop, kind: 'warship', hp: 6, score: 1500, long: 38 };
+const FLATTOP: Fight['prize'] = { key: 'flattop', make: makeFlattop, kind: 'warship', hp: 6, score: 1500, long: 38, cry: '⚓ CARRIER AHEAD: DIVE!' };
 
 const MIDWAY: GreatBattle = {
   id: 'midway', name: 'Midway', years: '1942', line: 'The Pacific, June 1942: four carriers in one day',
@@ -264,8 +274,8 @@ const KURSK: GreatBattle = {
     kursk({ id: 'kursk-2', title: 'The Flying Tank', date: '5 July 1943', year: 1943, plane: 'il2', biome: 'front', time: 0.06,
       brief: 'The offensive has begun. Your Sturmovik is wrapped in armour and loaded with a new weapon: hundreds of small bombs that burn through the thin roof of a tank. Stop the column.',
       goals: [kill('tank', 6), kill('aagun', 2)], age: { biomes: ['front', 'farmland'] }, fight: { thirst: 0.6, wing: 2, foes: 2.2, props: [WRECKS] } }),
-    kursk({ id: 'kursk-3', title: 'Stukas over the Trenches', date: '6 July 1943', year: 1943, plane: 'la7', biome: 'front', time: 0.12,
-      brief: 'The infantry has dug thousands of kilometres of trenches, and the Stukas have come to open them. Get among them before they dive. Your Lavochkin is a little newer than the ones that were there.',
+    kursk({ id: 'kursk-3', title: 'Stukas over the Trenches', date: '6 July 1943', year: 1943, plane: 'la5', biome: 'front', time: 0.12,
+      brief: 'The infantry has dug thousands of kilometres of trenches, and the Stukas have come to open them. Get among them before they dive. Today a young pilot called Ivan Kozhedub shoots down his first aircraft, a Stuka, in a La-5 like yours.',
       goals: [raiders(16, 'A STUKA', 'STUKAS')], age: { targets: OURS },
       fight: { home: true, thirst: 0.6, wing: 1, props: [WRECKS], raid: { who: ['stuka'], hp: 2, size: 4, speed: 26, dive: true, guard: 'THE TRENCHES', bear: 10 }, radio: ['STUKAS OVER THE SECOND LINE', 'THE INFANTRY IS ASKING FOR HELP'] } }),
     kursk({ id: 'kursk-4', title: 'Ponyri Station', date: '7 July 1943', year: 1943, plane: 'p39', biome: 'farmland', time: 0.18,
@@ -276,9 +286,9 @@ const KURSK: GreatBattle = {
       brief: 'Hundreds of tanks have run into each other in fields of wheat, under low cloud and smoke. The heavy ones are Tigers, and nothing on the ground stops them easily. Come in low, and aim well.',
       goals: [kill('tiger', 3, ['A TIGER TANK', 'TIGER TANKS']), kill('tank', 4)], age: { biomes: ['farmland', 'front'] },
       fight: { thirst: 0.6, wing: 2, foes: 2.4, props: [{ ...WRECKS, every: 2.4 }], prize: { key: 'tiger', make: B.makeHeavyTank, kind: 'tank', hp: 2, score: 400 } } }),
-    kursk({ id: 'kursk-6', title: 'The Tide Turns', date: 'August 1943', year: 1943, plane: 'la7', biome: 'farmland', time: 0.3,
-      brief: 'The attack has failed, and now the Red Army is attacking. Clear the sky ahead of it, refuel, and bring down the giant that they have sent to stop the advance.',
-      goals: [kill('plane', 5), land(), finale('fortress', 'BRING DOWN THE GIANT')], age: { boss: giant('THE ORYOL GIANT', 'he111', 0.55) }, fight: { thirst: 0.6, wing: 1, props: [WRECKS] } }),
+    kursk({ id: 'kursk-6', title: 'The Tide Turns', date: 'August 1943', year: 1943, plane: 'yak9', biome: 'farmland', time: 0.3,
+      brief: 'The attack has failed, and now the Red Army is attacking. Your Yak-9 has a 37 mm cannon in its nose. Clear the sky ahead of it, refuel, and bring down the giant that they have sent to stop the advance.',
+      goals: [kill('plane', 5), land(), finale('fortress', 'BRING DOWN THE GIANT')], age: { boss: { ...giant('THE ORYOL GIANT', 'he111', 0.24), wait: 1.8 } }, fight: { thirst: 0.6, wing: 2, foes: 1.7, props: [WRECKS] } }),
   ],
   history: {
     when: '5 July – 23 August 1943', where: 'Around Kursk, western Russia', between: 'The Soviet Union against Germany',
@@ -290,11 +300,12 @@ const KURSK: GreatBattle = {
     figures: [['German aircraft', 'About 1,800'], ['Lost on 5 July', '176 Soviet, 26 German, by one count'], ['5th Guards Tank Army, 12 July', '359 tanks and guns hit, 207 lost for good'], ['Il-2s built in the war', 'About 36,000']],
     facts: [
       'The Il-2 brought a new weapon: small shaped-charge bombs, scattered by the hundred over a column of tanks.',
+      'Ivan Kozhedub won his first victory here on 6 July. He went on to more than 60, more than any other Allied pilot.',
       'Prokhorovka was long called the greatest tank battle in history. Archives opened since show far fewer German tanks lost there than was believed.',
       'Po-2 crews glided in with the engine idling, so that the only warning was the wind in the wires.',
     ],
-    honest: 'The Soviet fighter of the battle was the La-5; the La-7, which appeared in 1944, stands in for it. The giant of the last mission is invented. Only a few of the German tanks were Tigers.',
-    links: [['Smithsonian Air & Space: Kursk', 'https://www.smithsonianmag.com/air-space-magazine/kursk-180954670/'], ['The Tank Museum: the Prokhorovka myth', 'https://tankmuseum.org/?p=12801'], ['HistoryNet: Prokhorovka', 'https://historynet.com/a-new-deconstruction-of-prokhorovka/'], ['Battle of Prokhorovka', 'https://en.wikipedia.org/wiki/Battle_of_Prokhorovka'], ['Wikipedia', 'https://en.wikipedia.org/wiki/Battle_of_Kursk']],
+    honest: 'Your La-5 is the FN version, which was only just reaching the front, and the Yak-9 with the big cannon was just as new. The giant of the last mission is invented. Only a few of the German tanks were Tigers.',
+    links: [['Smithsonian Air & Space: Kursk', 'https://www.smithsonianmag.com/air-space-magazine/kursk-180954670/'], ['The Tank Museum: the Prokhorovka myth', 'https://tankmuseum.org/?p=12801'], ['HistoryNet: Prokhorovka', 'https://historynet.com/a-new-deconstruction-of-prokhorovka/'], ['Battle of Prokhorovka', 'https://en.wikipedia.org/wiki/Battle_of_Prokhorovka'], ['Ivan Kozhedub', 'https://en.wikipedia.org/wiki/Ivan_Kozhedub'], ['Wikipedia', 'https://en.wikipedia.org/wiki/Battle_of_Kursk']],
   },
 };
 

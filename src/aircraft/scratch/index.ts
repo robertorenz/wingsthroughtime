@@ -233,6 +233,11 @@ import { COANDA } from './coanda';
 import { CURTISSD } from './curtissd';
 import { VINFIZ } from './vinfiz';
 import { MORANEH } from './moraneh';
+import { DO17 } from './do17';
+import { DEFIANT } from './defiant';
+import { BLENHEIM } from './blenheim';
+import { LA5 } from './la5';
+import { YAK9 } from './yak9';
 import { JUNEBUG, SILVERDART } from './aea';
 import { aced } from './ace';
 
@@ -441,6 +446,11 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   wellington: (s) => assemble(WELLINGTON, s),
   lysander: (s) => assemble(LYSANDER, s),
   la7: (s) => assemble(LA7, s),
+  la5: (s) => assemble(LA5, s),
+  yak9: (s) => assemble(YAK9, s),
+  do17: (s) => assemble(DO17, s),
+  defiant: (s) => assemble(DEFIANT, s),
+  blenheim: (s) => assemble(BLENHEIM, s),
   folgore: (s) => assemble(FOLGORE, s),
   do335: (s) => assemble(DO335, s),
   g4m: (s) => assemble(G4M, s),

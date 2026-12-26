@@ -1767,6 +1767,51 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['One of those 17 was a jet, a Messerschmitt Me 262.', 'Number 27 still exists, in a museum outside Moscow. It is the one you fly here.', 'Early ones had two cannon; three came in 1945.'],
   },
+  do17: {
+    maker: 'Dornier', country: 'Germany', role: 'Light bomber', mark: 'Do 17 Z-2', flew: 'November 1934', built: '2,139', crew: '4',
+    engine: '2 × Bramo 323P 9-cylinder radials, about 1,000 hp each', kmh: 410, span: 18, wiki: 'Dornier_Do_17',
+    story: [
+      'Its thin body earned it the name Flying Pencil. The idea was a bomber fast enough to run away from fighters, and in 1937, at a meeting in Zürich, one was faster than the best foreign fighter there. By 1940 fighters had caught up.',
+      'It fought in Poland, France, the Battle of Britain and Russia, and crews liked how it handled close to the ground. But it carried few bombs and not very far. The Ju 88 took its place, and production ended in 1940.',
+    ],
+    facts: ['It is said to have begun as a fast mail plane for six passengers, and to have been turned down because the cabin was too cramped.', 'Nobody has a complete one. In 2013 the wreck of one was lifted from the Goodwin Sands off Kent, 73 years after it came down there, and taken to the RAF Museum.', 'On 18 August 1940 nine of them attacked the airfield at Kenley almost at ground level. Four were destroyed and all the others damaged.'],
+  },
+  defiant: {
+    maker: 'Boulton Paul', country: 'United Kingdom', role: 'Turret fighter', mark: 'Defiant Mk I', flew: 'August 1937', built: '1,064', crew: '2',
+    engine: 'Rolls-Royce Merlin III V-12, 1,030 hp', kmh: 489, span: 11.99, wiki: 'Boulton_Paul_Defiant',
+    story: [
+      'It was made to meet bombers that came without fighters. The pilot would fly alongside and the gunner, in a turret with four machine guns, would do the shooting. The pilot had nothing to fire forwards. Then France fell, and the bombers came with fighters after all.',
+      'Over Dunkirk one squadron claimed 37 aircraft in two sorties on a single day. Some German pilots seem to have taken it for a Hurricane and attacked from behind, straight into the guns. Once they knew better its losses were terrible, and it went over to flying at night, where it did well.',
+    ],
+    facts: ['The turret was so tight that the gunner could not wear an ordinary parachute.', 'Later, eight Defiants with a device called Moonshine could look like more than 100 aircraft on German radar.', 'One complete Defiant is left. It is in the RAF Museum at Cosford.', 'In the game its turret faces forward, so that you can aim with it.'],
+  },
+  blenheim: {
+    maker: 'Bristol', country: 'United Kingdom', role: 'Light bomber', mark: 'Blenheim Mk IV', flew: 'June 1936', built: '4,422', crew: '3',
+    engine: '2 × Bristol Mercury XV 9-cylinder radials, 920 hp each', kmh: 428, span: 17.17, wiki: 'Bristol_Blenheim',
+    story: [
+      'In 1934 Lord Rothermere, who owned the Daily Mail, asked for the fastest passenger aircraft in Europe. The one he got, called Britain First, flew at 494 km/h, faster than any fighter the RAF had. He gave it to the nation, and the Blenheim bomber was made from it.',
+      'On the day Britain declared war a Blenheim was the first British aircraft to cross the German coast. By then new fighters had left it behind, and by day it was very vulnerable. Its crews went on with it all the same: against ships, against the barges meant for the invasion, and against power stations near Cologne.',
+    ],
+    facts: ['Some carried the first airborne radar used by British fighters. In July 1940 one of them shot down a Do 17 at night with its help, the first success of its kind.', 'The nose is cut away on the left so that the pilot can see to land.', 'Finland built 55 of them. Crews there called it Tin Henry.', 'One still flies in England, rebuilt with the short nose of the first version.'],
+  },
+  la5: {
+    maker: 'Lavochkin', country: 'Soviet Union', role: 'Fighter', mark: 'La-5FN', flew: 'March 1942', built: '9,920', crew: '1',
+    engine: 'Shvetsov M-82FN 14-cylinder radial, 1,960 hp', kmh: 648, span: 9.8, wiki: 'Lavochkin_La-5',
+    story: [
+      'The LaGG-3 was a poor fighter, and by early 1942 its designers were out of favour with Stalin. Working without orders, in a small hut beside an airfield, they fitted the big round engine of a bomber in place of its slim one. Test pilots were surprised at how good it was, and by July it was in production.',
+      'Low down, where most battles in the east were fought, it was a match for the German fighters. Higher up it was not. Ivan Kozhedub, who became the top Allied ace, won his first victory in one on 6 July 1943 during the Battle of Kursk.',
+    ],
+    facts: ['To accelerate quickly the pilot had to move six levers. In a Fw 190 one lever did it all.', 'Exhaust gas leaked into the cockpit, so pilots often flew with the canopy open, against orders.', 'One landed on a German airfield by mistake in 1943, and the Germans tested it.', 'The last version is told from the first by the long air intake on top of its nose.'],
+  },
+  yak9: {
+    maker: 'Yakovlev', country: 'Soviet Union', role: 'Fighter', mark: 'Yak-9', flew: '1942', built: '16,769', crew: '1',
+    engine: 'Klimov M-105PF V-12, 1,250 hp', kmh: 591, span: 9.74, wiki: 'Yakovlev_Yak-9',
+    story: [
+      'It goes back to a trainer with two seats, the Yak-7. With metal in place of some of the wood it could carry more fuel and heavier guns. It reached the front late in 1942, played a large part over Kursk, and was built until 1948.',
+      'There was a version for every job: long-range escort, bomber, trainer. The one you fly here is the Yak-9T, with a 37 mm cannon that fires through the propeller hub. It was used against tanks and ships, and one hit was usually enough to tear an aircraft apart.',
+    ],
+    facts: ['To make room for the long cannon, the cockpit of the Yak-9T was moved back 40 centimetres.', 'The later Yak-9K had a 45 mm cannon. Fired at low speed, it threw the pilot back and forth in the seat.', 'The French pilots of the Normandie-Niemen flew it before they were given the Yak-3.', 'North Korea still used it in the Korean War.'],
+  },
   folgore: {
     maker: 'Macchi', country: 'Italy', role: 'Fighter', mark: 'C.202 Folgore', flew: 'August 1940', built: 'About 1,150', crew: '1',
     engine: 'Alfa Romeo RA.1000, a Daimler-Benz DB 601 built in Italy, 1,160 hp', kmh: 600, span: 10.58, wiki: 'Macchi_C.202_Folgore',
