@@ -2172,6 +2172,186 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['Patty Wagstaff, three times champion of the United States, has flown Extras since the 1980s.', 'The wire frame on the wingtip is a sight: the pilot measures angles with it against the horizon.', 'The chequers under the wing tell the judges which side they are looking at.'],
   },
+  pulqui1: {
+    maker: 'FMA', country: 'Argentina', role: 'Fighter prototype', mark: 'I.Ae. 27', flew: '9 August 1947', built: '1', crew: '1',
+    engine: 'Rolls-Royce Derwent 5 turbojet, 1,630 kg of thrust', kmh: 720, span: 10.5, wiki: 'FMA_I.Ae._27_Pulqui_I',
+    story: [
+      'The French engineer Émile Dewoitine, who had designed the D.520, came to Córdoba after the war and led a team of Argentine and Italian engineers. In little more than a year they had a jet. Lieutenant Osvaldo Weiss flew it for the first time on 9 August 1947.',
+      'It was the first jet built in Argentina, and the first in Latin America. It was not a good fighter: the engine and its air ducts filled the body, so the fuel had to go into the wings, and there was not much of it. A better one, the Pulqui II, was already on the drawing board.',
+    ],
+    facts: ['The air comes in through the nose and passes on both sides of the pilot.', 'Four 20 mm cannon were planned. They were never fitted.', 'First its wingtips were round, and it measured 11.25 metres. Later they were cut off square.', 'It has been restored, and you can see it in the National Museum of Aeronautics at Morón, near Buenos Aires.'],
+  },
+  nancu: {
+    maker: 'FMA', country: 'Argentina', role: 'Escort fighter prototype', mark: 'I.Ae. 30', flew: '17 July 1948', built: '1, and two unfinished', crew: '1',
+    engine: 'Two Rolls-Royce Merlin 604 V-12s, 1,800 hp each', kmh: 740, span: 15, wiki: 'I.Ae._30_Ñancú',
+    story: [
+      'Argentina had bought Lincoln bombers from Britain and wanted a fast fighter to go with them. The Italian designer Cesare Pallavicino drew one round two Merlin engines. It looked much like the British Hornet, but it was made of metal and not of wood. It is named after an eagle of Patagonia.',
+      'On a flight from Córdoba to Buenos Aires it reached 780 km/h, a record for a piston-engined aircraft in South America that has never been beaten. But the air force had already seen a jet. When a pilot damaged the Ñancú in a bad landing early in 1949, nobody repaired it. All three were broken up.',
+    ],
+    facts: ['Six 20 mm cannon were to go in the nose. It never carried any.', 'The pilot of the first flight, Edmundo Osvaldo Weiss, had made the first flight of the Pulqui I the year before.', 'Each propeller has four blades.', 'The pilot walked away from that last landing without a scratch.'],
+  },
+  calquin: {
+    maker: 'FMA', country: 'Argentina', role: 'Attack aircraft and light bomber', mark: 'I.Ae. 24', flew: '4 July 1946', built: 'About 100', crew: '2',
+    engine: 'Two Pratt & Whitney R-1830 Twin Wasp 14-cylinder radials, 1,050 hp each', kmh: 440, span: 16.3, wiki: 'I.Ae._24_Calquin',
+    story: [
+      'The name means Royal Eagle in the language of the Mapuche. It was the first aircraft with two engines to be designed and built in Argentina, and it was modelled on the Mosquito: a crew of two side by side, and a body and wings of wood, from Argentine forests.',
+      'It should have had the Mosquito’s Merlin engines too, but there were not enough of them. With American radials it was a good deal slower, and it could stall without warning. Test pilots called it unstable in all three axes. About fifty people died in accidents with it. Those who treated it with care kept it in service until the end of the 1950s.',
+    ],
+    facts: ['It took over from the Northrop A-17.', 'The first ones had four heavy machine guns in the nose. Some later ones had four cannon.', 'Under the wings it could carry twelve rockets.', 'One was built with Merlins after all, the I.Ae. 28. By then the Ñancú was on its way.'],
+  },
+  pampa: {
+    maker: 'FMA', country: 'Argentina', role: 'Jet trainer and light attack aircraft', mark: 'IA 63', flew: '6 October 1984', built: 'About 40', crew: '2',
+    engine: 'Garrett TFE731 turbofan, 1,590 kg of thrust', kmh: 819, span: 9.69, wiki: 'FMA_IA-63_Pampa',
+    story: [
+      'Argentina needed something to follow its old French trainers, and began work in 1978 together with Dornier in Germany. The result looks like a small Alpha Jet, with one engine where that has two, and straight wings where that has swept ones.',
+      'It has trained the pilots of the Argentine Air Force at Mendoza, at the foot of the Andes, since the end of the 1980s. Building it has been a slow business: when money ran short the line stopped, and then years later it began again, with a better engine and new electronics.',
+    ],
+    facts: ['It is named after the grassy plains of Argentina.', 'In the 1990s Vought offered a version to the United States Air Force, called the Pampa 2000. The T-6 Texan II won.', 'The air intakes are made of carbon fibre.', 'The student sits in front and the instructor behind, under one large canopy that opens in one piece.'],
+  },
+  ia38: {
+    maker: 'DINFIA', country: 'Argentina', role: 'Experimental flying-wing freighter', mark: 'I.Ae. 38', flew: '9 December 1960', built: '1', crew: '2',
+    engine: 'Four I.Ae. 16 El Gaucho 9-cylinder radials, 450 hp each', kmh: 252, pace: 'Estimated speed', span: 32, wiki: 'FMA_I.Ae_38',
+    story: [
+      'The oranges grew in the west, the people who ate them lived in Buenos Aires, and there was no good road or railway between. In 1950 Argentina asked for an aircraft to carry them. Reimar Horten, who had built jet flying wings in Germany with his brother, offered a flying wing with a short fat body for six tonnes of fruit.',
+      'The work was slow, a revolution in 1955 made it slower, and it did not fly until December 1960. The engines it was designed for were never delivered, so it had four with little more than half the power. They ran too hot, and it was hard to control. After four flights it was all over.',
+    ],
+    facts: ['The door at the back could be opened in flight, so that loads could be dropped.', 'The four propellers are behind the wing, and push.', 'It has no tail. The fins stand near the wingtips.', 'It ended up on show at a school, until a fire destroyed it. People suspected arson.'],
+  },
+  bombi: {
+    maker: 'FMA', country: 'Argentina', role: 'Bomber', mark: 'AeMB.2', flew: 'Mid-1930s', built: '15', crew: '3',
+    engine: 'Wright R-1820-F3 Cyclone 9-cylinder radial, 715 hp', kmh: 285, span: 17.2, wiki: 'FMA_AeMB.2',
+    story: [
+      'The government factory at Córdoba had been building foreign types since 1927. This was one of the first warplanes of its own: a clean monoplane with no wires or struts, when many air forces still flew biplanes. Its wheels were fixed, and covered with long fairings that everybody called trousers.',
+      'The first version, the AeMB.1, had a gun turret on its back. It made the aircraft unsteady, so on the AeMB.2 it was left off, and the gunner fired from below instead. Fifteen served from 1936 to 1945. Two were lost in accidents.',
+    ],
+    facts: ['It carried 400 kilos of bombs.', 'Its fixed machine gun was a Danish Madsen.', 'The Calquín was built in the same way, ten years later.', 'No good colour photograph was found for this model, so the markings are an informed guess.'],
+  },
+  dl22: {
+    maker: 'FMA', country: 'Argentina', role: 'Advanced trainer', mark: 'I.Ae. 22 DL', flew: '8 August 1944', built: 'About 200', crew: '2',
+    engine: 'I.Ae. 16 El Gaucho 9-cylinder radial, 450 hp', kmh: 290, span: 12.6, wiki: 'I.Ae._22_DL',
+    story: [
+      'Argentina flew American trainers from the family of the Texan. During the war it fell out with the United States, and no more would come. The engineers tried to copy the structure and found it too difficult to make. So they began again, with an aircraft of the same shape made of the materials they had: mostly wood.',
+      'Even the engine was Argentine. It was called El Gaucho, after the cowboys of the plains. About 200 were built, and the air force and the navy learnt to fly in them. With two machine guns, a few small bombs or six rockets it could train gunners as well.',
+    ],
+    facts: ['One is on show in the National Museum of Aeronautics in the colours you see here, with the number E.a.-701.', 'A version with a British engine was called the 22-C.', 'Student and instructor sit one behind the other under the long glass canopy.', 'The sun on the rudder is the Sun of May, from the flag of Argentina.'],
+  },
+  huanquero: {
+    maker: 'DINFIA', country: 'Argentina', role: 'Trainer, transport and light bomber', mark: 'IA 35 Type 1A', flew: '21 September 1953', built: 'Fewer than 50', crew: '4, and 4 pupils',
+    engine: 'Two I.Ae. 19R El Indio 9-cylinder radials, 620 hp each', kmh: 362, span: 19.6, wiki: 'DINFIA_IA_35',
+    story: [
+      'Kurt Tank had designed the Fw 190, and in Argentina the Pulqui II. His next aircraft for the factory at Córdoba was a plain one, meant to do everything: teach navigators, drop practice bombs, carry seven passengers, or four stretchers, or a camera for making maps.',
+      'A hundred were ordered. The first of them flew in March 1957, and production ended in the 1960s with less than half of them built. But it had a long afterlife. With turboprops it became the Guaraní, and that flew until 2007.',
+    ],
+    facts: ['The tailplane is held up high with a fin at each end.', 'The engine is called El Indio. The smaller one in the I.Ae. 22 is El Gaucho.', 'One version for ten passengers was called the Pandora.', 'A-316, the one you fly here, is in the museum at Morón.'],
+  },
+  guarani: {
+    maker: 'FMA', country: 'Argentina', role: 'Utility transport', mark: 'IA 50 Guaraní II', flew: '26 April 1963', built: '35', crew: '2, and 15 passengers',
+    engine: 'Two Turbomeca Bastan VIA turboprops, 930 hp each', kmh: 500, span: 19.53, wiki: 'FMA_IA_50_Guaraní_II',
+    story: [
+      'By 1960 the Huanquero was going out of date, so the factory gave it a new body and French turboprops. Only a fifth of the old aircraft was left. The first one still had two fins. The second try, in 1963, had a single swept one, and that was the Guaraní II.',
+      'The prototype was shown at the Paris Air Show in 1965 and then tested in France for 200 hours. In February 1966 it was flown home: the first aircraft built in Latin America to cross the Atlantic. The air force, the navy, the police and several provinces used it for forty years.',
+    ],
+    facts: ['The last one to fly retired on 7 January 2007. Its last journey was to the museum.', 'The body is nearly square when you cut through it, not round.', 'The Guaraní are a people of Argentina, Paraguay and Brazil. Their language is still spoken by millions.', 'The black nose and the black edges are there on the real ones too.'],
+  },
+  boyero: {
+    maker: 'FMA', country: 'Argentina', role: 'Light aircraft', mark: 'FMA 20 El Boyero', flew: '2 November 1940', built: '130', crew: '2',
+    engine: 'Continental A65 flat-four, 65 hp', kmh: 167, span: 11.5, wiki: 'FMA_I.Ae.20_El_Boyero',
+    story: [
+      'El Boyero is the man who drives the oxen. The factory at Córdoba designed it for the flying clubs of Argentina, which needed something to teach on. Work began in 1939. Instructor and pupil sit side by side, and each has a full set of controls.',
+      'The factory was busy with military work and sold the rights, but then the war came, and there was nothing to build it with. At last a firm called Petrolini began to deliver them in 1949. The government had ordered 160. Materials ran out again, and in 1951 it stopped at 130.',
+    ],
+    facts: ['The clubs flew them, and so did the army, the air force and the border guards.', 'The first one had only 50 horsepower.', 'The frame is steel tube covered with fabric. The wing has spruce spars and metal ribs.', 'LV-ZGP is a real one, red with yellow struts.'],
+  },
+  microplano: {
+    maker: 'TNCA', country: 'Mexico', role: 'Fighter', mark: 'Serie C Microplano', flew: 'About 1918', built: 'Not known', crew: '1',
+    engine: 'Hispano-Suiza V-8, 150 hp', kmh: 220, span: 8, wiki: 'TNCA_Series_C',
+    story: [
+      'While Europe was at war and Mexico was not on good terms with the United States, there was nobody to buy aircraft from. So the National Aeronautical Workshops in Mexico City made their own. In 1917 they also bought the right to build the Hispano-Suiza engine, the one in the SPAD.',
+      'The Microplano was a fighter designed round it: a small biplane with square wingtips and one pair of struts on each side. The upper wing has a piece cut out so that the pilot can see. It is said to have reached somewhere between 190 and 220 km/h, which was as fast as the best in Europe.',
+    ],
+    facts: ['The rudder is a circle, and the whole of it turns. There is no fin.', 'The propeller is an Anáhuac, designed and made in Mexico.', 'The body is a flat-sided box that gets very thin behind the pilot.', 'The number 31 on the rudder is on the real one, in the photograph that survives.'],
+  },
+  parasol: {
+    maker: 'TNCA', country: 'Mexico', role: 'Reconnaissance aircraft and bomber', mark: 'Serie H', flew: '1916', built: '13', crew: '2',
+    engine: 'TNCA Aztatl 6-cylinder radial, 60 hp', kmh: 120, pace: 'Cruising speed', span: 11.7, wiki: 'TNCA_Serie_H',
+    story: [
+      'This was one of the first types from the Mexican national workshops. Nobody hid where the idea came from: it is very like the Morane-Saulnier L of France, with one wing above the body on a cage of tubes. The Mexican engineers built the body of metal tube, and the engine and propeller were their own.',
+      'It was meant for finding out how things work, so that the next ones would be better. It carried an observer, who could aim a Rexer machine gun out over the side, and six bombs under the body. The bombs were called Chapultepec, like the famous hill in Mexico City.',
+    ],
+    facts: ['Parasol is the name for any aircraft with its one wing above the body, like a sunshade.', 'The engine, the Aztatl, was made in the same workshops.', 'One is left. It is in the museum of military aviation at Santa Lucía, north of Mexico City.', 'Each of the bombs weighed twelve pounds, or about five and a half kilos.'],
+  },
+  sonora: {
+    maker: 'TNCA', country: 'Mexico', role: 'Monoplane for two', mark: 'Serie E, 2-E-98', flew: '2 March 1922', built: '1, and 6 of its relatives', crew: '2',
+    engine: 'Le Rhône 9J 9-cylinder rotary, 110 hp', kmh: 125, span: 8.1, wiki: 'TNCA_Serie_E',
+    story: [
+      'Ángel Lascurain and Antonio Sea gave it one low wing with no struts and no wires, at a time when almost everything else was a biplane tied together with string. It flew on 2 March 1922, and it flew better than anyone had expected. An American adviser decided that it was of no military use, so there was only ever one.',
+      'It started a family. The Tololoche of 1923 had its wing on top, 160 horsepower and two machine guns. The bigger Quetzalcóatl followed, and four of those flew over the rebellion that broke out that December. Last came the México, with two seats side by side.',
+    ],
+    facts: ['A tololoche is the double bass of a Mexican band. The aircraft of that name was all wood too.', 'It flew with the air force until 1925 and was then sold.', 'By the tail it says LEVÁNTESE AQUÍ: lift here.', 'Both designers went on. Lascurain built the Aura, and Sea the Teziutlán: both are in this hangar.'],
+  },
+  qed: {
+    maker: 'Granville Brothers', country: 'United States', role: 'Racer and record-breaker', mark: 'Gee Bee R-6H', flew: '1934', built: '1', crew: '1, and a passenger',
+    engine: 'Pratt & Whitney Hornet 9-cylinder radial, 675 hp', kmh: 475, span: 10.44, wiki: 'Granville_Gee_Bee_R-6',
+    story: [
+      'The Granville brothers had built the wild Gee Bee racers. This was the last and largest, made for Jacqueline Cochran to fly from England to Australia in 1934. They named it Q.E.D., "it is proven". It proved to be unlucky: in race after race something broke, and it never finished one.',
+      'In 1938 Francisco Sarabia bought it, painted it white with a red stripe and called it Conquistador del Cielo, conqueror of the sky. On 24 May 1939 he flew from Mexico City to New York without a stop in 10 hours and 47 minutes, a record. Two weeks later, as he took off from Washington for home, an oily rag was sucked into the engine. It fell into the Potomac, and he was killed.',
+    ],
+    facts: ['It was Sarabia’s family who watched that take-off.', 'The wreck was brought back to Mexico and restored. It has a museum of its own in Ciudad Lerdo, in the state of Durango.', 'In 2000 Mexico put pilot and aircraft on a postage stamp.', 'It is three metres longer than the famous barrel-shaped R-1.'],
+  },
+  aura: {
+    maker: 'Lascurain', country: 'Mexico', role: 'Regional airliner prototype', mark: 'XB-ZEU', flew: '1957', built: '1', crew: '2, and 12 to 14 passengers',
+    engine: 'Two Jacobs R-755 7-cylinder radials, 245 hp each', kmh: 220, span: 20.8, wiki: 'Lascurain_Aura',
+    story: [
+      'Many towns in the mountains of Mexico had no road, only a short strip of earth. Foreign airliners were too expensive and needed too much room. Ángel Lascurain, who had been designing aircraft since the days of the Sonora, wanted to build one that could climb steeply, land slowly and be mended anywhere.',
+      'He took the turkey vulture as his model, a bird he loved to watch, and gave the aircraft its Spanish name. It was the largest ever designed and built in Mexico. On 24 December 1957 it took off from Mexico City for a test, and both engines stopped. Lascurain and the pilot, Carlos Castillo Segura, were killed.',
+    ],
+    facts: ['The passengers sat in two rows of six. With the washroom left out there was space for fourteen.', 'The wing beams run right through the body, to protect the people in it if something went wrong.', 'Between the engines and the body there are lockers in the wing for the luggage.', 'No picture of it was found for this model. Its size, its wing and its wheels are right. The tail and the colours are a guess.'],
+  },
+  pegasus: {
+    maker: 'Oaxaca Aerospace', country: 'Mexico', role: 'Trainer prototype', mark: 'PE-210A', flew: '2015, when it was first shown', built: '1', crew: '2',
+    engine: 'Lycoming AEIO-390 flat-four, 210 hp', kmh: 410, span: 8.9, wiki: 'Oaxaca_PE-210A_Pegasus',
+    story: [
+      'Oaxaca, in the south of Mexico, is known for its old temples and its cooking. In 2011 a small company there set out to make something else: a trainer for two that would be fast, agile and not expensive.',
+      'It is laid out back to front. The small wings on the nose, the canards, do the work of a tailplane, and the engine at the back pushes. So there is nothing in front of the pilots but the view. It was tested on the ground in 2013 and shown to the public at the Mexican air fair of 2015.',
+    ],
+    facts: ['The back seat is higher than the front one, so the instructor can see over the student’s head.', 'The engine is built to run upside down.', 'The very first aeroplane, by the Wright brothers, had its elevator in front as well.', 'The tips of the wings turn up into little fins.'],
+  },
+  teziutlan: {
+    maker: 'Talleres Generales de Aeronáutica Militar', country: 'Mexico', role: 'Trainer', mark: 'Sea Teziutlán', flew: '24 February 1942', built: '6', crew: '2',
+    engine: 'Lycoming O-290 flat-four, 125 hp', kmh: 175, span: 11.66, wiki: 'Sea_Teziutlán',
+    story: [
+      'Teziutlán is a town in the mountains of Puebla. Sea is not the sea, but Antonio Sea, the engineer who had helped to design the Sonora twenty years before. General Roberto Fierro, a famous long-distance pilot, commanded the air force and found the money to have his trainer built there.',
+      'It flew in February 1942 and did what was asked of it, and the government ordered fifty. Then the air force got a new commander, who worked out that it was cheaper to buy Fairchild trainers from the United States. Six had been finished. They went to the training squadrons.',
+    ],
+    facts: ['Apart from the engine, 95 percent of it was made in Mexico.', 'Three months after its first flight Mexico entered the Second World War.', 'Student and instructor sit in two open cockpits, one behind the other.', 'No colour picture was found for this model. The blue and yellow are borrowed from other trainers of the time.'],
+  },
+  tauro: {
+    maker: 'Fábrica de Aviones Anahuac', country: 'Mexico', role: 'Crop duster', mark: 'Tauro 300', flew: '3 December 1968', built: '12', crew: '1',
+    engine: 'Jacobs R-755 7-cylinder radial, 300 hp', kmh: 193, span: 11.44, wiki: 'Anahuac_Tauro',
+    story: [
+      'Tauro is the bull. A small factory built it for the farms of Mexico, at the end of the 1960s and in the 1970s. It carries 870 litres of spray, or 800 kilos of powder. It can fly as slowly as 70 km/h, and 350 metres of field are enough for it to take off.',
+      'On 8 August 1969 it became the first type of aircraft ever to be certified by the authorities of Mexico. That means they had tested everything about it, and it could be sold. Eight were made with 300 horsepower, and then four with a turbocharger and 350.',
+    ],
+    facts: ['Anáhuac is the old Aztec name for the valley of Mexico, and also the name of the propeller of the TNCA Serie A.', 'The spray comes out of the bars behind the wing.', 'The wing is the same width from end to end, which makes it simple to build and to mend.', 'No colour picture was found for this model. Yellow is what most crop dusters wear, so that they can be seen.'],
+  },
+  tonatiuh: {
+    maker: 'Mexican Navy', country: 'Mexico', role: 'Trainer and patrol aircraft', mark: 'MX-1', flew: '1 June 1980', built: '8', crew: '2',
+    engine: 'Lycoming O-320 flat-four, 160 hp', kmh: 195, span: 10, wiki: 'DGRCN_Tonatiuh_MX-1',
+    story: [
+      'In 1977 some engineers from the National Polytechnic rebuilt an old Piper Super Cub. When it was finished they talked it over, and decided that it would be better to design an aircraft of their own. The Navy liked the idea, and gave them its workshop at the airport of Mexico City.',
+      'It cost two million pesos, about 80,000 dollars, and even the tools had to be made first. It flew low along the sea front of Veracruz on 1 June 1980, Navy Day, in company with Bonanzas and Albatrosses. The Navy took six of the eight that were built, and used them for training, observation and reconnaissance until 2006.',
+    ],
+    facts: ['Tonatiuh is the Aztec god of the sun.', 'It was a third cheaper than the Super Cub that had started it all.', 'The wing comes from a Mexican crop duster, the Bárcenas B-01.', 'No colour picture was found for this model. The white, the navy blue and the sun on the fin are a guess.'],
+  },
+  halcon: {
+    maker: 'Horizontec', country: 'Mexico', role: 'Light sport aircraft', mark: 'Halcón II', flew: '30 September 2017', built: 'A few', crew: '2',
+    engine: 'Rotax 915 iS turbocharged flat-four, 141 hp', kmh: 252, pace: 'Cruising speed', span: 9.4, wiki: 'Horizontec_Halcón',
+    story: [
+      'Giovani Angelucci thought of it in Italy, moved to Mexico and founded a company there in 2014. The university of aeronautics in Querétaro helped to develop it, and the government gave some of the money. The first one, in wood and glass fibre, flew in September 2017.',
+      'The second version is made of composites and has 41 horsepower more. In September 2025 the Mexican authorities approved it for sale. It is meant for watching over land and coasts, for research, for air shows, and for people who simply like to fly.',
+    ],
+    facts: ['Halcón is the falcon.', 'Two people sit side by side, and the wheels are fixed, with slippers on.', 'XB-AKR, the one with the red swirl, was shown in Florida in 2024.', 'It weighs no more than 600 kilos with people and fuel, which is the limit for a light sport aircraft.'],
+  },
   folgore: {
     maker: 'Macchi', country: 'Italy', role: 'Fighter', mark: 'C.202 Folgore', flew: 'August 1940', built: 'About 1,150', crew: '1',
     engine: 'Alfa Romeo RA.1000, a Daimler-Benz DB 601 built in Italy, 1,160 hp', kmh: 600, span: 10.58, wiki: 'Macchi_C.202_Folgore',

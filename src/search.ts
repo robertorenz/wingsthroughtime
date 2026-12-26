@@ -13,12 +13,13 @@ const PEOPLES: [RegExp, string][] = [
 
 /** What the history does not say in so many words: whose colours it wears, a nickname, or the kind of aircraft. */
 const ALSO: Partial<Record<PlaneType, string>> = {
-  superetendard: 'argentina argentine argentinian navy', p40: 'china chinese flying tigers', mig17: 'vietnam vietnamese', wright: 'kitty hawk', spirit: 'lindbergh',
-  bf109: 'me109', me262: 'swallow schwalbe', pulqui2: 'arrow', ki61: 'tony', ki43: 'oscar', g4m: 'betty', me323: 'giant', a26: 'b26',
+  superetendard: 'argentina argentine argentinian navy', qed: 'mexico mexican gee bee sarabia q.e.d. r6 sky conqueror', sonora: 'serie e tololoche quetzalcoatl mexico', microplano: 'serie c', parasol: 'serie h',
+  calquin: 'royal eagle', nancu: 'eagle', boyero: 'shepherd', tauro: 'bull agricultural', aura: 'vulture buzzard', halcon: 'falcon', ia38: 'horten orange naranjero', huanquero: 'kurt tank', dl22: 'gaucho', pampa: 'at63', p40: 'china chinese flying tigers', mig17: 'vietnam vietnamese', wright: 'kitty hawk', spirit: 'lindbergh',
+  bf109: 'me109', me262: 'swallow schwalbe', pulqui2: 'arrow kurt tank', fw190: 'kurt tank', ho229: 'flying wing', yb49: 'flying wing', ki61: 'tony', ki43: 'oscar', g4m: 'betty', me323: 'giant', a26: 'b26',
 };
 const BIPLANES = ['wright', 'camel', 'albatros', 'spad', 'bristol', 'd7', 'gladiator', 'nieuport17', 'swordfish', 'se5a', 'gotha', 'rapide', 'an2', 'tigermoth', 'jenny', 'stearman', 'fury', 'vimy',
   'staggerwing', 'pitts', 'dh2', 'muromets', 'be2', 'pup', 'nieuport28', 'breguet14', 'dh4', 'junkersj1', 'hp400', 'felixstowe', 'staaken', 'bis14', 'junebug', 'cody1', 'silverdart', 'farman3', 'coanda',
-  'curtissd', 'vinfiz', 'po2', 'cr42', 'tnca', 'azcarate'];
+  'curtissd', 'vinfiz', 'po2', 'cr42', 'tnca', 'azcarate', 'microplano'];
 const TRIPLANES = ['dr1', 'soptri', 'ca3', 'roe1', 'ca60'];
 
 /** Lower case, without accents, apostrophes or full stops: "Coandă" is "coanda", "S.E.5a" is "se5a". */

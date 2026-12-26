@@ -300,3 +300,11 @@ export function gunRing(b: Builder, y: number, z: number, r: number, aft = 1, gu
     b.rod(0.09, 0.06, 'gun', 'y', q, y + 0.32, z + aft * r * 0.85);
   }
 }
+
+/** Red light on the port wingtip and green on the starboard one, at span x and chord fraction f of the first wing. */
+export function tipLight(b: Builder, s: -1 | 1, x: number, f = 0.25, k = 1): void {
+  b.on(s);
+  const p = b.at(0, s, x, f, true);
+  b.blob(0.05 * k, 0.04 * k, 0.1 * k, s < 0 ? 0xb0202a : 0x2f8f56, p.x, p.y, p.z);
+  b.on(0);
+}

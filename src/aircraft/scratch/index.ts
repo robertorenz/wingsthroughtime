@@ -278,6 +278,26 @@ import { YF23 } from './yf23';
 import { DOX } from './dox';
 import { VC10 } from './vc10';
 import { EXTRA300 } from './extra300';
+import { PULQUI1 } from './pulqui1';
+import { NANCU } from './nancu';
+import { CALQUIN } from './calquin';
+import { PAMPA } from './pampa';
+import { IA38 } from './ia38';
+import { BOMBI } from './bombi';
+import { DL22 } from './dl22';
+import { HUANQUERO } from './huanquero';
+import { GUARANI } from './guarani';
+import { BOYERO } from './boyero';
+import { MICROPLANO } from './microplano';
+import { PARASOL } from './parasol';
+import { SONORA } from './sonora';
+import { QED } from './qed';
+import { AURA } from './aura';
+import { PEGASUS } from './pegasus';
+import { TEZIUTLAN } from './teziutlan';
+import { TAURO } from './tauro';
+import { TONATIUH } from './tonatiuh';
+import { HALCON } from './halcon';
 import { JUNEBUG, SILVERDART } from './aea';
 import { aced } from './ace';
 
@@ -528,6 +548,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   dox: (s) => assemble(DOX, s),
   vc10: (s) => assemble(VC10, s),
   extra300: (s) => assemble(EXTRA300, s),
+  pulqui1: (s) => assemble(PULQUI1, s),
+  nancu: (s) => assemble(NANCU, s),
+  calquin: (s) => assemble(CALQUIN, s),
+  pampa: (s) => assemble(PAMPA, s),
+  ia38: (s) => assemble(IA38, s),
+  bombi: (s) => assemble(BOMBI, s),
+  dl22: (s) => assemble(DL22, s),
+  huanquero: (s) => assemble(HUANQUERO, s),
+  guarani: (s) => assemble(GUARANI, s),
+  boyero: (s) => assemble(BOYERO, s),
+  microplano: (s) => assemble(MICROPLANO, s),
+  parasol: (s) => assemble(PARASOL, s),
+  sonora: (s) => assemble(SONORA, s),
+  qed: (s) => assemble(QED, s),
+  aura: (s) => assemble(AURA, s),
+  pegasus: (s) => assemble(PEGASUS, s),
+  teziutlan: (s) => assemble(TEZIUTLAN, s),
+  tauro: (s) => assemble(TAURO, s),
+  tonatiuh: (s) => assemble(TONATIUH, s),
+  halcon: (s) => assemble(HALCON, s),
   do17: (s) => assemble(DO17, s),
   defiant: (s) => assemble(DEFIANT, s),
   blenheim: (s) => assemble(BLENHEIM, s),

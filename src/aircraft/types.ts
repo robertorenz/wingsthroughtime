@@ -63,7 +63,9 @@ export type Airframe =
   | 'cr42' | 'p11' | 'd520' | 'ki43' | 'pe2' | 'sm79' | 'halifax' | 'tempest' | 'ar234' | 'panther'
   | 'f84' | 'canberra' | 'f106' | 'mig23' | 'buccaneer' | 'tu22m' | 'viscount' | 'caravelle' | 'a350' | 'solar'
   | 'tnca' | 'azcarate' | 'mig3' | 'ki61' | 'tbd' | 'condor' | 'me323' | 'he162' | 'a26' | 'bearcat'
-  | 'p80' | 'pulqui2' | 'pucara' | 'jaguar' | 'superetendard' | 'hawkeye' | 'yf23' | 'dox' | 'vc10' | 'extra300';
+  | 'p80' | 'pulqui2' | 'pucara' | 'jaguar' | 'superetendard' | 'hawkeye' | 'yf23' | 'dox' | 'vc10' | 'extra300'
+  | 'pulqui1' | 'nancu' | 'calquin' | 'pampa' | 'ia38' | 'bombi' | 'dl22' | 'huanquero' | 'guarani' | 'boyero'
+  | 'microplano' | 'parasol' | 'sonora' | 'qed' | 'aura' | 'pegasus' | 'teziutlan' | 'tauro' | 'tonatiuh' | 'halcon';
 
 /** Geometry recipe for one aircraft — enough knobs to make each type recognizable. */
 export interface PlaneForm {
