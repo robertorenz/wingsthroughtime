@@ -468,6 +468,15 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['There is only one door, on the right. Everybody climbs in over the wing.', 'The short, straight wing of the early ones was called the "Hershey bar", after the chocolate.'],
   },
+  lvlls: {
+    maker: 'Piper', country: 'United States', role: 'Light aircraft', mark: 'PA-28-140 Cruiser', flew: '1964, when the type was approved', built: 'One LV-LLS, number 28-7425277', crew: '1, plus 3 passengers',
+    engine: 'Lycoming O-320, 150 hp', kmh: 228, span: 9.14, wiki: 'Piper_PA-28_Cherokee',
+    story: [
+      'This is one particular aircraft: a Cherokee registered in Argentina as LV-LLS. Its serial number, 28-7425277, says that Piper built it for the 1974 season. In April 1989 it was photographed at the Matanza flying club, near Buenos Aires.',
+      'The 140 began in 1964 as a trainer with only two seats. In 1971 came a version for families, the Cruiser 2+2, and in 1974 Piper shortened the name to Cruiser. In spite of the number 140, the engine gives 150 horsepower.',
+    ],
+    facts: ['The Argentine firm Chincul built 960 aircraft of the Cherokee family in San Juan between 1972 and 1995.', 'The blue and black band here is copied from a sister aircraft in Britain. The real colours of LV-LLS may be different.', 'The straight wing is called the “Hershey bar”, after the chocolate.'],
+  },
   bonanza: {
     maker: 'Beechcraft', country: 'United States', role: 'Light aircraft', mark: 'G36', flew: 'December 1945', built: 'More than 18,500', crew: '1, plus 5 passengers',
     engine: 'Continental IO-550, 300 hp', kmh: 326, pace: 'Cruising speed', span: 10.2, wiki: 'Beechcraft_Bonanza',

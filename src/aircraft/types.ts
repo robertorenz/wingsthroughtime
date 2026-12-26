@@ -67,7 +67,7 @@ export type Airframe =
   | 'pulqui1' | 'nancu' | 'calquin' | 'pampa' | 'ia38' | 'bombi' | 'dl22' | 'huanquero' | 'guarani' | 'boyero'
   | 'microplano' | 'parasol' | 'sonora' | 'qed' | 'aura' | 'pegasus' | 'teziutlan' | 'tauro' | 'tonatiuh' | 'halcon'
   | 'supercub' | 'pawnee' | 'comanche' | 'navajo' | 'seneca' | 'malibu' | 'aztec' | 'tomahawk' | 'cheyenne' | 'enforcer'
-  | 'birddog' | 'a37' | 'skymaster' | 'c150' | 'citation' | 'citationx' | 'c195' | 'c310' | 'c185' | 'agwagon';
+  | 'birddog' | 'a37' | 'skymaster' | 'c150' | 'citation' | 'citationx' | 'c195' | 'c310' | 'c185' | 'agwagon' | 'lvlls';
 
 /** Geometry recipe for one aircraft — enough knobs to make each type recognizable. */
 export interface PlaneForm {

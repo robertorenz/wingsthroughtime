@@ -243,6 +243,7 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   supercub: { kind: 'pace', name: 'Landing on a gravel bar', factor: 0.45, lasts: 8, charges: 1, reload: 19, blurb: 'Landing on a gravel bar: slows everything but you for 8 seconds' },
   pawnee: bombs('Spraying run', 20),
   agwagon: bombs('Spraying run', 24),
+  lvlls: { ...wingmen('Flying club', 3), blurb: 'Flying club: 3 more Cherokees join you and shoot' },
   comanche: { kind: 'pace', name: 'Casablanca to Los Angeles', factor: 1.6, lasts: 9, charges: 1, reload: 17, subsonic: true, blurb: 'Casablanca to Los Angeles: 9 seconds flat out, with a slipstream that throws aside whatever you pass' },
   navajo: { kind: 'carpet', name: 'Freight run', salvo: 16, charges: 2, reload: 12, blurb: 'Freight run: 16 crates out of the wide door in one run' },
   malibu: { kind: 'pace', name: 'Riding the jet stream', factor: 1.7, lasts: 8, charges: 1, reload: 17, subsonic: true, blurb: 'Riding the jet stream: 8 seconds flat out, with a slipstream that throws aside whatever you pass' },

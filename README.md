@@ -1,7 +1,7 @@
 # Wings Through Time
 
 Fly from the Wright Flyer of 1903 to the F-35, in one arcade game. It is an isometric 3D
-shooter with 316 real aircraft, each with its own hand-made model, its own history page and
+shooter with 317 real aircraft, each with its own hand-made model, its own history page and
 its own way of flying. Built with **Three.js + TypeScript + Vite**: a tilted chase camera,
 dynamic shadows and distance fog over a landscape that never repeats. All models are built
 in code (zero external assets), in three selectable styles, from simple blocks to lofted,
@@ -16,7 +16,7 @@ past it. Progress saved at the old address, `robertorenz.github.io/bluemax3`, ca
 ## Gameplay
 
 **Career progression:** every point you score adds to your career XP, which
-unlocks new aircraft. The hangar holds 316 aircraft spanning 1894–2020, grouped by
+unlocks new aircraft. The hangar holds 317 aircraft spanning 1894–2020, grouped by
 era, with tabs above the list that jump to each one. Beside the list (under it on a narrow
 screen) is the aircraft you are looking at: what it does, its special, its figures. Click a
 locked one to read about it before you have earned it. The arrow keys walk the hangar and
@@ -41,7 +41,7 @@ unlock order (XP in brackets; those without a number are free):
 | **Modern Jets** | F-14 Tomcat (80,000), Tonatiuh MX-1 (84,500), A-10 Warthog (85,000), BAE Hawk (87,000), F-15 Eagle (90,000), AV-8B Harrier (95,000), FMA IA 63 Pampa (96,500), Sukhoi Su-25 (99,000), FMA IA 58 Pucará (99,500), F-16 Fighting Falcon (100,000), MiG-29 (103,000), Su-27 Flanker (106,000), Mirage 2000 (107,500), Panavia Tornado (109,000), F/A-18 Hornet (112,000), Super Étendard (113,000), Saab Gripen (115,000), F-117A Nighthawk (125,000), C-17 Globemaster III (130,000), C-5 Galaxy (140,000), V-22 Osprey (155,000), Eurofighter Typhoon (180,000), Dassault Rafale (185,000), B-1B Lancer (190,000), B-2 Spirit (200,000), Tupolev Tu-160 (205,000), F-35B Lightning II (215,000), Sukhoi Su-57 (220,000), F-22 Raptor (225,000), Chengdu J-20 (230,000) |
 | **Record Breakers** | Vickers Vimy (4,500), Spirit of St. Louis (8,000), Fokker Southern Cross (11,000), Lockheed Vega (17,000), Piper PA-24 Comanche (19,500), DH.88 Comet (23,000), Gee Bee R-1 (26,000), Supermarine S.6B (29,000), Macchi M.C.72 (31,500), Conquistador del Cielo (33,200), Hughes H-1 (34,500), Gossamer Albatross (40,000), Bell X-1 (60,000), Douglas Skyrocket (76,000), Rutan Voyager (90,000), Concorde (140,000), Solar Impulse 2 (142,000), SpaceShipOne (165,000), X-15 (190,000), Space Shuttle (240,000) |
 | **Prototypes** | Stipa-Caproni (5,000), Caproni Ca.60 (7,000), Flying Pancake (15,000), BV 141 (22,000), Kalinin K-7 (30,000), XP-55 Ascender (34,000), Avrocar (40,000), NASA AD-1 (47,000), XF-85 Goblin (52,000), SNECMA Coléoptère (58,000), XFY Pogo (64,000), FMA I.Ae. 38 (64,500), I.Ae. 30 Ñancú (69,500), H-4 Spruce Goose (72,000), FMA Pulqui I (74,000), Pegasus PE-210A (78,800), X-3 Stiletto (82,000), FMA Pulqui II (82,500), Piper PA-48 Enforcer (92,500), Northrop HL-10 (95,000), XF-84H Thunderscreech (105,000), Northrop YB-49 (115,000), Bartini VVA-14 (130,000), Tacit Blue (155,000), Grumman X-29 (170,000), Northrop YF-23 (207,500), XB-70 Valkyrie (210,000) |
-| **Civil Aircraft** | Grumman AA-1, Piper J-3 Cub, Cessna 150 (2,600), Cessna 172 Skyhawk (3,000), Tiger Moth (4,200), Piper PA-38 Tomahawk (4,300), Piper Cherokee (5,500), Piper Super Cub (6,600), FMA El Boyero (6,800), Ford Trimotor (7,500), Cessna 195 Businessliner (7,800), DH.89 Dragon Rapide (9,000), Beechcraft Bonanza (10,500), Junkers Ju 52 (12,000), Piper PA-25 Pawnee (13,000), DHC-2 Beaver (14,000), Cessna 185 Skywagon (14,500), Anahuac Tauro (15,500), Antonov An-2 (16,000), Cessna 188 AGwagon (16,500), Piper PA-23 Aztec (17,200), Cessna 208 Caravan (18,000), Cirrus SR22 (20,000), Lascurain Aura (20,500), Piper PA-34 Seneca (21,200), Douglas DC-3 (22,000), Cessna 310 (23,200), Piper Aerostar (24,000), DHC-6 Twin Otter (25,000), Piper PA-31 Navajo (25,500), Extra 300 (26,200), Beechcraft King Air (27,000), Beechcraft Staggerwing (29,000), Horizontec Halcón (29,800), Piper PA-46 Malibu (30,800), Boeing 314 Clipper (32,000), Pitts Special (35,000), Canadair CL-415 (38,000), IA 50 Guaraní II (42,200), Dornier Do X (42,500), Piper PA-42 Cheyenne 400 (43,200), Lockheed Constellation (45,000), Vickers Viscount (48,500), De Havilland Comet (55,000), Cessna Citation I (56,800), Learjet 35 (65,000), Boeing 707 (80,000), Sud Caravelle (81,000), Boeing 727 (88,000), MD-80 (91,000), Boeing 737 (95,000), Lockheed TriStar (97,000), Vickers VC10 (100,500), Airbus A320 (102,000), Boeing 757 (104,000), Douglas DC-10 (106,000), Boeing 747 (110,000), Cessna Citation X (111,000), Boeing 787 (128,000), Airbus A350 (132,000), Boeing 777 (136,000), Airbus A380 (145,000), Airbus BelugaXL (148,000), Tupolev Tu-144 (162,000), Antonov An-225 (170,000) |
+| **Civil Aircraft** | Grumman AA-1, Piper J-3 Cub, Cessna 150 (2,600), Cessna 172 Skyhawk (3,000), Tiger Moth (4,200), Piper PA-38 Tomahawk (4,300), Piper Cherokee (5,500), Piper Cherokee LV-LLS (6,100), Piper Super Cub (6,600), FMA El Boyero (6,800), Ford Trimotor (7,500), Cessna 195 Businessliner (7,800), DH.89 Dragon Rapide (9,000), Beechcraft Bonanza (10,500), Junkers Ju 52 (12,000), Piper PA-25 Pawnee (13,000), DHC-2 Beaver (14,000), Cessna 185 Skywagon (14,500), Anahuac Tauro (15,500), Antonov An-2 (16,000), Cessna 188 AGwagon (16,500), Piper PA-23 Aztec (17,200), Cessna 208 Caravan (18,000), Cirrus SR22 (20,000), Lascurain Aura (20,500), Piper PA-34 Seneca (21,200), Douglas DC-3 (22,000), Cessna 310 (23,200), Piper Aerostar (24,000), DHC-6 Twin Otter (25,000), Piper PA-31 Navajo (25,500), Extra 300 (26,200), Beechcraft King Air (27,000), Beechcraft Staggerwing (29,000), Horizontec Halcón (29,800), Piper PA-46 Malibu (30,800), Boeing 314 Clipper (32,000), Pitts Special (35,000), Canadair CL-415 (38,000), IA 50 Guaraní II (42,200), Dornier Do X (42,500), Piper PA-42 Cheyenne 400 (43,200), Lockheed Constellation (45,000), Vickers Viscount (48,500), De Havilland Comet (55,000), Cessna Citation I (56,800), Learjet 35 (65,000), Boeing 707 (80,000), Sud Caravelle (81,000), Boeing 727 (88,000), MD-80 (91,000), Boeing 737 (95,000), Lockheed TriStar (97,000), Vickers VC10 (100,500), Airbus A320 (102,000), Boeing 757 (104,000), Douglas DC-10 (106,000), Boeing 747 (110,000), Cessna Citation X (111,000), Boeing 787 (128,000), Airbus A350 (132,000), Boeing 777 (136,000), Airbus A380 (145,000), Airbus BelugaXL (148,000), Tupolev Tu-144 (162,000), Antonov An-225 (170,000) |
 
 **Aircraft with tricks of their own:**
 
@@ -127,7 +127,7 @@ unlock order (XP in brackets; those without a number are free):
   circles the nearest target on the left, moving to the next when that one is gone; let go
   or steer to break away. It also picks off fighters that pass to port.
 
-**Special weapons (X):** 247 aircraft carry one, named beside them in the hangar. Each has a few
+**Special weapons (X):** 248 aircraft carry one, named beside them in the hangar. Each has a few
 shots that recharge in flight and refill whenever you land; the 🚀 counter shows what is ready.
 
 | Weapon | Aircraft |
@@ -139,7 +139,7 @@ shots that recharge in flight and refill whenever you land; the 🚀 counter sho
 | Torpedoes steered to their targets, one at a time | Swordfish, G4M Betty, SM.79, Devastator, VVA-14 (three) |
 | Carpet bombing: a long stick of extra bombs | B-52 (44), Vulcan (21), YB-49 (26), B-1B (48), B-24 (24), Victor (35), Staaken R.VI (21), I.Ae. 38 (30 crates of oranges), Navajo (16 crates), Skywagon (14 crates) |
 | Heavy shells that burst near their target | MiG-15, MiG-17, Zero, Ho 229, P-39, La-7, Yak-9, D.520, Pulqui I, Pulqui II, Roe I (a bullseye) |
-| Wingmen who join you for 11 seconds and shoot | Demoiselle (three home-built copies), Fokker Dr.I, Nieuport 17, Gladiator, Bf 109, P-51, Hurricane (four of them), Avrocar (an invasion of four saucers), Coléoptère, Hellcat, Wildcat, Yak-3, Hunter (four Black Arrows), Jenny (a flying circus of three), Fury (three), Hawk (four Red Arrows with coloured smoke), F-5 (three), C.202 Folgore (three), Nieuport 28 (three), Fokker D.VIII (two), June Bug (a swarm of four), P.11 (three), TNCA Serie A (two), Bearcat (four Blue Angels with coloured smoke), Hawkeye (four F-14 Tomcats), Pampa (three), El Boyero (four from the flying club), Sonora (two), Teziutlán (three), Tonatiuh (three Bonanzas in green, white and red smoke), Bird Dog (three Super Sabres, called with white smoke), Cessna 150 (four students) |
+| Wingmen who join you for 11 seconds and shoot | Demoiselle (three home-built copies), Fokker Dr.I, Nieuport 17, Gladiator, Bf 109, P-51, Hurricane (four of them), Avrocar (an invasion of four saucers), Coléoptère, Hellcat, Wildcat, Yak-3, Hunter (four Black Arrows), Jenny (a flying circus of three), Fury (three), Hawk (four Red Arrows with coloured smoke), F-5 (three), C.202 Folgore (three), Nieuport 28 (three), Fokker D.VIII (two), June Bug (a swarm of four), P.11 (three), TNCA Serie A (two), Bearcat (four Blue Angels with coloured smoke), Hawkeye (four F-14 Tomcats), Pampa (three), El Boyero (four from the flying club), Sonora (two), Teziutlán (three), Tonatiuh (three Bonanzas in green, white and red smoke), Bird Dog (three Super Sabres, called with white smoke), Cessna 150 (four students), Cherokee LV-LLS (three from the flying club) |
 | Special rounds: 8 seconds of fast, deadly gunfire that cannot overheat | Albatros, Fokker D.VII, S.E.5a, Spitfire, F-104, XP-55, XF-85, Meteor, P-61, DH.2, B.E.2c, 14-bis, Curtiss Pusher, Cody |
 | A stick of small bombs in one run | Eindecker, P-26, P-40, B-25, Ju 88, F-105 (28), Tornado (34), Taube (ten, by hand), Stearman (18 puffs of crop dust), A-6 (28), B-26 (22), Po-2 (16), Skyraider (30), Breguet 14 (32), Handley Page O/400 (24), Do 17 (20), Blenheim (18), Pe-2 (18), F-84 (24), Canberra (20), Vin Fiz (14 crates of grape soda), Azcárate (14), Bombi (14), Huanquero (20), Tauro (18 clouds of spray), Parasol (six, four times over), A-37 Dragonfly (26), Pawnee (20 clouds of spray), AGwagon (24 clouds of spray) |
 | Sonic boom: a shock wave that downs every aircraft in sight, with their bullets | SR-71, Thunderscreech (its propeller does it), Space Shuttle (two bangs), B-58 |
@@ -168,7 +168,7 @@ the catapult sends you off. Every deck landing scores 500, or 1,000 in the Curti
 
 **History of every aircraft:** press **History and facts** beside any aircraft in the hangar, locked ones included, for the real story:
 who built it, when it flew, how many were made, speed, size, crew and engine, what it was known
-for, and a few surprises. The arrows leaf through all 316. The campaign and daily challenge have
+for, and a few surprises. The arrows leaf through all 317. The campaign and daily challenge have
 the same page for the aircraft they lend you. The texts are in `src/history.ts`, checked against
 the Wikipedia articles they link to.
 
@@ -377,7 +377,7 @@ A switch at the top right of the hangar gives three looks for every aircraft
 because a graphics card can hold the game up for 50 to 400 ms the first time it meets a new kind of
 surface. When you add a new object or effect, add it to the list there.
 
-**Scratch-built aircraft.** All 316 aircraft have their own hand-modelled airframe
+**Scratch-built aircraft.** All 317 aircraft have their own hand-modelled airframe
 (`src/aircraft/scratch/`), used by every style. They are laid out in metres from
 the real types' dimensions, still entirely in code with no asset files:
 
@@ -655,6 +655,7 @@ the real types' dimensions, still entirely in code with no asset files:
 - **Anahuac Tauro** — a braced low wing, a glass cab behind the tank and lightning on a leaning fin (its yellow and green are a guess).
 - **Tonatiuh MX-1** — a tall square cab under a strutted wing, and a blue stripe with the anchor of the Navy.
 - **Horizontec Halcón** — a smooth white shell, a wide bubble, dark slippers and a red swirl on the fin.
+- **Piper Cherokee LV-LLS** — a 1974 Cruiser from Argentina, white with a blue and black band up the swept fin (its colours are a guess).
 - **Piper Super Cub** — white with red stripes and tips, two seats in a row and fat tyres.
 - **Piper Pawnee** — a cockpit set high behind the spray tank, struts above the wing and spray bars behind it.
 - **Piper Comanche** — white with a blue band and a gold nose top, and a square blue fin.

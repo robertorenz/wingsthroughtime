@@ -318,6 +318,7 @@ import { C195 } from './c195';
 import { C310 } from './c310';
 import { C185 } from './c185';
 import { AGWAGON } from './agwagon';
+import { LVLLS } from './lvlls';
 import { JUNEBUG, SILVERDART } from './aea';
 import { aced } from './ace';
 
@@ -608,6 +609,7 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   c310: (s) => assemble(C310, s),
   c185: (s) => assemble(C185, s),
   agwagon: (s) => assemble(AGWAGON, s),
+  lvlls: (s) => assemble(LVLLS, s),
   do17: (s) => assemble(DO17, s),
   defiant: (s) => assemble(DEFIANT, s),
   blenheim: (s) => assemble(BLENHEIM, s),
