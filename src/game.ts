@@ -4,8 +4,10 @@ import { Ordnance, type Mark, type Range } from './ordnance';
 import { Boss, type BossKind } from './boss';
 import { festive, Santa } from './holiday';
 import { Jobs, makeDropZone, makeRaft, makeSupplies } from './jobs';
-import { makeDrone, makeSaucer } from './scenery/ages';
+import { makeDecoTower, makeDrone, makeFlats, makeGlassTower, makeSaucer } from './scenery/ages';
 import { pickOne, pickTarget, type Age, type Target } from './ages';
+import { Course, type Medal, type Peace } from './peace';
+import { BLOCK, makeBlocks, makeSplash } from './scenery/peace';
 import { DAILY_SECONDS, goalText, meets, type Conditions, type Daily, type Goal, type Mission } from './missions';
 import { Pickups, type Prize } from './pickups';
 import { P } from './palette';
@@ -288,8 +290,9 @@ interface Bomb {
   giant?: boolean;
   /** One of a carpet: a smaller burst. */
   light?: boolean;
-  /** Supplies on a parachute. */
+  /** Supplies on a parachute, or a load of water. */
   gift?: boolean;
+  water?: boolean;
   vy: number;
   vz: number;
 }
@@ -521,6 +524,75 @@ export class Game {
     },
     say: (text) => this.showAlert(text),
   });
+  /** Rings, poles, fires and the like, on a flight without enemies. */
+  private course = new Course({
+    now: () => this.now,
+    plane: () => this.player.position,
+    scroll: () => this.scroll,
+    agility: () => this.def,
+    put: (group, x, z, clear) => {
+      if (clear) for (let i = this.groundObjs.length - 1; i >= 0; i--) {
+        const o = this.groundObjs[i], at = o.group.position;
+        if (isLane(o.kind) || o.kind === 'dropzone' || o.group.userData.clear || Math.hypot(at.x - x, at.z - z) > clear + (o.hillR ?? 6)) continue;
+        this.dropGround(o);
+        this.groundObjs.splice(i, 1);
+      }
+      group.position.set(x, 0, z);
+      this.scene.add(group);
+      this.groundObjs.push({ group, kind: 'dropzone', hp: 99, fireAt: Infinity, cleared: !clear });
+    },
+    lake: (x, z) => {
+      let lake = makeLake();
+      for (let i = 0; i < 40 && lake.userData.r < 27; i++) {
+        disposeGroup(lake);
+        lake = makeLake();
+      }
+      lake.scale.set(2, 1, 2);
+      lake.position.set(x, 0, z);
+      this.scene.add(lake);
+      const hillR = lake.userData.r *= 2;
+      this.groundObjs.push({ group: lake, kind: 'lake', hp: 99, fireAt: Infinity, hillR });
+      return hillR;
+    },
+    craft: () => this.ordnanceRange().wingman(),
+    add: (o) => this.scene.add(o),
+    drop: (o) => this.drop(o),
+    puff: (at, color, size, life = 1.7) => this.addPuff(at, new THREE.Color(color).multiplyScalar(0.4 + 0.6 * this.dayness).getHex(), size, life, new THREE.Vector3((Math.random() - 0.5) * 3, 6, 0)),
+    smoke: (at, color) => this.addPuff(at, new THREE.Color(color).multiplyScalar(0.4 + 0.6 * this.dayness).getHex(), 2.2, 1.5, new THREE.Vector3(0, 0.4, 0)),
+    burst: (at, color) => {
+      for (let i = 0; i < 14; i++) this.addPuff(at.clone().add(new THREE.Vector3(Math.cos(i * 0.45) * 7, Math.sin(i * 0.45) * 7, 0)), color, 1.2, 0.7, new THREE.Vector3(Math.cos(i * 0.45) * 16, Math.sin(i * 0.45) * 16, -14));
+    },
+    sound: (kind, streak) => {
+      const up = Math.min(10, streak) * 1;
+      if (kind === 'good') this.audio.chime([67 + up, 74 + up], 0.07, 'triangle', 0.14);
+      else if (kind === 'water') this.audio.chime([79, 76, 72, 67], 0.05, 'sine', 0.12);
+      else this.audio.chime([52, 47], 0.12, 'triangle', 0.12);
+    },
+    earn: (points, text, tally) => {
+      this.award(points);
+      if (text) this.showAlert(text);
+      if (tally) this.killTally[tally] = (this.killTally[tally] ?? 0) + 1;
+    },
+    say: (text) => this.showAlert(text),
+    over: (medal) => {
+      this.medal = medal;
+      if (medal && this.run) {
+        this.run.at++;
+        this.award(medal * 500);
+        this.wonAt = this.now + 3600;
+        this.showAlert(`${['', '🥉 BRONZE', '🥈 SILVER', '🥇 GOLD'][medal]} MEDAL!  +${medal * 500}`);
+        this.audio.chime([60, 64, 67, 72, 76, 79, 84], 0.12);
+        if (medal === 3) this.emitAchv('gold-medal', 'Gold Medal', 1000);
+      } else {
+        this.lostAt = this.now + 2600;
+        this.showAlert('NOT ENOUGH THIS TIME');
+      }
+    },
+  });
+  /** What the last flight without enemies was worth. */
+  medal: Medal = 0;
+  /** When a flight that fell short closes. */
+  private lostAt = 0;
   private nextGiftAt = 0;
   /** Crates of a stick still to go out of the door. */
   private giftsLeft = 0;
@@ -968,8 +1040,13 @@ export class Game {
     const el = document.getElementById('objective');
     if (!el) return;
     const ob = this.objective, goal = this.goal, run = this.run;
+    if (this.peace) {
+      const line = this.course.text ?? '';
+      if (el.textContent !== line) el.textContent = line;
+      return;
+    }
     let text = ob ? `🎯 DESTROY ${ob.need} ${ob.label} (${ob.have}/${ob.need})` : '✈ FREE FLIGHT';
-    if (run) text = goal ? `${run.at + 1}/${run.mission.goals.length}  ${this.jobs.text ?? `🎯 ${goalText(goal)}`}${goal.do !== 'job' && goal.need > 1 ? ` (${run.have}/${goal.need})` : ''}` : '★ MISSION COMPLETE';
+    if (run) text = goal ? `${run.at + 1}/${run.mission.goals.length}  ${this.jobs.text ?? `🎯 ${goalText(goal)}`}${goal.do !== 'job' && goal.do !== 'course' && goal.need > 1 ? ` (${run.have}/${goal.need})` : ''}` : '★ MISSION COMPLETE';
     else if (this.jobs.text) text = this.jobs.text;
     if (this.daily) {
       const s = Math.max(0, Math.ceil((this.endAt - this.now) / 1000));
@@ -1011,10 +1088,15 @@ export class Game {
     return this.run?.mission.age ?? null;
   }
 
+  /** The course of a flight without enemies. */
+  private get peace(): Peace | null {
+    return this.run?.mission.peace ?? null;
+  }
+
   /** Something happened that a mission may be waiting for. */
   private note(act: Goal['do'], keys: string[]): void {
     const run = this.run, goal = this.goal;
-    if (!run || !goal || this.state !== 'playing' || !meets(goal, act, keys)) return;
+    if (!run || !goal || this.state !== 'playing' || goal.do === 'course' || !meets(goal, act, keys)) return;
     if (++run.have >= goal.need) {
       run.at++;
       run.have = 0;
@@ -1118,6 +1200,19 @@ export class Game {
 
   /** Civil aircraft carry supplies where others have a special weapon. */
   private dropSupplies(): void {
+    const course = this.peace;
+    if (course) {
+      const water = course.kind === 'fires';
+      if ((!water && course.kind !== 'drops') || this.mode !== 'flying' || this.alt < 3 || !this.keys.has('x') || this.now < this.nextGiftAt) return;
+      this.nextGiftAt = this.now + (water ? 650 : 900);
+      if (water && !this.course.pour()) return;
+      const p = this.player.position, mesh = water ? makeSplash() : makeSupplies();
+      mesh.position.set(p.x, p.y - 1, p.z);
+      this.scene.add(mesh);
+      this.bombs.push({ mesh, vy: 0, vz: 0, gift: true, water });
+      if (!water) this.audio.bombWhistle(0.3);
+      return;
+    }
     if (!isCivil(this.def) || this.alt < 4) return;
     const next = this.giftsLeft > 0 && this.now >= this.nextGiftAt;
     if (!next && (!this.keys.has('x') || this.giftsLeft > 0 || this.now < this.nextGiftAt)) return;
@@ -1144,7 +1239,8 @@ export class Game {
     if (this.age) this.warmup.expect(this.airTraffic());
     this.space = this.age?.id === 'space' ? 0.6 : 0;
     this.daily = order.daily ?? null;
-    this.dailyPick = this.wonAt = this.nextGiftAt = this.giftsLeft = 0;
+    this.medal = 0;
+    this.dailyPick = this.lostAt = this.wonAt = this.nextGiftAt = this.giftsLeft = 0;
     this.endAt = this.daily ? this.now + DAILY_SECONDS * 1000 : Infinity;
     // Clear any leftover entities from the previous sortie.
     for (const e of this.enemies) this.dropPlane(e.group);
@@ -1166,8 +1262,9 @@ export class Game {
     this.seaFor = 0;
     this.nextCarrierAt = 0;
 
-    const special = SPECIALS[this.planeType] ?? null;
+    const special = this.peace ? null : SPECIALS[this.planeType] ?? null;
     this.ordnance.reset(special);
+    this.course.reset();
     if (special) this.showAlert(special.kind === 'gunners' ? `${special.name.toUpperCase()} ON BOARD` : `PRESS ${TOUCH ? '✨' : 'X'}: ${special.name.toUpperCase()}`);
 
     this.zoomT = -1;
@@ -1209,6 +1306,7 @@ export class Game {
     const sky = this.run ? this.run.mission.sky ?? {} : this.daily?.sky;
     if (sky) this.setConditions(sky);
     if (this.age) this.setAge(this.age);
+    if (this.peace) this.setPeace(this.peace);
     if (this.daily) {
       this.nextBossAt = this.now + 90000;
       this.bossDue = this.daily.boss;
@@ -1219,6 +1317,7 @@ export class Game {
     this.player.position.set(0, this.alt, PLAYER_Z);
     this.camera.position.x = 0;
     this.player.visible = true;
+    if (this.peace) this.course.begin(this.peace, this.run!.mission.id);
     this.mode = 'flying';
     this.speedFactor = 1;
     this.activeRunway = null;
@@ -1245,15 +1344,34 @@ export class Game {
     this.nextWorksAt = age.works ? now + 1500 : Infinity;
     if (!age.rivals || age.boss.heavy) this.nextFormationAt = now + 70000;
     if (age.id === 'pioneer') this.nextFormationAt = this.nextAceAt = Infinity;
-    // Start with the right country all the way to the horizon.
+    this.relay(age.biomes[0]);
+    this.showAlert(`${age.name}: ${age.years}`.toUpperCase());
+  }
+
+  /** A flight without enemies: the country stays as it is, with nothing in it to run into on the way. */
+  private setPeace(p: Peace): void {
+    const now = this.now, city = p.where === 'city', open = p.kind === 'rings' || p.kind === 'slot';
+    this.nextBiomeAt = this.nextHillsAt = this.nextCanyonAt = this.nextRunwayAt = this.nextCastleAt = this.nextAirfieldAt = this.nextFormationAt = this.nextAceAt = this.nextCarrierAt = this.nextEnemyAt = this.nextBossAt = Infinity;
+    if (p.biome === 'ocean') this.nextRiverAt = this.nextRoadAt = this.nextRailAt = this.nextVillageAt = this.nextLakeAt = this.nextGroundAt = Infinity;
+    if (!open) this.nextRiverAt = this.nextRoadAt = this.nextRailAt = Infinity;
+    if (p.kind === 'fires' || city) this.nextLakeAt = this.nextGroundAt = Infinity;
+    if (p.kind === 'fires') this.nextVillageAt = Infinity;
+    this.streets = null;
+    this.nextVillageAt = city ? now : Math.min(this.nextVillageAt, p.kind === 'fires' || p.biome === 'ocean' ? Infinity : now + 9000);
+    this.nextCoastAt = p.biome === 'ocean' ? now + 1500 : Infinity;
+    this.relay(p.biome);
+    this.showAlert(this.run!.mission.title.toUpperCase());
+  }
+
+  /** Lay the same country all the way to the horizon. */
+  private relay(biome: Biome): void {
     this.chunks.forEach((c, i) => {
-      const z = c.position.z, fresh = makeChunk(age.biomes[0]);
+      const z = c.position.z, fresh = makeChunk(biome);
       this.drop(c);
       fresh.position.z = z;
       this.scene.add(fresh);
       this.chunks[i] = fresh;
     });
-    this.showAlert(`${age.name}: ${age.years}`.toUpperCase());
   }
 
   /** The aircraft that a flight in this one may bring on, and this one with a wingtip gone. */
@@ -1396,11 +1514,13 @@ export class Game {
       if (this.snowy) this.santa.update(dt, this.mode === 'flying');
       this.jobs.update(dt, this.mode === 'landing' && this.pad === 'water' && this.alt < 1);
       this.dropSupplies();
+      this.course.update(dt);
       this.helpGoal();
       this.updateWear();
       this.updateObjectiveHud();
       this.updateHud();
       if (this.wonAt && this.now > this.wonAt) this.close('MISSION COMPLETE');
+      else if (this.lostAt && this.now > this.lostAt) this.close('NO MEDAL THIS TIME');
       else if (this.now > this.endAt) this.close('TIME UP');
     }
 
@@ -1541,7 +1661,16 @@ export class Game {
       this.beginDeck(ship);
       return;
     }
-    if (this.setDown(stats)) return;
+    if (this.peace) {
+      // Low over water it skims along instead of landing.
+      if (this.alt < 1.1 && (this.course.skims || p.x < this.shoreAt(p.z) - 4)) {
+        this.alt = 1.1;
+        if (this.now > this.nextTrailAt) {
+          this.nextTrailAt = this.now + 60;
+          this.addPuff(new THREE.Vector3(p.x, 0.5, p.z + 6), 0xe4f1f7, 1.8, 0.6, new THREE.Vector3(0, 4, 0));
+        }
+      }
+    } else if (this.setDown(stats)) return;
 
     // Ground contact: touching down on a runway starts the landing rollout;
     // anywhere else it's a crash.
@@ -1561,7 +1690,7 @@ export class Game {
     // Guns build heat with every shot; overheating locks them until they cool.
     this.gunHeat = Math.max(0, this.gunHeat - 22 * dt);
     if (this.overheated && this.gunHeat <= 55) this.overheated = false;
-    const fired = this.keys.has(' ') && this.now > this.nextGunAt && (!this.overheated || this.ordnance.hot);
+    const fired = !this.peace && this.keys.has(' ') && this.now > this.nextGunAt && (!this.overheated || this.ordnance.hot);
     if (fired) {
       const hot = this.ordnance.hot;
       this.nextGunAt = this.now + stats.gunMs * (hot ? 0.6 : 1);
@@ -1602,7 +1731,7 @@ export class Game {
       this.spawnBullet(from, new THREE.Vector3((Math.random() - 0.5) * 6, -from.y / t, -230), false);
       this.bullets[this.bullets.length - 1].strafe = 0.5;
     }
-    if (this.keys.has('b') && this.now > this.nextBombAt && this.alt > 3 && this.bombsLeft >= 1) {
+    if (!this.peace && this.keys.has('b') && this.now > this.nextBombAt && this.alt > 3 && this.bombsLeft >= 1) {
       // Quick stick drops: hold B to walk bombs across a target.
       this.nextBombAt = this.now + (stats.giant ? 1500 : stats.broadside ? 900 : 320);
       this.bombsLeft -= 1;
@@ -1881,6 +2010,11 @@ export class Game {
   }
 
   private updateFuel(dt: number): void {
+    if (this.peace) {
+      this.fuel = 100; // short flights, and no field to land on
+      this.hud.refuel.classList.add('hidden');
+      return;
+    }
     if (this.mode === 'landing') {
       if (this.pad && this.pad !== 'deck' && this.alt > 1 + this.perch) return; // not down yet
       this.fuel = Math.min(100, this.fuel + 45 * dt);
@@ -2003,7 +2137,7 @@ export class Game {
   // ------------------------------------------------------------- spawning
 
   private updateSpawns(): void {
-    this.callBoss();
+    if (!this.peace) this.callBoss();
     if (this.now > this.nextEnemyAt) {
       this.nextEnemyAt = this.now + (2300 + Math.random() * 2200) * (this.boss.active ? 2.6 : this.jobs.kind ? 1.7 : 1);
       this.spawnEnemy();
@@ -2011,6 +2145,7 @@ export class Game {
     if (this.now > this.nextGroundAt) {
       this.nextGroundAt = this.now + 1700 + Math.random() * 1800;
       const roll = (): GroundKind => {
+        if (this.peace) return Math.random() < 0.75 ? 'building' : 'windmill';
         if (this.age) return pickTarget(this.age).kind;
         const r = Math.random();
         return r < 0.26 ? 'building' :
@@ -2020,7 +2155,7 @@ export class Game {
           r < 0.87 ? 'depot' : 'windmill';
       };
       // One where the player is heading, and more off to the sides to go after.
-      this.spawnGroundObj(roll());
+      if (!this.peace) this.spawnGroundObj(roll());
       this.spawnGroundObj(roll(), true);
       this.spawnGroundObj(roll(), true);
     }
@@ -2056,7 +2191,8 @@ export class Game {
     }
     if (this.now > this.nextCoastAt) {
       const open = this.shoreAt(-520) > LATERAL_RANGE;
-      if (open) this.spawnWarship();
+      if (this.peace) this.spawnBoat();
+      else if (open) this.spawnWarship();
       else if (this.currentBiome === 'coast') this.spawnCoastTarget();
       this.nextCoastAt = this.now + (open ? 4500 + Math.random() * 3500 : 14000 + Math.random() * 12000);
     }
@@ -2074,7 +2210,7 @@ export class Game {
         : this.now + 6000;
     }
     if (this.now > this.nextVillageAt) {
-      this.nextVillageAt = this.spawnVillage()
+      this.nextVillageAt = this.peace?.where === 'city' ? this.spawnBlock() : this.spawnVillage()
         ? this.now + (this.age ? 20000 : 55000) + Math.random() * (this.age ? 12000 : 35000)
         : this.now + 8000;
     }
@@ -2130,6 +2266,41 @@ export class Game {
     ship.rotation.y = (Math.random() - 0.5) * 1.2;
     this.scene.add(ship);
     this.groundObjs.push({ group: ship, kind: 'warship', hp: GROUND_STATS.warship.hp, fireAt: this.now + 1500 });
+  }
+
+  /** Somebody out fishing. */
+  private spawnBoat(): void {
+    const x = this.anyX();
+    if (this.crowded(x, -560, 16)) return;
+    const boat = makeShip();
+    boat.position.set(x, 0, -560);
+    boat.rotation.y = Math.random() * 6.3;
+    boat.scale.setScalar(1.3);
+    this.scene.add(boat);
+    this.groundObjs.push({ group: boat, kind: 'works', hp: 99, fireAt: Infinity });
+  }
+
+  /** The last row of city blocks laid down. */
+  private streets: THREE.Group | null = null;
+
+  /** Lay city blocks up to the horizon, row by row. Says when to look again. */
+  private spawnBlock(): number {
+    for (let z = this.streets ? this.streets.position.z - BLOCK : -230; z > -610; z -= BLOCK) this.spawnRow(z);
+    return this.now + 250;
+  }
+
+  private spawnRow(z: number): void {
+    const row = this.streets = makeBlocks();
+    row.position.set(0, 0, z);
+    this.scene.add(row);
+    this.groundObjs.push({ group: row, kind: 'works', hp: 99, fireAt: Infinity });
+    for (let x = -5 * BLOCK; x <= 5 * BLOCK; x += BLOCK) {
+      if (Math.random() < 0.4 || this.crowded(x, z, 9)) continue;
+      const r = Math.random(), house = r < 0.6 ? makeGlassTower() : r < 0.85 ? makeDecoTower() : makeFlats();
+      house.position.set(x, 0.2, z);
+      this.scene.add(house);
+      this.groundObjs.push({ group: house, kind: 'building', hp: 2, fireAt: Infinity });
+    }
   }
 
   /** A friendly carrier steaming the same way, weaving a little. */
@@ -2215,7 +2386,7 @@ export class Game {
   private spawnGroundObj(kind: GroundKind, anywhere = false): boolean {
     const place = (): number => (anywhere ? this.anyX() : this.nearX(kind === 'runway' ? 30 : 40));
     let x = place();
-    const taken = (): boolean => this.blocksRunwayLane(kind, x) || (!!this.age && kind !== 'runway' && this.crowded(x, -500, 7));
+    const taken = (): boolean => this.blocksRunwayLane(kind, x) || ((!!this.age || !!this.peace) && kind !== 'runway' && this.crowded(x, -500, this.peace ? 22 : 7));
     for (let tries = 0; tries < 8 && taken(); tries++) x = place();
     if (taken()) return false;
 
@@ -2498,7 +2669,7 @@ export class Game {
   /** Clear trees and hedges from under a ground object. */
   private makeClearing(o: GroundObj, chunks: THREE.Group[]): void {
     const at = o.group.position;
-    const size = CLEARING[o.kind] ?? (o.hillR ? [o.hillR * 1.15, (o.hillRz ?? o.hillR) * 1.15] : null);
+    const size = (o.group.userData.clear as number[] | undefined) ?? CLEARING[o.kind] ?? (o.hillR ? [o.hillR * 1.15, (o.hillRz ?? o.hillR) * 1.15] : null);
     if (!size) return;
     const [w, d] = size;
     for (const chunk of chunks) {
@@ -3013,9 +3184,12 @@ export class Game {
       pos.z += b.vz * dt;
       if (!b.gift) b.mesh.rotation.x = Math.PI / 2 - Math.min(Math.PI / 2, -b.vy * 0.06); // noses over as it falls
 
-      if (pos.y <= 0.4) {
-        if (b.gift) {
-          if (!this.jobs.landed(pos)) this.spawnSmoke(pos.clone().setY(-0.5), 0.5);
+      if (pos.y <= 0.4 + (b.gift ? this.course.floor(pos) : 0)) {
+        if (b.water) {
+          this.course.landed(pos);
+          for (let k = 0; k < 14; k++) this.addPuff(pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 14, 0.5, (Math.random() - 0.5) * 14)), 0xdcecf5, 2.6, 1, new THREE.Vector3((Math.random() - 0.5) * 14, 7, (Math.random() - 0.5) * 14));
+        } else if (b.gift) {
+          if (!this.course.landed(pos) && !this.jobs.landed(pos)) this.spawnSmoke(pos.clone().setY(-0.5), 0.5);
           for (let k = 0; k < 6; k++) this.addPuff(pos, 0xe9e2cf, 1, 0.7, new THREE.Vector3((Math.random() - 0.5) * 12, 3, (Math.random() - 0.5) * 12));
         } else if (b.light) this.blast(pos, 10, 2, 12);
         else this.detonate(pos, b.giant);
@@ -3556,11 +3730,14 @@ export class Game {
     const bombCount = Math.floor(this.bombsLeft);
     this.hud.bombs.textContent = `💣 ${bombCount}`;
     this.hud.bombs.style.color = bombCount <= Math.min(5, this.maxBombs / 6) ? 'var(--danger)' : 'var(--text)';
-    const special = SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
-    const armed = !!special && special.kind !== 'gunners', civil = isCivil(this.def);
+    const peace = this.peace, special = peace ? null : SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
+    const armed = !!special && special.kind !== 'gunners', civil = peace ? peace.kind === 'drops' || peace.kind === 'fires' : isCivil(this.def);
+    this.hud.bombs.classList.toggle('hidden', !!peace);
+    this.hud.heatbar.closest('.gauge')?.classList.toggle('hidden', !!peace);
+    this.hud.fuelbar.closest('.gauge')?.classList.toggle('hidden', !!peace && peace.kind !== 'fires');
     this.hud.special.classList.toggle('hidden', !armed && !civil);
     if (civil) {
-      this.hud.special.textContent = '📦 X';
+      this.hud.special.textContent = peace?.kind === 'fires' ? `💧 ${Math.floor(this.course.tank)}` : '📦 X';
       this.hud.special.style.color = this.now > this.nextGiftAt ? 'var(--accent)' : 'var(--text-dim)';
     }
     if (armed) {
@@ -3568,10 +3745,11 @@ export class Game {
       this.hud.special.textContent = left ? `🔥 ${Math.ceil(left)}s` : ready ? `🚀 ${ready}` : `🚀 ${Math.floor((this.ordnance.ready % 1) * 100)}%`;
       this.hud.special.style.color = ready || left ? 'var(--accent)' : 'var(--text-dim)';
     }
-    this.hud.fuellabel.textContent = this.def.energy?.label ?? 'FUEL';
-    (this.hud.fuelbar as HTMLElement).style.width = `${Math.max(0, this.fuel)}%`;
+    const level = peace?.kind === 'fires' ? this.course.water * 100 : this.fuel;
+    this.hud.fuellabel.textContent = peace?.kind === 'fires' ? 'WATER' : this.def.energy?.label ?? 'FUEL';
+    (this.hud.fuelbar as HTMLElement).style.width = `${Math.max(0, level)}%`;
     (this.hud.fuelbar as HTMLElement).style.background =
-      this.fuel < 25 ? 'var(--danger)' : 'var(--good)';
+      level < 25 ? 'var(--danger)' : peace ? 'var(--steel)' : 'var(--good)';
     (this.hud.altbar as HTMLElement).style.width = `${(this.alt / MAX_ALT) * 100}%`;
     this.hud.altval.textContent = String(Math.round(this.alt));
     (this.hud.heatbar as HTMLElement).style.width = `${this.gunHeat}%`;

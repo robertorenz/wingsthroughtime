@@ -366,7 +366,7 @@
     /* ---------- Campaign and daily challenge ---------- */
     #campaign .modal { width: 720px; padding: 28px 40px 36px; }
     #campaign .sub { margin-bottom: 14px; }
-    .tabs { display: flex; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
     .tab { font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin: 0; padding: 8px 18px; background: transparent; color: var(--text-dim); border: 1px solid var(--panel-border); border-radius: 999px; }
     .tab:hover { border-color: var(--steel); color: var(--text); filter: none; }
     .tab.selected { border-color: var(--accent); background: rgba(232, 163, 61, 0.12); color: var(--accent); }
@@ -384,6 +384,8 @@
     .mission:disabled { opacity: 0.5; cursor: not-allowed; }
     .mission b { display: block; font-size: 13px; }
     .mission span { font-size: 11px; color: var(--text-dim); }
+    .mission .medal { float: right; font-size: 17px; line-height: 1; }
+    #briefGoals .marks { list-style: none; margin-left: -20px; padding-top: 4px; color: var(--accent); white-space: pre-wrap; }
     .mission .tick { float: right; color: var(--good); font-size: 13px; font-weight: 800; }
     #briefing { display: flex; gap: 18px; align-items: center; text-align: left; border: 1px solid var(--panel-border); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
     #briefThumb { width: 170px; height: 100px; object-fit: contain; flex: none; }
@@ -778,6 +780,7 @@
         <div class="tabs" role="tablist">
           <button id="tabMissions" class="tab" role="tab">MISSIONS</button>
           <button id="tabTime" class="tab" role="tab">BATTLE THROUGH TIME</button>
+          <button id="tabPeace" class="tab" role="tab">BLUE SKIES</button>
         </div>
         <div class="sub" id="campaignSub"></div>
         <div id="missionList"></div>

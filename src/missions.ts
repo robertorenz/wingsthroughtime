@@ -1,6 +1,7 @@
 import type { Age } from './ages';
 import type { BossKind } from './boss';
 import type { JobKind } from './jobs';
+import type { Peace } from './peace';
 import { foeOf, PLANES, PLANE_MAP, type PlaneType } from './planes';
 import type { Biome } from './terrain';
 
@@ -8,11 +9,12 @@ export type Goal =
   | { do: 'kill'; key: string; need: number; /** What they are called, one and many, when it is not the usual. */ what?: [string, string] }
   | { do: 'boss'; boss: BossKind; need: 1 }
   | { do: 'land'; on: 'runway' | 'deck'; need: number }
-  | { do: 'job'; job: JobKind; need: number };
+  | { do: 'job'; job: JobKind; need: number }
+  | { do: 'course'; text: string };
 
 export interface Conditions { biome?: Biome; /** 0 clear, 1 storm. */ weather?: number; /** Part of the day: 0 morning, 0.45 dusk, 0.7 night. */ time?: number }
 
-export interface Mission { id: string; title: string; year: number; plane: PlaneType; brief: string; goals: Goal[]; sky?: Conditions; /** Everything on the ground and in the air belongs to this age. */ age?: Age }
+export interface Mission { id: string; title: string; year: number; plane: PlaneType; brief: string; goals: Goal[]; sky?: Conditions; /** Everything on the ground and in the air belongs to this age. */ age?: Age; /** No enemies and no guns: a course to fly instead. */ peace?: Peace }
 export interface Chapter { name: string; years: string; missions: Mission[] }
 
 export const kill = (key: string, need: number, what?: [string, string]): Goal => ({ do: 'kill', key, need, what });
@@ -72,6 +74,7 @@ const THINGS: Record<string, [string, string]> = {
 const BOSS: Record<BossKind, string> = { airship: 'BRING DOWN THE GIANT AIRSHIP', fortress: 'BRING DOWN THE FLYING GIANT', battleship: 'SINK THE BATTLESHIP', skywhale: 'BRING DOWN THE GREAT AIRSHIP', mothership: 'DESTROY THE MOTHERSHIP' };
 
 export function goalText(g: Goal): string {
+  if (g.do === 'course') return g.text;
   if (g.do === 'boss') return BOSS[g.boss];
   if (g.do === 'land') return g.on === 'deck' ? 'LAND ON THE CARRIER' : 'LAND ON A RUNWAY';
   if (g.do === 'job') return g.job === 'crossing' ? 'CROSS THE SEA' : g.job === 'mail' ? 'CARRY THE MAIL THROUGH THE STORM' : g.job === 'rescue' ? `RESCUE ${g.need} CREWS` : `DROP ${g.need} LOADS OF SUPPLIES`;
@@ -81,7 +84,7 @@ export function goalText(g: Goal): string {
 
 /** True when what happened is what this goal asks for. */
 export const meets = (g: Goal, act: Goal['do'], keys: string[]): boolean =>
-  g.do === act && (g.do === 'boss' || keys.includes(g.do === 'kill' ? g.key : g.do === 'land' ? g.on : g.job));
+  g.do === act && g.do !== 'course' && (g.do === 'boss' || keys.includes(g.do === 'kill' ? g.key : g.do === 'land' ? g.on : g.job));
 
 // ---------------------------------------------------------------- the daily challenge
 

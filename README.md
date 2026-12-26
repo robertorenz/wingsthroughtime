@@ -186,6 +186,23 @@ ring breaks. Destroying it scores 10,000. Winning an age opens the next one and 
 aircraft; so does losing. The best score in every age is kept. `src/ages.ts` describes the ages and
 `src/scenery/ages.ts` builds what stands in them.
 
+**Blue Skies:** the third campaign, with no enemies, no guns and no bombs. Five small campaigns of three
+flights each. The first flight of each is open from the start, and any medal opens the next. The
+aircraft are lent, fuel does not run out, and only a crash can cost you one.
+
+| Campaign | What you do | Aircraft |
+| --- | --- | --- |
+| Supply Run | Drop crates on the canvas crosses with X: villages in the country, hospital roofs in the city, ships and islands at sea | An-2, Twin Otter, Catalina |
+| Sky Rings | Fly through giant rings: a gentle line, a corkscrew, then a wild one at dusk | Tiger Moth, Pitts Special, Hawk |
+| Red and Blue | A slalom between giant poles: left of the red ones, right of the blue ones, inside the flag | Bonanza, Macchi M.C.72, Gee Bee |
+| Fire Watch | Put out forest fires with X, three loads to a tank, and skim a lake to fill up again | Beaver, Catalina, CL-415 |
+| Display Team | Hold your place in the formation, with smoke on while you are in it | Stearman, Gladiator, Hawk |
+
+A cross, ring or pole marker turns green when you are on line. Every flight has a bronze, a silver and a
+gold mark, and the best medal and score of each are kept. A course is the same every time, and is laid out to suit
+how fast its aircraft can turn and climb. `src/peace.ts` holds the flights and runs them, and
+`src/scenery/peace.ts` builds the rings, poles, roofs, ships, islands, fires and city streets.
+
 **Daily challenge:** one aircraft, sky, boss and list of objectives a day, the same for everyone,
 changing at midnight UTC. You have four minutes. Scores go on the day's own board: yours on this
 device, and everybody's when the shared leaderboard is online.

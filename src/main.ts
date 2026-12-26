@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Game, OBJECTIVE_POOL, type Hud } from './game';
 import { AGES, drawPlane, stageOf, type Age, type AgeId } from './ages';
+import { BLUE_SKIES, MEDALS, PEACE_FLIGHTS, marksOf, type Medal } from './peace';
 import { CAMPAIGN, DAILY_SECONDS, MISSIONS, dailyFor, goalText, utcDay, type Mission } from './missions';
 import {
   makePlane, makeFoe, ENEMY_FORMS, makeBlimp, makeBridge, makeFactory, makeTank,
@@ -545,6 +546,7 @@ const KILL_LABELS: Record<string, string> = {
   hangar: 'Hangars', tower: 'Control towers', parked: 'Parked planes',
   lighthouse: 'Lighthouses', warship: 'Warships', boss: 'Bosses',
   supply: 'Supplies delivered', mail: 'Mail runs', rescue: 'Crews rescued', crossing: 'Sea crossings',
+  drops: 'Places supplied', rings: 'Rings', poles: 'Poles rounded', fires: 'Fires put out', slot: 'Seconds in place', fine: 'Perfect ones',
 };
 
 /** Sortie report, biggest hauls first. */
@@ -611,7 +613,15 @@ const TIME_KEY = 'bluemax-time';
 interface Journey { /** How many ages have been won, in order. */ won: number; drawn: Partial<Record<AgeId, PlaneType>>; best: Partial<Record<AgeId, number>>; /** Times all the way to the end. */ ends: number }
 const journey: Journey = { won: 0, drawn: {}, best: {}, ends: 0, ...JSON.parse(localStorage.getItem(TIME_KEY) ?? '{}') as Partial<Journey> };
 const saveJourney = (): void => localStorage.setItem(TIME_KEY, JSON.stringify(journey));
-let throughTime = localStorage.getItem('bluemax-campaign-tab') === 'time';
+type Tab = 'missions' | 'time' | 'peace';
+const TABS: [string, Tab][] = [['tabMissions', 'missions'], ['tabTime', 'time'], ['tabPeace', 'peace']];
+let tab = (TABS.find(([, t]) => t === localStorage.getItem('bluemax-campaign-tab')) ?? TABS[0])[1];
+
+/** The campaign without shooting: the best medal and score of every flight. */
+const PEACE_KEY = 'bluemax-peace';
+const medals: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(PEACE_KEY) ?? '{}');
+const medalOf = (m: Mission): Medal => medals[m.id]?.medal ?? 0;
+let peaceAt: Mission = PEACE_FLIGHTS.find((m) => !medalOf(m)) ?? PEACE_FLIGHTS[0];
 /** The aircraft stays the same until that age has been won or lost. */
 function stage(age: Age): Mission {
   if (!age.pool.includes(journey.drawn[age.id]!)) {
@@ -642,6 +652,12 @@ function brief(m: Mission): void {
     li.textContent = goalText(g);
     return li;
   }));
+  if (m.peace) {
+    const li = document.createElement('li'), n = marksOf(m.peace), had = medals[m.id];
+    li.textContent = `${n.map((x, i) => `${MEDALS[i + 1]} ${x}`).join('   ')}${had?.medal ? `   ·   YOUR BEST: ${MEDALS[had.medal]} ${had.best.toLocaleString()}` : ''}`;
+    li.className = 'marks';
+    $('briefGoals').append(li);
+  }
 }
 
 /** One row of the list: its heading, and somewhere to put the missions. */
@@ -689,23 +705,39 @@ function listAges(list: HTMLElement): void {
   });
 }
 
+/** Five small campaigns side by side: each opens at its first flight, and a medal opens the next. */
+function listPeace(list: HTMLElement): void {
+  for (const c of BLUE_SKIES) {
+    const row = chapter(list, c.name, c.note);
+    c.missions.forEach((m, i) => {
+      const card = missionCard(m.id, `${i + 1}. ${m.title}`, PLANE_MAP[m.plane].label, i > 0 && !medalOf(c.missions[i - 1]), false, () => {
+        peaceAt = m;
+        brief(m);
+      });
+      if (medalOf(m)) card.prepend(Object.assign(document.createElement('span'), { className: 'medal', textContent: MEDALS[medalOf(m)] }));
+      row.append(card);
+    });
+  }
+}
+
 function openCampaign(): void {
   const list = $('missionList'), open = openMissions();
   list.replaceChildren();
-  for (const [id, on] of [['tabMissions', !throughTime], ['tabTime', throughTime]] as const) {
-    $(id).classList.toggle('selected', on);
-    $(id).setAttribute('aria-selected', String(on));
+  for (const [id, t] of TABS) {
+    $(id).classList.toggle('selected', t === tab);
+    $(id).setAttribute('aria-selected', String(t === tab));
   }
-  $('campaignSub').textContent = throughTime ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
-  $('missionBtn').textContent = throughTime ? '▶\u00a0\u00a0FLY THIS AGE' : '▶\u00a0\u00a0FLY MISSION';
-  if (throughTime) {
-    listAges(list);
+  $('campaignSub').textContent = tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
+  $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
+  if (tab !== 'missions') {
+    if (tab === 'time') listAges(list);
+    else listPeace(list);
     $('campaign').classList.remove('hidden');
-    brief(stage(stageAt));
+    brief(tab === 'time' ? stage(stageAt) : peaceAt);
     list.querySelector('.mission.selected')?.scrollIntoView({ block: 'nearest' });
     return;
   }
-  if (briefed.age) briefed = MISSIONS[open - 1];
+  if (briefed.age || briefed.peace) briefed = MISSIONS[open - 1];
   let n = 0;
   for (const c of CAMPAIGN) {
     const row = chapter(list, c.name, c.years);
@@ -755,7 +787,37 @@ function ageOver(age: Age, won: boolean, reason: string, score: number, tally: R
   updateTouchVisibility();
 }
 
+/** After a flight without enemies: the medal, and the next one of its kind. */
+function peaceOver(m: Mission, won: boolean, reason: string, score: number, tally: Record<string, number>): void {
+  const row = BLUE_SKIES.find((c) => c.missions.includes(m))!, next = row.missions[row.missions.indexOf(m) + 1] ?? null;
+  const medal: Medal = won ? game.medal : 0, had = medals[m.id] ?? { medal: 0, best: 0 }, title = $('debriefTitle');
+  const bonus = Math.max(0, medal - had.medal) * 500;
+  if (won) {
+    medals[m.id] = { medal: Math.max(medal, had.medal) as Medal, best: Math.max(score, had.best) };
+    localStorage.setItem(PEACE_KEY, JSON.stringify(medals));
+  }
+  const all = PEACE_FLIGHTS.filter((f) => medalOf(f)).length, gold = PEACE_FLIGHTS.filter((f) => medalOf(f) === 3).length;
+  title.textContent = won ? `${MEDALS[medal]} ${['', 'BRONZE', 'SILVER', 'GOLD'][medal]} MEDAL` : 'NO MEDAL THIS TIME';
+  title.classList.toggle('won', won);
+  $('debriefText').textContent = !won ? `${m.title}: ${reason === 'CRASHED' ? 'you came down too soon' : 'not quite enough'}. Nobody is hurt, and you can go straight back up.`
+    : `${m.title}.${medal > had.medal ? ` A new best: +${bonus.toLocaleString()} XP.` : ''}${medal < 3 ? ` ${marksOf(m.peace!)[medal as 1 | 2]} would be ${['', 'silver', 'gold'][medal]}.` : ''} You have ${all} of ${PEACE_FLIGHTS.length} medals, ${gold} of them gold.`;
+  $('debriefScore').textContent = score.toLocaleString();
+  renderTally($('debriefStats'), tally);
+  bankXp(score + bonus, $('debriefUnlocked'));
+  peaceAt = won && next ? next : m;
+  $('debriefGo').textContent = won && next ? '▶\u00a0\u00a0NEXT FLIGHT' : '↻\u00a0\u00a0FLY AGAIN';
+  $('debriefGo').onclick = () => {
+    if (!won || !next) return startGame();
+    $('debrief').classList.add('hidden');
+    backToMenu();
+    openCampaign();
+  };
+  $('debrief').classList.remove('hidden');
+  updateTouchVisibility();
+}
+
 game.onMission = (mission, won, reason, score, tally) => {
+  if (mission.peace) return peaceOver(mission, won, reason, score, tally);
   if (mission.age) return ageOver(mission.age, won, reason, score, tally);
   const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1], title = $('debriefTitle');
   title.textContent = won ? 'MISSION COMPLETE' : 'MISSION FAILED';
@@ -785,9 +847,9 @@ game.onMission = (mission, won, reason, score, tally) => {
 };
 
 $('campaignBtn').addEventListener('click', openCampaign);
-for (const [id, time] of [['tabMissions', false], ['tabTime', true]] as const) $(id).addEventListener('click', () => {
-  throughTime = time;
-  localStorage.setItem('bluemax-campaign-tab', time ? 'time' : 'missions');
+for (const [id, t] of TABS) $(id).addEventListener('click', () => {
+  tab = t;
+  localStorage.setItem('bluemax-campaign-tab', t);
   openCampaign();
 });
 $('campaignClose').addEventListener('click', () => $('campaign').classList.add('hidden'));
@@ -918,8 +980,10 @@ let touchEnabled = false;
 
 /** Joystick and buttons appear only on touch devices, and only while flying. */
 function updateTouchVisibility(): void {
+  const peace = flight.kind === 'mission' ? flight.mission.peace : undefined;
   touchEl.classList.toggle('hidden', !(touchEnabled && game.state === 'playing'));
-  $('specialBtn').classList.toggle('hidden', (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && !isCivil(PLANE_MAP[flownPlane()]));
+  $('specialBtn').classList.toggle('hidden', peace ? peace.kind !== 'drops' && peace.kind !== 'fires' : (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && !isCivil(PLANE_MAP[flownPlane()]));
+  for (const id of ['bombBtn', 'fireBtn']) $(id).classList.toggle('hidden', !!peace);
 }
 
 function enableTouch(): void {
