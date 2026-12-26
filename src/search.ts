@@ -13,6 +13,8 @@ const PEOPLES: [RegExp, string][] = [
 
 /** What the history does not say in so many words: whose colours it wears, a nickname, or the kind of aircraft. */
 const ALSO: Partial<Record<PlaneType, string>> = {
+  supercub: 'pa18 l18 l21 bush', pawnee: 'pa25 agricultural ag', comanche: 'pa24 max conrad', navajo: 'pa31 chieftain', seneca: 'pa34', malibu: 'pa46 m350 mirage meridian', aztec: 'pa23 pa27 apache', tomahawk: 'pa38', cheyenne: 'pa42', enforcer: 'pa48 mustang',
+  birddog: 'o1 l19 vietnam korea', a37: 'super tweet t37 tweet vietnam', skymaster: '337 o2 push pull vietnam', c150: '152 aerobat', citation: '500', citationx: '750 ten', c195: '190 lc126', c310: 'sky king songbird u3 blue canoe', c185: '180 u17 bush', agwagon: '188 agtruck agricultural ag',
   superetendard: 'argentina argentine argentinian navy', qed: 'mexico mexican gee bee sarabia q.e.d. r6 sky conqueror', sonora: 'serie e tololoche quetzalcoatl mexico', microplano: 'serie c', parasol: 'serie h',
   calquin: 'royal eagle', nancu: 'eagle', boyero: 'shepherd', tauro: 'bull agricultural', aura: 'vulture buzzard', halcon: 'falcon', ia38: 'horten orange naranjero', huanquero: 'kurt tank', dl22: 'gaucho', pampa: 'at63', p40: 'china chinese flying tigers', mig17: 'vietnam vietnamese', wright: 'kitty hawk', spirit: 'lindbergh',
   bf109: 'me109', me262: 'swallow schwalbe', pulqui2: 'arrow kurt tank', fw190: 'kurt tank', ho229: 'flying wing', yb49: 'flying wing', ki61: 'tony', ki43: 'oscar', g4m: 'betty', me323: 'giant', a26: 'b26',

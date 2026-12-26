@@ -298,6 +298,26 @@ import { TEZIUTLAN } from './teziutlan';
 import { TAURO } from './tauro';
 import { TONATIUH } from './tonatiuh';
 import { HALCON } from './halcon';
+import { SUPERCUB } from './supercub';
+import { PAWNEE } from './pawnee';
+import { COMANCHE } from './comanche';
+import { NAVAJO } from './navajo';
+import { SENECA } from './seneca';
+import { MALIBU } from './malibu';
+import { AZTEC } from './aztec';
+import { TOMAHAWK } from './tomahawk';
+import { CHEYENNE } from './cheyenne';
+import { ENFORCER } from './enforcer';
+import { BIRDDOG } from './birddog';
+import { A37 } from './a37';
+import { SKYMASTER } from './skymaster';
+import { C150 } from './c150';
+import { CITATION } from './citation';
+import { CITATIONX } from './citationx';
+import { C195 } from './c195';
+import { C310 } from './c310';
+import { C185 } from './c185';
+import { AGWAGON } from './agwagon';
 import { JUNEBUG, SILVERDART } from './aea';
 import { aced } from './ace';
 
@@ -568,6 +588,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   tauro: (s) => assemble(TAURO, s),
   tonatiuh: (s) => assemble(TONATIUH, s),
   halcon: (s) => assemble(HALCON, s),
+  supercub: (s) => assemble(SUPERCUB, s),
+  pawnee: (s) => assemble(PAWNEE, s),
+  comanche: (s) => assemble(COMANCHE, s),
+  navajo: (s) => assemble(NAVAJO, s),
+  seneca: (s) => assemble(SENECA, s),
+  malibu: (s) => assemble(MALIBU, s),
+  aztec: (s) => assemble(AZTEC, s),
+  tomahawk: (s) => assemble(TOMAHAWK, s),
+  cheyenne: (s) => assemble(CHEYENNE, s),
+  enforcer: (s) => assemble(ENFORCER, s),
+  birddog: (s) => assemble(BIRDDOG, s),
+  a37: (s) => assemble(A37, s),
+  skymaster: (s) => assemble(SKYMASTER, s),
+  c150: (s) => assemble(C150, s),
+  citation: (s) => assemble(CITATION, s),
+  citationx: (s) => assemble(CITATIONX, s),
+  c195: (s) => assemble(C195, s),
+  c310: (s) => assemble(C310, s),
+  c185: (s) => assemble(C185, s),
+  agwagon: (s) => assemble(AGWAGON, s),
   do17: (s) => assemble(DO17, s),
   defiant: (s) => assemble(DEFIANT, s),
   blenheim: (s) => assemble(BLENHEIM, s),

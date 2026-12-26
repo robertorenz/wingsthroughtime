@@ -2352,6 +2352,186 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['Halcón is the falcon.', 'Two people sit side by side, and the wheels are fixed, with slippers on.', 'XB-AKR, the one with the red swirl, was shown in Florida in 2024.', 'It weighs no more than 600 kilos with people and fuel, which is the limit for a light sport aircraft.'],
   },
+  supercub: {
+    maker: 'Piper', country: 'United States', role: 'Bush aircraft', mark: 'PA-18-150', flew: '1949', built: '10,326', crew: '2',
+    engine: 'Lycoming O-320 flat-four, 150 hp', kmh: 209, span: 10.73, wiki: 'Piper_PA-18_Super_Cub',
+    story: [
+      'It is a J-3 Cub grown up: the same steel tubes under the same fabric, but with an electrical system, flaps, and an engine of up to 150 horsepower. That made it a very different thing to fly. With the big engine it can be in the air after about sixty metres.',
+      'Pilots who work where there are no roads have loved it ever since. They put it on floats, on skis, and on soft balloon tyres that roll over boulders. It has been changed so much, by so many people, that one exactly as it left the factory is a rare sight. It was made for close to forty years.',
+    ],
+    facts: ['The first ones were going to have four main wheels, two behind each other on each side. In the end they had two.', 'The army of the United States bought 838 of an early version, the L-18.', 'Gliders and advertising banners all over the world are pulled into the air by Super Cubs.', 'A biplane version was tried, for airfields high in the mountains.'],
+  },
+  pawnee: {
+    maker: 'Piper', country: 'United States', role: 'Crop duster', mark: 'PA-25-235', flew: 'November 1954, as the AG-3', built: '5,167', crew: '1',
+    engine: 'Lycoming O-540 flat-six, 235 hp', kmh: 180, span: 11.02, wiki: 'Piper_PA-25_Pawnee',
+    story: [
+      'Farmers used to spray their fields from old military biplanes. Fred Weick, an engineer at a university in Texas, thought about what such an aircraft ought to be, and Piper paid for it to be built from as many Cub parts as possible. The pilot sits high up, to see, and the tank for the chemicals is in front of the cockpit.',
+      'From 1959 to 1981 more than five thousand were made. Then the drawings, tools and rights were sold to Argentina, where a company went on with it. Many of those that no longer spray have a second career at gliding clubs.',
+    ],
+    facts: ['A mechanic could travel to a far-off field on a folding seat inside the empty hopper.', 'It can carry 570 litres of spray, or 540 kilos of powder.', 'The last one left the factory on 22 March 1981.', 'In Australia some have been given car engines, which are cheaper to run, to tow gliders.'],
+  },
+  comanche: {
+    maker: 'Piper', country: 'United States', role: 'Tourer and record-breaker', mark: 'PA-24-250', flew: '24 May 1956', built: '4,857', crew: '1, and 3 passengers',
+    engine: 'Lycoming O-540 flat-six, 250 hp', kmh: 314, span: 10.97, wiki: 'Piper_PA-24_Comanche',
+    story: [
+      'Piper’s first modern single: all metal, with wheels that fold away and a tailplane that moves in one piece. In June 1959 Max Conrad took the seats out of one, filled the cabin with fuel tanks, and flew alone from Casablanca in Morocco to Los Angeles without landing. It is 12,340 kilometres.',
+      'In November of that year he did it again in the version with only 180 horsepower, and got as far as El Paso in Texas, 11,211 kilometres, in 56 hours. In June 1972 a hurricane flooded the factory in Pennsylvania and wrecked the tools. Piper decided not to make new ones, and that was the end of the Comanche.',
+    ],
+    facts: ['His record in the lighter class has never been beaten.', 'The Comanche of the flight to Los Angeles is in a museum at Liberal, Kansas.', 'Fred Lasby flew round the world in one in 1994. He was 82.', 'One, flown by Sheila Scott, set ninety records.'],
+  },
+  navajo: {
+    maker: 'Piper', country: 'United States', role: 'Commuter aircraft', mark: 'PA-31-310', flew: '30 September 1964', built: '3,942', crew: '1 or 2, and up to 7 passengers',
+    engine: 'Two Lycoming TIO-540 turbocharged flat-sixes, 310 hp each', kmh: 420, span: 12.4, wiki: 'Piper_PA-31_Navajo',
+    story: [
+      'William Piper, who had founded the company, asked for something bigger than anything it had made: a twin for six to eight people. The project was called Inca. It looked like a Twin Comanche drawn on a larger sheet of paper, and it went into service in 1967 under the name Navajo.',
+      'Small airlines bought it to bring people from country towns to the big airports, and freight companies bought it because it was tough. A longer one, the Chieftain, held ten. With turbines it became the Cheyenne. Brazil built it as well.',
+    ],
+    facts: ['The nacelles, with their two round mouths, are called tiger shark cowlings.', 'The Chieftain’s propellers turn in opposite directions.', 'Later ones have lockers for luggage in the back of each nacelle.', 'A flood at the factory in 1972 delayed the Chieftain by months.'],
+  },
+  seneca: {
+    maker: 'Piper', country: 'United States', role: 'Light twin', mark: 'PA-34-220T', flew: '25 April 1967', built: '5,037', crew: '1, and up to 6 passengers',
+    engine: 'Two Continental TSIO-360 turbocharged flat-sixes, 220 hp each', kmh: 378, span: 11.86, wiki: 'Piper_PA-34_Seneca',
+    story: [
+      'Piper took a Cherokee Six, which has one engine in the nose, and put another on each wing. So the first prototype flew with three. Then they took the one in the nose off, and that was the Seneca.',
+      'The two propellers turn in opposite directions. In most twins one engine is more important than the other, and if that one stops things get difficult. In a Seneca it does not matter which. It is a good aeroplane to learn on for that reason, and thousands of airline pilots have flown their first hours with two engines in one. It was made until 2019.',
+    ],
+    facts: ['Embraer built it in Brazil under the name EMB-810.', 'The first model was too heavy on the controls. The second, in 1975, put that right.', 'In the Seneca II the seats in the middle face backwards, like in a railway carriage.', 'The wing is the same plain plank as that of the Cherokee, only longer.'],
+  },
+  malibu: {
+    maker: 'Piper', country: 'United States', role: 'Pressurised tourer', mark: 'PA-46', flew: '30 November 1979', built: 'About 1,000', crew: '1, and 5 passengers',
+    engine: 'Continental TSIO-520 turbocharged flat-six, 310 hp', kmh: 394, pace: 'Cruising speed', span: 13.1, wiki: 'Piper_PA-46',
+    story: [
+      'Airliners fly high because the air is thin up there and the weather stays below. But the cabin has to be pumped up, and that was thought too much trouble for a small aeroplane. The Malibu does it with one piston engine, for six people. Its wings are long and narrow, like those of a glider.',
+      'It has been in production since 1983, longer than any other of its kind. There are turbine versions now, up to the M700 Fury of 2024. The piston one, the M350, is the only pressurised piston aircraft that is still being made.',
+    ],
+    facts: ['In January 1989 Steve Stout flew his own Malibu from Chicago to Toronto at 707 km/h. He had chosen a day with a very strong wind behind him.', 'The speed on the left is that of today’s M350.', 'The first ones could fly 2,870 kilometres.', 'In 1988 the engine was changed for a stronger one, and the name for Malibu Mirage.'],
+  },
+  aztec: {
+    maker: 'Piper', country: 'United States', role: 'Light twin', mark: 'PA-23-250', flew: '2 March 1952', built: '6,976, with the Apache', crew: '1, and 5 passengers',
+    engine: 'Two Lycoming IO-540 flat-sixes, 250 hp each', kmh: 346, span: 11.34, wiki: 'Piper_PA-23',
+    story: [
+      'Piper bought the Stinson company, and in a drawer there was a design for a small twin. It had two fins, and it flew badly. With one fin and more power it became the Apache of 1954, the first Piper with two engines, and the start of a long line of them with the names of American peoples.',
+      'In 1959 it got a swept fin and 250 horsepower on each side, and was called the Aztec. It is not fast and not elegant, but it has a big cabin and a thick wing that lifts almost anything. The American navy took twenty.',
+    ],
+    facts: ['The wing has the same shape in section as that of the Super Cub.', 'One was built with a pressurised cabin. It did not work well, and the only one is now in a museum in Lock Haven.', 'The Apache could carry four people, the Aztec six.', 'The longer nose came in 1961.'],
+  },
+  tomahawk: {
+    maker: 'Piper', country: 'United States', role: 'Trainer', mark: 'PA-38-112', flew: '1977, when it was introduced', built: '2,484', crew: '2',
+    engine: 'Lycoming O-235 flat-four, 112 hp', kmh: 203, span: 10.36, wiki: 'Piper_PA-38_Tomahawk',
+    story: [
+      'Before drawing a line, Piper asked about ten thousand flying instructors what they would like in a trainer. They wanted a good view, room for two, and controls that felt like those of a bigger aircraft. And many wanted one that would really spin, because other trainers came out of a spin by themselves and taught nobody anything.',
+      'They got all of that. But the new wing was so good at spinning that some pilots could not stop it. Strips had to be fitted to the front of the wing to warn them earlier. It was built for only five years, and many people who learned in it are still fond of it.',
+    ],
+    facts: ['The wing section was designed at NASA by Richard Whitcomb.', 'The tailplane is on top of the fin, out of the wind from the propeller. At low speed you have to pull harder.', 'The engine can be taken out without taking off the propeller.', 'The doors open forwards, like those of an old car.'],
+  },
+  cheyenne: {
+    maker: 'Piper', country: 'United States', role: 'Business turboprop', mark: 'PA-42-1000 Cheyenne 400', flew: '18 May 1979', built: '192, of which 43 with 1,000 hp', crew: '1 or 2, and up to 9 passengers',
+    engine: 'Two Garrett TPE331 turboprops, 1,000 hp each', kmh: 650, span: 14.53, wiki: 'Piper_PA-42_Cheyenne',
+    story: [
+      'Cessna had a small jet, and Piper did not want to pay for one. So it took its largest turboprop and gave each side a thousand horsepower. The propellers are 2.7 metres across, and between their tips and the ground there are twenty centimetres.',
+      'It was faster than the small jet on most journeys, and used a third less fuel. On 16 April 1985 Chuck Yeager, who had been the first man to fly faster than sound, took off in one in Oregon and climbed to 3,000 metres in 1 minute and 48 seconds, and to 12,000 in under twelve minutes.',
+    ],
+    facts: ['At 650 km/h it is one of the fastest civil turboprops ever sold.', 'Yeager set records in it from New York to Paris as well.', 'It is a Navajo, made longer, with turbines and with its tailplane moved to the top.', 'The flying school of Alitalia, the Italian airline, used the version before this one.'],
+  },
+  enforcer: {
+    maker: 'Piper', country: 'United States', role: 'Light attack prototype', mark: 'PA-48', flew: '1971; the PA-48 in 1983', built: '4', crew: '1',
+    engine: 'Lycoming T55 turboprop, 2,445 hp', kmh: 555, span: 12.6, wiki: 'Piper_PA-48_Enforcer',
+    story: [
+      'David Lindsay had a company that rebuilt old Mustangs. He was convinced that the Air Force needed a simple, tough aircraft to help soldiers on the ground, and that a Mustang with a turbine would do it. He sold the idea to Piper, who built two in 1971. The pilots who tested them liked them. The Air Force did not want them.',
+      'He did not give up. For eight years he and Piper talked to Congress, until it voted twelve million dollars for two more. Under the skin they had less than a tenth of the Mustang left. They flew well in 1983 and 1984. The Air Force said no again.',
+    ],
+    facts: ['The Air Force never gave it a number of its own, so it flew with a civil registration on the fin.', 'The exhaust comes out on the left side only.', 'One of the two later ones is at Edwards Air Force Base, and the other in Tucson.', 'The Mustang of 1944 was faster, but it could not carry nearly as much.'],
+  },
+  birddog: {
+    maker: 'Cessna', country: 'United States', role: 'Observation aircraft', mark: 'O-1E', flew: '14 December 1949', built: '3,431', crew: '2',
+    engine: 'Continental O-470 flat-six, 213 hp', kmh: 185, span: 10.97, wiki: 'Cessna_O-1_Bird_Dog',
+    story: [
+      'Somebody has to find the enemy and tell the guns where to aim. In Korea and in Vietnam it was often two people in one of these, going round and round slowly over the trees. Cessna took its 170, made it narrower, cut the back away and put in glass wherever there was room. The staff held a competition for the name.',
+      'In Vietnam the pilots marked targets with rockets that gave off white smoke, and jets came down and bombed the smoke. It was dangerous work: 469 were lost. In February 1967 Captain Hilliard Wilbanks ran out of rockets while an enemy attack was still coming on. He went on with a rifle from the side window, and was killed. He received the Medal of Honor.',
+    ],
+    facts: ['On 29 April 1975 Major Bung-Ly put his wife and five children into a two-seater, found the aircraft carrier Midway out at sea, and landed on it.', 'That Bird Dog is in the naval aviation museum at Pensacola, Florida.', 'It was the first aircraft all of metal that the US Army ordered after it was separated from the Air Force.', 'There are windows in the wing, above the pilot’s head.'],
+  },
+  a37: {
+    maker: 'Cessna', country: 'United States', role: 'Light attack aircraft', mark: 'A-37B', flew: 'October 1964', built: '577', crew: '2',
+    engine: 'Two General Electric J85 turbojets, 1,290 kg of thrust each', kmh: 816, span: 10.93, wiki: 'Cessna_A-37_Dragonfly',
+    story: [
+      'It began as the T-37, the small jet in which American pilots learned to fly, and whose engines screamed so much that they called it the Tweet. For Vietnam it got engines twice as strong, larger tanks on the wingtips and eight pylons, and in the end weighed twice as much.',
+      'Twenty-five went to try it out in 1967. They flew thousands of missions and not one was shot down. By the end of the war it was 160,000, and 22 American ones had been lost in combat. It was accurate, and easy to keep in order. South Vietnam received more than two hundred. Later it served for many years in Latin America.',
+    ],
+    facts: ['Its pilots called it the Super Tweet.', 'The pipe on the nose is for taking on fuel in flight.', 'To stay up longer, crews were allowed to switch one engine off.', 'The Minigun is hidden in the nose. Some pilots said it spoiled their view.'],
+  },
+  skymaster: {
+    maker: 'Cessna', country: 'United States', role: 'Observation aircraft', mark: 'O-2A', flew: '28 February 1961', built: '2,993, of which 513 for the military', crew: '2',
+    engine: 'Two Continental IO-360 flat-sixes, 210 hp each', kmh: 320, span: 11.6, wiki: 'Cessna_Skymaster',
+    story: [
+      'If a normal twin loses an engine, the other one tries to turn it round. So Cessna put one engine in the nose and the other behind the cabin, pulling and pushing along the same line. If one stops, you go on straight ahead. The tail had to be hung on two booms, to leave room for the propeller.',
+      'The Air Force bought it to replace the Bird Dog in Vietnam, because two engines are safer than one over the jungle. It carried rockets with white smoke to mark targets. Some had loudspeakers and dropped leaflets. Afterwards many of them went to California, to lead aircraft that fight forest fires.',
+    ],
+    facts: ['It has a sound all of its own, because the rear propeller cuts through the air that the front one has stirred up.', 'Pilots call it the Mixmaster.', 'You may not take off with only one engine running. The rear one can stop on a hot day, and people have not noticed.', 'In the 1990s a group of Cuban exiles searched the sea with Skymasters, for people on rafts.'],
+  },
+  c150: {
+    maker: 'Cessna', country: 'United States', role: 'Trainer', mark: '150M', flew: '12 September 1957', built: '23,839', crew: '2',
+    engine: 'Continental O-200 flat-four, 100 hp', kmh: 202, span: 10.11, wiki: 'Cessna_150',
+    story: [
+      'After the war many people wanted to learn to fly, and then they stopped wanting to. Cessna waited, and in 1958 brought out a new two-seater with a wheel under the nose, which made it much easier to land. It came at the right moment.',
+      'Flying schools bought it by the thousand. With 23,839 built it is fifth on the list of the most-produced aircraft of all time. In 1977 the 152 took its place, with a slightly different engine. If you ask pilots what they first flew alone in, a good many will say one of these two.',
+    ],
+    facts: ['There is an aerobatic version, the Aerobat. The factory painted it with a chequerboard.', '1,764 were built in France, by Reims.', 'Forty-seven were put together in Argentina.', 'The first ones had a straight fin and no window at the back.'],
+  },
+  citation: {
+    maker: 'Cessna', country: 'United States', role: 'Business jet', mark: '500', flew: '15 September 1969', built: '689', crew: '1 or 2, and 5 passengers',
+    engine: 'Two Pratt & Whitney Canada JT15D turbofans, 1,000 kg of thrust each', kmh: 661, pace: 'Cruising speed', span: 14.35, wiki: 'Cessna_Citation_I',
+    story: [
+      'A Learjet was as fast as an airliner, and difficult: you needed two trained pilots and a long runway. Cessna thought of its old customers, people who flew their own twins, and made them a jet they could manage. The wings are not swept at all, and the engines are quiet. It was announced as the Fanjet 500.',
+      'It was a good deal slower than its rivals. The Learjet salesmen laughed at it, and called it the Nearjet, in danger of bird strikes from the rear. But it could land on small airfields and was simple to fly. Nearly seven hundred were sold, and the family that came from it is one of the largest in business flying.',
+    ],
+    facts: ['Citation was a famous racehorse. People made it Slowtation.', 'From 1977 one pilot alone was allowed to fly it.', 'The tailplane tilts up at the ends, to stay out of the jet exhaust.', 'In 1969 Cessna had never sold a civil jet before.'],
+  },
+  citationx: {
+    maker: 'Cessna', country: 'United States', role: 'Business jet', mark: '750', flew: '21 December 1993', built: '339', crew: '2, and up to 12 passengers',
+    engine: 'Two Rolls-Royce AE 3007 turbofans, 3,190 kg of thrust each', kmh: 976, pace: 'Cruising speed', span: 19.39, wiki: 'Cessna_Citation_X',
+    story: [
+      'Cessna was tired of the jokes about slow Citations. So in 1990 it announced one that would be faster than everything else. The wing is swept back by 37 degrees, and the engines are so big that from the front you see little but them. It can fly at more than nine tenths of the speed of sound.',
+      'The first one went to Arnold Palmer, the golfer, in the summer of 1996. The next year he took it round a course of 5,000 kilometres at 876 km/h, which was a record. Its designers were given the Collier Trophy, the highest prize in American aviation. The last one was made in 2018.',
+    ],
+    facts: ['X is the Roman ten: say Citation Ten.', 'It takes 24 minutes to climb to 14,300 metres.', 'It flies as high as 15,500 metres, well above the airliners.', 'The new engine was first tried on an older Citation, with a small one on the other side.'],
+  },
+  c195: {
+    maker: 'Cessna', country: 'United States', role: 'Business aircraft', mark: '195', flew: '1945', built: '1,180, with the 190', crew: '1, and 4 passengers',
+    engine: 'Jacobs R-755 7-cylinder radial, 300 hp', kmh: 286, span: 11.02, wiki: 'Cessna_195',
+    story: [
+      'It was the first Cessna made entirely of aluminium, and the last one with a round engine. The engine is more than a metre across, so the rest had to be large too, and there is plenty of room inside. The wing holds itself up without any struts.',
+      'In 1947 it cost 12,750 dollars, when a small Cessna for two cost 3,495. So it was sold to companies, and called the Businessliner. The military took 83 as the LC-126, and put some of them on skis. More than five hundred were still registered in America seventy years later.',
+    ],
+    facts: ['It burns so much oil that the tank for it holds nineteen litres.', 'Some have wheels that swivel, so that it can land with its nose pointing into a side wind.', 'The float version has three fins.', 'The springy flat legs were invented by a racing pilot, Steve Wittman.'],
+  },
+  c310: {
+    maker: 'Cessna', country: 'United States', role: 'Light twin', mark: '310 / U-3A', flew: '3 January 1953', built: '5,449', crew: '1, and 4 passengers',
+    engine: 'Two Continental O-470 flat-sixes, 240 hp each', kmh: 350, span: 10.67, wiki: 'Cessna_310',
+    story: [
+      'It was the first Cessna twin after the war, and looked faster than anything else on the airfield. All the fuel was in the two tanks at the ends of the wings. The exhaust came out over the wing through tubes, which were meant to add a little thrust and mostly added noise.',
+      'In 1957 the Air Force bought 160 exactly as they were, to carry officers and papers about. They were painted blue and white, and everyone called them the Blue Canoe. That is the one you see here. It was also a television star: Sky King, the flying rancher, had a 310B called the Songbird.',
+    ],
+    facts: ['The Songbird was the second 310B made. Cessna lent it to the programme for nothing.', 'From 1960 it had a swept fin, and from 1961 tanks that lean outwards.', 'One is in the national museum of the US Air Force.', 'It was made until 1980.'],
+  },
+  c185: {
+    maker: 'Cessna', country: 'United States', role: 'Bush aircraft', mark: 'A185E', flew: 'July 1960', built: '3,916', crew: '1, and 5 passengers',
+    engine: 'Continental IO-520 flat-six, 300 hp', kmh: 287, span: 10.92, wiki: 'Cessna_185_Skywagon',
+    story: [
+      'By 1960 nearly every new light aircraft had a wheel under the nose. That is easier, except on stones, snow and mud. For the people who fly there Cessna took its 180, made it stronger, gave it a larger fin and in time 300 horsepower. It lifts almost its own weight.',
+      'In Alaska and in northern Canada it brings the food, the doctor and the school teacher. It stands on wheels, floats or skis, according to the season. The American government bought it for its friends as the U-17, and South Vietnam had about a hundred.',
+    ],
+    facts: ['The box under the belly holds another 136 kilos of freight.', 'There was a version with a tank for spraying, the AGcarryall.', 'It was made until 1985. When Cessna began again with small aircraft in the 1990s, this one was left out.', 'The fin has a long fillet in front of it. The 180 has a smaller one.'],
+  },
+  agwagon: {
+    maker: 'Cessna', country: 'United States', role: 'Crop duster', mark: '188', flew: '19 February 1965', built: '3,976', crew: '1',
+    engine: 'Continental IO-520 flat-six, 300 hp', kmh: 195, span: 12.7, wiki: 'Cessna_188',
+    story: [
+      'Cessna went to the people who spray fields and asked them what was wrong with the aircraft they had. Then it built this, with the tail of a Cessna 180 and a tank of glass fibre in the nose, which later held more than a thousand litres. It was so right from the start that nothing important was changed in seventeen years.',
+      'In December 1978 Jay Prochnow was taking one across the Pacific to Australia when his direction finder failed, and he could not find Norfolk Island. The only aircraft near was a DC-10 of Air New Zealand with 88 passengers. Its captain, Gordon Vette, went to look for him, found him after hours of searching, and led him to the island.',
+    ],
+    facts: ['They came as AGwagon, AGpickup, AGtruck and AGhusky.', 'The air pressure of its own speed is led into the cabin, so that no spray gets in.', 'A cable runs from the cabin to the fin, to push power lines up out of the way.', 'Many of them now tow gliders.'],
+  },
   folgore: {
     maker: 'Macchi', country: 'Italy', role: 'Fighter', mark: 'C.202 Folgore', flew: 'August 1940', built: 'About 1,150', crew: '1',
     engine: 'Alfa Romeo RA.1000, a Daimler-Benz DB 601 built in Italy, 1,160 hp', kmh: 600, span: 10.58, wiki: 'Macchi_C.202_Folgore',

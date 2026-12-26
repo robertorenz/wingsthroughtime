@@ -308,3 +308,17 @@ export function tipLight(b: Builder, s: -1 | 1, x: number, f = 0.25, k = 1): voi
   b.blob(0.05 * k, 0.04 * k, 0.1 * k, s < 0 ? 0xb0202a : 0x2f8f56, p.x, p.y, p.z);
   b.on(0);
 }
+
+/** Flat-six nacelle of a light twin, the spinner's back plate at z: two mouths for cooling air, and an exhaust underneath. */
+export function sixPod(b: Builder, x: number, y: number, z: number, len: number, skin: Role, k = 1): void {
+  const n = (f: number, w: number, up: number, down: number) => oval(z + len * f, w * k, y + up * k, y - down * k, y, 2.5);
+  b.fairing([n(0, 0.22, 0.19, 0.21), n(0.04, 0.41, 0.25, 0.29), n(0.22, 0.47, 0.3, 0.35), n(0.52, 0.44, 0.28, 0.32), n(0.8, 0.28, 0.17, 0.2), n(1, 0.04, 0.03, 0.04)], skin, x);
+  for (const q of [-1, 1]) b.box(0.18 * k, 0.13 * k, 0.05, 'inside', x + q * 0.27 * k, y + 0.02, z + len * 0.028);
+  b.strut(V(x + 0.18 * k, y - 0.3 * k, z + len * 0.42), V(x + 0.18 * k, y - 0.42 * k, z + len * 0.48), 0.04 * k, 'steel');
+}
+
+/** Fin and rudder hinged on a line that leans aft by `rake`, through [post, rudderY]; `front` runs up the leading edge, `back` down the trailing one. */
+export function sweptFin(post: number, rudderY: number, rake: number, [lo, hi]: [number, number], front: [number, number][], back: [number, number][]): { post: number; rudderY: number; rake: number; fin: Pt[]; rudder: Pt[] } {
+  const h = (y: number, off: number): [number, number] => [post + (y - rudderY) * Math.tan(rake) + off, y];
+  return { post, rudderY, rake, fin: sharp(...front, h(hi, -0.012), h(lo, -0.012)), rudder: sharp(h(lo, 0.012), h(hi, 0.012), ...back) };
+}

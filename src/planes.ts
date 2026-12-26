@@ -1314,6 +1314,87 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'halcon', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
     steer: 63, climb: 15.5, dive: 21, bombs: 20, gunMs: 124, thirst: 0.5,
     body: 0xf3f4f2, wing: 0xdde0df, detail: 0xb3202b, xp: 29800 },
+  // Ten more Pipers and ten more Cessnas
+  { id: 'supercub', label: 'Piper Super Cub', year: 1949, era: 'civil', desc: 'The Cub with twice the engine: it lands on a river bank and is gone again in the length of a football pitch',
+    form: { airframe: 'supercub', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
+    steer: 62, climb: 15, dive: 16, bombs: 20, gunMs: 135, stick: 2,
+    body: 0xf1f0ea, wing: 0xdedfd9, detail: 0xa6202b, xp: 6600 },
+  { id: 'pawnee', label: 'Piper PA-25 Pawnee', year: 1959, era: 'civil', desc: 'A crop duster built so that its pilot could walk away: engine and hopper in front, seat high behind',
+    form: { airframe: 'pawnee', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
+    steer: 59, climb: 13, dive: 17, bombs: 36, gunMs: 132,
+    body: 0xedeeeb, wing: 0xd8dbda, detail: 0xb3261e, xp: 13000 },
+  { id: 'comanche', label: 'Piper PA-24 Comanche', year: 1958, era: 'record', desc: 'Casablanca to Los Angeles in a four-seater: one pilot, no stops, and fuel where the seats had been',
+    form: { airframe: 'comanche', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 54, climb: 14.5, dive: 22, bombs: 22, gunMs: 128, thirst: 0.35, crossing: { from: 'Casablanca', to: 'Los Angeles', km: 12340, run: 6400 },
+    body: 0xf3f3ee, wing: 0xdfe2e1, detail: 0x1f55a3, xp: 19500 },
+  { id: 'navajo', label: 'Piper PA-31 Navajo', year: 1967, era: 'civil', desc: 'The small twin that fed the airlines, with a door wide enough to throw crates from: two at a time',
+    form: { airframe: 'navajo', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 51, climb: 16, dive: 22, bombs: 38, gunMs: 118, stick: 2,
+    body: 0xf3f4f1, wing: 0xdfe3e3, detail: 0x1f5f9e, xp: 25500 },
+  { id: 'seneca', label: 'Piper PA-34 Seneca', year: 1971, era: 'civil', desc: 'Two engines that turn opposite ways, so it never pulls to one side',
+    form: { airframe: 'seneca', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 54, climb: 15, dive: 21, bombs: 30, gunMs: 120,
+    body: 0xf4f4f1, wing: 0xe0e3e3, detail: 0xc0272d, xp: 21200 },
+  { id: 'malibu', label: 'Piper PA-46 Malibu', year: 1983, era: 'civil', desc: 'An airliner’s cabin behind a single engine: long thin wings, and high above the weather',
+    form: { airframe: 'malibu', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 53, climb: 17.5, dive: 23, bombs: 28, gunMs: 116, thirst: 0.6,
+    body: 0xf5f5f2, wing: 0xe1e4e4, detail: 0x28407e, xp: 30800 },
+  { id: 'aztec', label: 'Piper PA-23 Aztec', year: 1959, era: 'civil', desc: 'A flying truck with a Cub’s thick wing: whatever fits through the door, it lifts',
+    form: { airframe: 'aztec', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 15, dive: 20, bombs: 36, gunMs: 122,
+    body: 0xf0f3f0, wing: 0x3aa892, detail: 0x1c4f55, xp: 17200 },
+  { id: 'tomahawk', label: 'Piper PA-38 Tomahawk', year: 1978, era: 'civil', desc: 'Ten thousand flying instructors were asked what they wanted: this is what they got',
+    form: { airframe: 'tomahawk', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
+    steer: 58, climb: 12.5, dive: 18, bombs: 18, gunMs: 140,
+    body: 0xf2f2ec, wing: 0xdfe1dd, detail: 0x24539a, xp: 4300 },
+  { id: 'cheyenne', label: 'Piper PA-42 Cheyenne 400', year: 1984, era: 'civil', desc: 'Two thousand horsepower: Chuck Yeager took one to 12,000 metres in under twelve minutes',
+    form: { airframe: 'cheyenne', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 22, dive: 26, bombs: 38, gunMs: 104,
+    body: 0xf4f4f1, wing: 0xdfe3e3, detail: 0x1f5a44, xp: 43200 },
+  { id: 'enforcer', label: 'Piper PA-48 Enforcer', year: 1983, era: 'proto', desc: 'The Mustang came back forty years later, with a turbine in its nose and ten places for weapons',
+    form: { airframe: 'enforcer', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 18.5, dive: 27, bombs: 52, gunMs: 78, lives: 3, thirst: 0.7,
+    body: 0x5f6437, wing: 0x625644, detail: 0xd9b92e, xp: 92500 },
+  { id: 'birddog', label: 'Cessna O-1 Bird Dog', year: 1950, era: 'coldwar', desc: 'It found the target, marked it with white smoke, and called for the jets',
+    form: { airframe: 'birddog', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
+    steer: 65, climb: 14, dive: 18, bombs: 12, gunMs: 120, thirst: 0.5,
+    body: 0x4b4c35, wing: 0x41422d, detail: 0xe2492c, xp: 51500 },
+  { id: 'a37', label: 'Cessna A-37 Dragonfly', year: 1967, era: 'coldwar', desc: 'A trainer that learned to fight: twice the thrust, eight pylons and a Minigun in the nose',
+    form: { airframe: 'a37', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 17, dive: 25, bombs: 54, gunMs: 66, thirst: 0.8,
+    body: 0x41503a, wing: 0xa08a66, detail: 0xb9bfba, xp: 82800 },
+  { id: 'skymaster', label: 'Cessna O-2 Skymaster', year: 1967, era: 'coldwar', desc: 'One propeller pulls and one pushes: lose an engine and it still flies straight',
+    form: { airframe: 'skymaster', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 15, dive: 20, bombs: 24, gunMs: 104, lives: 2, thirst: 0.6,
+    body: 0x46532f, wing: 0x37432a, detail: 0xd9582b, xp: 60500 },
+  { id: 'c150', label: 'Cessna 150', year: 1958, era: 'civil', desc: 'Two seats and a hundred horsepower: half the world’s pilots began here',
+    form: { airframe: 'c150', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
+    steer: 57, climb: 12, dive: 17, bombs: 18, gunMs: 142,
+    body: 0xf3f2ec, wing: 0xe0e1dc, detail: 0xe0561f, xp: 2600 },
+  { id: 'citation', label: 'Cessna Citation I', year: 1971, era: 'civil', desc: 'The gentle jet: straight wings, short runways, and rivals who joked about bird strikes from behind',
+    form: { airframe: 'citation', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 60, climb: 18.5, dive: 23, bombs: 34, gunMs: 106,
+    body: 0xf4f4f2, wing: 0xdfe3e4, detail: 0x27346b, xp: 56800 },
+  { id: 'citationx', label: 'Cessna Citation X', year: 1996, era: 'civil', desc: 'Wings swept 37 degrees and two huge engines: the business jet that flew at Mach 0.92',
+    form: { airframe: 'citationx', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 61, climb: 22.5, dive: 29, bombs: 34, gunMs: 90,
+    body: 0xf5f5f3, wing: 0xe0e4e5, detail: 0x7c1f2b, xp: 111000 },
+  { id: 'c195', label: 'Cessna 195 Businessliner', year: 1947, era: 'civil', desc: 'A round engine, a wing with no struts, and the seats of a good motor car',
+    form: { airframe: 'c195', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'open', wings: [] },
+    steer: 53, climb: 14.5, dive: 21, bombs: 26, gunMs: 128,
+    body: 0xf1ecdc, wing: 0xe0dac8, detail: 0x6d1d2c, xp: 7800 },
+  { id: 'c310', label: 'Cessna 310', year: 1954, era: 'civil', desc: 'The Blue Canoe: fuel in the wingtips, and out of the clear blue of the western sky',
+    form: { airframe: 'c310', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 56, climb: 16.5, dive: 23, bombs: 28, gunMs: 116,
+    body: 0xf1f2ee, wing: 0x1c3a63, detail: 0xb22a30, xp: 23200 },
+  { id: 'c185', label: 'Cessna 185 Skywagon', year: 1961, era: 'civil', desc: 'Six seats, three hundred horsepower and a tailwheel, for places with no runway: two crates at a time',
+    form: { airframe: 'c185', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
+    steer: 54, climb: 15.5, dive: 19, bombs: 34, gunMs: 126, stick: 2,
+    body: 0xf2f2ed, wing: 0xdfe2df, detail: 0xe2a227, xp: 14500 },
+  { id: 'agwagon', label: 'Cessna 188 AGwagon', year: 1966, era: 'civil', desc: 'A thousand litres in the nose and one strut to each wing: the farmer’s air force',
+    form: { airframe: 'agwagon', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'open', wings: [] },
+    steer: 57, climb: 13.5, dive: 18, bombs: 42, gunMs: 130,
+    body: 0xf1f1ec, wing: 0xdcdfdc, detail: 0xc22a2a, xp: 16500 },
 ];
 
 /** One era's aircraft, in unlock order. */
@@ -1439,6 +1520,9 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   superetendard: { whine: 2600, hiss: 1, roar: 1.05, burner: 0 },
   yf23: { whine: 2850, hiss: 1.1, roar: 1.3, burner: 1.1 },
   vc10: { whine: 2250, hiss: 0.95, roar: 1.3, burner: 0 }, // four Conways: the loudest thing at Heathrow
+  a37: { whine: 3700, hiss: 1.1, roar: 0.7, burner: 0 }, // the Tweet's scream, twice as loud
+  citation: { whine: 3600, hiss: 0.5, roar: 0.4, burner: 0 }, // two small, quiet fans
+  citationx: { whine: 2700, hiss: 0.6, roar: 0.75, burner: 0 },
   pulqui1: { whine: 2060, hiss: 0.8, roar: 0.8, burner: 0 }, // a Derwent, as in the Meteor
   pampa: { whine: 3500, hiss: 0.7, roar: 0.55, burner: 0 }, // one small business-jet turbofan
 };
@@ -1447,7 +1531,7 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
 const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15', su25: 'f15', tu160: 'f15', j20: 'f15', skyraider: 'mig15', vampire: 'mig15', mig23: 'f4', tu22m: 'f15', p80: 'mig15' };
 const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m', 'do17', 'cr42', 'ki43', 'sm79', 'ar234', 'condor', 'ki61', 'me323', 'he162'];
-const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle', 'solar', 'qed', 'ia38', 'pegasus'];
+const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle', 'solar', 'qed', 'ia38', 'pegasus', 'comanche'];
 /** Types that fought over Europe rather than the Pacific. */
 const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7', 'defiant', 'blenheim', 'la5', 'yak9', 'p11', 'd520', 'pe2', 'halifax', 'tempest', 'mig3', 'a26'];
 export function foeOf(def: PlaneDef): Foe | null {
