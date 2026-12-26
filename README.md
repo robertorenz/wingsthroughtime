@@ -649,7 +649,7 @@ the real types' dimensions, still entirely in code with no asset files:
 - **TNCA Parasol** — one long wing hung from a mast by wires, over a slim body with a blue top.
 - **TNCA Sonora** — a black cowl, a strutless low wing and its name in huge letters.
 - **Conquistador del Cielo** — cream, a red stripe, its name in black letter, and wheels in fairings.
-- **Lascurain Aura** — a fat cabin on a long wing and fixed wheels (its tail and colours are a guess).
+- **Lascurain Aura** — a blunt dark nose, dark engine drums and wingtips, a white roof over a dark band of windows, and a tall curved fin.
 - **Pegasus PE-210A** — small wings on the nose, swept ones behind with their tips turned up, a pushing propeller.
 - **Sea Teziutlán** — blue with yellow wings, its name in white along the side and a green, white and red rudder.
 - **Anahuac Tauro** — a braced low wing with spray bars, and a high cockpit (its yellow is a guess).

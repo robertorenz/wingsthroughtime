@@ -2305,7 +2305,7 @@ export const HISTORY: Record<string, History> = {
       'Many towns in the mountains of Mexico had no road, only a short strip of earth. Foreign airliners were too expensive and needed too much room. Ángel Lascurain, who had been designing aircraft since the days of the Sonora, wanted to build one that could climb steeply, land slowly and be mended anywhere.',
       'He took the turkey vulture as his model, a bird he loved to watch, and gave the aircraft its Spanish name. It was the largest ever designed and built in Mexico. On 24 December 1957 it took off from Mexico City for a test, and both engines stopped. Lascurain and the pilot, Carlos Castillo Segura, were killed.',
     ],
-    facts: ['The passengers sat in two rows of six. With the washroom left out there was space for fourteen.', 'The wing beams run right through the body, to protect the people in it if something went wrong.', 'Between the engines and the body there are lockers in the wing for the luggage.', 'No picture of it was found for this model. Its size, its wing and its wheels are right. The tail and the colours are a guess.'],
+    facts: ['The passengers sat in two rows of six. With the washroom left out there was space for fourteen.', 'The wing beams run right through the body, to protect the people in it if something went wrong.', 'Between the engines and the body there are lockers in the wing for the luggage.', 'The shape follows two old photographs. One is black and white and the other was coloured by hand, so the very dark blue is a guess. A small fuel tank sits at each wingtip.'],
   },
   pegasus: {
     maker: 'Oaxaca Aerospace', country: 'Mexico', role: 'Trainer prototype', mark: 'PE-210A', flew: '2015, when it was first shown', built: '1', crew: '2',
