@@ -1284,10 +1284,10 @@ export class Game {
 
   /** One of the big ones that this mission is about. */
   private spawnPrize(p: NonNullable<Fight['prize']>): void {
-    if (this.groundObjs.some((o) => o.prize && !o.dead && o.group.position.z < -200)) return;
-    const ship = p.kind === 'warship', z = ship ? -560 : -500;
+    if (this.groundObjs.some((o) => o.prize && (p.kind === 'factory' ? o.group.position.z < -60 : !o.dead && o.group.position.z < -200))) return;
+    const ship = p.kind === 'warship', fixed = p.kind === 'factory', z = ship ? -560 : fixed ? -530 : -500;
     let x = this.nearX(ship ? 28 : 34);
-    const blocked = (): boolean => (ship ? this.shoreAt(z) < 300 || !this.seaRoom(x, 44) : this.blocksRunwayLane('tank', x) || this.crowded(x, z, 6));
+    const blocked = (): boolean => (ship ? this.shoreAt(z) < 300 || !this.seaRoom(x, 44) : this.blocksRunwayLane('tank', x, fixed ? 14 : 0) || this.crowded(x, z, fixed ? 24 : 6));
     for (let i = 0; i < 6 && blocked(); i++) x = this.nearX(60);
     if (blocked()) return;
     const group = p.make();
@@ -1296,7 +1296,7 @@ export class Game {
     this.scene.add(group);
     this.groundObjs.push({
       group, kind: p.kind, hp: p.hp, prize: p.key, long: p.long, scoreOverride: p.score, homeX: x, fireAt: this.now + 1800,
-      barrel: group.getObjectByName('barrel') as THREE.Group | undefined, vx: ship ? undefined : (Math.random() < 0.5 ? -1 : 1) * 2.4,
+      barrel: group.getObjectByName('barrel') as THREE.Group | undefined, vx: ship || fixed ? undefined : (Math.random() < 0.5 ? -1 : 1) * 2.4,
     });
     if (p.cry) this.showAlert(p.cry);
   }
@@ -2271,7 +2271,7 @@ export class Game {
       } else {
         const own = o.group.userData.size as [number, number] | undefined, dims = own ? { r: own[0], h: own[1] } : STRUCT_HIT[o.kind];
         if (!dims?.r || o.struck) continue;
-        const h = o.dead ? 2.2 : dims.h; // wreckage is low enough to skim over
+        const h = o.dead && !o.group.getObjectByName('works') ? 2.2 : dims.h; // wreckage is low enough to skim over, but a dam still stands
         hit = dz < dims.r && dx < dims.r && this.alt < h;
       }
       if (hit) {
@@ -3538,11 +3538,12 @@ export class Game {
     o.damaged = true;
     o.fireAt = Infinity;
     if (o.kind === 'building' || o.kind === 'factory' || o.kind === 'castle') {
-      o.group.clear();
+      const works = o.group.getObjectByName('works') ?? o.group; // the dam outlives its power station
+      works.clear();
       const rubble = makeRubble();
       if (o.kind === 'factory') rubble.scale.set(1.7, 1, 1.3);
       if (o.kind === 'castle') rubble.scale.set(2.6, 1.4, 2.6);
-      o.group.add(rubble);
+      works.add(rubble);
     } else if (o.kind === 'bridge') {
       o.group.clear();
       o.group.add(makeBrokenBridge());

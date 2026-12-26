@@ -77,7 +77,9 @@ export class Battlefield {
       this.friends.push({ ...craft, at, big, next: now + 2000 + R() * 2000, hurt: 0, t: R() * 6 });
     };
     for (let i = 0; i < (fight.wing ?? 0); i++) join(WING[i], false);
-    if (fight.charge) for (const at of CHARGE.slice(0, 2)) join(at, true, fight.charge);
+    // A Superfortress shows up from a long way off; anything smaller keeps closer in.
+    const near = fight.charge === 'b29' ? 1 : 0.62;
+    if (fight.charge) for (const [x, y, z] of CHARGE.slice(0, 2)) join([x * near, y, z * near], true, fight.charge);
   }
 
   /** One more has got past. */

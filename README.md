@@ -187,7 +187,7 @@ ring breaks. Destroying it scores 10,000. Winning an age opens the next one and 
 aircraft; so does losing. The best score in every age is kept. `src/ages.ts` describes the ages and
 `src/scenery/ages.ts` builds what stands in them.
 
-**Great Battles:** six air battles that were really fought, 35 missions in all. Every battle can be
+**Great Battles:** six air battles that were really fought, 37 missions in all. Every battle can be
 started from the beginning, and winning a mission opens the next in that battle. The aircraft are lent, with one
 life more than usual.
 
@@ -197,7 +197,7 @@ life more than usual.
 | Battle of Britain, 1940 | White cliffs and convoys, oast houses, London along the Thames, the Blitz at night | Hurricane, Spitfire, Gladiator, Defiant, Blenheim, Beaufighter |
 | Midway, 1942 | Open ocean, the atoll, carriers of both sides | Wildcat, Avenger, Dauntless |
 | Kursk, 1943 | Trenches, log houses, burning tanks, Tigers | Po-2, Il-2, La-5, P-39, Yak-9 |
-| MiG Alley, 1950–53 | Snow on the Yalu, forests, the airfield at Namsi | F-86, Skyraider, Meteor, MiG-15 |
+| MiG Alley, 1950–53 | The mouth of the Yalu, snow, forests, the Suiho dam, the airfield at Namsi | Panther, F-86, Skyraider, Meteor, MiG-15, F-84 |
 | El Mansoura, 1973 | The Nile delta: palms, mud-brick villages, hardened shelters | MiG-21 |
 
 Many missions are raids: formations fly for a target behind you, and the top of the screen counts how many

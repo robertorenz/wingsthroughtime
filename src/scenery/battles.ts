@@ -21,6 +21,8 @@ const bar = (k: Kit, a: [number, number, number], b: [number, number, number], t
   g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
   k.add('plain', g, color, (p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2);
 };
+const LAKE = new THREE.PlaneGeometry(40, 18).rotateX(-Math.PI / 2);
+LAKE.userData.shared = true;
 const flameMat = [0xff6a1f, 0xffc04a].map((color) => {
   const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.88, depthWrite: false });
   m.userData.shared = true;
@@ -440,6 +442,76 @@ export const makePalms: Build = () => pooled('palms', 4, () => {
   }
   return k.build();
 });
+
+/** A rough hillside, sunk in the ground: wider at the foot than at the top. */
+function crag(k: Kit, rx: number, h: number, rz: number, color: number, x: number, z: number, seed: number): void {
+  const g = new THREE.IcosahedronGeometry(1, 3), p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i++) {
+    const a = p.getX(i), b = p.getY(i), c = p.getZ(i), n = 1 + 0.16 * Math.sin(a * 5 + seed) * Math.cos(c * 4 - seed) + 0.09 * Math.sin(b * 9 + a * 7 + seed * 2) + 0.05 * Math.sin(c * 17 + b * 13);
+    const up = Math.max(0, b), foot = 1 + (1 - up) * (1 - up) * 0.4;
+    p.setXYZ(i, a * n * rx * foot, (up ** 1.25) * n * h - (b < 0 ? 1 : 0), c * n * rz * foot);
+  }
+  g.computeVertexNormals();
+  k.add('plain', g, color, x, 0, z);
+}
+
+/** The Suiho dam: the lake behind it, and the power station at its foot, which is all that can be knocked out. */
+export const makeDam: Build = () => {
+  const g = new THREE.Group(), W = 40, TOP = 12;
+  g.add(pooled('dam', 1, () => {
+    const k = new Kit(), GRASS = 0x5f7046, ROCK = 0x7f7a6c;
+    // The valley sides, and the ground under the lake that the wall holds back.
+    k.box('plain', W + 4, TOP - 1.6, 20, GRASS, 0, 0, -15);
+    for (const s of [-1, 1]) {
+      crag(k, 10, 17, 17, GRASS, s * 27, -9, s * 2 + 3);
+      crag(k, 7, 12, 8, 0x6b7550, s * 31, 5, s + 7);
+      crag(k, 4.5, 6, 6, ROCK, s * 22.5, 4, s * 3 + 1);
+    }
+    for (const [x, h, c] of [[-20, 13, 0x6b7550], [-6, 15, GRASS], [9, 13, 0x66724a], [22, 16, GRASS]]) crag(k, 11, h, 7, c, x, -27, x + 2);
+    // The wall: upright on the water side, leaning back on the other, with a road along the top.
+    k.slab('plaster', [[-7.5, 0], [1.6, 0], [1.6, TOP], [-0.8, TOP]], W, CONCRETE, 0, 0, -4, Math.PI / 2);
+    k.box('plain', W, 0.5, 3.4, 0x8f8d85, 0, TOP, -4.4);
+    for (let i = -7; i <= 7; i++) k.box('plaster', 0.7, 2.6, 3, 0xa5a39b, i * 2.7, TOP, -4.4);
+    k.box('plain', W - 1, 0.5, 1, 0x8f8d85, 0, TOP + 2.6, -4.4);
+    // Water comes over the end bays, and down the pipes in the middle.
+    for (const s of [-1, 1]) {
+      k.add('plain', new THREE.BoxGeometry(5, 13.6, 0.3), 0xe4edee, s * 15.6, 6.2, -0.1, -0.52);
+      k.ball('plain', 3.6, 0.9, 2, 0xeef4f4, s * 15.6, 0.3, 4, 12);
+    }
+    for (let i = 0; i < 4; i++) k.add('metal', new THREE.CylinderGeometry(0.85, 0.85, 11, 14), 0x6b6a5c, -7.5 + i * 5, 6, 0.4, 0.62);
+    return k.build();
+  }));
+  const lake = new THREE.Mesh(LAKE, waterMat());
+  lake.position.set(0, TOP - 1.3, -13.6);
+  g.add(lake);
+  const pool = new THREE.Mesh(LAKE, waterMat());
+  pool.scale.set(0.9, 1, 0.5);
+  pool.position.set(0, 0.25, 5);
+  g.add(pool);
+  const works = pooled('damworks', 1, () => {
+    const k = new Kit();
+    k.box('plaster', 25, 6.4, 6, 0xc4bda6, 0, 0, 0).box('plain', 26, 0.5, 7, 0x6e6f6b, 0, 6.4, 0).box('plaster', 6, 9, 6.4, 0xb9b199, -11, 0, 0).box('plain', 6.8, 0.5, 7.2, 0x6e6f6b, -11, 9, 0);
+    for (let i = 0; i < 7; i++) k.window('s', -6.2 + i * 2.8, 1.4, 3.02, 1.5, 3.8, 0x57584f);
+    for (const y of [1.6, 5]) k.window('s', -11, y, 3.22, 2.6, 2.2, 0x57584f);
+    // Transformers in the yard, and the first of the pylons.
+    for (let i = 0; i < 4; i++) {
+      const x = -4 + i * 4.4;
+      k.box('metal', 2.4, 2, 1.8, 0x59645f, x, 0, 7.4).cyl('plain', 0.45, 0.45, 2.2, 0x6f7b75, x, 2.6, 7.4, 'x', 10);
+      for (const d of [-0.7, 0, 0.7]) k.cyl('plain', 0.12, 0.2, 1.1, 0x8c5a3c, x + d, 2.5, 6.9, 'y', 6);
+    }
+    for (const x of [-12, 12]) {
+      for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) bar(k, [x + a, 0, 9 + b], [x + a * 0.25, 9.5, 9 + b * 0.25], 0.16, 0x7d8588);
+      for (const y of [6.6, 8.4]) k.box('plain', 5, 0.18, 0.18, 0x7d8588, x, y, 9);
+    }
+    return k.build();
+  });
+  works.name = 'works';
+  works.position.z = 7;
+  g.add(works);
+  g.userData.size = [20, 13];
+  g.userData.clear = [42, 38];
+  return g;
+};
 
 /** Hardened shelter with a fighter's nose showing in the door. */
 export const makeShelter: Build = () => pooled('shelter', 2, () => {

@@ -51,7 +51,7 @@ export interface Fight {
   /** Heard as the raids come in. */
   radio?: string[];
   /** The ships or tanks a goal of its own kind asks for. */
-  prize?: { key: string; make: Make; kind: 'warship' | 'tank'; hp: number; score: number; long?: number; /** Called out as each one comes into view. */ cry?: string };
+  prize?: { key: string; make: Make; kind: 'warship' | 'tank' | 'factory'; hp: number; score: number; long?: number; /** Called out as each one comes into view. */ cry?: string };
 }
 
 export interface History {
@@ -320,6 +320,10 @@ const alley = (o: Order): Mission => fly('coldwar', {
 const MIG_ALLEY: GreatBattle = {
   id: 'alley', name: 'MiG Alley', years: '1950–53', line: 'Korea, 1950 to 1953: the first war between jets',
   missions: [
+    alley({ id: 'alley-7', title: 'The Bridges at Sinuiju', date: '9 November 1950', year: 1950, plane: 'panther', biome: 'coast', time: 0.12, weather: 0.15,
+      brief: 'Chinese troops are crossing the Yalu, and the Navy has been sent to cut the bridges at its mouth. The Skyraiders carry the bombs, and your Panthers must keep the MiGs off them. No Navy pilot has shot one down yet. When it is over, find your ship.',
+      goals: [raiders(10, 'A MIG', 'MIGS'), land('deck')], age: {},
+      fight: { thirst: 0.6, wing: 2, foes: 2, charge: 'skyraider', raid: { who: ['mig15'], hp: 2, size: 2, speed: 42, guard: 'THE SKYRAIDERS', bear: 8, hunters: true }, radio: ['MIGS COMING ACROSS THE RIVER', 'SKYRAIDERS ARE STARTING THEIR DIVE', 'ONE ON YOUR TAIL, BREAK'] } }),
     alley({ id: 'alley-1', title: 'First Sabres', date: '17 December 1950', year: 1950, plane: 'f86', biome: 'alpine', time: 0.08,
       brief: 'The MiG-15 outclasses everything the United Nations has in Korea, so the newest American fighter has been hurried across the Pacific. Today Sabres meet MiGs for the first time. Win it.',
       goals: [kill('plane', 8)], age: {}, fight: { thirst: 0.6, wing: 1 } }),
@@ -338,6 +342,10 @@ const MIG_ALLEY: GreatBattle = {
       goals: [raiders(8, 'A B-29', 'B-29s'), kill('plane', 2)],
       age: { rivals: foes(['f86'], 'b29'), aces: ['YALU KID', 'BIG TEX', 'SILVER FOX'], targets: [{ kind: 'building', share: 1, make: B.makeChoga }], landmarks: [makeHangar] },
       fight: { home: true, thirst: 0.6, wing: 2, props: [{ make: makeHangar, every: 12, r: 9, near: 70 }], raid: { who: ['b29'], hp: 7, size: 2, speed: 24, guard: 'NAMSI', bear: 6 }, radio: ['SUPERFORTRESSES, COURSE NAMSI', 'SABRES ON THE FAR SIDE'] } }),
+    alley({ id: 'alley-8', title: 'The Dam', date: '23 June 1952', year: 1952, plane: 'f84', biome: 'forest', time: 0.2,
+      brief: 'The truce talks are going nowhere, so tonight North Korea is to lose its electricity. Navy Panthers have just been over the guns around the Suiho dam, and some are still firing. Leave the dam alone. It is the power stations below it that you want.',
+      goals: [kill('aagun', 2), kill('power', 3, ['A POWER STATION', 'POWER STATIONS'])], age: { targets: [{ kind: 'aagun', share: 1 }, { kind: 'depot', share: 4 }, { kind: 'building', share: 7, make: B.makeChoga }] },
+      fight: { thirst: 0.6, wing: 2, foes: 3.4, prize: { key: 'power', make: B.makeDam, kind: 'factory', hp: 3, score: 600, cry: '⚡ DAM AHEAD: BOMB THE POWER STATION!' } } }),
     alley({ id: 'alley-6', title: 'The Honchos', date: 'Spring 1953', year: 1953, plane: 'f86', biome: 'alpine', time: 0.36,
       brief: 'The Americans called the best MiG pilots honchos, from the Japanese for squad leader, and guessed they were Russians. They were right. Meet their wingmen, land, and then take on two of them at dusk.',
       goals: [kill('plane', 6), land(), kill('ace', 2)], age: {}, fight: { thirst: 0.6, wing: 1 } }),
@@ -351,12 +359,14 @@ const MIG_ALLEY: GreatBattle = {
     ],
     figures: [['MiGs claimed by Sabres', '792'], ['Sabres lost in the air, as announced', '78'], ['Later estimates of the ratio', 'From about 2:1 to 6:1, not 10:1'], ['B-29s over Namsi', '8 or 9 sent, most lost or badly damaged']],
     facts: [
+      'On 9 November 1950 William Amen, flying a Panther from the carrier Philippine Sea, shot down a MiG-15 during an attack on the Sinuiju bridges. It was the first MiG to fall to the Navy. An Air Force pilot had claimed one the day before, but later research suggests that it got away.',
+      'On 23 June 1952, 35 Panthers attacked the guns around the Suiho dam, then Skyraiders bombed its power station, and 79 Thunderjets followed within the hour. That and raids on other dams wrecked nine tenths of the plants, and North Korea was without electricity for about two weeks.',
       'Soviet pilots flew many of the MiGs in Chinese or North Korean markings. Both sides kept quiet about it for decades.',
       'The Americans claimed ten MiGs for every Sabre. Later American reviews cut that sharply, and against Soviet pilots it may have been close to even.',
       '77 Squadron’s Meteors first fought MiGs on 29 August 1951. After a hard battle on 1 December they were moved to attacking ground targets.',
     ],
-    honest: 'The ace names are American nicknames or invented. The escorts stay much closer to the bombers than they did, and the MiGs come head-on because everything in this game does.',
-    links: [['Air & Space Forces Magazine: MiG Alley', 'https://www.airandspaceforces.com/article/0410alley/'], ['HistoryNet: showdowns in MiG Alley', 'https://historynet.com/showdowns-mig-alley/'], ['Korean War Educator: Black Tuesday', 'https://thekwe.org/topics/b29s/b29_black_tuesday/p_b29_black_tuesday.htm'], ['Australian War Memorial: 77 Squadron', 'https://www.awm.gov.au/wartime/86/article-five'], ['Smithsonian: the F-86', 'https://www.smithsonianmag.com/military-aviation/north-american-f-86-sabre-180975841/'], ['Air combat losses since 1945', 'https://en.wikipedia.org/wiki/Post%E2%80%93World_War_II_air-to-air_combat_losses']],
+    honest: 'The ace names are American nicknames or invented. Suiho was one dam and not three, and no MiG came up to defend it that day, so you will meet only a few. The escorts stay much closer to the bombers than they did, and the MiGs come head-on because everything in this game does.',
+    links: [['Wikipedia: the Panther in Korea', 'https://en.wikipedia.org/wiki/Grumman_F9F_Panther'], ['Wikipedia: attack on the Sui-ho Dam', 'https://en.wikipedia.org/wiki/Attack_on_the_Sui-ho_Dam'], ['Air & Space Forces Magazine: MiG Alley', 'https://www.airandspaceforces.com/article/0410alley/'], ['HistoryNet: showdowns in MiG Alley', 'https://historynet.com/showdowns-mig-alley/'], ['Korean War Educator: Black Tuesday', 'https://thekwe.org/topics/b29s/b29_black_tuesday/p_b29_black_tuesday.htm'], ['Australian War Memorial: 77 Squadron', 'https://www.awm.gov.au/wartime/86/article-five'], ['Smithsonian: the F-86', 'https://www.smithsonianmag.com/military-aviation/north-american-f-86-sabre-180975841/'], ['Air combat losses since 1945', 'https://en.wikipedia.org/wiki/Post%E2%80%93World_War_II_air-to-air_combat_losses']],
   },
 };
 
