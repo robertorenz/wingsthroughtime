@@ -574,13 +574,13 @@ export function metalProp(radius: number, n: number, tip?: THREE.Material): THRE
   return g;
 }
 
-/** Two-blade wooden propeller with a bolted hub. `chord` gives the blade width along its radius (0..1). */
-export function woodProp(radius: number, chord: (t: number) => number): THREE.Group {
+/** Wooden propeller of `n` blades with a bolted hub. `chord` gives the blade width along its radius (0..1). */
+export function woodProp(radius: number, chord: (t: number) => number, n = 2): THREE.Group {
   const g = new THREE.Group();
   const wood = propWood();
-  for (const turn of [0, Math.PI]) {
+  for (let i = 0; i < n; i++) {
     const m = stat(new THREE.Mesh(blade(radius, chord), wood));
-    m.rotation.z = turn;
+    m.rotation.z = (i * Math.PI * 2) / n;
     g.add(m);
   }
   g.add(part(rod(0.085, 0.11, 20), wood, 0, 0, 0, Math.PI / 2));

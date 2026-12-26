@@ -3,7 +3,7 @@ export type Insignia =
   | 'cross' | 'french' | 'rfc' | 'balken'
   | 'rafB' | 'rafA' | 'rafA1' | 'rafPale'
   | 'star30' | 'star42' | 'star43' | 'star47' | 'starGrey' | 'china' | 'soviet' | 'vietnam' | 'hinomaru' | 'sweden'
-  | 'italy' | 'imperial' | 'prc';
+  | 'italy' | 'imperial' | 'prc' | 'savoia';
 
 type Pts = [number, number][];
 export interface Layer { pts: Pts; hex: number }
@@ -47,6 +47,7 @@ export function layers(kind: Insignia, r: number): Layer[] {
     case 'vietnam': return of([rect(r * 1.95, r * 0.34), 0xd9b13a], [rect(r * 1.88, r * 0.26), 0xb3281f], [ring(r * 1.08), 0xd9b13a], [ring(r), 0xb3281f], [star(r * 0.86), 0xe8c23f]);
     case 'italy': return of([ring(r), BLACK], [ring(r * 0.9), WHITE], ...[-0.44, 0, 0.44].flatMap((x): [Pts, number][] => [[[[x - 0.1, -0.56], [x + 0.1, -0.56], [x + 0.1, 0.42], [x - 0.1, 0.42]].map(([u, v]): [number, number] => [u * r, v * r]), BLACK], [[[x + 0.06, 0.16], [x + 0.24, 0.1], [x + 0.24, 0.5], [x + 0.06, 0.44]].map(([u, v]): [number, number] => [u * r, v * r]), BLACK]]));
     case 'imperial': return of([ring(r), 0xa8301f], [ring(r * 0.82), 0x2b4a86], [ring(r * 0.62), WHITE]);
+    case 'savoia': return of([ring(r), 0xa8301f], [ring(r * 0.68), WHITE], [ring(r * 0.36), 0x3e6b45]);
     case 'prc': return of([rect(r * 1.95, r * 0.34), 0xd9b13a], [rect(r * 1.88, r * 0.27), 0xb3281f], [star(r * 1.1), 0xd9b13a], [star(r * 0.94), 0xb3281f]);
     case 'hinomaru': return of([ring(r), 0xb3261e]);
     case 'sweden': return of([ring(r), 0xe2b93b], [ring(r * 0.84), 0x2a5aa0], ...([[0, 0.34], [-0.36, -0.26], [0.36, -0.26]] as const).map(([x, y]): [Pts, number] => [crown(r * 0.3).map(([u, v]): [number, number] => [u + x * r, v + y * r]), 0xe2b93b]));

@@ -1893,4 +1893,103 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['Two small wings fold out behind the cockpit to help it land more slowly. They were called the moustache.', 'It landed with a braking parachute.', 'Pilots of the Soviet space shuttle, Buran, trained on it.', 'NASA flew one for research from 1996 to 1999.'],
   },
+  be2: {
+    maker: 'Royal Aircraft Factory, designed by Geoffrey de Havilland and E. T. Busk', country: 'United Kingdom', role: 'Reconnaissance, bomber and night fighter', mark: 'B.E.2c', flew: '1 February 1912', built: 'About 3,500', crew: '2',
+    engine: 'RAF 1a V8, 90 hp', kmh: 116, span: 11.28, wiki: 'Royal_Aircraft_Factory_B.E.2',
+    story: [
+      'It was made to fly itself, so that both men could look at the ground and take photographs. That worked. But an aircraft that wants to fly straight does not want to turn, and when Fokkers with machine guns came it could not get away. It had to stay at the front long after it was out of date. In April 1917, Bloody April, 60 were lost.',
+      'At night the same calm made it a hunter of airships. In September 1916 William Leefe Robinson shot down SL 11, the first German airship brought down over Britain, and was given the Victoria Cross. Five more airships followed.',
+    ],
+    facts: ['A B.E.2a was the first aircraft of the Royal Flying Corps to arrive in France in the war, in August 1914.', 'The observer sat in front, among the struts and wires, where a gun was hard to use.', 'Against airships it fired a mixture of explosive and incendiary bullets, upwards from below.', 'In 1919 one made the first flight across Australia, from Melbourne to Darwin. It took almost four weeks.'],
+  },
+  pup: {
+    maker: 'Sopwith, designed by Herbert Smith', country: 'United Kingdom', role: 'Single-seat fighter', mark: 'Pup', flew: '9 February 1916', built: '1,796', crew: '1',
+    engine: 'Le Rhône 9C 9-cylinder rotary, 80 hp', kmh: 180, span: 8.08, wiki: 'Sopwith_Pup',
+    story: [
+      'It had half the power and half the guns of the German Albatros D.III. But it was so light, with so much wing, that it could out-turn one easily, above all high up. The ace James McCudden said that it would turn twice to an Albatros’s once.',
+      'It was a pioneer at sea too. On 2 August 1917 Edwin Dunning landed one on HMS Furious, the first landing on a moving ship. On his third landing the Pup went over the side, and he was killed.',
+    ],
+    facts: ['Its official name was the Sopwith Scout. Pilots said it looked like the pup of the bigger 1½ Strutter, and the name stuck.', 'Manfred von Richthofen wrote after meeting one: “We saw at once that the enemy aeroplane was superior to ours.”', 'One took off from a platform on a cruiser, HMS Yarmouth, and shot down the Zeppelin L 23.'],
+  },
+  nieuport28: {
+    maker: 'Nieuport, designed by Gustave Delage', country: 'France', role: 'Single-seat fighter', mark: 'Nieuport 28 C.1', flew: '14 June 1917', built: 'About 300', crew: '1',
+    engine: 'Gnome Monosoupape 9N rotary, 160 hp', kmh: 196, span: 8, wiki: 'Nieuport_28',
+    story: [
+      'France had chosen the SPAD S.XIII and did not need it. The Americans, who had just arrived and had no fighters, did. Four of their squadrons flew it from March to August 1918. On 14 April Alan Winslow and Douglas Campbell of the 94th each shot down an enemy, right over their own airfield.',
+      'It was quick to turn and pleasant to fly, but it had a nasty habit. When a pilot pulled out sharply from a steep dive, the front edge of the top wing could break off and take the cloth with it.',
+    ],
+    facts: ['The first ones came without guns, because there were none to spare.', 'Eddie Rickenbacker, who won 26 victories, began his war in one.', 'Quentin Roosevelt, a son of President Theodore Roosevelt, was shot down and killed in one.', 'Some went to Hollywood after the war and appeared in films such as The Dawn Patrol.'],
+  },
+  breguet14: {
+    maker: 'Breguet', country: 'France', role: 'Bomber and reconnaissance', mark: '14 B.2', flew: '21 November 1916', built: 'About 8,000', crew: '2',
+    engine: 'Renault 12Fcx V12, 300 hp', kmh: 195, span: 14.36, wiki: 'Breguet_14',
+    story: [
+      'Most aircraft of its day had bones of wood. Louis Breguet used duralumin, a light metal invented only ten years before. The result was square, plain and tough. He flew the first one himself.',
+      'It bombed by day from 1917. After the war it carried passengers, patients and letters. Pierre-Georges Latécoère’s airline had a hundred built for its mail, and used 106 of them for flights over the Sahara. The factories went on making it until 1928.',
+    ],
+    facts: ['Racks under the lower wing held 32 small bombs.', 'Windows in the sides of the body helped the man at the back to aim them.', 'In January 1919 one flew across the Mediterranean and back.', 'One variant was a flying ambulance.'],
+  },
+  dh4: {
+    maker: 'Airco, designed by Geoffrey de Havilland', country: 'United Kingdom', role: 'Day bomber', mark: 'DH.4', flew: 'August 1916', built: '6,295, of which 4,846 in the United States', crew: '2',
+    engine: 'Rolls-Royce Eagle VIII V12, 375 hp', kmh: 230, span: 13.21, wiki: 'Airco_DH.4',
+    story: [
+      'With the Rolls-Royce Eagle in its nose it was so fast, and flew so high, that German fighters found it hard to catch. Often it needed no escort. In August 1918 Egbert Cadbury and Robert Leckie shot down the Zeppelin L 70 from one.',
+      'America built more of them than Britain did, with its own Liberty engine. They carried the mail there for years after the war. In September 1922 Jimmy Doolittle crossed the United States in one in 21 hours and 19 minutes, with a single stop.',
+    ],
+    facts: ['The two men sat far apart with the fuel tank between them, and could hardly talk to each other.', 'It took part in the first trials of refuelling in the air, in 1923. One stayed up for more than 37 hours.', 'The US Army kept it until 1932.'],
+  },
+  junkersj1: {
+    maker: 'Junkers, designed by Otto Mader', country: 'Germany', role: 'Armoured ground attack and observation', mark: 'J.I', flew: '28 January 1917', built: '227', crew: '2',
+    engine: 'Benz Bz.IV 6-cylinder, 200 hp', kmh: 155, span: 16, wiki: 'Junkers_J.I',
+    story: [
+      'It was the first aircraft made all of metal to be built in numbers. The engine, the fuel and both men sat in a bathtub of steel, 5 millimetres thick and 470 kilograms heavy. It flew low over the trenches to see where everyone was.',
+      'It handled like a cart, and crews called it the furniture van. They liked it all the same, because it brought them home. Only one is thought to have been shot down from the ground, and some sources say that none were lost in combat at all.',
+    ],
+    facts: ['It dropped food and ammunition to soldiers who were cut off.', 'Some had two guns that fired down through the floor, but they were too hard to aim.', 'Its controls were moved by rods, not by the usual cables.'],
+  },
+  ca3: {
+    maker: 'Caproni', country: 'Italy', role: 'Heavy bomber', mark: 'Ca.3, later called Ca.33', flew: 'Late 1916', built: 'Between 250 and 300', crew: '4',
+    engine: '3 × Isotta-Fraschini V.4B, 150 hp each', kmh: 137, span: 22.74, wiki: 'Caproni_Ca.3',
+    story: [
+      'It has two bodies and three engines. Two of them pull, one on the front of each body. The third pushes, at the back of the open tub in the middle, where the crew sat. Italy sent it to bomb targets in Austria-Hungary.',
+      'The gunner at the back had the worst place in the war. He stood on top of the middle engine, inside a cage, with a propeller turning just behind him.',
+    ],
+    facts: ['The Italian Navy used some to drop torpedoes.', 'France used it as well, and built some under licence.', 'It is hard to look up: the maker, the army and the maker again, after the war, gave it three different sets of names.'],
+  },
+  hp400: {
+    maker: 'Handley Page', country: 'United Kingdom', role: 'Heavy night bomber', mark: 'O/400', flew: '17 December 1915', built: 'About 600, of which 554 O/400s', crew: '4 or 5',
+    engine: '2 × Rolls-Royce Eagle VIII V12, 360 hp each', kmh: 157, span: 30.48, wiki: 'Handley_Page_Type_O',
+    story: [
+      'The navy wanted “a bloody paralyser of an aircraft”, and Frederick Handley Page built it. It was one of the largest aircraft in the world. It flew at night, against railways, airfields and factories in Germany and behind the front. Up to forty went out on one raid.',
+      'It could carry a single bomb of 750 kilograms. After the war it took officials between London and Paris for the peace talks, and then paying passengers.',
+    ],
+    facts: ['Its wings fold back, so that it could fit in a hangar.', 'For years people in Britain called any big aircraft a Handley Page. The word even got into a dictionary.', 'In April 1925 passengers on the way from London to Paris watched a film in one: The Lost World.', 'China bought six to carry passengers and mail.'],
+  },
+  felixstowe: {
+    maker: 'Naval air station Felixstowe, designed by John Cyril Porte', country: 'United Kingdom', role: 'Patrol flying boat', mark: 'F.2A', flew: 'July 1916', built: '175', crew: '4',
+    engine: '2 × Rolls-Royce Eagle VIII V12, 345 hp each', kmh: 154, span: 29.15, wiki: 'Felixstowe_F.2',
+    story: [
+      'Britain had bought flying boats from Curtiss in America. They flew well, but their hulls were weak and poor on the water. John Porte, a naval officer, drew a better hull and put it under the American wings. The new boat was far superior.',
+      'It patrolled over the sea for up to six hours, looking for U-boats and Zeppelins. For its size it turned very well, and it often fought enemy fighters.',
+    ],
+    facts: ['The loud paint was not for hiding. It let friends know each other in a fight, and made a boat that had come down on the water easy to find.', 'There was one gun in the nose and three more amidships.', 'The United States Navy flew it too.', 'Its hull was built round a strong wooden box, with a planing bottom and sponsons added outside.'],
+  },
+  d8: {
+    maker: 'Fokker, designed by Reinhold Platz', country: 'Germany', role: 'Single-seat fighter', mark: 'D.VIII, first called E.V', flew: 'May 1918', built: 'About 381', crew: '1',
+    engine: 'Oberursel UR.II 9-cylinder rotary, 110 hp', kmh: 204, span: 8.34, wiki: 'Fokker_D.VIII',
+    story: [
+      'One wing, no wires, and very little else. It was agile and easy to fly, and climbed to 1,000 metres in two minutes. Emil Rolff scored the first victory in one on 17 August 1918. Two days later the wing broke in flight and he was killed.',
+      'All of them were grounded. The design was not at fault, most accounts say: the wings had been made of poor timber, and badly, in a piano factory. With better wings it came back in October as the D.VIII. The war had three weeks left.',
+    ],
+    facts: ['Its nickname is the Flying Razor.', 'It is said to have won the last air fight of the war.', 'Poland captured 17 and flew some of them.'],
+  },
+  staaken: {
+    maker: 'Zeppelin-Staaken, designed by Alexander Baumann', country: 'Germany', role: 'Giant bomber', mark: 'R.VI', flew: '1916', built: '18', crew: '10',
+    engine: '4 × Mercedes D.IVa, 260 hp each, or Maybach Mb.IVa, 245 hp each', kmh: 135, span: 42.2, wiki: 'Zeppelin-Staaken_R.VI',
+    story: [
+      'It was almost as wide as a B-29, and made of wood. Four engines sat back to back in two pods. In each pod a mechanic rode between his two engines for the whole flight. The pilots sat in a closed cabin with windows, which was very rare in those days.',
+      'From December 1917 to May 1918 these giants made eleven raids on England. A mission took seven hours. In February 1918 one dropped the first bomb of 1,000 kilograms on London. None was lost in combat over Britain, though two crashed on the way home.',
+    ],
+    facts: ['It stood on 18 wheels.', 'Fifty people on the ground were needed for each one.', 'Three racks in the belly held seven bombs each.', 'Of the 18, six were left after the war.'],
+  },
 };

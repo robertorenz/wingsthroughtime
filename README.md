@@ -1,7 +1,7 @@
 # Wings Through Time
 
 Fly from the Wright Flyer of 1903 to the F-35, in one arcade game. It is an isometric 3D
-shooter with 206 real aircraft, each with its own hand-made model, its own history page and
+shooter with 217 real aircraft, each with its own hand-made model, its own history page and
 its own way of flying. Built with **Three.js + TypeScript + Vite**: a tilted chase camera,
 dynamic shadows and distance fog over a landscape that never repeats. All models are built
 in code (zero external assets), in three selectable styles, from simple blocks to lofted,
@@ -16,7 +16,7 @@ past it. Progress saved at the old address, `robertorenz.github.io/bluemax3`, ca
 ## Gameplay
 
 **Career progression:** every point you score adds to your career XP, which
-unlocks new aircraft. The hangar holds 206 aircraft spanning 1903–2020, grouped by
+unlocks new aircraft. The hangar holds 217 aircraft spanning 1903–2020, grouped by
 era, with tabs above the list that jump to each one. Beside the list (under it on a narrow
 screen) is the aircraft you are looking at: what it does, its special, its figures. Click a
 locked one to read about it before you have earned it. The arrow keys walk the hangar and
@@ -26,7 +26,7 @@ unlock order (XP in brackets; those without a number are free):
 | Era | Aircraft |
 |-----|----------|
 | **The Pioneers** | Wright Flyer, Blériot XI (1,500), Etrich Taube (2,000), Santos-Dumont Demoiselle (2,500), Deperdussin Monocoque (4,500) |
-| **World War I** | Fokker Eindecker, Sopwith Camel, Fokker Dr.I, Albatros D.III (2,000), Nieuport 17 (3,000), Airco DH.2 (3,500), SPAD S.XIII (4,000), Sopwith Triplane (6,500), S.E.5a (7,500), Bristol F.2 (9,000), Ilya Muromets (9,500), Gotha G.IV (10,500), Fokker D.VII (12,000) |
+| **World War I** | Fokker Eindecker, Sopwith Camel, Fokker Dr.I, B.E.2c (1,000), Albatros D.III (2,000), Sopwith Pup (2,500), Nieuport 17 (3,000), Airco DH.2 (3,500), SPAD S.XIII (4,000), Nieuport 28 (5,000), Breguet 14 (5,800), Sopwith Triplane (6,500), Airco DH.4 (7,000), S.E.5a (7,500), Junkers J.I (8,200), Bristol F.2 (9,000), Caproni Ca.3 (9,200), Ilya Muromets (9,500), Gotha G.IV (10,500), HP O/400 (11,000), Felixstowe F.2A (11,500), Fokker D.VII (12,000), Fokker D.VIII (12,500), Staaken R.VI (13,500) |
 | **Between the Wars** | Curtiss Jenny (14,000), P-26 Peashooter (16,000), Boeing Stearman (18,000), Gloster Gladiator (20,000), Hawker Fury (21,000), Fairey Swordfish (22,500), Polikarpov I-16 (25,000) |
 | **World War II** | Hawker Hurricane (27,500), Polikarpov Po-2 (28,500), Spitfire Mk I (30,000), T-6 Texan (31,000), Westland Lysander (32,500), PBY Catalina (33,000), G4M Betty (33,500), Fieseler Storch (34,500), Vickers Wellington (35,500), Bf 109 E (36,000), C.202 Folgore (37,000), He 111 (38,000), Junkers Ju 88 (39,000), A6M Zero (40,000), Bf 110 (40,800), Ju 87 Stuka (41,500), Il-2 Sturmovik (42,000), P-40 Flying Tiger (43,000), P-39 Airacobra (43,500), Short Sunderland (44,000), F4F Wildcat (44,500), P-38 Lightning (46,000), Yak-3 (47,000), Fw 190 (48,000), Lavochkin La-7 (49,000), P-51 Mustang (50,000), SBD Dauntless (51,000), F4U Corsair (52,000), Bristol Beaufighter (53,000), P-47 Thunderbolt (53,500), F6F Hellcat (54,200), TBF Avenger (55,000), Hawker Typhoon (55,500), B-26 Marauder (56,000), DH Mosquito (56,500), B-25 Mitchell (57,000), B-17 Flying Fortress (58,000), B-24 Liberator (59,000), Avro Lancaster (60,000), P-61 Black Widow (61,000), Me 262 Schwalbe (62,000), Dornier Do 335 (63,000), Gloster Meteor (64,000), Me 163 Komet (66,000), B-29 Superfortress (68,000), Horten Ho 229 (70,000) |
 | **Korea to Vietnam** | A-1 Skyraider (67,000), DH Vampire (69,000), F-86 Sabre (73,000), Hawker Hunter (74,500), C-130 Hercules (75,000), F-100 Super Sabre (75,500), MiG-15 (76,000), A-4 Skyhawk (77,000), MiG-17 (77,500), F-4 Phantom II (78,000), MiG-21 (79,000), F-8 Crusader (79,500), F-105 Thunderchief (82,000), U-2 Dragon Lady (84,000), A-6 Intruder (86,000), F-104 Starfighter (88,000), Saab Draken (89,000), English Electric Lightning (92,000), A-7 Corsair II (94,000), Mirage III (98,000), F-5 Tiger II (102,000), F-111 Aardvark (105,000), Saab 37 Viggen (108,000), B-47 Stratojet (112,000), Handley Page Victor (116,000), MiG-25 Foxbat (118,000), Avro Vulcan (120,000), B-58 Hustler (130,000), AC-130 Spectre (140,000), SR-71 Blackbird (150,000), Tu-95 Bear (160,000), B-36 Peacemaker (168,000), B-52 Stratofortress (175,000) |
@@ -46,6 +46,10 @@ unlock order (XP in brackets; those without a number are free):
 - **Westland Lysander** — the secret agents’ taxi: dive over any open field and it lands there, like the Storch.
 - **Polikarpov Po-2** — slow, nimble and hardly thirsty at all. X drops the bombs of the Night Witches.
 - **Ilya Muromets** — a bomber from 1914 with 40 bombs, gunners all round and 5 lives. It climbs like a house.
+- **Zeppelin-Staaken R.VI** and **Handley Page O/400** — the giants of the Great War: 80 and 60 bombs, with 6 and 5 lives. They turn slowly and climb slower.
+- **Junkers J.I** — made of steel and metal sheet: 6 lives, more than any other small aircraft of its time.
+- **Felixstowe F.2A** — a flying boat from 1917. It lands on water as well as on runways, has gunners all round, and 4 lives.
+- **Caproni Ca.3** and **Breguet 14** — 48 and 44 bombs, and 4 lives.
 - **Vickers Wellington**, **A-1 Skyraider** and **Sukhoi Su-25** — hard to bring down: 5, 4 and 5 lives, and 56, 64 and 66 bombs.
 - **Handley Page Victor** and **Tupolev Tu-160** — 80 and 100 bombs, with 4 and 5 lives.
 - **Tupolev Tu-144** — a civil aircraft with a supersonic dash instead of a crate on X. It drinks fuel.
@@ -107,7 +111,7 @@ unlock order (XP in brackets; those without a number are free):
   circles the nearest target on the left, moving to the next when that one is gone; let go
   or steer to break away. It also picks off fighters that pass to port.
 
-**Special weapons (X):** 153 aircraft carry one, named beside them in the hangar. Each has a few
+**Special weapons (X):** 164 aircraft carry one, named beside them in the hangar. Each has a few
 shots that recharge in flight and refill whenever you land; the 🚀 counter shows what is ready.
 
 | Weapon | Aircraft |
@@ -117,16 +121,16 @@ shots that recharge in flight and refill whenever you land; the 🚀 counter sho
 | Rockets aimed at the ground ahead | P-38, Corsair, P-47, Mosquito, Il-2, Harrier, Viggen, Hawker Typhoon, Beaufighter, T-6 Texan (six smoke rockets), F-100 (ten), Vampire (eight), Su-25 (sixteen) |
 | Guided bombs that steer to their targets | Dauntless (three), F-117A (two), F-35 (four), B-2 (eight), Tacit Blue (six, found by its radar), A-4 (three Shrikes), Tu-95 (six cruise missiles), F-111 (four, laser-guided), A-7 (five), Tu-160 (twelve cruise missiles) |
 | Torpedoes steered to their targets, one at a time | Swordfish, G4M Betty, VVA-14 (three) |
-| Carpet bombing: a long stick of extra bombs | B-52 (44), Vulcan (21), YB-49 (26), B-1B (48), B-24 (24), Victor (35) |
+| Carpet bombing: a long stick of extra bombs | B-52 (44), Vulcan (21), YB-49 (26), B-1B (48), B-24 (24), Victor (35), Staaken R.VI (21) |
 | Heavy shells that burst near their target | MiG-15, MiG-17, Zero, Ho 229, P-39, La-7 |
-| Wingmen who join you for 11 seconds and shoot | Demoiselle (three home-built copies), Fokker Dr.I, Nieuport 17, Gladiator, Bf 109, P-51, Hurricane (four of them), Avrocar (an invasion of four saucers), Coléoptère, Hellcat, Wildcat, Yak-3, Hunter (four Black Arrows), Jenny (a flying circus of three), Fury (three), Hawk (four Red Arrows with coloured smoke), F-5 (three), C.202 Folgore (three) |
-| Special rounds: 8 seconds of fast, deadly gunfire that cannot overheat | Albatros, Fokker D.VII, S.E.5a, Spitfire, F-104, XP-55, XF-85, Meteor, P-61, DH.2 |
-| A stick of small bombs in one run | Eindecker, P-26, P-40, B-25, Ju 88, F-105 (28), Tornado (34), Taube (ten, by hand), Stearman (18 puffs of crop dust), A-6 (28), B-26 (22), Po-2 (16), Skyraider (30) |
+| Wingmen who join you for 11 seconds and shoot | Demoiselle (three home-built copies), Fokker Dr.I, Nieuport 17, Gladiator, Bf 109, P-51, Hurricane (four of them), Avrocar (an invasion of four saucers), Coléoptère, Hellcat, Wildcat, Yak-3, Hunter (four Black Arrows), Jenny (a flying circus of three), Fury (three), Hawk (four Red Arrows with coloured smoke), F-5 (three), C.202 Folgore (three), Nieuport 28 (three), Fokker D.VIII (two) |
+| Special rounds: 8 seconds of fast, deadly gunfire that cannot overheat | Albatros, Fokker D.VII, S.E.5a, Spitfire, F-104, XP-55, XF-85, Meteor, P-61, DH.2, B.E.2c |
+| A stick of small bombs in one run | Eindecker, P-26, P-40, B-25, Ju 88, F-105 (28), Tornado (34), Taube (ten, by hand), Stearman (18 puffs of crop dust), A-6 (28), B-26 (22), Po-2 (16), Skyraider (30), Breguet 14 (32), Handley Page O/400 (24) |
 | Sonic boom: a shock wave that downs every aircraft in sight, with their bullets | SR-71, Thunderscreech (its propeller does it), Space Shuttle (two bangs), B-58 |
 | Supersonic dash: 6 to 10 seconds at two to three times the speed, behind a shock wave that clears aircraft and bullets out of the way | Bell X-1, Concorde, X-15 (the fastest), X-3, HL-10, XB-70, MiG-25, Skyrocket, Tu-144 |
-| Flat-out dash below the speed of sound: a slipstream throws aside whatever you pass closely | Gee Bee, S.6B, Me 163, Stipa-Caproni, AD-1, Deperdussin, DH.88 Comet, M.C.72, Hughes H-1, B-47 (on its take-off rockets), Do 335 (both engines) |
-| Slows everything but you for 8 to 10 seconds | Wright Flyer (a headwind), V-173 (hanging on its propellers), X-29 (its computers), U-2 (seventy thousand feet up), SpaceShipOne (its tail folded up) |
-| Gunners who fire by themselves, no key needed | Bristol, Gotha, Stuka, He 111, Avenger, Catalina, B-17, B-29 (robot turrets, the quickest of all), Storch, Sunderland, B-36 (both all round), Bf 110, V-22 (from the ramp), Ilya Muromets, Wellington (both all round), Lysander |
+| Flat-out dash below the speed of sound: a slipstream throws aside whatever you pass closely | Gee Bee, S.6B, Me 163, Stipa-Caproni, AD-1, Deperdussin, DH.88 Comet, M.C.72, Hughes H-1, B-47 (on its take-off rockets), Do 335 (both engines), DH.4 |
+| Slows everything but you for 8 to 10 seconds | Wright Flyer (a headwind), V-173 (hanging on its propellers), X-29 (its computers), U-2 (seventy thousand feet up), SpaceShipOne (its tail folded up), Sopwith Pup (which turned twice to an Albatros’s once) |
+| Gunners who fire by themselves, no key needed | Bristol, Gotha, Stuka, He 111, Avenger, Catalina, B-17, B-29 (robot turrets, the quickest of all), Storch, Sunderland, B-36 (both all round), Bf 110, V-22 (from the ramp), Ilya Muromets, Wellington (both all round), Lysander, Junkers J.I, Caproni Ca.3, Felixstowe (both all round) |
 
 `src/specials.ts` lists what each aircraft carries; `src/ordnance.ts` fires, steers and bursts it.
 
@@ -148,7 +152,7 @@ the catapult sends you off. Every deck landing scores 500.
 
 **History of every aircraft:** press **History and facts** beside any aircraft in the hangar, locked ones included, for the real story:
 who built it, when it flew, how many were made, speed, size, crew and engine, what it was known
-for, and a few surprises. The arrows leaf through all 206. The campaign and daily challenge have
+for, and a few surprises. The arrows leaf through all 217. The campaign and daily challenge have
 the same page for the aircraft they lend you. The texts are in `src/history.ts`, checked against
 the Wikipedia articles they link to.
 
@@ -297,7 +301,7 @@ A switch at the top right of the hangar gives three looks for every aircraft
 because a graphics card can hold the game up for 50 to 400 ms the first time it meets a new kind of
 surface. When you add a new object or effect, add it to the list there.
 
-**Scratch-built aircraft.** All 206 aircraft have their own hand-modelled airframe
+**Scratch-built aircraft.** All 217 aircraft have their own hand-modelled airframe
 (`src/aircraft/scratch/`), used by every style. They are laid out in metres from
 the real types' dimensions, still entirely in code with no asset files:
 
@@ -525,6 +529,17 @@ the real types' dimensions, still entirely in code with no asset files:
 - **Lockheed TriStar** — blue-green and gold, with the third intake on the roof and its exhaust at the very end.
 - **Airbus BelugaXL** — a whale with a smile, bright eyes and a blue back.
 - **Tupolev Tu-144** — white with a blue line, engines close together, and its moustache unfolded.
+- **B.E.2c** — plain linen, two tall exhausts, four wooden blades and the number of Leefe Robinson’s aircraft.
+- **Sopwith Pup** — a bare metal nose, one gun and the number of the Pup that landed on HMS Furious.
+- **Nieuport 28** — French camouflage, both guns on the left and the hat in the ring of the 94th.
+- **Breguet 14** — a flat, slatted nose, a tall exhaust, windows in its sides and small bombs in rows.
+- **Airco DH.4** — two men far apart, exhaust pipes along the nose and a four-bladed propeller.
+- **Junkers J.I** — ribbed metal wings with no wires at all, a radiator on the roof and an armoured tub.
+- **Caproni Ca.3** — two slim bodies, three fins, Italian colours and a gunner in a cage over the third engine.
+- **Handley Page O/400** — dark green for the night, with a tail like a box kite and bombs in its belly.
+- **Zeppelin-Staaken R.VI** — printed hexagons all over, four engines back to back, radiators on stalks and 18 wheels.
+- **Fokker D.VIII** — one thick wing on struts, a red nose and a striped tail.
+- **Felixstowe F.2A** — a wooden boat in white with black and red zigzags, under two great wings.
 
 The modern jets have all-moving tailplanes, afterburner flames, and pilots in helmets and visors.
 

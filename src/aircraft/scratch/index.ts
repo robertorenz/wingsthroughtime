@@ -208,6 +208,17 @@ import { J20 } from './j20';
 import { TRISTAR } from './tristar';
 import { BELUGA } from './beluga';
 import { TU144 } from './tu144';
+import { HP400 } from './hp400';
+import { DH4 } from './dh4';
+import { BE2 } from './be2';
+import { PUP } from './pup';
+import { BREGUET14 } from './breguet14';
+import { NIEUPORT28 } from './nieuport28';
+import { CA3 } from './ca3';
+import { JUNKERSJ1 } from './junkersj1';
+import { STAAKEN } from './staaken';
+import { D8 } from './d8';
+import { FELIXSTOWE } from './felixstowe';
 import { aced } from './ace';
 
 /** Wings covered in clear film: light comes through them, and so does the framework. */
@@ -427,6 +438,17 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   tristar: (s) => assemble(TRISTAR, s),
   beluga: (s) => assemble(BELUGA, s),
   tu144: (s) => assemble(TU144, s),
+  hp400: (s) => assemble(HP400, s),
+  dh4: (s) => assemble(DH4, s),
+  be2: (s) => assemble(BE2, s),
+  pup: (s) => assemble(PUP, s),
+  breguet14: (s) => assemble(BREGUET14, s),
+  nieuport28: (s) => assemble(NIEUPORT28, s),
+  ca3: (s) => assemble(CA3, s),
+  junkersj1: (s) => assemble(JUNKERSJ1, s),
+  staaken: (s) => assemble(STAAKEN, s),
+  d8: (s) => assemble(D8, s),
+  felixstowe: (s) => assemble(FELIXSTOWE, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

@@ -96,7 +96,7 @@ export interface Airframe {
   /** Extra muzzle-flash positions, for guns modelled in `fit`. */
   muzzles?: THREE.Vector3[];
   /** Two wooden blades unless `blades` asks for a metal propeller; `x` gives one each side, `outer` a second pair. */
-  prop?: { radius: number; z: number; x?: number; y?: number; outer?: { x: number; y: number; z: number }; /** Any beyond those four: a pair each, or a single one at x = 0. */ more?: { x: number; y: number; z: number }[]; rotary?: number; blades?: number; tip?: number };
+  prop?: { radius: number; z: number; x?: number; y?: number; outer?: { x: number; y: number; z: number }; /** Any beyond those four: a pair each, or a single one at x = 0. */ more?: { x: number; y: number; z: number }[]; rotary?: number; blades?: number; /** Those blades are wooden. */ wood?: boolean; tip?: number };
   side?: SideMark;
   rudderMark?: SideMark;
   insignia: Insignia;
@@ -518,7 +518,7 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
   const discs = props.map((prop) => {
     const q = d.prop!;
     if (q.rotary) prop.add(rotary(q.rotary));
-    const blades = q.blades ? metalProp(q.radius, q.blades, q.tip == null ? undefined : tint(q.tip)) : woodProp(q.radius, bladeChord);
+    const blades = q.blades && !q.wood ? metalProp(q.radius, q.blades, q.tip == null ? undefined : tint(q.tip)) : woodProp(q.radius, bladeChord, q.blades);
     const bz = q.rotary ? -0.38 : 0;
     blades.position.z = bz;
     prop.add(blades);
@@ -794,7 +794,7 @@ function buildLow(d: Airframe): PlaneModel {
   for (const prop of props) {
     const q = d.prop!;
     if (q.rotary) prop.add(...low.radial(c, q.rotary));
-    prop.add(...low.airscrew(c, q.radius, q.rotary ? -0.38 : 0, q.blades, q.blades ? NAMED.gun : undefined));
+    prop.add(...low.airscrew(c, q.radius, q.rotary ? -0.38 : 0, q.blades, q.blades && !q.wood ? NAMED.gun : undefined));
   }
   const wheelAt = (x: number, y: number, z: number, r: number, cover: number) => {
     const g = new THREE.Group();

@@ -1,9 +1,7 @@
 import * as THREE from 'three';
-import type { Region } from './paint';
-import { rnd } from './paint';
 import { type Airframe } from './assemble';
 import { V, ribsAt, sections } from './kit';
-import { straight } from './parts';
+import { lozenge, straight } from './parts';
 
 /**
  * Fokker D.VII (1918): 8.9 m span, 6.95 m long. Deep cantilever wings with no
@@ -31,22 +29,6 @@ function rounded(w: number, h: number, k: number, y = 0): THREE.Shape {
   }));
 }
 
-/** Printed camouflage fabric: stretched hexagons in a repeating run of colours. */
-function lozenge(r: Region, colors: string[]): void {
-  const w = 0.19, h = 0.26;
-  let row = 0;
-  for (let v = r.m.v0; v < r.m.v1 + h; v += h * 0.75, row++) {
-    for (let u = r.m.u0 - w; u < r.m.u1 + w; u += w) {
-      const x = u + (row % 2) * w * 0.5, k = Math.floor(rnd() * colors.length);
-      r.fill((c) => {
-        for (const [dx, dy] of [[0, 0.5], [0.5, 0.25], [0.5, -0.25], [0, -0.5], [-0.5, -0.25], [-0.5, 0.25]]) c.lineTo(x + dx * w * 1.03, v + dy * h * 1.03);
-      }, { c: colors[k], r: 0.7 });
-    }
-  }
-}
-const DARK = ['#3d4a3a', '#6b5f35', '#2f4657', '#5c6b4a', '#7a4a38'];
-const PALE = ['#a9a878', '#7f9ba6', '#c2a878', '#93a58a', '#b98f78'];
-
 export const D7: Airframe = {
   key: 'd7', insignia: 'balken', scale: 1.08, offset: V(0, 1.15, -2.5), body, post: POST, metal: [0, 1.55],
   wings: [
@@ -68,7 +50,7 @@ export const D7: Airframe = {
   rudderMark: { z: POST + 0.13, y: 0.42, r: 0.29 },
   paint: {
     seed: 1918, tape: ['#7d8c94', '#c3bfa0'],
-    top: (r) => lozenge(r, DARK), under: (r) => lozenge(r, PALE),
+    top: (r) => lozenge(r), under: (r) => lozenge(r, true),
     flank: (r) => {
       r.base({ c: BLUE, r: 0.6 });
       for (const z of [1.9, 3.15, 3.7, 4.5, 5.0, 5.5]) r.rect(z - 0.011, -0.9, z + 0.011, 0.9, { c: '#6c86a0', a: 0.35, h: 0.58 });
@@ -80,7 +62,7 @@ export const D7: Airframe = {
       for (const u of [0.06, 0.8, 1.5]) { r.seam((c) => { c.moveTo(u, -1.1); c.lineTo(u, 1.1); }); r.screws(u + 0.03, -1, u + 0.03, 1); }
       for (let i = 0; i < 7; i++) r.rect(0.2 + i * 0.075, -0.25, 0.235 + i * 0.075, -0.02, { c: '#26282a', h: 0.3 });
     },
-    vert: (r) => r.base({ c: '#e6e0d0', r: 0.7 }), horiz: (r) => lozenge(r, DARK),
+    vert: (r) => r.base({ c: '#e6e0d0', r: 0.7 }), horiz: (r) => lozenge(r),
   },
   low: {
     hull: [[0, 0xa3301f], [0.8, 0xb0382a], [1.55, 0x355374], [2.4, 0x2f4a68], [3.1, 0x355374], [3.6, 0x2f4a68], [4.5, 0x355374]],

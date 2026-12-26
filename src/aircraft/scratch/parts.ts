@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
 import type { Builder, Role } from './assemble';
 import { V, ribsAt, tipCurve, type Pt, type Section, type SectionFn } from './kit';
-import type { Region } from './paint';
+import { rnd, type Region } from './paint';
 
 /** Shapes and fittings several types share. */
 
@@ -258,4 +258,45 @@ export function jetPod(b: Builder, x: number, y: number, z: number, len: number,
   b.blob(r * 0.26, r * 0.26, r * 0.4, 'alu', x, y, z + 0.02);
   b.rod(r * 0.58, len * 0.05, 0x5d5a57, 'z', x, y, z + len * 1.02);
   b.flame(x, y, z + len * 1.05, len * 0.4, r * 0.36);
+}
+
+const DARK = ['#3d4a3a', '#6b5f35', '#2f4657', '#5c6b4a', '#7a4a38'];
+const PALE = ['#a9a878', '#7f9ba6', '#c2a878', '#93a58a', '#b98f78'];
+/** Printed camouflage fabric: stretched hexagons in a random run of colours, `k` times the usual size. */
+export function lozenge(r: Region, pale = false, k = 1): void {
+  const colors = pale ? PALE : DARK;
+  const w = 0.19 * k, h = 0.26 * k;
+  let row = 0;
+  const { u0, u1, v0, v1 } = r.m, end = Math.max(u0, u1);
+  for (let v = Math.min(v0, v1); v < Math.max(v0, v1) + h; v += h * 0.75, row++) {
+    for (let u = Math.min(u0, u1) - w; u < end + w; u += w) {
+      const x = u + (row % 2) * w * 0.5, pick = Math.floor(rnd() * colors.length);
+      r.fill((c) => {
+        for (const [dx, dy] of [[0, 0.5], [0.5, 0.25], [0.5, -0.25], [0, -0.5], [-0.5, -0.25], [-0.5, 0.25]]) c.lineTo(x + dx * w * 1.03, v + dy * h * 1.03);
+      }, { c: colors[pick], r: 0.7 });
+    }
+  }
+}
+
+/** One side's interplane struts and crossed wires between wings 0 and 1: each post is a span, or [lower, upper] spans where it leans. */
+export function bays(b: Builder, s: -1 | 1, posts: (number | [number, number])[], r: number, role: Role = 'spruce', at: [number, number] = [0.12, 0.64], root?: number): void {
+  const ends = posts.map((p) => (typeof p === 'number' ? [p, p] : p));
+  const lo = (x: number, f: number) => b.at(1, s, x, f, true), hi = (x: number, f: number) => b.at(0, s, x, f, false);
+  for (const f of at) {
+    for (const [x, y] of ends) b.strut(lo(x, f), hi(y, f), r, role, 2.3);
+    (root === undefined ? ends : [[root, root], ...ends]).forEach(([x, y], i, all) => { const on = all[i + 1]; if (on) { b.wire(lo(x, f), hi(on[1], f)); b.wire(hi(y, f), lo(on[0], f)); } });
+  }
+  for (const [x, y] of ends) { b.wire(lo(x, at[0]), hi(y, at[1])); b.wire(lo(x, at[1]), hi(y, at[0])); }
+}
+
+/** Gun ring round an open cockpit, with its machine guns pointing aft (or forward, `aft` = -1). */
+export function gunRing(b: Builder, y: number, z: number, r: number, aft = 1, guns = 1, x = 0): void {
+  const p = Array.from({ length: 15 }, (_, i) => V(x + Math.sin((i / 14) * Math.PI * 2) * r, y, z + Math.cos((i / 14) * Math.PI * 2) * r));
+  p.slice(1).forEach((q, i) => b.strut(p[i], q, 0.022, 'steel'));
+  b.strut(V(x, y, z + aft * r), V(x, y + 0.24, z + aft * r), 0.02, 'steel');
+  for (let i = 0; i < guns; i++) {
+    const q = x + (i - (guns - 1) / 2) * 0.13;
+    b.strut(V(q, y + 0.2, z + aft * r * 0.6), V(q, y + 0.42, z + aft * (r + 0.75)), 0.034, 'gun');
+    b.rod(0.09, 0.06, 'gun', 'y', q, y + 0.32, z + aft * r * 0.85);
+  }
 }
