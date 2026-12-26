@@ -2215,7 +2215,7 @@ export const HISTORY: Record<string, History> = {
       'The oranges grew in the west, the people who ate them lived in Buenos Aires, and there was no good road or railway between. In 1950 Argentina asked for an aircraft to carry them. Reimar Horten, who had built jet flying wings in Germany with his brother, offered a flying wing with a short fat body for six tonnes of fruit.',
       'The work was slow, a revolution in 1955 made it slower, and it did not fly until December 1960. The engines it was designed for were never delivered, so it had four with little more than half the power. They ran too hot, and it was hard to control. After four flights it was all over.',
     ],
-    facts: ['The door at the back could be opened in flight, so that loads could be dropped.', 'The four propellers are behind the wing, and push.', 'It has no tail. The fins stand near the wingtips.', 'It ended up on show at a school, until a fire destroyed it. People suspected arson.'],
+    facts: ['The door at the back could be opened in flight, so that loads could be dropped.', 'The four propellers are behind the wing, and push.', 'It has no tail. The fins stand near the wingtips.', 'It ended up on show at a school, until a fire destroyed it. People suspected arson.', 'The model follows three photographs. None shows any lettering or colours, so it is plain metal here.'],
   },
   bombi: {
     maker: 'FMA', country: 'Argentina', role: 'Bomber', mark: 'AeMB.1', flew: 'Mid-1930s', built: '15', crew: '3',
@@ -2236,13 +2236,13 @@ export const HISTORY: Record<string, History> = {
     facts: ['One is on show in the National Museum of Aeronautics in the colours you see here, with the number E.a.-701.', 'A version with a British engine was called the 22-C.', 'Student and instructor sit one behind the other under the long glass canopy.', 'The sun on the rudder is the Sun of May, from the flag of Argentina.'],
   },
   huanquero: {
-    maker: 'DINFIA', country: 'Argentina', role: 'Trainer, transport and light bomber', mark: 'IA 35, Ea-004', flew: '21 September 1953', built: 'Fewer than 50', crew: '4, and 4 pupils',
+    maker: 'DINFIA', country: 'Argentina', role: 'Trainer, transport and light bomber', mark: 'IA 35, A-307', flew: '21 September 1953', built: 'Fewer than 50', crew: '4, and 4 pupils',
     engine: 'Two I.Ae. 19R El Indio 9-cylinder radials, 620 hp each', kmh: 362, span: 19.6, wiki: 'DINFIA_IA_35',
     story: [
       'Kurt Tank had designed the Fw 190, and in Argentina the Pulqui II. His next aircraft for the factory at Córdoba was a plain one, meant to do everything: teach navigators, drop practice bombs, carry seven passengers, or four stretchers, or a camera for making maps.',
       'A hundred were ordered. The first of them flew in March 1957, and production ended in the 1960s with less than half of them built. But it had a long afterlife. With turboprops it became the Guaraní, and that flew until 2007.',
     ],
-    facts: ['The tailplane is held up high with a fin at each end.', 'The engine is called El Indio. The smaller one in the I.Ae. 22 is El Gaucho.', 'One version for ten passengers was called the Pandora.', 'The one you fly here is Ea-004, copied from a black and white photograph. A-316 is in the museum at Morón.'],
+    facts: ['The tailplane is held up high with a fin at each end.', 'The engine is called El Indio. The smaller one in the I.Ae. 22 is El Gaucho.', 'One version for ten passengers was called the Pandora.', 'The one you fly here is A-316 of the 2nd Air Brigade, copied from a colour photograph taken in 1970. It is now in the national aeronautical museum.'],
   },
   guarani: {
     maker: 'FMA', country: 'Argentina', role: 'Utility transport', mark: 'IA 50 Guaraní II', flew: '26 April 1963', built: '35', crew: '2, and 15 passengers',

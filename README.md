@@ -639,10 +639,10 @@ the real types' dimensions, still entirely in code with no asset files:
 - **I.Ae. 30 Ñancú** — polished metal, two slim engines with black spinners and four blades each.
 - **I.Ae. 24 Calquín** — dark green over pale with a wavy edge, and its number on the nose.
 - **FMA IA 63 Pampa** — small and grey, a straight wing on top and one long canopy over two seats.
-- **FMA I.Ae. 38** — a flying wing of 32 metres, a fin near each tip and four propellers behind it.
+- **FMA I.Ae. 38** — a flying wing of 32 metres in plain metal, humps over its four pushing engines and a pale rudder near each tip.
 - **FMA AeMB.1 Bombi** — one engine, a glass gun turret, slab-sided trousers on the wheels, and the sun on a blue and white rudder.
 - **I.Ae. 22 DL** — white body, teal wings, a glasshouse for two and a golden sun.
-- **IA 35 Huanquero** — a cockpit right in the glass nose, a white roof over bare metal, black engines and two small square fins.
+- **IA 35 Huanquero** — brick brown, sand and green over blue, a cockpit right in the glass nose, two small square fins, and rockets under the wings.
 - **IA 50 Guaraní II** — a black nose, tip tanks and one tall swept fin edged in black.
 - **FMA El Boyero** — red, with yellow struts, stripes and wheels.
 - **TNCA Microplano** — square wings, black struts and a round rudder with *Nº31* on it.
