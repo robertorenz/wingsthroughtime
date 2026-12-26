@@ -1713,4 +1713,184 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['One flew with a new kind of engine, a jet with curved propellers on the outside.', 'Some have gone on to a second life fighting forest fires.', 'The tail ends in a flat blade, like a screwdriver.'],
   },
+  dh2: {
+    maker: 'Airco, designed by Geoffrey de Havilland', country: 'United Kingdom', role: 'Single-seat fighter', mark: 'DH.2', flew: 'July 1915', built: '453', crew: '1',
+    engine: 'Gnome Monosoupape 9-cylinder rotary, 100 hp', kmh: 150, span: 8.61, wiki: 'Airco_DH.2',
+    story: [
+      'In 1915 German fighters could shoot through their own propellers, and the British could not. So Geoffrey de Havilland put the engine behind the pilot. With nothing in front, the gun had a clear view.',
+      'It reached France in February 1916 with No. 24 Squadron, the first British squadron equipped only with single-seat fighters. It was more than a match for the Fokker Eindecker. A year later faster German types had overtaken it.',
+    ],
+    facts: ['The first one was lost on its trials at the front.', 'New pilots crashed so many that it was called the Spinning Incinerator. Once they knew it, they found it easy to fly.', 'Lanoe Hawker, who led No. 24 Squadron, was shot down in one by Manfred von Richthofen, the Red Baron.', 'Germany’s great Oswald Boelcke died in a fight with DH.2s, when he and one of his own wingmen collided.'],
+  },
+  muromets: {
+    maker: 'Russo-Baltic Wagon Factory, designed by Igor Sikorsky', country: 'Russian Empire', role: 'Airliner, then heavy bomber', mark: 'Type V', flew: '1913', built: 'More than 80', crew: '4 to 8',
+    engine: '4 × Sunbeam piston engines', kmh: 121, pace: 'Cruising speed', span: 29.8, wiki: 'Sikorsky_Ilya_Muromets',
+    story: [
+      'It was built for comfort. Passengers had wicker chairs, a bedroom, heating, electric light and the first toilet in an aircraft. In February 1914 one took off with 16 people aboard, a record. That summer it flew from Saint Petersburg to Kiev and back.',
+      'Then the war came, and it carried bombs instead. In December 1914 Russia formed the first squadron of heavy bombers. They flew more than 400 raids. German pilots were wary of them: the aircraft bristled with guns, and the wash of four propellers threw small fighters about.',
+    ],
+    facts: ['It is named after a hero of Russian folk tales.', 'Mechanics could climb out on the wing to mend an engine in flight.', 'It was the first aircraft with a gunner in the tail.', 'Only one was shot down in the whole war.'],
+  },
+  po2: {
+    maker: 'Polikarpov', country: 'Soviet Union', role: 'Trainer and night bomber', mark: 'Po-2, called U-2 until 1944', flew: '1927', built: 'Between 20,000 and 33,000', crew: '2',
+    engine: 'Shvetsov M-11 5-cylinder radial, 125 hp', kmh: 152, span: 11.4, wiki: 'Polikarpov_Po-2',
+    story: [
+      'It was meant to teach people to fly and to dust crops. In the war it became a night bomber, because there was nothing better to hand. German fighters found it very hard to hit: its top speed was close to the speed at which they fell out of the sky.',
+      'The most famous crews were the women of the 588th Night Bomber Regiment. Near the target they let the engine idle and glided in, with only the sound of the wind. The Germans called them the Night Witches. They flew more than 23,000 sorties.',
+    ],
+    facts: ['Twenty-three women of the regiment became Heroes of the Soviet Union.', 'Because of the weight of the bombs they flew without parachutes until 1944.', 'It is the only biplane credited with the loss of a jet: in Korea an F-94 slowed down to catch one, and stalled.'],
+  },
+  wellington: {
+    maker: 'Vickers-Armstrongs', country: 'United Kingdom', role: 'Medium bomber', mark: 'Wellington Mk I', flew: 'June 1936', built: '11,461', crew: '5 or 6',
+    engine: '2 × Bristol Pegasus XVIII radials, 1,050 hp each', kmh: 378, span: 26.26, wiki: 'Vickers_Wellington',
+    story: [
+      'Under the cloth there is no ordinary frame. Barnes Wallis, who had worked on airships, wove the body from crossed strips of metal, like a basket. It was light and very strong.',
+      'It bombed from the first days of the war. In December 1939, half of a formation of 24 was lost by day near Heligoland. After that it flew at night. No British bomber was built in greater numbers, and it was the only one in production from the start of the war to the end.',
+    ],
+    facts: ['Crews called it the Wimpy, after J. Wellington Wimpy, who eats hamburgers in the Popeye cartoons.', 'In 1943 factory workers gave up a weekend to build one in less than 24 hours.', 'Some carried a metal hoop 15 metres across, to set off mines in the sea.', 'One lay at the bottom of Loch Ness for 45 years. It is now in a museum.'],
+  },
+  lysander: {
+    maker: 'Westland', country: 'United Kingdom', role: 'Army co-operation and secret missions', mark: 'Lysander Mk III (SD)', flew: 'June 1936', built: '1,786', crew: '1, with up to 3 passengers',
+    engine: 'Bristol Mercury 9-cylinder radial, 870 hp', kmh: 341, span: 15.24, wiki: 'Westland_Lysander',
+    story: [
+      'The army wanted an aircraft to spot for its guns. In that job it was too slow to get away from fighters, and it suffered badly in 1940. But it could land in a very small space, and someone found a better use for that.',
+      'On moonlit nights it slipped into fields in occupied France, painted dark, to drop secret agents and bring others home. A ladder was fixed to its side so that they could climb in and out quickly.',
+    ],
+    facts: ['Flights took place within a week of the full moon, because pilots needed its light to find the way.', 'The slats and flaps open by themselves as it slows down.', 'Two squadrons took 101 agents to occupied Europe and brought 128 back.'],
+  },
+  la7: {
+    maker: 'Lavochkin', country: 'Soviet Union', role: 'Fighter', mark: 'La-7', flew: 'February 1944', built: '5,753', crew: '1',
+    engine: 'Shvetsov ASh-82FN 14-cylinder radial, 1,850 hp', kmh: 661, span: 9.8, wiki: 'Lavochkin_La-7',
+    story: [
+      'It is an older fighter, the La-5, made smooth. Engineers sealed the gaps in the engine cover, tidied the wing and moved the oil cooler, and an experimental one gained 64 km/h with the same engine. The wing got metal spars; much of the rest was still wood.',
+      'Its pilots thought it at least as good as any German fighter with a propeller. Ivan Kozhedub, the top Soviet ace, flew one with the number 27. In it he shot down his last 17 aircraft of the war.',
+    ],
+    facts: ['One of those 17 was a jet, a Messerschmitt Me 262.', 'Number 27 still exists, in a museum outside Moscow. It is the one you fly here.', 'Early ones had two cannon; three came in 1945.'],
+  },
+  folgore: {
+    maker: 'Macchi', country: 'Italy', role: 'Fighter', mark: 'C.202 Folgore', flew: 'August 1940', built: 'About 1,150', crew: '1',
+    engine: 'Alfa Romeo RA.1000, a Daimler-Benz DB 601 built in Italy, 1,160 hp', kmh: 600, span: 10.58, wiki: 'Macchi_C.202_Folgore',
+    story: [
+      'Folgore means thunderbolt. Mario Castoldi, who had designed Italy’s racing seaplanes, took his older fighter, gave it a German engine and a slim new body, and made it one of the best of its time.',
+      'It fought over Malta, North Africa and Russia. Clive Caldwell, an Australian ace who met it in the air, called it one of the best and most undervalued of fighters. Its weakness was its guns: two machine guns, which tended to jam.',
+    ],
+    facts: ['The left wing is 21 centimetres longer than the right one, to balance the twist of the propeller.', 'The radio was so poor that pilots signalled by waggling their wings.', 'Later ones had a filter to keep the desert dust out of the engine.'],
+  },
+  do335: {
+    maker: 'Dornier', country: 'Germany', role: 'Heavy fighter', mark: 'Do 335 A', flew: 'October 1943', built: '37', crew: '1',
+    engine: '2 × Daimler-Benz DB 603 inverted V-12s, 1,800 hp each', kmh: 770, span: 13.8, wiki: 'Dornier_Do_335',
+    story: [
+      'Claude Dornier had put engines back to back on his flying boats for years. Here he set one in the nose and one behind the pilot, turning a propeller at the tail. It has the power of two engines with the drag of one, and flies straight if either stops.',
+      'It was the fastest German aircraft with propellers, and one of the fastest anywhere. But engines arrived late and only a handful were delivered. It never saw combat.',
+    ],
+    facts: ['Pfeil, its name, means arrow.', 'The rear propeller and the upper fin could be blown off, so that the pilot could leave by ejection seat.', 'One is left, in a museum near Washington. When it was restored in the 1970s, those explosive charges were still in place.', 'French ace Pierre Clostermann met one in April 1945, and did not try to chase it.'],
+  },
+  g4m: {
+    maker: 'Mitsubishi', country: 'Japan', role: 'Naval bomber', mark: 'G4M1', flew: 'October 1939', built: '2,435', crew: '7',
+    engine: '2 × Mitsubishi Kasei 14-cylinder radials, 1,530 hp each', kmh: 428, span: 24.89, wiki: 'Mitsubishi_G4M',
+    story: [
+      'The navy asked for enormous range, and got it. There was a price: thin skin, no armour, and fuel tanks that did not seal when they were hit. Japanese crews called it the cigar, for its round body. Allied pilots called it the flying lighter.',
+      'In December 1941 it helped to sink HMS Prince of Wales and HMS Repulse. No large warship that was fighting back had ever been sunk by aircraft alone before.',
+    ],
+    facts: ['The Allies gave Japanese aircraft first names. This one was Betty.', 'Admiral Yamamoto was killed in one in April 1943, when American P-38s were sent to find him.', 'Two of them, painted white with green crosses, carried the Japanese delegates on their way to arrange the surrender.', 'Not one complete aircraft is left.'],
+  },
+  skyraider: {
+    maker: 'Douglas', country: 'United States', role: 'Attack aircraft', mark: 'A-1H', flew: 'March 1945', built: '3,180', crew: '1',
+    engine: 'Wright R-3350 18-cylinder radial, 2,700 hp', kmh: 518, span: 15.25, wiki: 'Douglas_A-1_Skyraider',
+    story: [
+      'It arrived just too late for the Second World War, and looked out of date almost at once. It outlasted many jets. It could carry a huge load a long way, fly slowly and turn tightly, and that was just what soldiers on the ground needed.',
+      'It fought in Korea and in Vietnam. There it became known as Sandy, the call sign of the aircraft that guarded rescues of shot-down airmen.',
+    ],
+    facts: ['In Vietnam, navy Skyraiders shot down two MiG-17 jets with their cannon.', 'In October 1965 one dropped a toilet among its bombs, as a joke.', 'It has 15 places to hang weapons.', 'Pilots also called it the Spad, after the fighter of the First World War.'],
+  },
+  vampire: {
+    maker: 'de Havilland', country: 'United Kingdom', role: 'Jet fighter', mark: 'Vampire FB.5', flew: 'September 1943', built: 'About 4,780', crew: '1',
+    engine: 'de Havilland Goblin 3 turbojet', kmh: 882, span: 11.58, wiki: 'De_Havilland_Vampire',
+    story: [
+      'It was Britain’s second jet fighter, after the Meteor, and the first with a single engine. The front of its body is plywood, made the way de Havilland had made the Mosquito. The tail sits on two booms, out of the way of the hot gas.',
+      'It just missed the war and entered service in 1946. In July 1948 six of them became the first jets to fly across the Atlantic, stopping in Iceland and Greenland. About thirty air forces used it.',
+    ],
+    facts: ['In December 1945 Eric Brown landed one on HMS Ocean. It was the first time a pure jet had landed on a carrier.', 'One with longer wings set a height record of 18,119 metres in 1948.', 'The navy tried landing them without wheels, on a deck of rubber.', 'Swiss ones flew until 1990.'],
+  },
+  draken: {
+    maker: 'Saab', country: 'Sweden', role: 'Interceptor', mark: 'J 35F', flew: 'October 1955', built: '651', crew: '1',
+    engine: 'Svenska Flygmotor RM6C turbojet with afterburner', kmh: 2450, mach: 2.3, span: 9.42, wiki: 'Saab_35_Draken',
+    story: [
+      'Sweden wanted to stop bombers high up and very fast, from any stretch of road, with a ground crew of conscripts who had ten minutes to refuel and rearm. The answer was a wing nobody had tried: a sharp delta with a blunter one outside it.',
+      'Saab first built a small one, nicknamed the little dragon, to see if the idea would fly. The full-size fighter reached Mach 2 in January 1960. It served in Sweden, Denmark, Finland and Austria, and never fought.',
+    ],
+    facts: ['Draken means both the dragon and the kite.', 'It could rear up and stall in an unusual way. Practising the cure led its pilots to the Cobra: nose up, brake hard on the air, and down again.', 'Austria flew the last ones, until 2005.'],
+  },
+  a7: {
+    maker: 'Ling-Temco-Vought', country: 'United States', role: 'Light attack aircraft', mark: 'A-7E', flew: 'September 1965', built: '1,545', crew: '1',
+    engine: 'Allison TF41 turbofan', kmh: 1111, span: 11.8, wiki: 'LTV_A-7_Corsair_II',
+    story: [
+      'It looks like a Crusader that shrank. The navy did not ask for speed. It wanted a cheap aircraft that carried a lot, flew far and wasted few bombs.',
+      'A computer worked out where the bombs would fall, and a glass plate in front of the pilot showed it. No American aircraft had carried a modern display like that before. It went to Vietnam at the end of 1967, and later to Grenada, Libya and the Gulf.',
+    ],
+    facts: ['Pilots called it the SLUF. The polite version is Short Little Ugly Fella.', 'A moving map showed the pilot where he was.', 'The F-117 programme used it for support.', 'Greece flew the last ones, until 2014.'],
+  },
+  victor: {
+    maker: 'Handley Page', country: 'United Kingdom', role: 'Strategic bomber, later a tanker', mark: 'Victor B.1', flew: 'December 1952', built: '86', crew: '5',
+    engine: '4 × Armstrong Siddeley Sapphire turbojets', kmh: 1009, span: 33.53, wiki: 'Handley_Page_Victor',
+    story: [
+      'Britain ordered three jet bombers whose names begin with V: the Valiant, the Vulcan and this one. Its wing bends like a crescent moon. The sweep eases in three steps towards the tip, so that every part of it meets the speed of sound together.',
+      'The white paint was there to throw back the heat of its own nuclear bomb. When missiles in submarines took over that job, Victors became tankers. In 1982 they refuelled the Vulcans that flew to the Falklands. It was the last V-bomber to retire, in 1993.',
+    ],
+    facts: ['In June 1956 one went faster than sound when its nose dropped a little. People heard the boom from Watford to Banbury.', 'Lined up with the runway, an early Victor would almost land itself.', 'In 2009 a retired one took off by accident during a fast run along a runway.'],
+  },
+  su25: {
+    maker: 'Sukhoi', country: 'Soviet Union', role: 'Ground-attack aircraft', mark: 'Su-25', flew: 'February 1975', built: 'More than 1,000', crew: '1',
+    engine: '2 × Soyuz/Tumansky R-195 turbojets', kmh: 975, span: 14.36, wiki: 'Sukhoi_Su-25',
+    story: [
+      'It does the same work as the American A-10: it flies low and slow over the battle and helps soldiers on the ground. The pilot sits in a bathtub of welded titanium, with a steel plate behind the head.',
+      'It entered service in 1981 and was soon in Afghanistan, flying against fighters in the mountains. It has been used in many wars since, by many countries.',
+    ],
+    facts: ['Its Russian name is Grach, the rook. NATO calls it Frogfoot.', 'The pods at the wingtips open up as air brakes.', 'The gun has two barrels and carries 250 rounds.'],
+  },
+  tu160: {
+    maker: 'Tupolev', country: 'Soviet Union', role: 'Strategic bomber', mark: 'Tu-160', flew: 'December 1981', built: 'About 40', crew: '4',
+    engine: '4 × Kuznetsov NK-32 turbofans with afterburner', kmh: 2220, mach: 2.05, span: 55.7, wiki: 'Tupolev_Tu-160',
+    story: [
+      'It is the largest and heaviest supersonic bomber ever to enter service. It is longer than a B-52, and its engines are the most powerful ever fitted to a combat aircraft. The wings swing forward for take-off and back for speed.',
+      'When the Soviet Union broke up, 19 of them were in Ukraine. Russia bought eight back, and the other eleven were scrapped. The type first went to war in 2015, over Syria, and new ones are being built.',
+    ],
+    facts: ['It is painted white against the flash of a nuclear explosion. Its crews call it the White Swan.', 'It set 44 world speed records for its weight in 1989 and 1990.', 'In 2010 two of them stayed in the air for 23 hours.', 'NATO calls it Blackjack.'],
+  },
+  j20: {
+    maker: 'Chengdu Aircraft Corporation', country: 'China', role: 'Stealth fighter', mark: 'J-20A', flew: 'January 2011', built: 'About 500 by 2026', crew: '1',
+    engine: '2 × Shenyang WS-10C turbofans with afterburner', kmh: 2130, mach: 2.0, span: 13.01, wiki: 'Chengdu_J-20',
+    story: [
+      'China showed it to the public in 2016 and put it into service the next year. Only the United States had fielded a stealth fighter before. It is long and carries its missiles inside.',
+      'Small wings behind the cockpit help it to turn, and the two fins swivel whole. A smooth bump in each air intake does the work of the moving plates in older jets, and helps to hide the engine from radar.',
+    ],
+    facts: ['It is also called Weilong, which means mighty dragon.', 'The J-20S is the first stealth fighter with two seats.', 'The first ones used Russian engines. Later ones have Chinese engines.'],
+  },
+  tristar: {
+    maker: 'Lockheed', country: 'United States', role: 'Wide-body airliner', mark: 'L-1011-1', flew: 'November 1970', built: '250', crew: '3, with up to 400 passengers',
+    engine: '3 × Rolls-Royce RB211 turbofans', kmh: 998, span: 47.35, wiki: 'Lockheed_L-1011_TriStar',
+    story: [
+      'It came third, after the 747 and the DC-10. The third engine sits at the end of the body and breathes through a curved duct in the roof. The autopilot was so good that the TriStar was the first wide airliner allowed to land with no visibility at all.',
+      'Trouble at Rolls-Royce, who made the engines, cost it two years, and airlines had bought the DC-10 by then. Lockheed built 250, sold fewer than it had hoped, and never made another airliner.',
+    ],
+    facts: ['Kitchens and even a lounge could go on the lower deck.', 'The Royal Air Force used some, and they took over from Victors as tankers.', 'The last one flying, Stargazer, launches rockets into orbit from under its belly.'],
+  },
+  beluga: {
+    maker: 'Airbus', country: 'Europe', role: 'Oversize cargo aircraft', mark: 'A330-743L BelugaXL', flew: 'July 2018', built: '6', crew: '2, with 4 courier seats',
+    engine: '2 × Rolls-Royce Trent 700 turbofans', kmh: 737, pace: 'Cruising speed', span: 60.3, wiki: 'Airbus_BelugaXL',
+    story: [
+      'Airbus makes wings in one country and bodies in another, and has to bring them together. So it took an A330 and built a hall on its back, 8.8 metres across. The cockpit had to move down, below the cargo floor, so that the front could open.',
+      'It can carry two wings of an A350 at once. The older Beluga could carry only one. The first entered service in January 2020.',
+    ],
+    facts: ['Airbus let its workers choose the paint from six designs. They voted for the smile of a beluga whale.', 'The hold is not pressurised as a passenger cabin is.', 'The great front door is held shut by 24 latches.', 'It needed a fin half as big again, and extra fins on the tail.'],
+  },
+  tu144: {
+    maker: 'Tupolev', country: 'Soviet Union', role: 'Supersonic airliner', mark: 'Tu-144D', flew: '31 December 1968', built: '16', crew: '3, with about 150 passengers',
+    engine: '4 × Kolesov RD-36-51 turbojets', kmh: 2500, mach: 2.15, span: 28.8, wiki: 'Tupolev_Tu-144',
+    story: [
+      'It took off on the last day of 1968, two months before Concorde, and was the first airliner to fly faster than sound and then twice as fast. The two looked so alike that the newspapers called it Concordski.',
+      'It had been hurried. One broke up in the air at the Paris Air Show in 1973. Passenger flights began in November 1977 and stopped after seven months. Only 55 flights ever carried passengers.',
+    ],
+    facts: ['Two small wings fold out behind the cockpit to help it land more slowly. They were called the moustache.', 'It landed with a braking parachute.', 'Pilots of the Soviet space shuttle, Buran, trained on it.', 'NASA flew one for research from 1996 to 1999.'],
+  },
 };

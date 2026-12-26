@@ -188,6 +188,26 @@ import { GRIPEN } from './gripen';
 import { MIRAGE2000 } from './mirage2000';
 import { SU57 } from './su57';
 import { MD80 } from './md80';
+import { DH2 } from './dh2';
+import { MUROMETS } from './muromets';
+import { PO2 } from './po2';
+import { WELLINGTON } from './wellington';
+import { LYSANDER } from './lysander';
+import { LA7 } from './la7';
+import { FOLGORE } from './folgore';
+import { DO335 } from './do335';
+import { G4M } from './g4m';
+import { SKYRAIDER } from './skyraider';
+import { VAMPIRE } from './vampire';
+import { DRAKEN } from './draken';
+import { A7 } from './a7';
+import { VICTOR } from './victor';
+import { SU25 } from './su25';
+import { TU160 } from './tu160';
+import { J20 } from './j20';
+import { TRISTAR } from './tristar';
+import { BELUGA } from './beluga';
+import { TU144 } from './tu144';
 import { aced } from './ace';
 
 /** Wings covered in clear film: light comes through them, and so does the framework. */
@@ -387,6 +407,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   mirage2000: (s) => assemble(MIRAGE2000, s),
   su57: (s) => assemble(SU57, s),
   md80: (s) => assemble(MD80, s),
+  dh2: (s) => assemble(DH2, s),
+  muromets: (s) => assemble(MUROMETS, s),
+  po2: (s) => assemble(PO2, s),
+  wellington: (s) => assemble(WELLINGTON, s),
+  lysander: (s) => assemble(LYSANDER, s),
+  la7: (s) => assemble(LA7, s),
+  folgore: (s) => assemble(FOLGORE, s),
+  do335: (s) => assemble(DO335, s),
+  g4m: (s) => assemble(G4M, s),
+  skyraider: (s) => assemble(SKYRAIDER, s),
+  vampire: (s) => assemble(VAMPIRE, s),
+  draken: (s) => assemble(DRAKEN, s),
+  a7: (s) => assemble(A7, s),
+  victor: (s) => assemble(VICTOR, s),
+  su25: (s) => assemble(SU25, s),
+  tu160: (s) => assemble(TU160, s),
+  j20: (s) => assemble(J20, s),
+  tristar: (s) => assemble(TRISTAR, s),
+  beluga: (s) => assemble(BELUGA, s),
+  tu144: (s) => assemble(TU144, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

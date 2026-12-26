@@ -785,6 +785,87 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'b757', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 50, climb: 19, dive: 23, bombs: 46, gunMs: 118, lives: 4, stick: 5,
     body: 0xf3f3ee, wing: 0xb7bfc3, detail: 0x1c5a48, xp: 104000 },
+  // Twenty more, from the DH.2 to the BelugaXL
+  { id: 'dh2', label: 'Airco DH.2', year: 1916, era: 'ww1', desc: 'The engine pushes from behind, so the gun in front has nothing in its way',
+    form: { airframe: 'dh2', fuselage: 'slim', nose: 'flat', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 64, climb: 11.5, dive: 18, bombs: 8, gunMs: 150,
+    body: 0x6b6442, wing: 0x6b6442, detail: 0xddd3b4, xp: 3500 },
+  { id: 'muromets', label: 'Ilya Muromets', year: 1914, era: 'ww1', desc: 'The first four-engined bomber, once an airliner with a saloon and a balcony',
+    form: { airframe: 'muromets', fuselage: 'slim', nose: 'flat', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 36, climb: 8.5, dive: 13, bombs: 40, gunMs: 140, lives: 5, thirst: 0.7,
+    body: 0xd9cfae, wing: 0xd9cfae, detail: 0x8a653c, xp: 9500 },
+  { id: 'po2', label: 'Polikarpov Po-2', year: 1942, era: 'ww2', desc: 'The Night Witches’ biplane: engine off, a whisper of wind, then the bombs',
+    form: { airframe: 'po2', fuselage: 'slim', nose: 'radial', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 62, climb: 11, dive: 16, bombs: 22, gunMs: 150, thirst: 0.5,
+    body: 0x4d5b3d, wing: 0x4d5b3d, detail: 0xb02c22, xp: 28500 },
+  { id: 'wellington', label: 'Vickers Wellington', year: 1938, era: 'ww2', desc: 'The Wimpy: a woven metal basket under cloth that could take terrible punishment',
+    form: { airframe: 'wellington', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 46, climb: 14, dive: 20, bombs: 56, gunMs: 112, lives: 5,
+    body: 0x4c5a40, wing: 0x6d5c41, detail: 0x25272a, xp: 35500 },
+  { id: 'lysander', label: 'Westland Lysander', year: 1938, era: 'ww2', desc: 'The secret agents’ taxi: it lands in a field by moonlight, wherever you dive',
+    form: { airframe: 'lysander', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 60, climb: 14, dive: 18, bombs: 18, gunMs: 120, thirst: 0.6, hover: true,
+    body: 0x4f5f45, wing: 0x6f7b81, detail: 0x25272a, xp: 32500 },
+  { id: 'la7', label: 'Lavochkin La-7', year: 1944, era: 'ww2', desc: 'An older fighter made smooth and fast: the mount of the Soviet Union’s top ace',
+    form: { airframe: 'la7', fuselage: 'slim', nose: 'radial', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 74, climb: 20, dive: 28, bombs: 14, gunMs: 84,
+    body: 0x8a979d, wing: 0x5d6b73, detail: 0xb3281f, xp: 49000 },
+  { id: 'folgore', label: 'C.202 Folgore', year: 1941, era: 'ww2', desc: 'Italy’s Thunderbolt: a racing seaplane’s grace, with one wing longer than the other',
+    form: { airframe: 'folgore', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 76, climb: 18.5, dive: 27, bombs: 10, gunMs: 94,
+    body: 0xb99a64, wing: 0x5c6a40, detail: 0xece9df, xp: 37000 },
+  { id: 'do335', label: 'Dornier Do 335', year: 1944, era: 'ww2', desc: 'The Arrow: one propeller pulls, the other pushes, and few could catch it',
+    form: { airframe: 'do335', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 60, climb: 20, dive: 28, bombs: 26, gunMs: 84,
+    body: 0x5d6a45, wing: 0x3d4a3a, detail: 0xd8b23c, xp: 63000 },
+  { id: 'g4m', label: 'G4M Betty', year: 1941, era: 'ww2', desc: 'The flying cigar: it goes very far, and catches fire very easily',
+    form: { airframe: 'g4m', fuselage: 'slim', nose: 'radial', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 48, climb: 15, dive: 21, bombs: 46, gunMs: 112, thirst: 0.5,
+    body: 0x4a5b40, wing: 0x75654a, detail: 0xb3261e, xp: 33500 },
+  { id: 'skyraider', label: 'A-1 Skyraider', year: 1946, era: 'coldwar', desc: 'A propeller in the jet age: it carries everything, and stays all day',
+    form: { airframe: 'skyraider', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 56, climb: 16, dive: 25, bombs: 64, gunMs: 94, lives: 4, thirst: 0.6,
+    body: 0xaab0b1, wing: 0xebe9e1, detail: 0x2c5b45, xp: 67000 },
+  { id: 'vampire', label: 'DH Vampire', year: 1946, era: 'coldwar', desc: 'An egg of plywood between two booms: the first jet to cross the Atlantic',
+    form: { airframe: 'vampire', fuselage: 'slim', nose: 'flat', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 76, climb: 19, dive: 27, bombs: 22, gunMs: 88,
+    body: 0xc3c9cb, wing: 0xc3c9cb, detail: 0xa8322a, xp: 69000 },
+  { id: 'draken', label: 'Saab Draken', year: 1960, era: 'coldwar', desc: 'The Kite, or the Dragon: a double delta that lives in the woods',
+    form: { airframe: 'draken', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 74, climb: 23, dive: 30, bombs: 22, gunMs: 84,
+    body: 0x46543f, wing: 0x3f5164, detail: 0xe2b93b, xp: 89000 },
+  { id: 'a7', label: 'A-7 Corsair II', year: 1967, era: 'coldwar', desc: 'Short, fat and slow, and it puts its bombs exactly where you look',
+    form: { airframe: 'a7', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 17, dive: 26, bombs: 66, gunMs: 88,
+    body: 0xa9afb0, wing: 0xebe9e1, detail: 0x24477c, xp: 94000 },
+  { id: 'victor', label: 'Handley Page Victor', year: 1958, era: 'coldwar', desc: 'A bomber from a comic book: crescent wings, a deep chin and a high tail',
+    form: { airframe: 'victor', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 46, climb: 18, dive: 24, bombs: 80, gunMs: 112, lives: 4,
+    body: 0xeff0ee, wing: 0xd9dcdb, detail: 0x8fa3c2, xp: 116000 },
+  { id: 'su25', label: 'Sukhoi Su-25', year: 1981, era: 'modern', desc: 'The Rook: a flying tank with its pilot in a bath of titanium',
+    form: { airframe: 'su25', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 16.5, dive: 25, bombs: 66, gunMs: 74, lives: 5,
+    body: 0x4f5c3e, wing: 0xa08d63, detail: 0x93aab6, xp: 99000 },
+  { id: 'tu160', label: 'Tupolev Tu-160', year: 1987, era: 'modern', desc: 'The White Swan: the heaviest supersonic warplane ever built',
+    form: { airframe: 'tu160', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 44, climb: 20, dive: 26, bombs: 100, gunMs: 104, lives: 5, thirst: 0.8,
+    body: 0xeef0ef, wing: 0xd5dadb, detail: 0xb8291f, xp: 205000 },
+  { id: 'j20', label: 'Chengdu J-20', year: 2017, era: 'modern', desc: 'China’s stealth fighter: long legs, little front wings, and missiles inside',
+    form: { airframe: 'j20', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 78, climb: 23, dive: 30, bombs: 36, gunMs: 78,
+    body: 0x59636b, wing: 0x454e56, detail: 0xc9a24a, xp: 230000 },
+  { id: 'tristar', label: 'Lockheed TriStar', year: 1972, era: 'civil', desc: 'Three engines, one of them in the tail, and it could land itself in fog',
+    form: { airframe: 'tristar', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 42, climb: 15.5, dive: 20, bombs: 56, gunMs: 122, lives: 5, stick: 6,
+    body: 0xf4f3ec, wing: 0xbcc3c7, detail: 0x1b6f7a, xp: 97000 },
+  { id: 'beluga', label: 'Airbus BelugaXL', year: 2020, era: 'civil', desc: 'A smiling white whale that carries the wings of other airliners',
+    form: { airframe: 'beluga', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 36, climb: 13, dive: 18, bombs: 70, gunMs: 124, lives: 6, stick: 8,
+    body: 0xf3f5f4, wing: 0x1f5f9e, detail: 0x153f6e, xp: 148000 },
+  { id: 'tu144', label: 'Tupolev Tu-144', year: 1968, era: 'civil', desc: 'The first supersonic airliner: it flew two months before Concorde',
+    form: { airframe: 'tu144', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 44, climb: 21, dive: 26, bombs: 44, gunMs: 116, lives: 4, thirst: 1.4,
+    body: 0xf3f4f1, wing: 0xdfe3e3, detail: 0x24508e, xp: 162000 },
   // Prototypes
   { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
     form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
@@ -963,15 +1044,25 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   c5: { whine: 1900, hiss: 0.9, roar: 1, burner: 0 }, // the moan of the first really big fans
   b757: { whine: 2450, hiss: 0.75, roar: 0.9, burner: 0 },
   md80: { whine: 3150, hiss: 0.95, roar: 0.95, burner: 0 },
+  vampire: { whine: 2150, hiss: 0.8, roar: 0.75, burner: 0 }, // one fat centrifugal Goblin
+  draken: { whine: 2450, hiss: 1.05, roar: 1.2, burner: 1.05 },
+  a7: { whine: 2900, hiss: 0.95, roar: 0.95, burner: 0 },
+  victor: { whine: 2250, hiss: 0.95, roar: 1.2, burner: 0 },
+  su25: { whine: 3000, hiss: 0.95, roar: 1, burner: 0 },
+  tu160: { whine: 2350, hiss: 1.15, roar: 1.5, burner: 1.25 }, // the most powerful engines on any warplane
+  j20: { whine: 2950, hiss: 1.1, roar: 1.2, burner: 1.05 },
+  tristar: { whine: 2000, hiss: 0.75, roar: 0.9, burner: 0 }, // the buzz of three RB211s
+  beluga: { whine: 2150, hiss: 0.75, roar: 0.95, burner: 0 },
+  tu144: { whine: 2300, hiss: 1.2, roar: 1.45, burner: 1.2 },
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
-const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15' };
-const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110'];
+const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15', su25: 'f15', tu160: 'f15', j20: 'f15', skyraider: 'mig15', vampire: 'mig15' };
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m'];
 const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';
