@@ -1254,7 +1254,7 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'ia38', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'retract', wings: [] },
     steer: 41, climb: 11, dive: 15, bombs: 70, gunMs: 130, lives: 4,
     body: 0xbfc6c8, wing: 0xa7b0b3, detail: 0x74acd6, xp: 64500 },
-  { id: 'bombi', label: 'FMA AeMB.2 Bombi', year: 1936, era: 'interwar', desc: 'A bomber with one engine, a crew of three and long trousers on its wheels',
+  { id: 'bombi', label: 'FMA AeMB.1 Bombi', year: 1936, era: 'interwar', desc: 'A bomber with one engine, a crew of three and long trousers on its wheels',
     form: { airframe: 'bombi', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'open', wings: [] },
     steer: 48, climb: 13, dive: 19, bombs: 32, gunMs: 124, lives: 2,
     body: 0xbfc5c6, wing: 0xa9b1b3, detail: 0x74acd6, xp: 21500 },

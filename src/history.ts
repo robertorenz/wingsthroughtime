@@ -2218,13 +2218,13 @@ export const HISTORY: Record<string, History> = {
     facts: ['The door at the back could be opened in flight, so that loads could be dropped.', 'The four propellers are behind the wing, and push.', 'It has no tail. The fins stand near the wingtips.', 'It ended up on show at a school, until a fire destroyed it. People suspected arson.'],
   },
   bombi: {
-    maker: 'FMA', country: 'Argentina', role: 'Bomber', mark: 'AeMB.2', flew: 'Mid-1930s', built: '15', crew: '3',
+    maker: 'FMA', country: 'Argentina', role: 'Bomber', mark: 'AeMB.1', flew: 'Mid-1930s', built: '15', crew: '3',
     engine: 'Wright R-1820-F3 Cyclone 9-cylinder radial, 715 hp', kmh: 285, span: 17.2, wiki: 'FMA_AeMB.2',
     story: [
       'The government factory at Córdoba had been building foreign types since 1927. This was one of the first warplanes of its own: a clean monoplane with no wires or struts, when many air forces still flew biplanes. Its wheels were fixed, and covered with long fairings that everybody called trousers.',
-      'The first version, the AeMB.1, had a gun turret on its back. It made the aircraft unsteady, so on the AeMB.2 it was left off, and the gunner fired from below instead. Fifteen served from 1936 to 1945. Two were lost in accidents.',
+      'This is the first version, the AeMB.1, with a glass gun turret on its back. The turret made the aircraft unsteady, so it was left off the AeMB.2 that followed. Fifteen served from 1936 to 1945. Two were lost in accidents.',
     ],
-    facts: ['It carried 400 kilos of bombs.', 'Its fixed machine gun was a Danish Madsen.', 'The Calquín was built in the same way, ten years later.', 'No good colour photograph was found for this model, so the markings are an informed guess.'],
+    facts: ['It carried 400 kilos of bombs.', 'Its fixed machine gun was a Danish Madsen.', 'The speed and power given here are those of the AeMB.2.', 'The Calquín was built in the same way, ten years later.', 'The shape follows a black and white photograph. The colours of the rudder are a guess.'],
   },
   dl22: {
     maker: 'FMA', country: 'Argentina', role: 'Advanced trainer', mark: 'I.Ae. 22 DL', flew: '8 August 1944', built: 'About 200', crew: '2',
@@ -2323,7 +2323,7 @@ export const HISTORY: Record<string, History> = {
       'Teziutlán is a town in the mountains of Puebla. Sea is not the sea, but Antonio Sea, the engineer who had helped to design the Sonora twenty years before. General Roberto Fierro, a famous long-distance pilot, commanded the air force and found the money to have his trainer built there.',
       'It flew in February 1942 and did what was asked of it, and the government ordered fifty. Then the air force got a new commander, who worked out that it was cheaper to buy Fairchild trainers from the United States. Six had been finished. They went to the training squadrons.',
     ],
-    facts: ['Apart from the engine, 95 percent of it was made in Mexico.', 'Three months after its first flight Mexico entered the Second World War.', 'Student and instructor sit in two open cockpits, one behind the other.', 'No colour picture was found for this model. The blue and yellow are borrowed from other trainers of the time.'],
+    facts: ['Apart from the engine, 95 percent of it was made in Mexico.', 'Three months after its first flight Mexico entered the Second World War.', 'Student and instructor sit in two open cockpits, one behind the other.', 'The blue, the yellow and the lettering follow a colour picture of the aircraft. No photograph from the 1940s was found to check them against.'],
   },
   tauro: {
     maker: 'Fábrica de Aviones Anahuac', country: 'Mexico', role: 'Crop duster', mark: 'Tauro 300', flew: '3 December 1968', built: '12', crew: '1',
