@@ -1812,6 +1812,186 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['To make room for the long cannon, the cockpit of the Yak-9T was moved back 40 centimetres.', 'The later Yak-9K had a 45 mm cannon. Fired at low speed, it threw the pilot back and forth in the seat.', 'The French pilots of the Normandie-Niemen flew it before they were given the Yak-3.', 'North Korea still used it in the Korean War.'],
   },
+  p11: {
+    maker: 'PZL', country: 'Poland', role: 'Fighter', mark: 'P.11c', flew: 'August 1931', built: '325', crew: '1',
+    engine: 'Bristol Mercury V S2 9-cylinder radial, about 600 hp', kmh: 390, span: 10.72, wiki: 'PZL_P.11',
+    story: [
+      'Its designer, Zygmunt Puławski, bent the wings like those of a gull so that the pilot could see over them, at a time when most fighters were still biplanes. People spoke of the Polish wing. He never saw this one fly: he was killed in a crash earlier in 1931.',
+      'When it entered service it was perhaps the most advanced fighter in the world. By September 1939 it was old, slower than many of the bombers it was sent to stop. Polish pilots took off in it all the same, and are credited with at least 110 victories for about 100 of their own.',
+    ],
+    facts: ['The first aircraft shot down in the Second World War was a P.11, flown by Captain Mieczysław Medwecki, at dawn on 1 September 1939.', 'Twenty minutes later came the first Allied victory in the air, and that was scored in a P.11 too.', 'The ribs you see on the wing are the metal skin itself, pressed into waves to make it stiff.', 'One is left. It is in the Polish Aviation Museum in Kraków.'],
+  },
+  cr42: {
+    maker: 'Fiat', country: 'Italy', role: 'Fighter', mark: 'CR.42 Falco', flew: 'May 1938', built: 'More than 1,800', crew: '1',
+    engine: 'Fiat A.74 14-cylinder radial, 840 hp', kmh: 441, span: 9.7, wiki: 'Fiat_CR.42_Falco',
+    story: [
+      'Falco means falcon. It was a biplane with an open cockpit and fixed wheels that entered service in May 1939, when the rest of the world was changing to fast monoplanes. Italian pilots loved to turn, and there was very little that could turn with it.',
+      'It fought over France, England, Malta, Greece and North Africa. British intelligence noted that it was exceptionally agile and "immensely strong", but Hurricanes and Spitfires could come and go as they pleased. More of them were built than of any other Italian aircraft of the war.',
+    ],
+    facts: ['Captain Mario Visintini won most of his victories in one over East Africa. He was the top biplane ace of the Second World War.', 'Some flew in the Battle of Britain, in November 1940, from bases in Belgium.', 'Belgium, Hungary and Sweden bought it too.', 'One was tried with an engine from Germany. It reached 518 km/h, and still nobody wanted another biplane.'],
+  },
+  d520: {
+    maker: 'Dewoitine', country: 'France', role: 'Fighter', mark: 'D.520', flew: 'October 1938', built: 'About 900', crew: '1',
+    engine: 'Hispano-Suiza 12Y-45 V-12, 950 hp', kmh: 560, span: 10.2, wiki: 'Dewoitine_D.520',
+    story: [
+      'The French air force asked for a modern fighter in 1936 and got a very good one, but the factory needed time. When the Germans attacked on 10 May 1940, 246 had been made and only 79 accepted. One group was ready to fight.',
+      'It was slower than the Messerschmitt 109 and turned better. In a few weeks its pilots claimed 114 aircraft and lost 85 of their own. Afterwards it flew for almost everybody: Vichy France, the Free French, Italy, Bulgaria, and Germany, which trained pilots on it.',
+    ],
+    facts: ['A 20 mm cannon fires through the hub of the propeller, with two machine guns in each wing.', 'The pilot sits so far back because the main fuel tank is in front.', 'Pierre Le Gloan shot down German, Italian and British aircraft in it, as France changed sides around him.', 'The last one retired in September 1953.'],
+  },
+  ki43: {
+    maker: 'Nakajima', country: 'Japan', role: 'Fighter', mark: 'Ki-43-II', flew: 'January 1939', built: '5,919', crew: '1',
+    engine: 'Nakajima Ha-115 14-cylinder radial, 1,300 hp', kmh: 530, span: 10.84, wiki: 'Nakajima_Ki-43_Hayabusa',
+    story: [
+      'Hayabusa means peregrine falcon. The Army wanted a fighter that could turn like the old one and go faster, and everything was left out to keep it light: armour, heavy guns, even some of the metal. The first ones were not good enough. Special flaps, shaped like a butterfly’s wings, saved it.',
+      'For the first months of the Pacific war it ruled the sky over Malaya, Burma and the Dutch East Indies. Then the enemy learned not to turn with it. It stayed in production to the end, and most of the Army’s aces won most of their victories in it.',
+    ],
+    facts: ['Americans called it the Army Zero. Its official Allied name was Oscar.', 'Its guns were two machine guns, about a quarter of what an American fighter carried.', 'The designer, Hideo Itokawa, later became the father of Japan’s space rockets. The asteroid Itokawa is named after him.', 'After the war, French pilots flew some in Indochina and Indonesians flew others.'],
+  },
+  pe2: {
+    maker: 'Petlyakov', country: 'Soviet Union', role: 'Dive bomber', mark: 'Pe-2', flew: 'December 1939', built: 'About 11,400', crew: '3',
+    engine: '2 × Klimov M-105 V-12, 1,100 hp each', kmh: 540, span: 17.16, wiki: 'Petlyakov_Pe-2',
+    story: [
+      'Vladimir Petlyakov was arrested in Stalin’s purges and put to work in a special prison for engineers. There his team designed a fighter for great heights. In May 1940 they were told to make it a dive bomber instead, and were given 45 days. They watched the prototype fly over Red Square from the roof of their prison.',
+      'It worked, and Petlyakov was set free. The Pe-2 was so fast that the British Hurricanes sent to escort it over northern Russia had trouble keeping up. In the end three out of four of the Soviet Union’s twin-engined bombers were Pe-2s.',
+    ],
+    facts: ['Crews called it Peshka, the pawn in chess.', 'Petlyakov was killed in January 1942 as a passenger in one of his own aircraft.', 'A regiment of women led by Marina Raskova, and after her death by a man, Valentin Markov, flew it to the end of the war.', 'The red grilles under the wings are dive brakes.'],
+  },
+  sm79: {
+    maker: 'Savoia-Marchetti', country: 'Italy', role: 'Bomber and torpedo bomber', mark: 'SM.79', flew: 'September 1934', built: 'About 1,240', crew: '6',
+    engine: '3 × Alfa Romeo 126 or 128 9-cylinder radials, up to 860 hp each', kmh: 460, span: 20.2, wiki: 'Savoia-Marchetti_SM.79_Sparviero',
+    story: [
+      'It was designed as a fast transport for eight passengers, and entered for an air race to Australia, but was not ready in time. Then the air force noticed how fast it was. Between 1937 and 1939 these aircraft set 26 world records.',
+      'The bomber got a hump on its back for the guns, and a tub below for the man who aimed. As a level bomber it often missed ships. With a torpedo, dropped from close to the water, it did not, and it became the most feared Italian aircraft of the war in the Mediterranean.',
+    ],
+    facts: ['Sparviero means sparrowhawk. British propaganda said that its crews called it the damned hunchback.', 'Under the cloth and plywood is a frame of steel tubes.', 'In 1942 one was flown by radio, full of explosives, at a British fleet. The control failed and it crashed in Algeria.', 'Lebanon flew it until about 1965. It gave its last two back to Italy, and those are the only complete ones left.'],
+  },
+  halifax: {
+    maker: 'Handley Page', country: 'United Kingdom', role: 'Heavy bomber', mark: 'B Mk III', flew: 'October 1939', built: '6,178', crew: '7',
+    engine: '4 × Bristol Hercules XVI 14-cylinder radials, 1,615 hp each', kmh: 454, span: 31.75, wiki: 'Handley_Page_Halifax',
+    story: [
+      'It went to war before the Lancaster and stayed in its shadow. The first ones, with Merlin engines, were slow and could be dangerous to handle. The Mark III, with Hercules radials, bigger fins and a clear nose, was a different aircraft, and its crews would not hear a word against it.',
+      'Halifaxes made more than 73,000 bombing sorties. They also laid mines, hunted submarines, towed gliders and dropped agents into occupied Europe, jobs for which the Lancaster was not used much. More than 1,800 did not come back.',
+    ],
+    facts: ['The one you fly is LV907 of 158 Squadron, which was given every bad omen the crew could think of and named Friday the 13th. It survived 128 missions.', 'The head of Bomber Command thought the Halifax much worse than the Lancaster. Many of the men who flew it disagreed.', 'A chicken farmer on the island of Lewis used the body of one as a hen house. It is now part of the Halifax in the Yorkshire Air Museum.'],
+  },
+  tempest: {
+    maker: 'Hawker', country: 'United Kingdom', role: 'Fighter', mark: 'Mk V', flew: 'September 1942', built: '1,702', crew: '1',
+    engine: 'Napier Sabre IIB H-24, 2,420 hp', kmh: 700, span: 12.5, wiki: 'Hawker_Tempest',
+    story: [
+      'The Typhoon was fast, but its thick wing met a wall of air in a dive. Hawker gave it a new one, thin and curved, and the change was so great that the aircraft got a new name. Low down, it was the fastest fighter with a single propeller of the whole war.',
+      'In June 1944 the first flying bombs came over the Channel, too fast for most fighters. Tempests shot down 638 of them, about a third of all that fell to aircraft. Then they moved to the continent and hunted trains, and jets as they came in to land.',
+    ],
+    facts: ['At first it was to be called the Typhoon II.', 'The engine has 24 cylinders in the shape of an H, and two crankshafts.', 'If the guns were empty, a pilot could put a wingtip under that of a flying bomb and tip it over.', 'The later Tempest II had a round engine and came too late for the war.'],
+  },
+  ar234: {
+    maker: 'Arado', country: 'Germany', role: 'Jet bomber and reconnaissance aircraft', mark: 'Ar 234 B-2', flew: 'July 1943', built: '214', crew: '1',
+    engine: '2 × Junkers Jumo 004B turbojets, about 1,980 lbf each', kmh: 742, span: 14.41, wiki: 'Arado_Ar_234_Blitz',
+    story: [
+      'It was the first jet bomber in the world to go to war. The body was so slim, and so full of fuel, that there was no room for wheels. The first ones took off from a trolley and landed on skids, which left them lying about the airfield. The B model was made a little wider and got a proper undercarriage.',
+      'On 2 August 1944 one flew over the beaches of Normandy and photographed them all, untouched: the first reconnaissance flight by a jet. In March 1945 they attacked the bridge at Remagen again and again. By then there was hardly any fuel, and most stood on the ground.',
+    ],
+    facts: ['An Ar 234 was the last German aircraft over Britain, in April 1945.', 'To aim from high up, the pilot let the autopilot fly, swung the control column aside and bent over the bomb sight.', 'One prototype had four engines, and was the first aircraft with four jets to fly.', 'One is left, in the Smithsonian’s museum near Washington.', 'Real ones mostly had no guns at all. In the game you get some.'],
+  },
+  panther: {
+    maker: 'Grumman', country: 'United States', role: 'Carrier fighter', mark: 'F9F-5', flew: 'November 1947', built: '1,385', crew: '1',
+    engine: 'Pratt & Whitney J48 turbojet, 6,250 lbf', kmh: 932, span: 11.58, wiki: 'Grumman_F9F_Panther',
+    story: [
+      'Grumman had made the Wildcat, the Hellcat and the Bearcat. The Panther was its first jet: plain straight wings that behaved well over a ship, four cannon in the nose, and fuel tanks on the wingtips that never came off.',
+      'On 3 July 1950, days after the Korean War began, one shot down a Yak-9: the first victory of a US Navy jet. Its main work was bombing and firing rockets at the ground. The MiG-15 was faster, but Panthers claimed seven of those as well.',
+    ],
+    facts: ['In November 1952 Lieutenant Royce Williams fought seven Soviet MiG-15s near the border and shot down four. It was kept secret for decades.', 'Neil Armstrong flew one in Korea. A cable strung across a valley cut a piece off the wing, and he had to eject.', 'John Glenn flew it too, and so did Ted Williams, the baseball star.', 'It was the first jet of the Blue Angels.'],
+  },
+  f84: {
+    maker: 'Republic', country: 'United States', role: 'Fighter-bomber', mark: 'F-84G', flew: 'February 1946', built: '4,450', crew: '1',
+    engine: 'Allison J35 turbojet, 5,560 lbf', kmh: 1001, span: 11.1, wiki: 'Republic_F-84_Thunderjet',
+    story: [
+      'Republic had built the Thunderbolt, and made the simplest jet it could: air goes in at the front, fire comes out at the back. The early ones were weak and gave a great deal of trouble. By the time of the Korean War it had grown up.',
+      'Against the MiG-15 it was too slow. Against the ground it did more than any other: 86,408 sorties, and by the Air Force’s count 60 per cent of all the ground targets destroyed in the war.',
+    ],
+    facts: ['It needed so much runway that pilots called it the World’s Fastest Tricycle. They also said it had a device that sniffed for the dirt at the far end before it would lift off.', 'The F-84G was the first fighter built to be refuelled in the air, and the first with a single seat that could carry an atomic bomb.', 'It was the first aircraft of the Thunderbirds.', 'Some experiments had it hanging under a bomber, or fastened to the bomber’s wingtips.'],
+  },
+  canberra: {
+    maker: 'English Electric', country: 'United Kingdom', role: 'Jet bomber', mark: 'B.2', flew: 'May 1949', built: 'About 1,350, counting those made in Australia and the United States', crew: '3',
+    engine: '2 × Rolls-Royce Avon turbojets, 6,500 lbf each', kmh: 917, span: 19.51, wiki: 'English_Electric_Canberra',
+    story: [
+      'Britain’s first jet bomber had no guns. Its broad wings took it so high that for years no fighter could reach it. In February 1951 one became the first jet to cross the Atlantic without stopping for fuel, on its way to be shown to the Americans, who then built 403 as the B-57.',
+      'It broke one record after another, and in 1957 climbed to 70,310 feet, more than 21 kilometres. It fought at Suez, over Malaya and Vietnam, and on both sides when India fought Pakistan. The RAF took its last ones out of service in 2006, 57 years after the first flight.',
+    ],
+    facts: ['In 1953 one won the air race from London to Christchurch in New Zealand, in 23 hours and 51 minutes. Nobody has beaten that time.', 'The black and yellow bands were painted on for the attack on Suez in 1956.', 'NASA still flies three of the American ones, up to the edge of space, for research.', 'Two of the crew sat in the dark behind the pilot, with hardly a window.'],
+  },
+  f106: {
+    maker: 'Convair', country: 'United States', role: 'Interceptor', mark: 'F-106A', flew: 'December 1956', built: '342', crew: '1',
+    engine: 'Pratt & Whitney J75 turbojet, 24,500 lbf with afterburner', kmh: 2455, mach: 2.3, span: 11.67, wiki: 'Convair_F-106_Delta_Dart',
+    story: [
+      'It had one job: to meet Soviet bombers before they reached America. Computers on the ground could steer it by radio, straight to the target, with the pilot along to manage things. The missiles waited inside a bay in the belly. They called it the Ultimate Interceptor.',
+      'On 15 December 1959 Major Joseph Rogers flew one at 2,455.79 km/h, the world speed record. No aircraft with a single jet engine has officially gone faster since. The bombers never came, and the F-106 never fired a shot in anger.',
+    ],
+    facts: ['In 1970 one went into a flat spin over Montana and the pilot ejected. The aircraft then righted itself and slid to a stop on its belly in a snowy field, engine running. It was repaired, and is remembered as the Cornfield Bomber.', 'That same aircraft is in the US Air Force museum in Ohio.', 'It grew out of the F-102, with a waist like a bottle to slip through the sound barrier.', 'The last ones served as targets for missiles.'],
+  },
+  mig23: {
+    maker: 'Mikoyan-Gurevich', country: 'Soviet Union', role: 'Fighter', mark: 'MiG-23MF', flew: 'June 1967', built: '5,047', crew: '1',
+    engine: 'Tumansky R-29 turbojet, about 27,500 lbf with afterburner', kmh: 2500, mach: 2.35, span: 13.97, wiki: 'Mikoyan-Gurevich_MiG-23',
+    story: [
+      'The MiG-21 was light and simple, with a short reach and a small radar. Its successor was to have a big radar, long-range missiles and still use short runways. The answer was wings that move: spread to land, half back to fight, all the way back to run.',
+      'More were built than of any other aircraft with swinging wings. It was the first Soviet fighter that could find and hit a target flying below it, close to the ground. It accelerated like few others, but turned badly, and pilots had to treat it with respect.',
+    ],
+    facts: ['In July 1989 a pilot ejected from one over Poland when its engine seemed to fail. It recovered and flew on by itself for 900 kilometres, over Germany and the Netherlands, and crashed in Belgium.', 'The keel under the tail folds sideways for landing, or it would touch the ground.', 'The pilot looked back with a periscope in the frame of the canopy.', 'NATO called it the Flogger.'],
+  },
+  buccaneer: {
+    maker: 'Blackburn', country: 'United Kingdom', role: 'Low-level strike aircraft', mark: 'S.2B', flew: 'April 1958', built: '211', crew: '2',
+    engine: '2 × Rolls-Royce Spey turbofans, about 11,000 lbf each', kmh: 1074, mach: 0.95, span: 13.41, wiki: 'Blackburn_Buccaneer',
+    story: [
+      'The Royal Navy was worried by a new class of big Soviet cruisers. Rather than build cruisers too, it asked for an aircraft that could come in just above the waves, below the reach of their radar. Everything about it is made for that: thick skin, small wings, a bomb bay inside, and a door that turns over instead of opening.',
+      'Small wings are bad for landing on ships, so air from the engines is blown over them, which gave almost half as much lift again. After the Navy’s big carriers were gone the RAF flew it. In 1991 it went to the Gulf War at short notice, to point lasers for other people’s bombs and then to drop its own.',
+    ],
+    facts: ['Its crews called it the Banana Jet, after the code name BNA.', 'The end of the tail splits into two big doors that open as an air brake.', 'In 1965 one flew from Canada to Scotland without refuelling, the first crossing of that kind by an aircraft of the Fleet Air Arm.', 'The last RAF ones retired in March 1994. The desert pink is that of the Gulf War.'],
+  },
+  tu22m: {
+    maker: 'Tupolev', country: 'Soviet Union', role: 'Supersonic bomber', mark: 'Tu-22M3', flew: 'August 1969', built: '497', crew: '4',
+    engine: '2 × Kuznetsov NK-25 turbofans, about 55,000 lbf each with afterburner', kmh: 1997, mach: 1.88, span: 34.28, wiki: 'Tupolev_Tu-22M',
+    story: [
+      'The Tu-22 was fast, unreliable and dangerous to land. Tupolev offered the government an improved version, and kept the name so that it would be approved. In truth it was a new aircraft, with swinging wings and engines in the body.',
+      'Its prey was the aircraft carrier. It was to run in at supersonic speed and let go a missile as big as a fighter from hundreds of kilometres away. In the end it was used against land: in Afghanistan, Chechnya, Georgia, Syria, and in the war against Ukraine.',
+    ],
+    facts: ['NATO called it the Backfire.', 'For years nobody in the West was sure how far it could fly, and it was argued over in the talks on limiting nuclear weapons.', 'A cannon in the tail is aimed by a camera and a radar.', 'Ukraine inherited 60 of them and scrapped them all by 2006, except for a few in museums.'],
+  },
+  viscount: {
+    maker: 'Vickers', country: 'United Kingdom', role: 'Short and medium-range airliner', mark: 'Type 810', flew: 'July 1948', built: '445', crew: '2, plus up to 75 passengers',
+    engine: '4 × Rolls-Royce Dart 525 turboprops, 1,990 hp each', kmh: 566, span: 28.56, wiki: 'Vickers_Viscount',
+    story: [
+      'In the middle of the war a British committee sat down to think about the airliners of the peace. One of its ideas was a small one with turbines that turn propellers. On 29 July 1950 it carried paying passengers from London to Paris, the first scheduled flight of any aircraft with turbine engines.',
+      'Regular service began in April 1953. After the shaking and roar of piston engines, people could not believe how quiet it was. Airlines all over the world bought it, even in the United States. Howard Hughes flew one and at once ordered fifteen.',
+    ],
+    facts: ['To show how smooth it was, people stood coins and pencils on end on the tables.', 'Its oval windows measure 48 by 66 centimetres, some of the biggest on any airliner.', 'The last flight with passengers in Britain was on 18 April 1996, exactly 43 years after the first regular service.'],
+  },
+  caravelle: {
+    maker: 'Sud Aviation', country: 'France', role: 'Short and medium-range airliner', mark: 'Caravelle III', flew: 'May 1955', built: '282', crew: '3, plus 80 passengers',
+    engine: '2 × Rolls-Royce Avon turbojets, about 11,400 lbf each', kmh: 805, pace: 'Cruising speed', span: 34.3, wiki: 'Sud_Aviation_Caravelle',
+    story: [
+      'The first jet airliners were made for oceans. France built one for shorter flights, and put its engines where nobody had before: on either side of the tail. The wing stayed clean, the cabin stayed quiet, and before long half the world’s small jets looked like that.',
+      'To save time the nose and cockpit were taken over from the British Comet. Yvonne de Gaulle christened the first one in April 1955, before her husband was president. Airlines in Europe, Africa and America bought it, and the last ones flew until 2005.',
+    ],
+    facts: ['The windows are triangles with round corners: small, but you can look down as far as through a big one.', 'On one publicity flight it climbed over Paris, cut its engines and glided all the way to Dijon.', 'In the 1960s it learned to land by itself, among the first airliners that could.', 'United was the only airline in the United States that ordered it.'],
+  },
+  a350: {
+    maker: 'Airbus', country: 'France, Germany, United Kingdom and Spain', role: 'Long-range airliner', mark: 'A350-900', flew: 'June 2013', built: 'More than 700 so far', crew: '2, plus about 315 passengers',
+    engine: '2 × Rolls-Royce Trent XWB turbofans, 84,200 lbf each', kmh: 903, pace: 'Cruising speed', span: 64.75, wiki: 'Airbus_A350',
+    story: [
+      'When Boeing announced the Dreamliner, Airbus offered an older design with new engines. Airlines said, some of them in public, that this was not good enough. So Airbus began again with a clean sheet. The A350 is its first airliner made mostly of carbon fibre.',
+      'It first carried passengers for Qatar Airways in January 2015. Its reach is enormous: the longest regular flights in the world, from Singapore to New York, more than 18 hours without a stop, are flown by a special version of it.',
+    ],
+    facts: ['XWB, the letters in the name of its engine, stand for extra wide body.', 'In the air the wing flaps move by themselves, a little at a time, to keep the best shape as the fuel burns away.', 'The dark mask round the cockpit windows is the quickest way to tell it from every other airliner.'],
+  },
+  solar: {
+    maker: 'Solar Impulse', country: 'Switzerland', role: 'Solar-powered aircraft', mark: 'HB-SIB', flew: 'June 2014', built: '1, after a smaller prototype', crew: '1',
+    engine: '4 × electric motors, 17.4 hp each', kmh: 140, span: 71.9, wiki: 'Solar_Impulse',
+    story: [
+      'Bertrand Piccard, who had been round the world in a balloon, and the engineer André Borschberg wanted to do it again without a drop of fuel. The wing is wider than a jumbo jet’s and covered in solar cells. The whole aircraft weighs 2.3 tonnes, little more than a large car.',
+      'They left Abu Dhabi on 9 March 2015, taking turns alone in the tiny cockpit, and were back on 26 July 2016. By day it climbed and filled its batteries. By night it glided down slowly and used them. From Japan to Hawaii Borschberg flew for 117 hours and 52 minutes.',
+    ],
+    facts: ['That flight over the Pacific is still the longest that any pilot has flown alone in an aeroplane.', 'The batteries got too hot on the way. They had to be replaced, and the journey stopped in Hawaii for nine months.', 'The pilot could sleep for 20 minutes at a time, while the autopilot kept watch.', 'Over a day and a night the motors of the smaller prototype averaged about 8 horsepower, much the same as the engine of the Wright brothers.'],
+  },
   folgore: {
     maker: 'Macchi', country: 'Italy', role: 'Fighter', mark: 'C.202 Folgore', flew: 'August 1940', built: 'About 1,150', crew: '1',
     engine: 'Alfa Romeo RA.1000, a Daimler-Benz DB 601 built in Italy, 1,160 hp', kmh: 600, span: 10.58, wiki: 'Macchi_C.202_Folgore',

@@ -238,6 +238,26 @@ import { DEFIANT } from './defiant';
 import { BLENHEIM } from './blenheim';
 import { LA5 } from './la5';
 import { YAK9 } from './yak9';
+import { CR42 } from './cr42';
+import { P11 } from './p11';
+import { D520 } from './d520';
+import { KI43 } from './ki43';
+import { PE2 } from './pe2';
+import { SM79 } from './sm79';
+import { HALIFAX } from './halifax';
+import { TEMPEST } from './tempest';
+import { AR234 } from './ar234';
+import { PANTHER } from './panther';
+import { F84 } from './f84';
+import { CANBERRA } from './canberra';
+import { F106 } from './f106';
+import { MIG23 } from './mig23';
+import { BUCCANEER } from './buccaneer';
+import { TU22M } from './tu22m';
+import { VISCOUNT } from './viscount';
+import { CARAVELLE } from './caravelle';
+import { A350 } from './a350';
+import { SOLAR } from './solar';
 import { JUNEBUG, SILVERDART } from './aea';
 import { aced } from './ace';
 
@@ -448,6 +468,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   la7: (s) => assemble(LA7, s),
   la5: (s) => assemble(LA5, s),
   yak9: (s) => assemble(YAK9, s),
+  cr42: (s) => assemble(CR42, s),
+  p11: (s) => assemble(P11, s),
+  d520: (s) => assemble(D520, s),
+  ki43: (s) => assemble(KI43, s),
+  pe2: (s) => assemble(PE2, s),
+  sm79: (s) => assemble(SM79, s),
+  halifax: (s) => assemble(HALIFAX, s),
+  tempest: (s) => assemble(TEMPEST, s),
+  ar234: (s) => assemble(AR234, s),
+  panther: (s) => assemble(PANTHER, s),
+  f84: (s) => assemble(F84, s),
+  canberra: (s) => assemble(CANBERRA, s),
+  f106: (s) => assemble(F106, s),
+  mig23: (s) => assemble(MIG23, s),
+  buccaneer: (s) => assemble(BUCCANEER, s),
+  tu22m: (s) => assemble(TU22M, s),
+  viscount: (s) => assemble(VISCOUNT, s),
+  caravelle: (s) => assemble(CARAVELLE, s),
+  a350: (s) => assemble(A350, s),
+  solar: (s) => assemble(SOLAR, s),
   do17: (s) => assemble(DO17, s),
   defiant: (s) => assemble(DEFIANT, s),
   blenheim: (s) => assemble(BLENHEIM, s),

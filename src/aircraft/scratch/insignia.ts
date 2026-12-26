@@ -3,7 +3,7 @@ export type Insignia =
   | 'cross' | 'french' | 'rfc' | 'balken'
   | 'rafB' | 'rafA' | 'rafA1' | 'rafPale'
   | 'star30' | 'star42' | 'star43' | 'star47' | 'starGrey' | 'china' | 'soviet' | 'vietnam' | 'hinomaru' | 'sweden'
-  | 'italy' | 'imperial' | 'prc' | 'savoia';
+  | 'italy' | 'imperial' | 'prc' | 'savoia' | 'poland';
 
 type Pts = [number, number][];
 export interface Layer { pts: Pts; hex: number }
@@ -49,6 +49,10 @@ export function layers(kind: Insignia, r: number): Layer[] {
     case 'imperial': return of([ring(r), 0xa8301f], [ring(r * 0.82), 0x2b4a86], [ring(r * 0.62), WHITE]);
     case 'savoia': return of([ring(r), 0xa8301f], [ring(r * 0.68), WHITE], [ring(r * 0.36), 0x3e6b45]);
     case 'prc': return of([rect(r * 1.95, r * 0.34), 0xd9b13a], [rect(r * 1.88, r * 0.27), 0xb3281f], [star(r * 1.1), 0xd9b13a], [star(r * 0.94), 0xb3281f]);
+    case 'poland': { // four squares, each edged in the colour of its neighbour
+      const sq = (x: number, y: number, a: number, z: number): Pts => [[a, a], [z, a], [z, z], [a, z]].map(([u, v]): [number, number] => [u * x * r, v * y * r]), quads = [[-1, 1], [1, 1], [-1, -1], [1, -1]];
+      return of(...quads.map(([x, y]): [Pts, number] => [sq(x, y, 0, 1), x * y < 0 ? 0xb3261e : WHITE]), ...quads.map(([x, y]): [Pts, number] => [sq(x, y, 0, 0.8), x * y < 0 ? WHITE : 0xb3261e]));
+    }
     case 'hinomaru': return of([ring(r), 0xb3261e]);
     case 'sweden': return of([ring(r), 0xe2b93b], [ring(r * 0.84), 0x2a5aa0], ...([[0, 0.34], [-0.36, -0.26], [0.36, -0.26]] as const).map(([x, y]): [Pts, number] => [crown(r * 0.3).map(([u, v]): [number, number] => [u + x * r, v + y * r]), 0xe2b93b]));
   }

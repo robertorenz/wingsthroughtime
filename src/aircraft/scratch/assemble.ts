@@ -667,7 +667,7 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
     const flip = (p: Pt[]) => (side > 0 ? p : mirrorX(p));
     const uv = (x: number, z: number) => R.horiz.uv(Math.abs(x), -z);
     if (T.stab) {
-      const stab = stat(tailPlate(flip(T.stab), 'h', 0.045, hE, uv, M.tail));
+      const stab = droop(stat(tailPlate(flip(T.stab), 'h', 0.045, hE, uv, M.tail)), side, T.droop);
       stab.position.copy(hE);
       a.add(stab);
     }
@@ -907,7 +907,7 @@ function buildLow(d: Airframe): PlaneModel {
   for (const side of [1, -1] as const) {
     const flip = (p: Pt[]) => (side > 0 ? p : mirrorX(p));
     if (T.stab) {
-      const stab = stat(low.plate(flip(T.stab), 'h', 0.07, hE, c(L.tailplane)));
+      const stab = droop(stat(low.plate(flip(T.stab), 'h', 0.07, hE, c(L.tailplane))), side, T.droop);
       stab.position.copy(hE);
       a.add(stab);
     }

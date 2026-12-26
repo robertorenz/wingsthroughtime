@@ -1071,6 +1071,87 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'xb70', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
     steer: 47, climb: 20, dive: 28, bombs: 70, gunMs: 95, lives: 4, thirst: 1.3,
     body: 0xf2f3f1, wing: 0xf2f3f1, detail: 0x1d2f55, xp: 210000 },
+  // Twenty more: the ones the other air forces flew, and the jets in between
+  { id: 'p11', label: 'PZL P.11', year: 1934, era: 'interwar', desc: 'Poland’s gull-winged fighter: once the most modern anywhere, and still flying in 1939',
+    form: { airframe: 'p11', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'open', wings: [] },
+    steer: 53, climb: 17, dive: 20, bombs: 14, gunMs: 118,
+    body: 0x7c784f, wing: 0x6d6944, detail: 0x9db4bf, xp: 19000 },
+  { id: 'cr42', label: 'Fiat CR.42 Falco', year: 1938, era: 'interwar', desc: 'The last great biplane built in numbers: outpaced by everything, out-turned by nothing',
+    form: { airframe: 'cr42', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'open', wings: [] },
+    steer: 60, climb: 16.5, dive: 21, bombs: 20, gunMs: 112,
+    body: 0xbfa36d, wing: 0x66754a, detail: 0xece9df, xp: 23500 },
+  { id: 'd520', label: 'Dewoitine D.520', year: 1940, era: 'ww2', desc: 'The best French fighter of 1940: as good as its enemies, and too late',
+    form: { airframe: 'd520', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 63, climb: 16, dive: 24, bombs: 14, gunMs: 92,
+    body: 0x73868f, wing: 0x687049, detail: 0x775b42, xp: 32200 },
+  { id: 'ki43', label: 'Ki-43 Hayabusa', year: 1941, era: 'ww2', desc: 'The Army’s own Zero: two guns, no armour, and the tightest turn in the sky',
+    form: { airframe: 'ki43', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 77, climb: 18.5, dive: 22, bombs: 16, gunMs: 118, lives: 2,
+    body: 0xb9bfbd, wing: 0x4f6b4a, detail: 0xd9a52a, xp: 35800 },
+  { id: 'pe2', label: 'Petlyakov Pe-2', year: 1941, era: 'ww2', desc: 'The Pawn: a dive bomber designed in prison, and as fast as a fighter',
+    form: { airframe: 'pe2', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 15, dive: 28, bombs: 40, gunMs: 104,
+    body: 0x586c48, wing: 0x3b4837, detail: 0xb22a20, xp: 40500 },
+  { id: 'sm79', label: 'SM.79 Sparviero', year: 1937, era: 'ww2', desc: 'The damned hunchback: a record-breaking airliner that became a torpedo bomber',
+    form: { airframe: 'sm79', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 49, climb: 14, dive: 20, bombs: 44, gunMs: 116, lives: 4,
+    body: 0xbaa06b, wing: 0x61724a, detail: 0xece9df, xp: 33800 },
+  { id: 'halifax', label: 'Handley Page Halifax', year: 1943, era: 'ww2', desc: 'The other British heavy: four radials, 60 bombs, 4 lives, and an unlucky name for luck',
+    form: { airframe: 'halifax', fuselage: 'slim', nose: 'radial', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 41, climb: 13, dive: 17, bombs: 60, gunMs: 88, lives: 4,
+    body: 0x5b6f51, wing: 0x8a7452, detail: 0x2f3239, xp: 57500 },
+  { id: 'tempest', label: 'Hawker Tempest', year: 1944, era: 'ww2', desc: 'A Typhoon with thin wings: nothing with one propeller was faster low down',
+    form: { airframe: 'tempest', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 19, dive: 29.5, bombs: 30, gunMs: 76,
+    body: 0x56664e, wing: 0x707d86, detail: 0xb7c6b4, xp: 59500 },
+  { id: 'ar234', label: 'Arado Ar 234 Blitz', year: 1944, era: 'ww2', desc: 'The first jet bomber: one pilot in a glass nose, too fast to catch',
+    form: { airframe: 'ar234', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 57, climb: 16.5, dive: 27, bombs: 40, gunMs: 104, thirst: 1.1,
+    body: 0x545f49, wing: 0x6f7c57, detail: 0x9fb4bb, xp: 63500 },
+  { id: 'f84', label: 'F-84 Thunderjet', year: 1951, era: 'coldwar', desc: 'It used every metre of the runway, and then flattened every railway in Korea',
+    form: { airframe: 'f84', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 59, climb: 15.5, dive: 28.5, bombs: 50, gunMs: 78,
+    body: 0xc0c6ca, wing: 0xadb4b9, detail: 0xb8291f, xp: 70500 },
+  { id: 'panther', label: 'F9F Panther', year: 1949, era: 'coldwar', desc: 'The first Navy jet to win a dogfight: four cannon, and it lives on a carrier',
+    form: { airframe: 'panther', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 63, climb: 17, dive: 26, bombs: 34, gunMs: 82,
+    body: 0x243b5b, wing: 0x1b2f4a, detail: 0xb8291f, xp: 71500 },
+  { id: 'canberra', label: 'English Electric Canberra', year: 1951, era: 'coldwar', desc: 'Wings as broad as a barn door: higher than any fighter could follow for years',
+    form: { airframe: 'canberra', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 21, dive: 22, bombs: 60, gunMs: 116, thirst: 0.8,
+    body: 0x57664f, wing: 0x76818a, detail: 0xd9ae35, xp: 78500 },
+  { id: 'buccaneer', label: 'Blackburn Buccaneer', year: 1965, era: 'coldwar', desc: 'Built to slip in under the radar: rock-steady and fast where others shake apart',
+    form: { airframe: 'buccaneer', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 58, climb: 17, dive: 28, bombs: 64, gunMs: 112, thirst: 0.8,
+    body: 0xc8a788, wing: 0xb39577, detail: 0xa8301f, xp: 93000 },
+  { id: 'mig23', label: 'MiG-23', year: 1970, era: 'coldwar', desc: 'Swing wings and one huge engine: no other swing-wing was built in such numbers',
+    form: { airframe: 'mig23', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 65, climb: 24, dive: 30, bombs: 34, gunMs: 86, thirst: 1.1,
+    body: 0x5e704a, wing: 0x9d8a63, detail: 0xa9b9c0, xp: 96000 },
+  { id: 'f106', label: 'F-106 Delta Dart', year: 1959, era: 'coldwar', desc: 'The Ultimate Interceptor: the fastest aircraft that ever flew on a single jet',
+    form: { airframe: 'f106', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 25, dive: 30, bombs: 20, gunMs: 96, thirst: 1.2,
+    body: 0xb3bbbe, wing: 0xa1abaf, detail: 0x23508c, xp: 101000 },
+  { id: 'tu22m', label: 'Tupolev Tu-22M', year: 1972, era: 'coldwar', desc: 'The Backfire: a swing-wing bomber made to hunt aircraft carriers, 88 bombs and 4 lives',
+    form: { airframe: 'tu22m', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 47, climb: 20, dive: 27, bombs: 88, gunMs: 106, lives: 4,
+    body: 0xc3cdd1, wing: 0xeceeec, detail: 0x8e9a9f, xp: 122000 },
+  { id: 'viscount', label: 'Vickers Viscount', year: 1953, era: 'civil', desc: 'The first turboprop airliner: so smooth that coins stood on edge, three crates at a time',
+    form: { airframe: 'viscount', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 48, climb: 14.5, dive: 20, bombs: 42, gunMs: 125, stick: 3,
+    body: 0xf4f3ee, wing: 0xc9cfd2, detail: 0xb5292a, xp: 48500 },
+  { id: 'caravelle', label: 'Sud Caravelle', year: 1959, era: 'civil', desc: 'The first jet with its engines on the tail, and windows with three corners: three crates at a time',
+    form: { airframe: 'caravelle', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 53, climb: 16.5, dive: 22, bombs: 40, gunMs: 115, stick: 3, thirst: 0.9,
+    body: 0xf4f5f2, wing: 0xc9cfd2, detail: 0x1f4e86, xp: 81000 },
+  { id: 'a350', label: 'Airbus A350', year: 2015, era: 'civil', desc: 'Carbon fibre and curved wingtips: round half the world without a stop, six crates at a time',
+    form: { airframe: 'a350', fuselage: 'slim', nose: 'spinner', nation: 'fr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 48, climb: 17, dive: 22, bombs: 62, gunMs: 112, lives: 4, stick: 6, thirst: 0.5,
+    body: 0xf6f7f7, wing: 0xcbd1d4, detail: 0x0f5f73, xp: 132000 },
+  { id: 'solar', label: 'Solar Impulse 2', year: 2015, era: 'record', desc: 'No fuel at all: climbing drains the battery, and the sun fills it again in level flight',
+    form: { airframe: 'solar', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 34, climb: 9, dive: 11, bombs: 8, gunMs: 170, cruise: 0.7, energy: { label: 'BATTERY', level: -1.4, climb: 5.5, dive: 4, resting: 'CHARGING', off: 'MOTORS ON!', empty: 'BATTERY FLAT' }, crossing: { from: 'Nagoya', to: 'Hawaii', km: 7212, run: 6000 },
+    body: 0xf3f5f5, wing: 0x233851, detail: 0x2b6ca3, xp: 142000 },
 ];
 
 /** One era's aircraft, in unlock order. */
@@ -1178,15 +1259,26 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   tristar: { whine: 2000, hiss: 0.75, roar: 0.9, burner: 0 }, // the buzz of three RB211s
   beluga: { whine: 2150, hiss: 0.75, roar: 0.95, burner: 0 },
   tu144: { whine: 2300, hiss: 1.2, roar: 1.45, burner: 1.2 },
+  ar234: { whine: 2050, hiss: 0.8, roar: 0.75, burner: 0 }, // the Schwalbe's pair of Jumos
+  panther: { whine: 2000, hiss: 0.8, roar: 0.9, burner: 0 },
+  f84: { whine: 2350, hiss: 0.95, roar: 0.8, burner: 0 }, // a hole that sucks in air
+  canberra: { whine: 2600, hiss: 0.85, roar: 0.95, burner: 0 },
+  f106: { whine: 2350, hiss: 1.1, roar: 1.35, burner: 1.15 },
+  mig23: { whine: 2550, hiss: 1.1, roar: 1.35, burner: 1.15 },
+  buccaneer: { whine: 2800, hiss: 1, roar: 1.05, burner: 0 }, // two Speys and air blown through slots
+  tu22m: { whine: 2250, hiss: 1.15, roar: 1.5, burner: 1.25 },
+  caravelle: { whine: 2950, hiss: 0.85, roar: 0.85, burner: 0 },
+  a350: { whine: 2100, hiss: 0.6, roar: 0.75, burner: 0 }, // fans three metres across, turning slowly
+  solar: { whine: 520, hiss: 0.3, roar: 0.02, burner: 0 }, // four electric motors and the wind
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
-const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15', su25: 'f15', tu160: 'f15', j20: 'f15', skyraider: 'mig15', vampire: 'mig15' };
-const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m', 'do17'];
-const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle'];
+const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15', su25: 'f15', tu160: 'f15', j20: 'f15', skyraider: 'mig15', vampire: 'mig15', mig23: 'f4', tu22m: 'f15' };
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m', 'do17', 'cr42', 'ki43', 'sm79', 'ar234'];
+const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle', 'solar'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7', 'defiant', 'blenheim', 'la5', 'yak9'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7', 'defiant', 'blenheim', 'la5', 'yak9', 'p11', 'd520', 'pe2', 'halifax', 'tempest'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';
