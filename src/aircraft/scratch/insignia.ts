@@ -3,7 +3,7 @@ export type Insignia =
   | 'cross' | 'french' | 'rfc' | 'balken'
   | 'rafB' | 'rafA' | 'rafA1' | 'rafPale'
   | 'star30' | 'star42' | 'star43' | 'star47' | 'starGrey' | 'china' | 'soviet' | 'vietnam' | 'hinomaru' | 'sweden'
-  | 'italy' | 'imperial' | 'prc' | 'savoia' | 'poland';
+  | 'italy' | 'imperial' | 'prc' | 'savoia' | 'poland' | 'mexico' | 'argentina';
 
 type Pts = [number, number][];
 export interface Layer { pts: Pts; hex: number }
@@ -53,6 +53,11 @@ export function layers(kind: Insignia, r: number): Layer[] {
       const sq = (x: number, y: number, a: number, z: number): Pts => [[a, a], [z, a], [z, z], [a, z]].map(([u, v]): [number, number] => [u * x * r, v * y * r]), quads = [[-1, 1], [1, 1], [-1, -1], [1, -1]];
       return of(...quads.map(([x, y]): [Pts, number] => [sq(x, y, 0, 1), x * y < 0 ? 0xb3261e : WHITE]), ...quads.map(([x, y]): [Pts, number] => [sq(x, y, 0, 0.8), x * y < 0 ? WHITE : 0xb3261e]));
     }
+    case 'mexico': { // three triangles, point down
+      const tri = (q: number): Pts => [[-0.95 * q, 0.55 * q], [0, -1.1 * q], [0.95 * q, 0.55 * q]];
+      return of([tri(r), 0xb22a26], [tri(r * 0.66), WHITE], [tri(r * 0.33), 0x1f6b44]);
+    }
+    case 'argentina': return of([ring(r), 0x74acd6], [ring(r * 0.68), WHITE], [ring(r * 0.36), 0x74acd6], [star(r * 0.17, 8, 0.6), 0xd9a52a]);
     case 'hinomaru': return of([ring(r), 0xb3261e]);
     case 'sweden': return of([ring(r), 0xe2b93b], [ring(r * 0.84), 0x2a5aa0], ...([[0, 0.34], [-0.36, -0.26], [0.36, -0.26]] as const).map(([x, y]): [Pts, number] => [crown(r * 0.3).map(([u, v]): [number, number] => [u + x * r, v + y * r]), 0xe2b93b]));
   }

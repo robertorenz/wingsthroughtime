@@ -1541,6 +1541,11 @@ export class Game {
   /** The aircraft that a flight in this one may bring on, and this one with a wingtip gone. */
   private airTraffic(): (() => THREE.Object3D)[] {
     const foe = this.foe, heavy = bomberOf(foe), list: (() => THREE.Object3D)[] = [], player = this.player;
+    const special = SPECIALS[this.planeType];
+    if (special?.kind === 'wingmen' && special.who) {
+      const d = PLANE_MAP[special.who];
+      list.push(() => makePlane(d.form, d.body, d.wing, d.detail, d.id).group);
+    }
     const rivals = this.age?.rivals?.(this.def), giant = this.age?.boss.heavy?.(this.def);
     if (giant && !this.age?.boss.carrier) list.push(() => makeFoe(giant).group);
     for (const id of new Set([...(this.fight?.raid?.who ?? []), ...(this.fight?.charge ? [this.fight.charge] : [])])) list.push(() => makeFoe(id).group);
@@ -3489,9 +3494,9 @@ export class Game {
       sound: (kind) => (kind === 'gun' ? this.audio.gun() : kind === 'boom' ? this.audio.thunder(0) : this.audio.rocket()),
       say: (text) => this.showAlert(text),
       drop: (o) => this.drop(o),
-      wingman: () => {
-        const def = this.def, model = dressEnemy(makePlane(def.form, def.body, def.wing, def.detail, def.id));
-        model.group.scale.setScalar(this.fit.scale);
+      wingman: (who) => {
+        const def = who ? PLANE_MAP[who] : this.def, model = dressEnemy(makePlane(def.form, def.body, def.wing, def.detail, def.id));
+        model.group.scale.setScalar(who ? fitPlayer(model.group, this.camera.aspect).scale : this.fit.scale);
         this.scene.add(model.group);
         let t = Math.random() * 6;
         return {

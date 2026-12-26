@@ -11,7 +11,7 @@ export type Special = { name: string; /** Shown on the hangar card. */ blurb: st
     | { kind: 'carpet'; salvo: number }
     | { kind: 'boom' }
     | { kind: 'pace'; /** How fast the world goes by meanwhile: over 1 is a dash behind a shock wave, under 1 slows everything but you. */ factor: number; lasts: number; /** Too slow for a shock wave: a slipstream does the work. */ subsonic?: boolean }
-    | { kind: 'wingmen'; /** How many join you, and for how many seconds. */ salvo: number; lasts: number; /** Colours of their display smoke, in turn. */ smoke?: number[] }
+    | { kind: 'wingmen'; /** How many join you, and for how many seconds. */ salvo: number; lasts: number; /** Colours of their display smoke, in turn. */ smoke?: number[]; /** What they fly, when it is not the same as yours. */ who?: PlaneType }
     | { kind: 'rounds'; /** Seconds the guns fire hotter for. */ lasts: number }
   ))
 );
@@ -32,8 +32,8 @@ const bombs = (name: string, salvo: number): Special => ({ kind: 'carpet', name,
 const shells = (name: string, salvo: number, charges = 3, reload = 6): Special => ({
   kind: 'shells', name, salvo, charges, reload, blurb: `${name}: heavy shells that burst near their target`,
 });
-const wingmen = (name: string, salvo: number, smoke?: number[]): Special => ({
-  kind: 'wingmen', name, salvo, smoke, lasts: 11, charges: 1, reload: 24, blurb: `${name}: ${salvo} wingmen join you and shoot`,
+const wingmen = (name: string, salvo: number, smoke?: number[], who?: PlaneType): Special => ({
+  kind: 'wingmen', name, salvo, smoke, who, lasts: 11, charges: 1, reload: 24, blurb: `${name}: ${salvo} wingmen join you and shoot`,
 });
 const rounds = (name: string): Special => ({
   kind: 'rounds', name, lasts: 8, charges: 1, reload: 20, blurb: `${name}: 8 seconds of fast, deadly fire that cannot overheat`,
@@ -223,6 +223,23 @@ export const SPECIALS: Partial<Record<PlaneType, Special>> = {
   mig23: missiles('R-23 missiles', 2),
   buccaneer: guided('Paveway bombs', 4),
   tu22m: guided('Kh-22 missiles', 6),
+  tnca: wingmen('Flying school', 2),
+  azcarate: bombs('Light bombs', 14),
+  tbd: { kind: 'guided', name: 'Mark 13 torpedo', salvo: 1, charges: 4, reload: 7, blurb: 'Mark 13 torpedo: one at a time, each steered to its target' },
+  mig3: airRockets('RS-82 rockets', 6),
+  condor: guided('Hs 293 glide bombs', 2),
+  ki61: { kind: 'pace', name: 'Swallow dive', factor: 1.7, lasts: 8, charges: 1, reload: 16, subsonic: true, blurb: 'Swallow dive: 8 seconds flat out, with a slipstream that throws aside whatever you pass' },
+  me323: gunners('Guns in every corner', 210),
+  a26: groundRockets('Five-inch rockets', 14),
+  he162: { kind: 'pace', name: 'Thirty seconds of full power', factor: 1.8, lasts: 7, charges: 1, reload: 17, subsonic: true, blurb: 'Thirty seconds of full power: here you get seven, with a slipstream that throws aside whatever you pass' },
+  bearcat: wingmen('Blue Angels', 4, [0xf4f2ea, 0xe3b02e, 0x2f62b0]),
+  p80: groundRockets('Five-inch rockets', 8),
+  hawkeye: { ...wingmen('Fighters on call', 4, undefined, 'f14'), blurb: 'Fighters on call: 4 F-14 Tomcats join you and shoot' },
+  jaguar: missiles('Overwing Sidewinders', 2),
+  pucara: groundRockets('Rocket pods', 14),
+  superetendard: { kind: 'guided', name: 'Exocet', salvo: 1, charges: 3, reload: 8, blurb: 'Exocet: one at a time, skimming the ground to its target' },
+  pulqui2: shells('20 mm cannon', 4),
+  yf23: missiles('AMRAAM missiles', 6),
   folgore: wingmen('Fourth Stormo', 3),
   do335: { kind: 'pace', name: 'Push and pull', factor: 1.7, lasts: 8, charges: 1, reload: 16, subsonic: true, blurb: 'Push and pull: 8 seconds with both engines flat out, and a slipstream that throws aside whatever you pass' },
   g4m: { kind: 'guided', name: 'Torpedo runs', salvo: 1, charges: 4, reload: 7, blurb: 'Torpedo runs: one at a time, each steered to its target' },

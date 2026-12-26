@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { PlaneType } from './planes';
 import type { Special } from './specials';
 
 /** What the special weapons need to know about something they can hit. */
@@ -31,7 +32,7 @@ export interface Range<E extends Foe, G extends Mark> {
   say(text: string): void;
   drop(o: THREE.Object3D): void;
   /** Another of the player's own aircraft, already in the scene. */
-  wingman(): Wingman;
+  wingman(who?: PlaneType): Wingman;
 }
 
 export interface Wingman { group: THREE.Group; /** Turn the propeller, work the controls. */ animate(dt: number): void; gone(): void }
@@ -229,7 +230,7 @@ export class Ordnance<E extends Foe, G extends Mark> {
         this.until = now + s.lasts * 1000;
         w.say(`${s.name.toUpperCase()}: WITH YOU!`);
         ripple(s.salvo, 220, (i) => {
-          const craft = w.wingman(), slot = SLOTS[i % SLOTS.length];
+          const craft = w.wingman(s.who), slot = SLOTS[i % SLOTS.length];
           craft.group.position.copy(w.plane()).add(new THREE.Vector3(slot.x * 2.2, 9, 75));
           this.wingmen.push({ craft, slot, leaveAt: now + s.lasts * 1000, fireAt: now + 900 + i * 130, color: s.smoke?.[i % s.smoke.length], nextPuffAt: now + 500 });
         });

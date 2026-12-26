@@ -1992,6 +1992,186 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['That flight over the Pacific is still the longest that any pilot has flown alone in an aeroplane.', 'The batteries got too hot on the way. They had to be replaced, and the journey stopped in Hawaii for nine months.', 'The pilot could sleep for 20 minutes at a time, while the autopilot kept watch.', 'Over a day and a night the motors of the smaller prototype averaged about 8 horsepower, much the same as the engine of the Wright brothers.'],
   },
+  tnca: {
+    maker: 'TNCA', country: 'Mexico', role: 'Trainer and utility aircraft', mark: 'Serie A', flew: 'May 1917', built: '28', crew: '2',
+    engine: 'TNCA Aztatl 6-cylinder radial, 60 hp', kmh: 129, span: 10.15, wiki: 'TNCA_Serie_A',
+    story: [
+      'In the middle of the Mexican Revolution, and with a world war cutting off supplies from Europe, Mexico decided to make its own aircraft. The engineer Francisco Santarini turned a French monoplane into a biplane, and it flew in November 1916. The third one, flown on 16 May 1917, had a Mexican engine and a Mexican propeller as well: the first aircraft built entirely in the country.',
+      'On 6 July 1917 one was taken by train to Pachuca, and Horacio Ruiz Gaviño flew it back to Mexico City with 534 letters and 67 postcards. He followed the railway line and took 57 minutes. That was the first airmail flight in Mexico.',
+    ],
+    facts: ['It also made the first loops in Mexico, the first flight at night, and the first film from the air.', 'Put on floats at Veracruz, it became the country’s first seaplane.', 'President Venustiano Carranza gave two to El Salvador.', 'The name of the propeller, Anáhuac, is the old Aztec word for the heart of Mexico.'],
+  },
+  azcarate: {
+    maker: 'Azcárate, built by TNCA', country: 'Mexico', role: 'Reconnaissance aircraft and light bomber', mark: 'O-E-1', flew: '1928', built: 'At least 1, and some trainers', crew: '2',
+    engine: 'Wright 9-cylinder radial, about 150 hp', kmh: 165, span: 10.5, wiki: 'Azcárate_O-E-1',
+    story: [
+      'Brigadier General Juan Francisco Azcárate was an engineer as well as a soldier. He designed a sturdy two-seater whose lower wing is much smaller than the upper one, and the state workshops near Mexico City built it. There was a training version, too.',
+      'On 30 September 1928 the pilot Gustavo León and the mechanic Ricardo González set off in one to fly round the whole of Mexico. They came home on 18 December, after 58 hops and 10,986 kilometres.',
+    ],
+    facts: ['A biplane with one small wing is called a sesquiplane: a one-and-a-half-winger.', 'The triangle on the wings, red, white and green, is still the badge of the Mexican Air Force.', 'One can be seen in the Mexican Air Force Museum.'],
+  },
+  tbd: {
+    maker: 'Douglas', country: 'United States', role: 'Torpedo bomber', mark: 'TBD-1', flew: 'April 1935', built: '130', crew: '3',
+    engine: 'Pratt & Whitney R-1830 Twin Wasp 14-cylinder radial, 900 hp', kmh: 332, span: 15.24, wiki: 'Douglas_TBD_Devastator',
+    story: [
+      'When it joined the fleet in 1937 it was perhaps the most modern naval aircraft in the world: all metal, one wing, a closed cockpit, and wings that folded by themselves. Five years later the world had moved on, and it had not.',
+      'On 4 June 1942, at Midway, 41 of them went in low and slow, without fighters, against the Japanese carriers. Six came back, and not one torpedo hit. But the Japanese fighters were down at the water after them when the dive bombers arrived high above, and sank three carriers in minutes.',
+    ],
+    facts: ['Ensign George Gay was the only man of the 30 of Torpedo Squadron 8 who took off from the Hornet that day and lived. He watched the battle from the water, hiding under his seat cushion.', 'The torpedo could not be dropped at more than 115 mph, about 185 km/h.', 'The wheels stick out by 25 centimetres when they are up, to save the aircraft in a belly landing.', 'None is left on land. All that remain are at the bottom of the sea.'],
+  },
+  mig3: {
+    maker: 'Mikoyan-Gurevich', country: 'Soviet Union', role: 'Fighter', mark: 'MiG-3', flew: 'October 1940', built: '3,422', crew: '1',
+    engine: 'Mikulin AM-35A V-12, 1,350 hp', kmh: 640, span: 10.2, wiki: 'Mikoyan-Gurevich_MiG-3',
+    story: [
+      'Artem Mikoyan and Mikhail Gurevich made their name with this one. It was built to fight very high up, around a huge engine meant for bombers, and above 7,000 metres it was faster than anything the Germans had.',
+      'The war was fought much lower down. There it was heavy, and slower than a Messerschmitt. The survivors went to defend cities against bombers and spy aircraft, which was what they were good at. Production stopped because its engine factory was needed for the Il-2.',
+    ],
+    facts: ['At the height it was made for it did 640 km/h. Near the ground it could manage only 505.', 'Stalin himself sent the telegram that asked for more Il-2s and so ended it.', 'Alexander Pokryshkin, one of the greatest Soviet aces, won his first victories in one and always spoke well of it.', 'One was tried with a propeller of six blades, to catch German spy aircraft high above Moscow.'],
+  },
+  condor: {
+    maker: 'Focke-Wulf', country: 'Germany', role: 'Airliner, then maritime patrol bomber', mark: 'Fw 200 C', flew: 'July 1937', built: '276', crew: '5',
+    engine: '4 × Bramo 323R 9-cylinder radials, 1,200 hp each', kmh: 380, span: 32.85, wiki: 'Focke-Wulf_Fw_200_Condor',
+    story: [
+      'It was made to carry 26 passengers across the Atlantic. In August 1938 one flew from Berlin to New York without a stop, in 24 hours and 56 minutes, the first aeroplane to do so. A few months later one went to Tokyo.',
+      'In the war it hunted ships far out over the ocean, bombed them, and told the submarines where the convoys were. Winston Churchill called it the "Scourge of the Atlantic". But it was still an airliner inside, and with all that weight some broke their backs when they landed.',
+    ],
+    facts: ['The yellow ring round the world is the badge of its wing, Kampfgeschwader 40.', 'Britain put fighters on merchant ships, fired off by a catapult, mainly to deal with it.', 'On 14 April 1945 one flew the last scheduled service of the German airline in the war, from Barcelona to Berlin.', 'A single one has been put back together, out of a wreck from the sea and other parts. It is in Berlin.'],
+  },
+  ki61: {
+    maker: 'Kawasaki', country: 'Japan', role: 'Fighter', mark: 'Ki-61-I', flew: 'December 1941', built: '3,078', crew: '1',
+    engine: 'Kawasaki Ha-40 inverted V-12, 1,175 hp', kmh: 580, span: 12, wiki: 'Kawasaki_Ki-61_Hien',
+    story: [
+      'Hien means flying swallow. Its engine was a Daimler-Benz built in Japan, the same as in the Messerschmitt, and it hung upside down in a long sharp nose. All other Japanese fighters built in numbers had round engines, so the Allies thought at first that this one was German, and then that it was Italian.',
+      'It could dive, which other Japanese fighters could not do well. The engine was difficult to make and to look after, above all in the jungle of New Guinea. At home it climbed against the B-29 bombers, and some pilots rammed them.',
+    ],
+    facts: ['The Allied name was Tony.', 'Prototypes were in the air on 18 April 1942, when American bombers attacked Japan for the first time.', 'A bombing raid destroyed the engine factory in 1945. The 275 bodies left without engines were given round ones, and became the excellent Ki-100.', 'The red tail is that of the 244th Regiment, which guarded Tokyo.'],
+  },
+  me323: {
+    maker: 'Messerschmitt', country: 'Germany', role: 'Heavy transport', mark: 'Me 323 D', flew: 'January 1942', built: '198', crew: '5, plus gunners',
+    engine: '6 × Gnome-Rhône 14N 14-cylinder radials, 1,140 hp each', kmh: 285, span: 55.2, wiki: 'Messerschmitt_Me_323_Gigant',
+    story: [
+      'It began as a glider, the Me 321, designed in a great hurry to land tanks in England. Towing it took three aircraft at once. So Messerschmitt gave it six French engines and ten wheels, and it could take off on its own with a truck, a gun or 130 soldiers inside.',
+      'It is a frame of steel tubes covered with wood and cloth. In the spring of 1943 these giants carried supplies from Sicily to Tunisia. On 22 April, 27 of them were caught over the sea by seven squadrons of fighters. Most were lost, with the fuel and ammunition they carried.',
+    ],
+    facts: ['The nose opens in two halves like a cupboard, and you could drive straight in.', 'A flight engineer sat inside each wing, in a cabin between the engines.', 'It was the biggest landplane that carried cargo in the whole war.', 'In 2012 a nearly complete wreck was found in the sea off Sardinia.'],
+  },
+  a26: {
+    maker: 'Douglas', country: 'United States', role: 'Attack bomber', mark: 'A-26B', flew: 'July 1942', built: '2,503', crew: '3',
+    engine: '2 × Pratt & Whitney R-2800 Double Wasp 18-cylinder radials, 2,000 hp each', kmh: 578, span: 21.34, wiki: 'Douglas_A-26_Invader',
+    story: [
+      'Two of the best American engines, a slim body and room for a great many guns. With eight in the nose and three in each wing, some could fire fourteen heavy machine guns forwards at once. It reached Europe in 1944.',
+      'Then it would not go away. It flew the first American bombing raid on North Korea, in June 1950. The French had it in Indochina. In the 1960s it was rebuilt and hunted trucks at night along the Ho Chi Minh Trail. The last one left the US Air Force in 1972.',
+    ],
+    facts: ['From 1948 it was called the B-26, which had been the name of a different bomber, the Marauder. People have mixed them up ever since.', 'The turrets have nobody in them. One man in the middle aimed both, through a periscope.', 'After the wars some became fire bombers, and others fast business aircraft.'],
+  },
+  he162: {
+    maker: 'Heinkel', country: 'Germany', role: 'Jet fighter', mark: 'He 162 A-2', flew: 'December 1944', built: 'About 120 delivered', crew: '1',
+    engine: 'BMW 003 turbojet, about 1,760 lbf', kmh: 840, span: 7.2, wiki: 'Heinkel_He_162',
+    story: [
+      'In September 1944 Germany was short of metal, fuel, time and pilots. It asked for a jet that could be made of wood by carpenters. Heinkel won on 25 September, and the first one flew on 6 December. Some officials imagined that boys from glider schools would fly it.',
+      'It was much too tricky for that. The glue ate into the wood, and on its second flight the first one came apart and killed the pilot. One wing had it for the last weeks of the war. Eric Brown, the British test pilot, thought it could have been a first-rate fighter, for experts.',
+    ],
+    facts: ['It had fuel for about half an hour.', 'It was one of the first aircraft with an ejection seat, for the engine is right behind the pilot’s head.', 'The wingtips were bent down as a quick cure when it proved unsteady.', 'Its programme was called Volksjäger, the People’s Fighter.'],
+  },
+  bearcat: {
+    maker: 'Grumman', country: 'United States', role: 'Carrier fighter', mark: 'F8F-2', flew: 'August 1944', built: '1,265', crew: '1',
+    engine: 'Pratt & Whitney R-2800 Double Wasp 18-cylinder radial, 2,250 hp', kmh: 732, span: 10.92, wiki: 'Grumman_F8F_Bearcat',
+    story: [
+      'After Midway a group of pilots told Grumman what they wanted most: climb. So Grumman took the engine of the Hellcat and built the smallest aircraft that could carry it, a fifth lighter and 80 km/h faster. The first squadrons were on their way to the Pacific when the war ended.',
+      'In 1946 an ordinary one, straight from the factory, took off and was at 10,000 feet 94 seconds later. Jets needed years to do better. It fought at last in Indochina, with the French, but its real fame came in racing.',
+    ],
+    facts: ['It was the second aircraft of the Blue Angels, who changed to it in 1946, their very first year.', 'A Bearcat called Rare Bear reached 528 mph, 850 km/h, in 1989, a record for aircraft with piston engines.', 'The wingtips were meant to snap off cleanly if a pilot pulled too hard. One side did not always go with the other, and the idea was dropped.', 'It won the first air race at Reno, in 1964.'],
+  },
+  p80: {
+    maker: 'Lockheed', country: 'United States', role: 'Jet fighter', mark: 'F-80C', flew: 'January 1944', built: '1,715', crew: '1',
+    engine: 'Allison J33 turbojet, 4,600 lbf', kmh: 956, span: 11.81, wiki: 'Lockheed_P-80_Shooting_Star',
+    story: [
+      'In June 1943 Kelly Johnson of Lockheed promised a jet in 180 days. He put a small team behind the factory, under a rented circus tent, and allowed nobody to disturb them. They were ready after 143. The team was called the Skunk Works, and later built the U-2 and the SR-71.',
+      'It was too late to fight in Europe: two were in Italy when the war ended. In Korea it was the first American jet in action, until the MiG-15 came and showed that straight wings were out of date. Afterwards it was still good at attacking targets on the ground.',
+    ],
+    facts: ['Richard Bong, the greatest American ace, was killed in one on 6 August 1945.', 'In June 1947 one set a world speed record of 623.73 mph, just over 1,000 km/h.', 'On 8 November 1950 Lieutenant Russell Brown claimed a MiG-15 in what was for years called the first fight between jets. Soviet records do not show the loss.', 'Made longer, with a second seat, it became the T-33 trainer, and far more of those were built.'],
+  },
+  hawkeye: {
+    maker: 'Grumman', country: 'United States', role: 'Airborne early warning aircraft', mark: 'E-2C', flew: 'October 1960', built: '313', crew: '5',
+    engine: '2 × Allison T56 turboprops, about 5,100 hp each', kmh: 648, span: 24.56, wiki: 'Grumman_E-2_Hawkeye',
+    story: [
+      'A ship’s radar cannot look over the horizon. The Hawkeye takes the radar up to 9,000 metres. The disc on its back is 7.3 metres across and turns all the time, and three people in the back watch their screens and tell the fighters where to go.',
+      'It was the first aircraft designed from the start for this work, and it has done it for the US Navy since 1964: over Vietnam, over Libya, and in both wars against Iraq. Israel, Egypt, Japan, France, Singapore, Taiwan and Mexico have flown it too.',
+    ],
+    facts: ['Crews call it the Hummer, because of the sound of its engines.', 'There are four fins, because the disc spoils the air for a single tall one.', 'The Naval Reserve used some to track drug smugglers.', 'The disc sinks by about half a metre, so that the aircraft fits into the hangar of a ship.', 'Real ones carry no weapons at all. In the game you get some.'],
+  },
+  jaguar: {
+    maker: 'SEPECAT', country: 'France and United Kingdom', role: 'Attack aircraft', mark: 'GR.1', flew: 'September 1968', built: '573', crew: '1',
+    engine: '2 × Rolls-Royce Turbomeca Adour turbofans, about 7,300 lbf each with afterburner', kmh: 1699, mach: 1.6, span: 8.69, wiki: 'SEPECAT_Jaguar',
+    story: [
+      'Britain and France both wanted a trainer. By the time they had finished talking, they had an attack aircraft that could carry an atom bomb. It was the first warplane the two countries made together, some years before the Tornado.',
+      'It was made to fly fast at treetop height and to use rough strips. In April 1975 one landed on the unfinished M55 motorway in Lancashire, was loaded with bombs, and took off again. In 1991 British and French ones flew in the Gulf War.',
+    ],
+    facts: ['Hardly any other aircraft has carried missiles on top of the wing. It left the places underneath free for bombs.', 'A joke in the RAF said that it only took off because the earth is round.', 'In 1995 RAF ones pointed lasers over Bosnia so that Harriers could hit their targets.', 'India still flies it, the only country that does. In 2025 it bought twenty old ones from Oman for spare parts.'],
+  },
+  pucara: {
+    maker: 'FMA', country: 'Argentina', role: 'Ground-attack aircraft', mark: 'IA 58A', flew: 'August 1969', built: '110', crew: '2',
+    engine: '2 × Turbomeca Astazou XVIG turboprops, about 980 hp each', kmh: 500, span: 14.5, wiki: 'FMA_IA_58_Pucará',
+    story: [
+      'It was designed and built in Córdoba, for a big country with few good airfields. Before it had engines it flew as a glider, in December 1967, to see whether the shape was right. The legs are tall, the tyres soft, and the crew sit high, one behind the other, with armour around them.',
+      'In 1982 it was flown from grass strips on the Falkland Islands, the Malvinas to Argentina. British soldiers of the SAS landed at Pebble Island by night and blew up six on the ground. Another was hit by the first Stinger missile ever fired in battle.',
+    ],
+    facts: ['A pucará is a stone fortress built on a hill by the people of the Andes.', 'At first it was called Delfín, the dolphin.', 'Uruguay, Colombia and Sri Lanka flew it too.', 'In 2007 one flew with fuel made partly of soya beans.', 'One captured in 1982 is in a museum in Doncaster, in England.'],
+  },
+  superetendard: {
+    maker: 'Dassault', country: 'France', role: 'Carrier strike fighter', mark: 'Super Étendard', flew: 'October 1974', built: '85', crew: '1',
+    engine: 'Snecma Atar 8K-50 turbojet, about 11,000 lbf', kmh: 1205, span: 9.6, wiki: 'Dassault-Breguet_Super_Étendard',
+    story: [
+      'It was a modest improvement of an older French carrier jet, with a new radar and one very good missile, the Exocet, which flies just above the waves. Argentina ordered 14. When the war of 1982 began, five aircraft and five missiles had arrived.',
+      'They flew from Tierra del Fuego, at the far south of the country, and took on fuel in the air. On 4 May two aircraft found the destroyer HMS Sheffield, which caught fire and later sank. On 25 May two missiles struck the container ship Atlantic Conveyor. None of the five aircraft was lost.',
+    ],
+    facts: ['Étendard is the French word for a battle standard, a flag.', 'The one you fly wears the grey and white of the 2nd Naval Fighter and Attack Squadron.', 'France lent five to Iraq in 1983, to attack ships in the Persian Gulf.', 'The last French one was launched from the carrier Charles de Gaulle on 16 March 2016.'],
+  },
+  pulqui2: {
+    maker: 'FMA', country: 'Argentina', role: 'Prototype jet fighter', mark: 'IAe 33', flew: 'June 1950', built: '4 that flew, and one for tests on the ground', crew: '1',
+    engine: 'Rolls-Royce Nene II turbojet, about 5,000 lbf', kmh: 1080, span: 10.6, wiki: 'FMA_IAe_33_Pulqui_II',
+    story: [
+      'Pulqúi means arrow in the language of the Mapuche. After the war Kurt Tank, who had designed the Fw 190, came to Córdoba with part of his team, and Argentina set out to build one of the best fighters in the world. In February 1951 he flew it himself before President Perón and the people of Buenos Aires.',
+      'It was fast, and dangerous near the stall. Two of the prototypes crashed and killed their pilots. Money ran out, Perón fell in 1955, and Tank went to India. A last one flew in 1959, but by then second-hand Sabres from the United States cost very little.',
+    ],
+    facts: ['There had been a Pulqui before it, in 1947, the first jet built in Latin America.', 'During the uprising of September 1955 the only one left flew real combat missions.', 'It looks like a MiG-15, but its shape goes back to a jet that Tank had been drawing in Germany at the end of the war.', 'The last one is in the National Aeronautics Museum at Morón, near Buenos Aires.'],
+  },
+  yf23: {
+    maker: 'Northrop and McDonnell Douglas', country: 'United States', role: 'Prototype stealth fighter', mark: 'YF-23A', flew: 'August 1990', built: '2', crew: '1',
+    engine: '2 × Pratt & Whitney YF119 turbofans, 35,000 lbf class with afterburner', kmh: 2335, mach: 2.2, span: 13.29, wiki: 'Northrop_YF-23',
+    story: [
+      'The US Air Force wanted a stealth fighter and let two teams build one each. Northrop’s has wings like diamonds, and only two tail surfaces, which do the work of four. The exhaust runs out through open troughs lined with special tiles, so that a missile from below sees very little heat.',
+      'It was thought to be faster and harder to detect than its rival, the YF-22. The rival turned better, and its team fired missiles for the cameras. On 23 April 1991 the Air Force chose the YF-22, which became the Raptor. The two YF-23s flew for only about four months.',
+    ],
+    facts: ['The dark one was called Gray Ghost, and the light one Spider.', 'For a short while there was a red hourglass under the body, like the one on a black widow spider.', 'Without afterburners it could cruise at Mach 1.72.', 'Both are in museums now, in Ohio and in California.'],
+  },
+  dox: {
+    maker: 'Dornier', country: 'Germany', role: 'Flying-boat airliner', mark: 'Do X', flew: 'July 1929', built: '3', crew: '10 to 14, plus 66 to 100 passengers',
+    engine: '12 × Curtiss Conqueror V-12, 600 hp each', kmh: 242, span: 47.8, wiki: 'Dornier_Do_X',
+    story: [
+      'Claude Dornier wanted to build a ship that could fly. It had three decks, a smoking room with a bar, a dining room and beds, and it was the biggest and heaviest aircraft in the world. The pilots only steered: an engineer in a room of his own looked after twelve throttles.',
+      'On 3 November 1930 it set off for New York. In Lisbon a tarpaulin touched a hot exhaust pipe and one wing burned. It arrived in August 1931, almost ten months later. It was admired everywhere and no airline bought it, for it needed enormous amounts of fuel and could hardly climb higher than 500 metres.',
+    ],
+    facts: ['On 21 October 1929 it took off with 169 people, nine of them stowaways. Nobody carried more for twenty years.', 'Six engines pull and six push.', 'Two more were built for Italy.', 'The great one ended in a museum in Berlin, and was destroyed there in the war.', 'It had no wheels. The game lends it some for its runways.'],
+  },
+  vc10: {
+    maker: 'Vickers', country: 'United Kingdom', role: 'Long-range airliner', mark: 'Type 1101', flew: 'June 1962', built: '54', crew: '4, plus up to 151 passengers',
+    engine: '4 × Rolls-Royce Conway turbofans, 21,000 lbf each', kmh: 933, span: 44.55, wiki: 'Vickers_VC10',
+    story: [
+      'The British airline BOAC flew to Africa and Asia, where many runways were short, hot and high up. Boeing’s 707 could not take off from them with a full load. Vickers put the engines at the back, and kept the whole wing free for flaps. It went up like a lift, and passengers loved the quiet.',
+      'It came just as the runways were being made longer, and it burned more fuel than the 707. Only 54 were built. The Royal Air Force kept it until September 2013, in the end as a tanker, and it refuelled fighters over the Falklands and Iraq.',
+    ],
+    facts: ['One crossed the Atlantic in 5 hours and 1 minute. No other airliner slower than sound did better for 41 years, until a storm pushed a jumbo jet along in February 2020.', 'With the similar Soviet Il-62, it is the only airliner with four engines at the tail.', 'Several are in museums in England, and one of them belonged to the Sultan of Oman.'],
+  },
+  extra300: {
+    maker: 'Extra Flugzeugbau', country: 'Germany', role: 'Aerobatic aircraft', mark: '330LX', flew: 'May 1988', built: 'Unknown', crew: '1 or 2',
+    engine: 'Lycoming AEIO-580 flat-six, 315 hp', kmh: 380, pace: 'Cruising speed', span: 8, wiki: 'Extra_EA-300',
+    story: [
+      'Walter Extra trained as an engineer and flew in the world championships of aerobatics for Germany. The aircraft he could buy were not good enough, so he built his own. The 300 has a wing of carbon fibre that is the same above and below, so that it flies upside down just as well.',
+      'It can bear ten times its own weight, up or down, which is about as much as a person can. Champions all over the world fly it, and so do air display teams. In the hangar it looks like a toy. In the air little else can roll so fast.',
+    ],
+    facts: ['Patty Wagstaff, three times champion of the United States, has flown Extras since the 1980s.', 'The wire frame on the wingtip is a sight: the pilot measures angles with it against the horizon.', 'The chequers under the wing tell the judges which side they are looking at.'],
+  },
   folgore: {
     maker: 'Macchi', country: 'Italy', role: 'Fighter', mark: 'C.202 Folgore', flew: 'August 1940', built: 'About 1,150', crew: '1',
     engine: 'Alfa Romeo RA.1000, a Daimler-Benz DB 601 built in Italy, 1,160 hp', kmh: 600, span: 10.58, wiki: 'Macchi_C.202_Folgore',

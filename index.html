@@ -445,8 +445,25 @@
       padding: 0; overflow: hidden; text-align: left;
     }
     .hangar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 18px 24px 14px; }
-    #menu h1 { font-size: 28px; line-height: 1.15; letter-spacing: 3px; margin: 0; }
+    #menu h1 { font-size: 28px; line-height: 1.15; letter-spacing: 3px; margin: 0; white-space: nowrap; }
     .hangar-head p { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+    .finder {
+      position: relative; flex: 1 1 260px; max-width: 420px; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; height: 40px;
+      background: #0e161e; border: 1px solid var(--panel-border); border-radius: 8px; transition: border-color 0.15s;
+    }
+    .finder:focus-within { border-color: var(--accent); }
+    .finder svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--text-dim); stroke-width: 2; stroke-linecap: round; }
+    #findPlane { font: inherit; font-size: 14px; flex: 1; min-width: 0; height: 100%; color: var(--text); background: transparent; border: 0; outline: none; text-overflow: ellipsis; }
+    #findPlane::placeholder { color: var(--text-dim); opacity: 1; }
+    #findCount { flex: none; font-size: 12px; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #findClear { flex: none; margin: 0; padding: 0; width: 26px; height: 26px; font-size: 12px; letter-spacing: 0; color: var(--text-dim); background: transparent; border-radius: 6px; }
+    #findClear:hover { color: var(--text); background: var(--panel-border); filter: none; }
+    #findClear.hidden { display: none; }
+    .planes [hidden] { display: none; }
+    .none { padding: 48px 20px; text-align: center; color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+    .none b { display: block; font-size: 17px; color: var(--text); margin-bottom: 4px; overflow-wrap: anywhere; }
+    .none div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .none button { margin: 0; padding: 8px 14px; font-size: 13px; letter-spacing: 0; }
     .hangar-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
     #career { font-size: 13px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
     .switches { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 10px; }
@@ -463,6 +480,7 @@
     }
     .era-btn span { font-weight: 400; font-size: 11px; margin-left: 5px; opacity: 0.8; }
     .era-btn:hover { color: var(--text); filter: none; }
+    .era-btn:disabled { opacity: 0.4; background: transparent; color: var(--text-dim); cursor: default; }
     .era-btn.selected { color: var(--accent); border-bottom-color: var(--accent); }
     .hangar-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 308px; }
     .planes { position: relative; overflow-y: auto; padding: 0 16px 12px 24px; scrollbar-width: thin; scrollbar-color: var(--panel-border) transparent; }
@@ -509,12 +527,14 @@
     .keys { margin-left: auto; font-size: 12px; color: var(--text-dim); white-space: nowrap; }
     .keys b { color: var(--accent); margin-left: 10px; }
     @media (max-width: 1239px) { .keys { display: none; } }
+    @media (min-width: 960px) and (max-width: 1199px) { #menu h1 { font-size: 22px; letter-spacing: 1.5px; } .hangar-head p { display: none; } }
     /* Narrower: the aircraft being looked at lies in a strip under the list */
     @media (max-width: 959px) {
       .hangar-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
       .planes { padding: 0 16px 8px; }
       .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-      .hangar-head { padding: 14px 18px 10px; }
+      .hangar-head { padding: 14px 18px 10px; flex-wrap: wrap; }
+      .finder { order: 1; flex: 1 0 100%; max-width: none; height: 38px; }
       #menu h1 { font-size: 24px; letter-spacing: 2px; }
       .looking { display: grid; grid-template-columns: 158px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; border-left: 0; border-top: 1px solid var(--panel-border); padding: 10px 18px; }
       #lookThumb { height: 92px; }
@@ -535,6 +555,8 @@
       .hangar-head { position: relative; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px 8px; }
       #menu .hangar-head h1 { font-size: 17px; letter-spacing: 1px; }
       .hangar-head p { display: none; }
+      .finder { flex: none; order: 0; height: 36px; }
+      #findPlane { font-size: 16px; } /* any smaller and an iPhone zooms in */
       .hangar-side { flex-direction: row; align-items: center; justify-content: space-between; white-space: nowrap; }
       #career { position: absolute; top: 13px; right: 12px; font-size: 11.5px; }
       .switches { flex: 1; flex-wrap: nowrap; justify-content: space-between; }
@@ -561,7 +583,9 @@
     @media (max-height: 620px) and (min-width: 641px) {
       #menu .modal { height: calc(100vh - 12px); height: calc(100dvh - 12px); width: calc(100vw - 12px); }
       .hangar-body { grid-template-columns: minmax(0, 1fr) 236px; grid-template-rows: minmax(0, 1fr); }
-      .hangar-head { padding: 8px 16px 4px; }
+      .hangar-head { padding: 8px 16px 4px; flex-wrap: nowrap; gap: 14px; }
+      .finder { order: 0; flex: 1 1 120px; height: 32px; }
+      #findPlane { font-size: 16px; }
       .hangar-head p { display: none; }
       .hangar-side { flex-direction: row; align-items: center; gap: 14px; }
       #menu h1 { font-size: 20px; }
@@ -581,6 +605,7 @@
       #menu .menu-buttons { padding: 6px 16px 8px; }
       #menu .menu-buttons button, #menu .menu-buttons #startBtn { padding: 8px 14px; font-size: 13px; }
     }
+    @media (max-height: 620px) and (min-width: 641px) and (max-width: 959px) { #menu h1 { display: none; } } /* the search needs the room */
     @media (max-height: 480px) and (min-width: 641px) {
       .hangar-head { padding: 5px 16px 0; }
       .style-btn { padding: 4px 10px; }
@@ -731,6 +756,12 @@
           <div>
             <h1>WINGS THROUGH TIME</h1>
             <p>From the Wright Flyer to the F-35: over a century of flight</p>
+          </div>
+          <div class="finder" role="search">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.8 12.8 17.5 17.5" /></svg>
+            <input id="findPlane" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60" placeholder="Name, country, maker, year or type" aria-label="Find an aircraft by name, country, maker, year or type" aria-controls="planeGrid" />
+            <span id="findCount" role="status"></span>
+            <button id="findClear" type="button" class="hidden" aria-label="Clear the search">✕</button>
           </div>
           <div class="hangar-side">
             <div id="career"></div>

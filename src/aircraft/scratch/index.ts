@@ -258,6 +258,26 @@ import { VISCOUNT } from './viscount';
 import { CARAVELLE } from './caravelle';
 import { A350 } from './a350';
 import { SOLAR } from './solar';
+import { TNCA } from './tnca';
+import { AZCARATE } from './azcarate';
+import { MIG3 } from './mig3';
+import { KI61 } from './ki61';
+import { TBD } from './tbd';
+import { CONDOR } from './condor';
+import { ME323 } from './me323';
+import { HE162 } from './he162';
+import { A26 } from './a26';
+import { BEARCAT } from './bearcat';
+import { P80 } from './p80';
+import { PULQUI2 } from './pulqui2';
+import { PUCARA } from './pucara';
+import { JAGUAR } from './jaguar';
+import { SUPERETENDARD } from './superetendard';
+import { HAWKEYE } from './hawkeye';
+import { YF23 } from './yf23';
+import { DOX } from './dox';
+import { VC10 } from './vc10';
+import { EXTRA300 } from './extra300';
 import { JUNEBUG, SILVERDART } from './aea';
 import { aced } from './ace';
 
@@ -488,6 +508,26 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   caravelle: (s) => assemble(CARAVELLE, s),
   a350: (s) => assemble(A350, s),
   solar: (s) => assemble(SOLAR, s),
+  tnca: (s) => assemble(TNCA, s),
+  azcarate: (s) => assemble(AZCARATE, s),
+  mig3: (s) => assemble(MIG3, s),
+  ki61: (s) => assemble(KI61, s),
+  tbd: (s) => assemble(TBD, s),
+  condor: (s) => assemble(CONDOR, s),
+  me323: (s) => assemble(ME323, s),
+  he162: (s) => assemble(HE162, s),
+  a26: (s) => assemble(A26, s),
+  bearcat: (s) => assemble(BEARCAT, s),
+  p80: (s) => assemble(P80, s),
+  pulqui2: (s) => assemble(PULQUI2, s),
+  pucara: (s) => assemble(PUCARA, s),
+  jaguar: (s) => assemble(JAGUAR, s),
+  superetendard: (s) => assemble(SUPERETENDARD, s),
+  hawkeye: (s) => assemble(HAWKEYE, s),
+  yf23: (s) => assemble(YF23, s),
+  dox: (s) => assemble(DOX, s),
+  vc10: (s) => assemble(VC10, s),
+  extra300: (s) => assemble(EXTRA300, s),
   do17: (s) => assemble(DO17, s),
   defiant: (s) => assemble(DEFIANT, s),
   blenheim: (s) => assemble(BLENHEIM, s),

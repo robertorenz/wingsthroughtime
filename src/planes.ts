@@ -1152,6 +1152,87 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'solar', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
     steer: 34, climb: 9, dive: 11, bombs: 8, gunMs: 170, cruise: 0.7, energy: { label: 'BATTERY', level: -1.4, climb: 5.5, dive: 4, resting: 'CHARGING', off: 'MOTORS ON!', empty: 'BATTERY FLAT' }, crossing: { from: 'Nagoya', to: 'Hawaii', km: 7212, run: 6000 },
     body: 0xf3f5f5, wing: 0x233851, detail: 0x2b6ca3, xp: 142000 },
+  // Twenty more, with the first ones from Mexico and Argentina
+  { id: 'tnca', label: 'TNCA Serie A', year: 1917, era: 'ww1', desc: 'The first aircraft built entirely in Mexico, engine and propeller too: slow, gentle and proud',
+    form: { airframe: 'tnca', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'open', wings: [] },
+    steer: 52, climb: 12, dive: 15, bombs: 14, gunMs: 150,
+    body: 0xe2d3a4, wing: 0xd0be8c, detail: 0x1f6b44, xp: 7200 },
+  { id: 'azcarate', label: 'Azcárate O-E-1', year: 1928, era: 'interwar', desc: 'A Mexican general’s own design: it went right round Mexico in 58 hops',
+    form: { airframe: 'azcarate', fuselage: 'slim', nose: 'radial', era: 'ww2', gear: 'open', wings: [] },
+    steer: 56, climb: 14.5, dive: 18, bombs: 20, gunMs: 126,
+    body: 0x4a6a4e, wing: 0xcfd3d2, detail: 0xb22a26, xp: 17500 },
+  { id: 'tbd', label: 'TBD Devastator', year: 1937, era: 'ww2', desc: 'The Navy’s first metal monoplane: brave crews, a slow aircraft and torpedoes that missed',
+    form: { airframe: 'tbd', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 47, climb: 12.5, dive: 19, bombs: 34, gunMs: 124, lives: 3,
+    body: 0xc6cbcc, wing: 0xe0a92a, detail: 0xb22a22, xp: 26800 },
+  { id: 'mig3', label: 'MiG-3', year: 1941, era: 'ww2', desc: 'The first famous MiG: all engine in front, and happiest where the air is thin',
+    form: { airframe: 'mig3', fuselage: 'slim', nose: 'spinner', nation: 'ussr', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 60, climb: 17.5, dive: 27, bombs: 14, gunMs: 104,
+    body: 0xe4e6e1, wing: 0xb22a20, detail: 0x9ab8c8, xp: 31200 },
+  { id: 'condor', label: 'Fw 200 Condor', year: 1940, era: 'ww2', desc: 'An airliner that flew to New York, then the scourge of the Atlantic: 48 bombs and 4 lives',
+    form: { airframe: 'condor', fuselage: 'slim', nose: 'radial', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 42, climb: 12.5, dive: 17, bombs: 48, gunMs: 110, lives: 4, thirst: 0.7,
+    body: 0x3f5046, wing: 0x55654c, detail: 0xd6a92e, xp: 36800 },
+  { id: 'ki61', label: 'Ki-61 Hien', year: 1942, era: 'ww2', desc: 'The Swallow: a Japanese fighter with a German engine, and everyone took it for a Messerschmitt',
+    form: { airframe: 'ki61', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 66, climb: 17, dive: 27.5, bombs: 16, gunMs: 96,
+    body: 0xbfc5c6, wing: 0x506a48, detail: 0xa9281f, xp: 39500 },
+  { id: 'me323', label: 'Me 323 Gigant', year: 1942, era: 'ww2', desc: 'A giant glider with six engines: ten wheels, a nose like a cupboard, and 5 lives',
+    form: { airframe: 'me323', fuselage: 'slim', nose: 'radial', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 33, climb: 10, dive: 14, bombs: 72, gunMs: 104, lives: 5,
+    body: 0x46564a, wing: 0x5d6c50, detail: 0xcfa22e, xp: 49500 },
+  { id: 'a26', label: 'A-26 Invader', year: 1944, era: 'ww2', desc: 'Fourteen guns that all point forwards, and a career through three wars',
+    form: { airframe: 'a26', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 57, climb: 16, dive: 26, bombs: 46, gunMs: 66, lives: 2,
+    body: 0xc0c6c8, wing: 0xaab1b4, detail: 0xb22a22, xp: 58500 },
+  { id: 'he162', label: 'Heinkel He 162', year: 1945, era: 'ww2', desc: 'The People’s Fighter: a wooden jet, drawn, built and flown in under 90 days',
+    form: { airframe: 'he162', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 69, climb: 21, dive: 28, bombs: 8, gunMs: 92, thirst: 1.5,
+    body: 0x556544, wing: 0x445238, detail: 0xa9281f, xp: 62500 },
+  { id: 'bearcat', label: 'F8F Bearcat', year: 1945, era: 'ww2', desc: 'The biggest engine in the smallest body: it climbs like nothing else with a propeller',
+    form: { airframe: 'bearcat', fuselage: 'slim', nose: 'radial', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 74, climb: 25, dive: 27, bombs: 20, gunMs: 88,
+    body: 0x234d90, wing: 0x1a3c74, detail: 0xe3b02e, xp: 65500 },
+  { id: 'p80', label: 'P-80 Shooting Star', year: 1945, era: 'coldwar', desc: 'America’s first fighting jet: designed and built in 143 days under a circus tent',
+    form: { airframe: 'p80', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 62, climb: 17.5, dive: 27, bombs: 28, gunMs: 74,
+    body: 0xc6ccce, wing: 0xafb7ba, detail: 0xb8291f, xp: 67500 },
+  { id: 'hawkeye', label: 'E-2 Hawkeye', year: 1964, era: 'coldwar', desc: 'A flying radar for the fleet: it sees everything, so you call in the fighters',
+    form: { airframe: 'hawkeye', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 50, climb: 15, dive: 21, bombs: 24, gunMs: 130, lives: 3, thirst: 0.6,
+    body: 0xe3e6e5, wing: 0xb9c2c6, detail: 0x24507f, xp: 94500 },
+  { id: 'jaguar', label: 'SEPECAT Jaguar', year: 1973, era: 'coldwar', desc: 'Low, fast and Anglo-French, with its missiles on top of the wing',
+    form: { airframe: 'jaguar', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 61, climb: 19.5, dive: 28.5, bombs: 48, gunMs: 94,
+    body: 0x707d86, wing: 0x56664e, detail: 0xa8301f, xp: 108500 },
+  { id: 'pucara', label: 'FMA IA 58 Pucará', year: 1975, era: 'modern', desc: 'Argentina’s bush fighter: tall legs for grass strips, four machine guns and two cannon',
+    form: { airframe: 'pucara', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 67, climb: 16.5, dive: 24, bombs: 40, gunMs: 76, lives: 2, thirst: 0.7,
+    body: 0x8f7853, wing: 0x566947, detail: 0x74acd6, xp: 99500 },
+  { id: 'superetendard', label: 'Super Étendard', year: 1978, era: 'modern', desc: 'A French carrier jet in the grey of the Argentine Navy, with one Exocet that never lets go',
+    form: { airframe: 'superetendard', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 62, climb: 20, dive: 28, bombs: 32, gunMs: 96,
+    body: 0x566571, wing: 0x47545f, detail: 0x74acd6, xp: 113000 },
+  { id: 'pulqui2', label: 'FMA Pulqui II', year: 1950, era: 'proto', desc: 'The Arrow: Argentina’s own swept-wing jet, by the designer of the Fw 190',
+    form: { airframe: 'pulqui2', fuselage: 'slim', nose: 'spinner', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 64, climb: 22, dive: 29, bombs: 16, gunMs: 88,
+    body: 0xc3c9cc, wing: 0xaeb5b9, detail: 0x74acd6, xp: 82500 },
+  { id: 'yf23', label: 'Northrop YF-23', year: 1990, era: 'proto', desc: 'The one that lost to the Raptor: faster, harder to see, and built twice',
+    form: { airframe: 'yf23', fuselage: 'slim', nose: 'spinner', nation: 'us', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 68, climb: 29, dive: 32, bombs: 24, gunMs: 80, thirst: 0.9,
+    body: 0x525c64, wing: 0x40494f, detail: 0x6d675e, xp: 207500 },
+  { id: 'dox', label: 'Dornier Do X', year: 1929, era: 'civil', desc: 'A ship with wings: twelve engines, three decks, a bar, and five crates at a time',
+    form: { airframe: 'dox', fuselage: 'slim', nose: 'flat', nation: 'de', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 31, climb: 9, dive: 13, bombs: 44, gunMs: 135, lives: 5, floats: true, stick: 5,
+    body: 0xc9cdcb, wing: 0xb5bbba, detail: 0x3d4346, xp: 42500 },
+  { id: 'vc10', label: 'Vickers VC10', year: 1964, era: 'civil', desc: 'Four engines at the tail and a leap off short hot runways: four crates at a time',
+    form: { airframe: 'vc10', fuselage: 'slim', nose: 'spinner', nation: 'uk', era: 'ww2', gear: 'retract', wings: [] },
+    steer: 51, climb: 19, dive: 23, bombs: 52, gunMs: 113, lives: 3, stick: 4, thirst: 0.7,
+    body: 0xf4f4f0, wing: 0xc9cfd2, detail: 0x1d3a63, xp: 100500 },
+  { id: 'extra300', label: 'Extra 300', year: 1988, era: 'civil', desc: 'Built by a champion for champions: ten times its own weight, either way up',
+    form: { airframe: 'extra300', fuselage: 'slim', nose: 'spinner', nation: 'de', era: 'ww2', gear: 'open', wings: [] },
+    steer: 86, climb: 20, dive: 26, bombs: 6, gunMs: 120,
+    body: 0xefb921, wing: 0x232527, detail: 0xc22c22, xp: 26200 },
 ];
 
 /** One era's aircraft, in unlock order. */
@@ -1270,15 +1351,22 @@ export const JET_VOICES: Partial<Record<PlaneType, JetVoice>> = {
   caravelle: { whine: 2950, hiss: 0.85, roar: 0.85, burner: 0 },
   a350: { whine: 2100, hiss: 0.6, roar: 0.75, burner: 0 }, // fans three metres across, turning slowly
   solar: { whine: 520, hiss: 0.3, roar: 0.02, burner: 0 }, // four electric motors and the wind
+  he162: { whine: 2150, hiss: 0.85, roar: 0.75, burner: 0 }, // right behind the pilot's head
+  p80: { whine: 2100, hiss: 0.8, roar: 0.85, burner: 0 },
+  pulqui2: { whine: 1980, hiss: 0.8, roar: 0.95, burner: 0 }, // the Nene again
+  jaguar: { whine: 3400, hiss: 0.95, roar: 0.95, burner: 0.9 },
+  superetendard: { whine: 2600, hiss: 1, roar: 1.05, burner: 0 },
+  yf23: { whine: 2850, hiss: 1.1, roar: 1.3, burner: 1.1 },
+  vc10: { whine: 2250, hiss: 0.95, roar: 1.3, burner: 0 }, // four Conways: the loudest thing at Heathrow
 };
 
 /** What the enemy flies against a hangar type; `null` is the old mixed bag of biplanes, triplanes and monoplanes. */
 export type Foe = 'zero' | 'bf109' | 'corsair' | 'mig15' | 'f86' | 'mig21' | 'f4' | 'su27' | 'f15';
-const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15', su25: 'f15', tu160: 'f15', j20: 'f15', skyraider: 'mig15', vampire: 'mig15', mig23: 'f4', tu22m: 'f15' };
-const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m', 'do17', 'cr42', 'ki43', 'sm79', 'ar234'];
+const RIVALS: Partial<Record<PlaneType, Foe>> = { mig15: 'f86', mig21: 'f4', su27: 'f15', mig29: 'f15', mig25: 'f15', tu95: 'f4', mig17: 'f4', su57: 'f15', su25: 'f15', tu160: 'f15', j20: 'f15', skyraider: 'mig15', vampire: 'mig15', mig23: 'f4', tu22m: 'f15', p80: 'mig15' };
+const AXIS = ['bv141', 'bf109', 'fw190', 'stuka', 'he111', 'zero', 'me262', 'me163', 'ho229', 'ju88', 'storch', 'bf110', 'folgore', 'do335', 'g4m', 'do17', 'cr42', 'ki43', 'sm79', 'ar234', 'condor', 'ki61', 'me323', 'he162'];
 const UNARMED = ['geebee', 's6b', 'vega', 'stipa', 'v173', 'avrocar', 'hl10', 'ad1', 'u2', 'stearman', 'dh88', 'mc72', 'h1', 'albatross', 'voyager', 'ss1', 'shuttle', 'solar'];
 /** Types that fought over Europe rather than the Pacific. */
-const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7', 'defiant', 'blenheim', 'la5', 'yak9', 'p11', 'd520', 'pe2', 'halifax', 'tempest'];
+const EUROPE = ['gladiator', 'swordfish', 'i16', 'spitfire', 'hurricane', 'il2', 'p38', 'p51', 'p47', 'mosquito', 'b17', 'b24', 'lancaster', 'tiffy', 'yak3', 'beaufighter', 'meteor', 'p39', 'sunderland', 'b26', 'po2', 'wellington', 'lysander', 'la7', 'defiant', 'blenheim', 'la5', 'yak9', 'p11', 'd520', 'pe2', 'halifax', 'tempest', 'mig3', 'a26'];
 export function foeOf(def: PlaneDef): Foe | null {
   if (RIVALS[def.id]) return RIVALS[def.id]!;
   if (AXIS.includes(def.id)) return 'corsair';

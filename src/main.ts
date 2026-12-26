@@ -10,6 +10,7 @@ import {
   makeBalloon, makeEnemyBomber, makeLocomotive, makeTrainCar, makeWarship,
   makeHangar, makeLighthouse, makeControlTower,
 } from './models';
+import { findPlanes } from './search';
 import { ERAS, PLANES, PLANE_MAP, DEFAULT_PLANE, planesOf, isCivil, type PlaneDef, type PlaneType } from './planes';
 import { isTrueSize, setTrueSize, SIZES } from './truesize';
 import { PLANE_STYLES, getPlaneStyle, setPlaneStyle, type PlaneStyle } from './aircraft';
@@ -193,6 +194,7 @@ $('keysClose').addEventListener('click', () => $('keys').classList.add('hidden')
 
 /** The aircraft described beside the list. A locked one can be looked at, though not flown. */
 let shownPlane: PlaneType = selectedPlane;
+const finder = $('findPlane') as HTMLInputElement;
 
 function rebuildPlaneCards(): void {
   $('career').textContent = `Career ${careerXp.toLocaleString()} XP`;
@@ -209,7 +211,6 @@ function rebuildPlaneCards(): void {
     const title = document.createElement('b');
     title.textContent = era.label;
     const note = document.createElement('span');
-    note.textContent = `${era.years} · ${planes.filter((p) => unlocked(p.id)).length} of ${planes.length} unlocked`;
     head.append(title, note);
     const cards = document.createElement('div');
     cards.className = 'cards';
@@ -228,9 +229,45 @@ function rebuildPlaneCards(): void {
     tab.addEventListener('click', () => { grid.scrollTop = section.offsetTop; });
     jump.appendChild(tab);
   }
+  sift();
   if (kept) grid.scrollTop = kept; // a change of model style leaves the list where it was
   else showSelected();
   look(shownPlane);
+  markEra();
+}
+
+/** Leave only the aircraft that answer to the search box, and the eras that have any. */
+function sift(): void {
+  const query = finder.value, found = findPlanes(query), grid = $('planeGrid'), tabs = $('eraBar').querySelectorAll<HTMLButtonElement>('.era-btn');
+  grid.querySelectorAll<HTMLElement>('.plane-card').forEach((c) => { c.hidden = !!found && !found.has(c.dataset.plane as PlaneType); });
+  grid.querySelectorAll<HTMLElement>('.era').forEach((section, i) => {
+    const planes = planesOf(ERAS[i].id), n = found ? planes.filter((p) => found.has(p.id)).length : planes.length;
+    section.hidden = n === 0;
+    section.querySelector('.era-head span')!.textContent = found ? `${n} of ${planes.length}` : `${ERAS[i].years} · ${planes.filter((p) => unlocked(p.id)).length} of ${n} unlocked`;
+    tabs[i].disabled = n === 0;
+    tabs[i].querySelector('span')!.textContent = String(n);
+  });
+  $('findCount').textContent = found ? `${found.size} found` : '';
+  $('findClear').classList.toggle('hidden', !query);
+  grid.querySelector('.none')?.remove();
+  if (!found || found.size) return;
+  const none = document.createElement('div'), tips = document.createElement('div');
+  none.className = 'none';
+  tips.append(...['Mexico', 'Spitfire', 'flying boat', '1969'].map((tip) => {
+    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'secondary', textContent: tip });
+    btn.addEventListener('click', () => search(tip));
+    return btn;
+  }));
+  none.append(Object.assign(document.createElement('b'), { textContent: `No aircraft for “${query.trim()}”` }), 'Try a name, a country, a maker, a year or a kind of aircraft:', tips);
+  grid.appendChild(none);
+}
+
+/** Look for something new, from the top of the list, or go back to the whole hangar. */
+function search(query: string): void {
+  if (finder.value !== query) finder.value = query;
+  sift();
+  $('planeGrid').scrollTop = 0;
+  if (!findPlanes(query)) showSelected();
   markEra();
 }
 
@@ -245,9 +282,9 @@ function showSelected(): void {
 /** Light the tab of whichever era is at the top of the list, or of the last one once the list has run out. */
 function markEra(): void {
   const grid = $('planeGrid'), tabs = Array.from($('eraBar').querySelectorAll<HTMLElement>('.era-btn'));
-  const starts = Array.from(grid.querySelectorAll<HTMLElement>('.era')).map((s) => s.offsetTop);
+  const shown = Array.from(grid.querySelectorAll<HTMLElement>('.era')).map((s, i) => ({ i, y: s.offsetTop, on: !s.hidden })).filter((s) => s.on); // a search hides some
   const end = grid.scrollHeight > grid.clientHeight && grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 2;
-  const at = end ? starts.length - 1 : Math.max(0, starts.filter((y) => y <= grid.scrollTop + 60).length - 1);
+  const at = shown[end ? shown.length - 1 : Math.max(0, shown.filter((s) => s.y <= grid.scrollTop + 60).length - 1)]?.i;
   tabs.forEach((b, i) => b.classList.toggle('selected', i === at));
   // The tabs scroll sideways on a phone.
   const bar = $('eraBar'), tab = tabs[at];
@@ -331,10 +368,11 @@ function planeCard(def: PlaneDef): HTMLElement {
 
 /** Arrow keys walk the hangar: along the list, or straight up and down it. */
 function walkHangar(key: string): void {
-  const cards = Array.from($('planeGrid').querySelectorAll<HTMLElement>('.plane-card'));
+  const cards = Array.from($('planeGrid').querySelectorAll<HTMLElement>('.plane-card:not([hidden])'));
   const from = cardOf(shownPlane)!, i = cards.indexOf(from), here = from.getBoundingClientRect();
   let to: HTMLElement | undefined;
-  if (key === 'ArrowLeft') to = cards[i - 1];
+  if (i < 0) to = cards[0]; // the search has put the last one away
+  else if (key === 'ArrowLeft') to = cards[i - 1];
   else if (key === 'ArrowRight') to = cards[i + 1];
   else {
     const way = key === 'ArrowUp' ? -1 : 1;
@@ -348,10 +386,25 @@ function walkHangar(key: string): void {
   pickPlane(to.dataset.plane as PlaneType);
   to.focus({ preventScroll: true });
   const grid = $('planeGrid'), view = grid.getBoundingClientRect(), r = to.getBoundingClientRect();
-  const top = view.top + grid.querySelector<HTMLElement>('.era-head')!.offsetHeight + 4;
+  const top = view.top + grid.querySelector<HTMLElement>('.era:not([hidden]) .era-head')!.offsetHeight + 4;
   if (r.top < top) grid.scrollTop += r.top - top;
   else if (r.bottom > view.bottom - 8) grid.scrollTop += r.bottom - view.bottom + 8;
 }
+
+finder.addEventListener('input', () => search(finder.value));
+finder.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && finder.value) search('');
+  else if (e.key === 'Escape') finder.blur();
+  else if (e.key === 'Enter' || e.key === 'ArrowDown') { // on to the first one found; Enter again flies it
+    const first = findPlanes(finder.value) && $('planeGrid').querySelector<HTMLElement>('.plane-card:not([hidden])');
+    if (!first) return;
+    e.preventDefault();
+    pickPlane(first.dataset.plane as PlaneType);
+    first.focus({ preventScroll: true });
+  } else return;
+  e.stopPropagation(); // or the same key press would reach the hangar as well
+});
+$('findClear').addEventListener('click', () => { search(''); finder.focus(); });
 
 rebuildPlaneCards();
 game.choosePlane(selectedPlane);
