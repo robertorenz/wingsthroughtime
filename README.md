@@ -652,8 +652,8 @@ the real types' dimensions, still entirely in code with no asset files:
 - **Lascurain Aura** — a blunt dark nose, dark engine drums and wingtips, a white roof over a dark band of windows, and a tall curved fin.
 - **Pegasus PE-210A** — small wings on the nose, swept ones behind with their tips turned up, a pushing propeller.
 - **Sea Teziutlán** — blue with yellow wings, its name in white along the side and a green, white and red rudder.
-- **Anahuac Tauro** — a braced low wing with spray bars, and a high cockpit (its yellow is a guess).
-- **Tonatiuh MX-1** — a strutted high wing and a golden sun on a navy blue fin (its colours are a guess).
+- **Anahuac Tauro** — a braced low wing, a glass cab behind the tank and lightning on a leaning fin (its yellow and green are a guess).
+- **Tonatiuh MX-1** — a tall square cab under a strutted wing, and a blue stripe with the anchor of the Navy.
 - **Horizontec Halcón** — a smooth white shell, a wide bubble, dark slippers and a red swirl on the fin.
 - **Lavochkin La-7** — Kozhedub’s number 27, with a red nose and his 62 stars.
 - **Macchi C.202 Folgore** — desert sand with green smoke rings and a white band.

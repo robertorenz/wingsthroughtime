@@ -2332,7 +2332,7 @@ export const HISTORY: Record<string, History> = {
       'Tauro is the bull. A small factory built it for the farms of Mexico, at the end of the 1960s and in the 1970s. It carries 870 litres of spray, or 800 kilos of powder. It can fly as slowly as 70 km/h, and 350 metres of field are enough for it to take off.',
       'On 8 August 1969 it became the first type of aircraft ever to be certified by the authorities of Mexico. That means they had tested everything about it, and it could be sold. Eight were made with 300 horsepower, and then four with a turbocharger and 350.',
     ],
-    facts: ['Anáhuac is the old Aztec name for the valley of Mexico, and also the name of the propeller of the TNCA Serie A.', 'The spray comes out of the bars behind the wing.', 'The wing is the same width from end to end, which makes it simple to build and to mend.', 'No colour picture was found for this model. Yellow is what most crop dusters wear, so that they can be seen.'],
+    facts: ['Anáhuac is the old Aztec name for the valley of Mexico, and also the name of the propeller of the TNCA Serie A.', 'The spray comes out of the bars behind the wing.', 'The wing is the same width from end to end, which makes it simple to build and to mend.', 'The shape and the pattern of the paint follow a black and white photograph. The yellow and the green are a guess.'],
   },
   tonatiuh: {
     maker: 'Mexican Navy', country: 'Mexico', role: 'Trainer and patrol aircraft', mark: 'MX-1', flew: '1 June 1980', built: '8', crew: '2',
@@ -2341,7 +2341,7 @@ export const HISTORY: Record<string, History> = {
       'In 1977 some engineers from the National Polytechnic rebuilt an old Piper Super Cub. When it was finished they talked it over, and decided that it would be better to design an aircraft of their own. The Navy liked the idea, and gave them its workshop at the airport of Mexico City.',
       'It cost two million pesos, about 80,000 dollars, and even the tools had to be made first. It flew low along the sea front of Veracruz on 1 June 1980, Navy Day, in company with Bonanzas and Albatrosses. The Navy took six of the eight that were built, and used them for training, observation and reconnaissance until 2006.',
     ],
-    facts: ['Tonatiuh is the Aztec god of the sun.', 'It was a third cheaper than the Super Cub that had started it all.', 'The wing comes from a Mexican crop duster, the Bárcenas B-01.', 'No colour picture was found for this model. The white, the navy blue and the sun on the fin are a guess.'],
+    facts: ['Tonatiuh is the Aztec god of the sun.', 'It was a third cheaper than the Super Cub that had started it all.', 'The wing comes from a Mexican crop duster, the Bárcenas B-01.', 'The model follows two colour photographs: a blue stripe, a black strip in front of the pilot and the anchor of the Navy.'],
   },
   halcon: {
     maker: 'Horizontec', country: 'Mexico', role: 'Light sport aircraft', mark: 'Halcón II', flew: '30 September 2017', built: 'A few', crew: '2',
