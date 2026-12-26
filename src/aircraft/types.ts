@@ -56,7 +56,8 @@ export type Airframe =
   | 'bf110' | 'p61' | 'b26' | 'b36' | 'b58' | 'b47' | 'gripen' | 'mirage2000' | 'su57' | 'md80'
   | 'dh2' | 'muromets' | 'po2' | 'wellington' | 'lysander' | 'la7' | 'folgore' | 'do335' | 'g4m' | 'skyraider'
   | 'vampire' | 'draken' | 'a7' | 'victor' | 'su25' | 'tu160' | 'j20' | 'tristar' | 'beluga' | 'tu144'
-  | 'hp400' | 'dh4' | 'be2' | 'pup' | 'breguet14' | 'nieuport28' | 'ca3' | 'junkersj1' | 'staaken' | 'd8' | 'felixstowe';
+  | 'hp400' | 'dh4' | 'be2' | 'pup' | 'breguet14' | 'nieuport28' | 'ca3' | 'junkersj1' | 'staaken' | 'd8' | 'felixstowe'
+  | 'lilienthal' | 'langley' | 'bis14' | 'junebug' | 'cody1' | 'silverdart' | 'antoinette' | 'roe1' | 'farman3' | 'fabre' | 'coanda' | 'curtissd' | 'vinfiz' | 'moraneh';
 
 /** Geometry recipe for one aircraft — enough knobs to make each type recognizable. */
 export interface PlaneForm {

@@ -1,7 +1,7 @@
 {
   "name": "bluemax",
   "version": "0.1.0",
-  "description": "Wings Through Time: a 3D arcade shooter with 217 aircraft from 1903 to today",
+  "description": "Wings Through Time: a 3D arcade shooter with 231 aircraft from 1894 to today",
   "type": "module",
   "scripts": {
     "dev": "vite",

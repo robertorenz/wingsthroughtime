@@ -677,7 +677,7 @@ function missionCard(id: string, title: string, sub: string, locked: boolean, do
 /** Every age in order. An age opens once the one before it has been won. */
 function listAges(list: HTMLElement): void {
   const total = Object.values(journey.best).reduce((n, s) => n + s, 0);
-  const row = chapter(list, 'Seven ages, seven bosses', journey.ends ? `★ Flown to the end${journey.ends > 1 ? ` ${journey.ends} times` : ''} · best scores ${total.toLocaleString()}` : total ? `Best scores ${total.toLocaleString()}` : '1903 to the edge of space');
+  const row = chapter(list, 'Seven ages, seven bosses', journey.ends ? `★ Flown to the end${journey.ends > 1 ? ` ${journey.ends} times` : ''} · best scores ${total.toLocaleString()}` : total ? `Best scores ${total.toLocaleString()}` : '1894 to the edge of space');
   AGES.forEach((age, i) => {
     const best = journey.best[age.id];
     const card = missionCard(`time-${age.id}`, `${i + 1}. ${age.name}`, best ? `${age.years} · ${best.toLocaleString()}` : age.years, i > journey.won, i < journey.won, () => {
@@ -740,7 +740,7 @@ function ageOver(age: Age, won: boolean, reason: string, score: number, tally: R
   const extra = bonus ? ` +${bonus.toLocaleString()} XP.` : '';
   $('debriefText').textContent = !won ? `${age.name}, ${flew}: ${reason.toLowerCase()}. Your next aircraft is the ${PLANE_MAP[stage(age).plane].label}.`
     : next ? `${age.boss.name.toLowerCase().replace(/(^| )\w/g, (c) => c.toUpperCase())} is down, and the ${flew} has done its work.${extra} Next: ${next.name}, ${next.years}.`
-    : `The mothership is gone. From a field in 1903 to the edge of space: you have won the Battle Through Time!${extra}`;
+    : `The mothership is gone. From a grassy field to the edge of space: you have won the Battle Through Time!${extra}`;
   $('debriefScore').textContent = score.toLocaleString();
   renderTally($('debriefStats'), tally);
   bankXp(score + bonus, $('debriefUnlocked'));

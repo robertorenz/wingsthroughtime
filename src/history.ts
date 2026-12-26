@@ -1992,4 +1992,130 @@ export const HISTORY: Record<string, History> = {
     ],
     facts: ['It stood on 18 wheels.', 'Fifty people on the ground were needed for each one.', 'Three racks in the belly held seven bombs each.', 'Of the 18, six were left after the war.'],
   },
+  lilienthal: {
+    maker: 'Otto Lilienthal', country: 'Germany', role: 'Glider, sold to the public', mark: 'Normalsegelapparat', flew: '1893', built: 'About 10', crew: '1',
+    engine: 'None: it glides', kmh: 0, span: 6.7, wiki: 'Lilienthal_Normalsegelapparat',
+    story: [
+      'Otto Lilienthal studied storks, measured how curved wings lift, and then jumped off hills to see if he was right. He made more than 2,000 glides, some as long as 250 metres, and steered by swinging his body. Photographs of him in the air went round the world.',
+      'This was his standard model, and the first aircraft ever built in series and sold. On 9 August 1896 a gust stopped his glider in the air and it fell. He died the next day. The Wright brothers said that he was the one who had set them going.',
+    ],
+    facts: ['It weighed about 20 kilograms.', 'He had his own hill, 15 metres high, built near Berlin to jump from.', 'On a good wind he could hang still in the air and shout down to the photographer.', 'All his flights together came to only about five hours.'],
+  },
+  langley: {
+    maker: 'Samuel Langley', country: 'United States', role: 'Experimental aeroplane', mark: 'Aerodrome A', flew: 'Never, in 1903', built: '1', crew: '1',
+    engine: 'Manly-Balzer 5-cylinder radial, 52 hp', kmh: 0, span: 14.8, wiki: 'Langley_Aerodrome',
+    story: [
+      'Samuel Langley ran the Smithsonian Institution, and his small unmanned models had flown well. The US Army gave him 50,000 dollars for one that could carry a man. A catapult on the roof of a houseboat was to throw it into the air above the Potomac river.',
+      'It was tried on 7 October and on 8 December 1903, and both times it went straight into the water. The pilot, Charles Manly, was pulled out unhurt. Nine days after the second try the Wright brothers flew. In this game it finally does what it was built for.',
+    ],
+    facts: ['Langley called his machines aerodromes, from the Greek for “air runner”.', 'Its engine was one of the best of its day for its weight.', 'In 1914 Glenn Curtiss changed it a good deal and got it to hop. The Smithsonian used that against the Wrights, and the quarrel lasted until 1942.', 'It is in the museum today, near Washington.'],
+  },
+  bis14: {
+    maker: 'Alberto Santos-Dumont', country: 'France', role: 'Pioneer biplane', mark: '14-bis', flew: 'September 1906', built: '1', crew: '1',
+    engine: 'Antoinette V-8, 50 hp', kmh: 40, span: 11.5, wiki: 'Santos-Dumont_14-bis',
+    story: [
+      'Alberto Santos-Dumont, a Brazilian in Paris, was already famous for his airships. On 23 October 1906 he flew this box kite with an engine more than 50 metres in front of a crowd. On 12 November he flew 220 metres in 22 seconds: the first such flights in public in Europe.',
+      'It flew tail first, with the pilot standing in a wicker basket. The Wrights had flown much further by then, but almost nobody had seen it and few in Europe believed it. In Brazil many people still call Santos-Dumont the true inventor of the aeroplane.',
+    ],
+    facts: ['Its name means “14 again”: it was first tested hanging from his airship number 14.', 'It is made of bamboo, pine and Japanese silk.', 'He worked the ailerons with his shoulders.', 'People also called it the Bird of Prey.'],
+  },
+  junebug: {
+    maker: 'Aerial Experiment Association', country: 'United States', role: 'Pioneer biplane', mark: 'June Bug', flew: '21 June 1908', built: '1', crew: '1',
+    engine: 'Curtiss V-8, 40 hp', kmh: 63, span: 12.95, wiki: 'AEA_June_Bug',
+    story: [
+      'Alexander Graham Bell, who invented the telephone, gathered a team of young men to build aeroplanes. Glenn Curtiss, a maker of racing motorcycles, designed this one. Bell named it after the beetles that were flying about that month.',
+      'On 4 July 1908 Curtiss flew it 1,550 metres in 1 minute and 42 seconds in front of a crowd, and won the Scientific American Cup, the first aviation prize in the United States. The Wright brothers had been offered the first try, and had declined.',
+    ],
+    facts: ['The wings are yellow because of the ochre in the varnish that sealed them.', 'It was in one of the first films of an aeroplane made in America.', 'Later it was put on floats and called the Loon. It never left the water, and then it sank.'],
+  },
+  cody1: {
+    maker: 'Samuel Cody, for the British Army', country: 'United Kingdom', role: 'Pioneer biplane', mark: 'No. 1', flew: '16 October 1908', built: '1', crew: '1',
+    engine: 'Antoinette V-8, 50 hp', kmh: 105, span: 15.85, wiki: 'British_Army_Aeroplane_No_1',
+    story: [
+      'Samuel Cody came from America with a Wild West show, and built kites big enough to lift a soldier. The British Army hired him, and then let him build an aeroplane. On 16 October 1908 he flew it 424 metres at Farnborough, the first recognised powered flight in Britain, and crashed at the end of it.',
+      'The Army soon lost interest and let him keep the machine. He went on improving it, and on 8 September 1909 he flew for more than an hour across the country. It is drawn here as it was by then.',
+    ],
+    facts: ['His wife Lela was the first woman to fly in an aeroplane in Britain.', 'He once crossed the Channel in a boat pulled by a kite.', 'He told people that he was the son of Buffalo Bill Cody. They were not related.'],
+  },
+  silverdart: {
+    maker: 'Aerial Experiment Association', country: 'United States and Canada', role: 'Pioneer biplane', mark: 'Silver Dart', flew: 'December 1908', built: '1', crew: '1',
+    engine: 'Curtiss V-8, 50 hp', kmh: 65, span: 12.22, wiki: 'AEA_Silver_Dart',
+    story: [
+      'The last aircraft of Alexander Graham Bell’s team was built in New York State and taken to his summer home in Nova Scotia. On 23 February 1909 horses and men on skates pulled it out on the ice of Baddeck Bay, and Douglas McCurdy flew it for about 800 metres.',
+      'It was the first powered flight in Canada. By March McCurdy was flying circles of more than 35 kilometres. In August he showed it to the Army at Petawawa. It landed in soft sand on its fifth flight there, and was wrecked.',
+    ],
+    facts: ['Its name comes from the silvery balloon cloth on its wings.', 'McCurdy had been born in the village beside that same frozen bay.', 'For the hundredth birthday, in 2009, a copy was built and flown at Baddeck.'],
+  },
+  roe1: {
+    maker: 'Alliott Verdon Roe', country: 'United Kingdom', role: 'Pioneer triplane', mark: 'Roe I', flew: 'Summer 1909', built: '2', crew: '1',
+    engine: 'JAP V-twin, 9 hp', kmh: 40, span: 6.1, wiki: 'Roe_I_Triplane',
+    story: [
+      'Alliott Verdon Roe had very little money. He built this in a stable, covered it with brown paper backed with thin cloth, and used an engine meant for a motorcycle. He kept it under a railway arch beside Walthamstow Marshes, near London.',
+      'In the summer of 1909 it became the first all-British aeroplane to fly. On 23 July it covered about 270 metres. Roe’s next company was called Avro, and it built the Lancaster and the Vulcan, which are both in this hangar too.',
+    ],
+    facts: ['It is called Bullseye after a brand of braces: his brother made them, and had helped to pay for it.', 'The tail has three wings as well, and helps to carry the weight.', 'The first one is in the Science Museum in London.'],
+  },
+  antoinette: {
+    maker: 'Antoinette', country: 'France', role: 'Pioneer monoplane', mark: 'Antoinette VII', flew: 'July 1909', built: 'Several', crew: '1',
+    engine: 'Antoinette V-8, 50 hp', kmh: 70, span: 12.8, wiki: 'Antoinette_VII',
+    story: [
+      'Léon Levavasseur made light engines for racing boats, and his aeroplanes looked the part, with a varnished wooden body like a rowing boat. His pilot, Hubert Latham, was the favourite to be first across the Channel. On 19 July 1909 his engine stopped halfway and he came down on the sea.',
+      'Blériot crossed on the 25th. Two days later Latham tried again in this Antoinette VII, and fell into the water only about 1.6 kilometres from England. In August he won the height prize at Reims, at 155 metres.',
+    ],
+    facts: ['When the ship came for him the first time, he was sitting on the floating aeroplane with a cigarette.', 'The pilot turned one wheel at his side to climb and another to bank.', 'The aircraft and the engines were named after Antoinette, the daughter of the man who paid for them.'],
+  },
+  farman3: {
+    maker: 'Farman', country: 'France', role: 'Pioneer biplane', mark: 'Farman III', flew: 'April 1909', built: 'Many', crew: '1 or 2',
+    engine: 'Gnome Omega rotary, 50 hp', kmh: 60, span: 10, wiki: 'Farman_III',
+    story: [
+      'Henry Farman bought an aeroplane from the Voisin brothers, fell out with them, and built his own. It was simple, steady and easy to repair, and so many people bought or copied it that for a while it was simply what an aeroplane looked like.',
+      'At Reims in August 1909 he flew it 180 kilometres without landing and won the prize for distance. In April 1910 Louis Paulhan flew one from London to Manchester, and won a prize of 10,000 pounds that had waited four years.',
+    ],
+    facts: ['In 1910 King Ferdinand of Bulgaria went up as a passenger: the first head of state to fly.', 'A Farman made the first powered flight in Japan, in 1910, and that one is still kept there.', 'Of the first 354 French pilots, 81 passed the test on one of these.'],
+  },
+  fabre: {
+    maker: 'Henri Fabre', country: 'France', role: 'First seaplane', mark: 'Hydravion', flew: '28 March 1910', built: '1', crew: '1',
+    engine: 'Gnome Omega rotary, 50 hp', kmh: 89, span: 14, wiki: 'Fabre_Hydravion',
+    story: [
+      'Henri Fabre came from a family of shipowners in Marseille, and wanted to fly from water. On 28 March 1910, on a lagoon near Martigues, his strange machine rose from the surface and flew about 500 metres. Nobody had ever done that before, and Fabre had never flown anything before.',
+      'It flies tail first, with its cloth hung like sails behind open wooden beams, and the pilot sits astride the top one. In April 1911 it was wrecked at Monaco, but was put together again. It can be seen at Le Bourget, near Paris.',
+    ],
+    facts: ['Within a week he had flown more than five kilometres.', 'Fabre went on to make floats for other builders.', 'He lived to be 101.'],
+  },
+  coanda: {
+    maker: 'Henri Coandă', country: 'France', role: 'Experimental biplane', mark: 'Coandă-1910', flew: 'Probably never', built: '1', crew: '1',
+    engine: 'Clerget 4-cylinder, 50 hp, driving a fan', kmh: 0, span: 10.3, wiki: 'Coandă-1910',
+    story: [
+      'Every aircraft at the Paris air show of October 1910 had a propeller except this one. Henri Coandă, a young Romanian, had put a fan inside a drum on its nose, driven by a car engine, to blow the air backwards. He called it a turbo-propulseur.',
+      'Many years later he said that it had also burned fuel in that stream, and that it had flown once and crashed. Nobody at the time wrote that down, and most historians do not believe that it flew, or that it was a jet. In this game it gets its chance.',
+    ],
+    facts: ['Its wings had no bracing wires, which was very unusual.', 'The four surfaces of the tail are set like an X.', 'Romania put it on a coin and a stamp in 2010.', 'Coandă became famous for the Coandă effect: the way a stream of air clings to a curved surface.'],
+  },
+  curtissd: {
+    maker: 'Curtiss', country: 'United States', role: 'Pioneer pusher biplane', mark: 'Model D “Headless”', flew: '1911', built: 'Unknown', crew: '1',
+    engine: 'Curtiss E-4, 40 hp', kmh: 80, span: 11.66, wiki: 'Curtiss_Model_D',
+    story: [
+      'The pilot of a Curtiss Pusher sat right out in front, with nothing before him but a wheel. It was one of the first aeroplanes built in any number, and it came apart so easily that it could be sent from show to show by train.',
+      'On 14 November 1910 Eugene Ely took off in a Curtiss from a platform on the cruiser USS Birmingham. On 18 January 1911 he landed on the USS Pennsylvania, turned round and flew off again. Ropes with sandbags stopped him. Aircraft carriers still stop aircraft with wires.',
+    ],
+    facts: ['It is called headless because the elevator in front was found not to be needed, by accident.', 'The pilot worked the ailerons by leaning, with a frame around his shoulders.', 'In August 1910 Jacob Fickel fired a rifle from a Curtiss: the first shots from an aeroplane.'],
+  },
+  vinfiz: {
+    maker: 'Wright Company', country: 'United States', role: 'Biplane for exhibitions', mark: 'Model EX', flew: '1911', built: '2', crew: '1',
+    engine: 'Wright 4-cylinder, 35 hp', kmh: 82, span: 9.75, wiki: 'Wright_Model_EX',
+    story: [
+      'A newspaper owner, William Randolph Hearst, offered 50,000 dollars to whoever crossed America by air in 30 days. Calbraith Rodgers, who had learnt to fly that same summer, set off from New York on 17 September 1911. A maker of a grape drink called Vin Fiz paid, and got its name on the wings.',
+      'He stopped 75 times, and 16 of those were crashes. He reached Pasadena in California on 5 November, 49 days later and 19 days too late for the prize. He was still the first to cross the United States by air.',
+    ],
+    facts: ['A train followed him with spare parts, a workshop and the Wrights’ own mechanic, Charlie Taylor.', 'In all he was in the air for less than 84 hours.', 'On 10 December he flew on to Long Beach, and rolled its wheels into the Pacific.', 'It is in the National Air and Space Museum in Washington.'],
+  },
+  moraneh: {
+    maker: 'Morane-Saulnier', country: 'France', role: 'Sports monoplane', mark: 'Type H', flew: '1913', built: 'At least 26 for the French Army, and others', crew: '1',
+    engine: 'Le Rhône 9C rotary, 80 hp', kmh: 120, span: 9.12, wiki: 'Morane-Saulnier_H',
+    story: [
+      'Small, light and quick, this was one of the best monoplanes just before the war. In June 1913 Roland Garros won the prize for precise landing with one in Austria. The French Army bought 26.',
+      'On 23 September 1913 Garros flew from Fréjus in France to Bizerte in Tunisia, the first flight across the Mediterranean. It took nearly eight hours. Some books say he used this Type H, and others its bigger sister, the Type G.',
+    ],
+    facts: ['Anthony Fokker studied one, and his copy grew into the Eindecker, the first real fighter.', 'There are no ailerons: the wings themselves are twisted.', 'The tennis stadium in Paris is named after Garros, who was a pilot and not a tennis player.'],
+  },
 };

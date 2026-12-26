@@ -1724,8 +1724,8 @@ export class Game {
     this.padBrake = (this.scroll - SHIP_SPEED) / THREE.MathUtils.clamp(this.player.position.z - ship.group.position.z + DECK.l * 0.45, 9, 42);
     this.hud.refuel.textContent = this.def.energy?.resting ?? 'REFUELING';
     this.hud.refuel.classList.remove('hidden');
-    this.award(500);
-    this.showAlert('⚓ DECK LANDING!  +500');
+    this.award(this.def.deck ? 1000 : 500);
+    this.showAlert(this.def.deck ? '⚓ JUST LIKE EUGENE ELY!  +1,000' : '⚓ DECK LANDING!  +500');
     this.audio.chime([74, 79], 0.1);
     this.emitAchv('tailhook', 'Tailhook', 1000);
     this.jobs.touchdown(true);

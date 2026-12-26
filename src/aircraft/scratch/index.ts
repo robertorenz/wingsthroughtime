@@ -219,6 +219,19 @@ import { JUNKERSJ1 } from './junkersj1';
 import { STAAKEN } from './staaken';
 import { D8 } from './d8';
 import { FELIXSTOWE } from './felixstowe';
+import { LILIENTHAL } from './lilienthal';
+import { LANGLEY } from './langley';
+import { BIS14 } from './bis14';
+import { CODY1 } from './cody1';
+import { ANTOINETTE } from './antoinette';
+import { ROE1 } from './roe1';
+import { FARMAN3 } from './farman3';
+import { FABRE } from './fabre';
+import { COANDA } from './coanda';
+import { CURTISSD } from './curtissd';
+import { VINFIZ } from './vinfiz';
+import { MORANEH } from './moraneh';
+import { JUNEBUG, SILVERDART } from './aea';
 import { aced } from './ace';
 
 /** Wings covered in clear film: light comes through them, and so does the framework. */
@@ -449,6 +462,20 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   staaken: (s) => assemble(STAAKEN, s),
   d8: (s) => assemble(D8, s),
   felixstowe: (s) => assemble(FELIXSTOWE, s),
+  lilienthal: (s) => assemble(LILIENTHAL, s),
+  langley: (s) => assemble(LANGLEY, s),
+  bis14: (s) => assemble(BIS14, s),
+  junebug: (s) => assemble(JUNEBUG, s),
+  cody1: (s) => assemble(CODY1, s),
+  silverdart: (s) => assemble(SILVERDART, s),
+  antoinette: (s) => assemble(ANTOINETTE, s),
+  roe1: (s) => assemble(ROE1, s),
+  farman3: (s) => assemble(FARMAN3, s),
+  fabre: (s) => assemble(FABRE, s),
+  coanda: (s) => assemble(COANDA, s),
+  curtissd: (s) => assemble(CURTISSD, s),
+  vinfiz: (s) => assemble(VINFIZ, s),
+  moraneh: (s) => assemble(MORANEH, s),
 };
 
 /** The same fighters in an enemy ace's red and black. */

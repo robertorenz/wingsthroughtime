@@ -85,7 +85,7 @@ export interface Airframe {
    * `cant` leans twin fins outward and `rake` sweeps the rudder hinge aft (radians). With no `stab`
    * the whole tailplane moves; with neither, the fins do all the work.
    */
-  tail?: { hingeZ: number; y: number; stab?: Pt[]; elev?: Pt[]; fin?: Pt[]; keel?: Pt[]; rudder: Pt[]; rudderY: number; post?: number; twin?: number; cant?: number; rake?: number; /** Slope of a tailplane that angles down (radians). */ droop?: number; /** Plate thickness, for large aircraft. */ thick?: number };
+  tail?: { hingeZ: number; y: number; stab?: Pt[]; elev?: Pt[]; fin?: Pt[]; keel?: Pt[]; rudder: Pt[]; rudderY: number; post?: number; twin?: number; cant?: number; rake?: number; /** Slope of a tailplane that angles down (radians). */ droop?: number; /** Plate thickness, for large aircraft. */ thick?: number; /** The elevator flies in front, and tilts the other way. */ fore?: boolean };
   /** Nacelles or booms, one each side. */
   pod?: { at: SectionFn; z0: number; z1: number; x: number; girth: number };
   gear?: { y: number; z: number; track: number; r: number; legs: [THREE.Vector3, THREE.Vector3]; leg: Role; cover: number };
@@ -424,6 +424,15 @@ function droop<T extends THREE.Object3D>(o: T, side: Side, by = 0): T {
   return o;
 }
 
+/** An elevator in front of the wings raises its leading edge to climb: hang it back to front, so the same input tilts it the other way. */
+function ahead<T extends THREE.Object3D>(o: T, on = false): T {
+  if (!on) return o;
+  for (const c of o.children) c.rotation.y = Math.PI;
+  o.rotation.y = Math.PI;
+  o.userData.base = o.quaternion.clone();
+  return o;
+}
+
 /** Draw a swivelling nozzle in its own group, and return that group. */
 function swivelGroup(parent: THREE.Object3D, x: number, y: number, z: number, draw: (g: THREE.Group) => void): THREE.Group {
   const g = new THREE.Group();
@@ -663,7 +672,7 @@ function buildSmooth(d: Airframe, tier: Tier): PlaneModel {
       a.add(stab);
     }
     if (T.elev) {
-      const e = droop(hinged(tailPlate(flip(T.elev), 'h', T.thick ?? (T.stab ? 0.04 : 0.09), hE, uv, M.tail), hE), side, T.droop);
+      const e = ahead(droop(hinged(tailPlate(flip(T.elev), 'h', T.thick ?? (T.stab ? 0.04 : 0.09), hE, uv, M.tail), hE), side, T.droop), T.fore);
       a.add(e);
       elevators.push(e);
     }
@@ -903,7 +912,7 @@ function buildLow(d: Airframe): PlaneModel {
       a.add(stab);
     }
     if (T.elev) {
-      const e = droop(hinged(low.plate(flip(T.elev), 'h', T.thick ?? (T.stab ? 0.06 : 0.1), hE, c(L.tailplane)), hE), side, T.droop);
+      const e = ahead(droop(hinged(low.plate(flip(T.elev), 'h', T.thick ?? (T.stab ? 0.06 : 0.1), hE, c(L.tailplane)), hE), side, T.droop), T.fore);
       a.add(e);
       elevators.push(e);
     }

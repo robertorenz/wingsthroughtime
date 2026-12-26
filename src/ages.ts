@@ -63,11 +63,11 @@ const others = (list: Airframe[], own: PlaneDef): Airframe[] => list.filter((id)
 
 export const AGES: Age[] = [
   {
-    id: 'pioneer', name: 'The Pioneers', years: '1903–1914',
+    id: 'pioneer', name: 'The Pioneers', years: '1894–1914',
     brief: 'It begins in a field, with wood, wire and a great deal of nerve. Outfly the others at the air meeting, then see off the enormous airship that has come to spoil it.',
     goals: [kill('plane', 3, ['A RIVAL', 'RIVALS']), boss('skywhale')],
     pool: planesOf('pioneer').map((p) => p.id), biomes: ['meadow', 'farmland'], time: 0.06, calm: true,
-    rivals: (own) => ({ fighters: others(['bleriot', 'taube', 'deperdussin', 'demoiselle'], own) }),
+    rivals: (own) => ({ fighters: others(['bleriot', 'taube', 'deperdussin', 'demoiselle', 'antoinette', 'farman3', 'curtissd', 'moraneh', 'bis14', 'roe1'], own) }),
     rival: { hp: 1, score: 100, speed: 24 }, aces: ['THE COUNT', 'MADEMOISELLE', 'THE PROFESSOR'], lighter: true,
     boss: { kind: 'skywhale', name: 'THE CLOTH WHALE', tough: 0.42, wait: 1.7 },
     targets: [{ kind: 'building', share: 3, make: S.makeFlyingShed }, { kind: 'building', share: 2, make: makeCottage }, { kind: 'windmill', share: 3 }, { kind: 'aagun', share: 1 }, { kind: 'building', share: 1, make: S.makeCircus }],

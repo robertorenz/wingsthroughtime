@@ -3,7 +3,7 @@ import type { PlaneForm } from './models';
 
 /** The sections of the hangar, in the order they are shown. */
 export const ERAS = [
-  { id: 'pioneer', label: 'The Pioneers', short: 'PIONEERS', years: '1903–1914' },
+  { id: 'pioneer', label: 'The Pioneers', short: 'PIONEERS', years: '1894–1914' },
   { id: 'ww1', label: 'World War I', short: 'WWI', years: '1914–1918' },
   { id: 'interwar', label: 'Between the Wars', short: '1930s', years: '1919–1938' },
   { id: 'ww2', label: 'World War II', short: 'WWII', years: '1939–1945' },
@@ -43,6 +43,8 @@ export interface PlaneDef {
   carrier?: boolean;
   /** A flying boat: it can set down on the sea, lakes and rivers. */
   floats?: boolean;
+  /** It made the first deck landing of all: landing on a carrier is worth twice as much. */
+  deck?: boolean;
   /** A famous sea crossing it can fly again: its length on the map, and in this world's metres. */
   crossing?: { from: string; to: string; km: number; run: number };
   /** Share of the usual fuel it burns. */
@@ -911,6 +913,63 @@ export const PLANES: PlaneDef[] = [
     form: { airframe: 'staaken', fuselage: 'slim', nose: 'flat', nation: 'de', era: 'ww2', gear: 'open', wings: [] },
     steer: 30, climb: 8.5, dive: 13, bombs: 80, gunMs: 130, lives: 6, thirst: 0.8,
     body: 0x556148, wing: 0x4a5f6e, detail: 0xd8d5c4, xp: 13500 },
+  // Fourteen more pioneers
+  { id: 'lilienthal', label: 'Lilienthal Glider', year: 1894, era: 'pioneer', desc: 'No engine at all: a dive gives you wind, a climb spends it, and your legs do the steering',
+    form: { airframe: 'lilienthal', fuselage: 'slim', nose: 'flat', nation: 'de', era: 'ww2', gear: 'open', wings: [] },
+    steer: 46, climb: 9, dive: 12, bombs: 6, gunMs: 185, lives: 2, cruise: 0.7, energy: { label: 'WIND', level: 0.6, climb: 5, dive: 6, resting: 'CARRYING IT BACK UP THE HILL', off: 'RUN!', empty: 'OUT OF WIND' },
+    body: 0xebe1c6, wing: 0xdacdaa, detail: 0xa67c48, xp: 500 },
+  { id: 'langley', label: 'Langley Aerodrome', year: 1903, era: 'pioneer', desc: 'It fell in the river twice, nine days before the Wrights flew. Here it flies, and floats',
+    form: { airframe: 'langley', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 34, climb: 10, dive: 13, bombs: 18, gunMs: 170, floats: true,
+    body: 0xece4cd, wing: 0xdbd1b4, detail: 0x59606a, xp: 800 },
+  { id: 'bis14', label: 'Santos-Dumont 14-bis', year: 1906, era: 'pioneer', desc: 'Box kites flown tail first, with the pilot standing up: the first flight Paris ever saw',
+    form: { airframe: 'bis14', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 38, climb: 10.5, dive: 13, bombs: 12, gunMs: 170, lives: 2,
+    body: 0xe6dabb, wing: 0xd6c8a3, detail: 0xb08a4a, xp: 1000 },
+  { id: 'junebug', label: 'AEA June Bug', year: 1908, era: 'pioneer', desc: 'Yellow as mustard, with wings like brackets: it won America’s first prize for flying',
+    form: { airframe: 'junebug', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 48, climb: 11, dive: 14, bombs: 12, gunMs: 165,
+    body: 0xd9ab4c, wing: 0xc4963b, detail: 0xb8904e, xp: 1200 },
+  { id: 'cody1', label: 'Cody Army Aeroplane', year: 1908, era: 'pioneer', desc: 'A showman’s giant of bamboo and canvas: the first aeroplane to fly in Britain',
+    form: { airframe: 'cody1', fuselage: 'slim', nose: 'flat', nation: 'uk', era: 'ww2', gear: 'open', wings: [] },
+    steer: 34, climb: 9.5, dive: 13, bombs: 26, gunMs: 160, lives: 4,
+    body: 0xddd0a8, wing: 0xcabc90, detail: 0xb8904e, xp: 1800 },
+  { id: 'silverdart', label: 'AEA Silver Dart', year: 1909, era: 'pioneer', desc: 'Off the ice of a frozen lake: the first aeroplane to fly in Canada',
+    form: { airframe: 'silverdart', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 50, climb: 11.5, dive: 15, bombs: 12, gunMs: 160,
+    body: 0xc6cbca, wing: 0xb0b7b7, detail: 0xb8904e, xp: 2200 },
+  { id: 'roe1', label: 'Roe I Triplane', year: 1909, era: 'pioneer', desc: 'Brown paper and nine horsepower. It is slow to climb, but so small that little can hit it',
+    form: { airframe: 'roe1', fuselage: 'slim', nose: 'flat', nation: 'uk', era: 'ww2', gear: 'open', wings: [] },
+    steer: 62, climb: 8.5, dive: 13, bombs: 8, gunMs: 170, lives: 2, thirst: 0.4,
+    body: 0xb48f5e, wing: 0x9d7a4c, detail: 0xb98a55, xp: 2800 },
+  { id: 'antoinette', label: 'Antoinette VII', year: 1909, era: 'pioneer', desc: 'A racing boat with wings. Finish what Latham could not: take it to Dover',
+    form: { airframe: 'antoinette', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 44, climb: 12.5, dive: 17, bombs: 16, gunMs: 155, thirst: 0.6, crossing: { from: 'Sangatte', to: 'Dover', km: 35, run: 2500 },
+    body: 0xa5642f, wing: 0xe2d6b4, detail: 0xb87333, xp: 3000 },
+  { id: 'farman3', label: 'Farman III', year: 1909, era: 'pioneer', desc: 'The one that everybody copied: steady, strong, and the winner from London to Manchester',
+    form: { airframe: 'farman3', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 46, climb: 11.5, dive: 15, bombs: 20, gunMs: 155, lives: 4, thirst: 0.7,
+    body: 0xe2d6b6, wing: 0xd1c49e, detail: 0x9b6b3c, xp: 3300 },
+  { id: 'fabre', label: 'Fabre Hydravion', year: 1910, era: 'pioneer', desc: 'The first aircraft to take off from water, and it lands there too',
+    form: { airframe: 'fabre', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 42, climb: 11.5, dive: 14, bombs: 14, gunMs: 160, floats: true,
+    body: 0xe8dec4, wing: 0xd8cca8, detail: 0xa9743f, xp: 3600 },
+  { id: 'coanda', label: 'Coandă-1910', year: 1910, era: 'pioneer', desc: 'No propeller, but a fan in its nose. It probably never flew. Here it does',
+    form: { airframe: 'coanda', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 47, climb: 13, dive: 18, bombs: 14, gunMs: 150,
+    body: 0x8c3f26, wing: 0xdccb9c, detail: 0xaaa698, xp: 3900 },
+  { id: 'curtissd', label: 'Curtiss Pusher', year: 1911, era: 'pioneer', desc: 'The first to take off from a ship and the first to land on one: deck landings count double',
+    form: { airframe: 'curtissd', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 58, climb: 12.5, dive: 16, bombs: 14, gunMs: 150, deck: true,
+    body: 0xe4d3a2, wing: 0xd2c08c, detail: 0xb8904e, xp: 4100 },
+  { id: 'vinfiz', label: 'Wright EX Vin Fiz', year: 1911, era: 'pioneer', desc: 'Across America in 49 days and 16 crashes. It takes more knocks than any other pioneer',
+    form: { airframe: 'vinfiz', fuselage: 'slim', nose: 'flat', nation: 'us', era: 'ww2', gear: 'open', wings: [] },
+    steer: 52, climb: 12, dive: 15, bombs: 16, gunMs: 155, lives: 6,
+    body: 0xe6dcc0, wing: 0xd6caa8, detail: 0x2d3a2c, xp: 4800 },
+  { id: 'moraneh', label: 'Morane-Saulnier H', year: 1913, era: 'pioneer', desc: 'Light, quick and nervous. Cross the Mediterranean in it, as Roland Garros did',
+    form: { airframe: 'moraneh', fuselage: 'slim', nose: 'flat', nation: 'fr', era: 'ww2', gear: 'open', wings: [] },
+    steer: 64, climb: 14.5, dive: 19, bombs: 10, gunMs: 150, thirst: 0.4, crossing: { from: 'Fréjus', to: 'Bizerte', km: 780, run: 3600 },
+    body: 0xe6d9b4, wing: 0xd4c69c, detail: 0xb9bab5, xp: 5200 },
   // Prototypes
   { id: 'stipa', label: 'Stipa-Caproni', year: 1932, era: 'proto', desc: 'The flying barrel: its engine and propeller are inside the fuselage',
     form: { airframe: 'stipa', fuselage: 'slim', nose: 'flat', era: 'ww2', gear: 'spat', wings: [] },
