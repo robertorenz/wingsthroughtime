@@ -4,6 +4,8 @@ import { Ordnance, type Mark, type Range } from './ordnance';
 import { Boss, type BossKind } from './boss';
 import { festive, Santa } from './holiday';
 import { Jobs, makeDropZone, makeRaft, makeSupplies } from './jobs';
+import { makeDrone, makeSaucer } from './scenery/ages';
+import { pickOne, pickTarget, type Age, type Target } from './ages';
 import { DAILY_SECONDS, goalText, meets, type Conditions, type Daily, type Goal, type Mission } from './missions';
 import { Pickups, type Prize } from './pickups';
 import { P } from './palette';
@@ -176,14 +178,14 @@ type GroundKind =
   | 'building' | 'aagun' | 'runway' | 'factory' | 'tank' | 'depot'
   | 'river' | 'bridge' | 'ship' | 'road' | 'car' | 'castle'
   | 'hill' | 'windmill' | 'canyon' | 'lake'
-  | 'rail' | 'train' | 'hangar' | 'tower' | 'parked' | 'lighthouse' | 'warship' | 'carrier' | 'dropzone' | 'raft';
+  | 'works' | 'rail' | 'train' | 'hangar' | 'tower' | 'parked' | 'lighthouse' | 'warship' | 'carrier' | 'dropzone' | 'raft';
 
 /** Lane kinds share the long wandering-strip behavior. */
 const isLane = (k: GroundKind): boolean =>
   k === 'river' || k === 'road' || k === 'canyon' || k === 'rail';
 
 /** Friendly or part of the land: nothing the player drops can hurt it. */
-const isSafe = (k: GroundKind): boolean => k === 'runway' || k === 'carrier' || k === 'dropzone' || k === 'raft' || isLane(k);
+const isSafe = (k: GroundKind): boolean => k === 'runway' || k === 'carrier' || k === 'dropzone' || k === 'raft' || k === 'works' || isLane(k);
 
 interface GroundObj {
   group: THREE.Group;
@@ -233,7 +235,7 @@ const STRUCT_HIT: Partial<Record<GroundKind, { r: number; h: number }>> = {
 const CLEARING: Partial<Record<GroundKind, [number, number]>> = {
   building: [8, 8], factory: [15, 10], aagun: [6, 6], depot: [10, 8], castle: [18, 18], windmill: [6, 6],
   hangar: [9, 11], tower: [6, 6], parked: [10, 10], lighthouse: [8, 6], runway: [17, 46], dropzone: [17, 14],
-  river: [11, 0], road: [9, 0], rail: [7, 0], canyon: [74, 0],
+  works: [36, 20], river: [11, 0], road: [9, 0], rail: [7, 0], canyon: [74, 0],
 };
 
 const GROUND_STATS: Record<GroundKind, { hp: number; score: number; radius: number }> = {
@@ -255,6 +257,7 @@ const GROUND_STATS: Record<GroundKind, { hp: number; score: number; radius: numb
   warship:  { hp: 3, score: 250, radius: 16 },
   hill:     { hp: 99, score: 0, radius: 0 },
   lake:     { hp: 99, score: 0, radius: 0 },
+  works:    { hp: 99, score: 0, radius: 0 },
   canyon:   { hp: 99, score: 0, radius: 0 },
   rail:     { hp: 99, score: 0, radius: 0 },
   river:    { hp: 99, score: 0, radius: 0 },
@@ -382,6 +385,7 @@ export class Game {
   private currentBiome: Biome = 'farmland';
   private nextBiomeAt = 45000;
   private weather = 0;
+  private space = 0;
   private weatherTarget = 0;
   private nextWeatherAt = 0;
   private lightningBoost = 0;
@@ -415,9 +419,18 @@ export class Game {
       if (i >= 0) this.removeEnemy(i);
     },
     drop: (o) => this.drop(o),
+    spill: (from) => {
+      const x = this.player.position.x;
+      for (const [dx, prize] of [[-11, 'life'], [0, 'life'], [11, 'supplies']] as const) this.pickups.release(new THREE.Vector3(x + dx, 20, from.z + 20), prize);
+    },
+    launch: (from) => {
+      this.spawnEnemy('mono', from.clone().add(new THREE.Vector3(-16, 0, 26)));
+      this.spawnEnemy('mono', from.clone().add(new THREE.Vector3(16, 0, 26)));
+    },
     heavy: () => {
       // Jets meet a jet.
-      const m = dressEnemy(this.foe && FOES[this.foe].speed > 55 ? makeFoe('b52') : this.makeBomber());
+      const own = this.age?.boss.heavy?.(this.def);
+      const m = dressEnemy(own ? makeFoe(own) : this.foe && FOES[this.foe].speed > 55 ? makeFoe('b52') : this.makeBomber());
       let t = 0;
       return {
         group: m.group,
@@ -454,9 +467,10 @@ export class Game {
       if (this.goal?.do === 'boss') this.bossDue = this.goal.boss; // it comes round again until it is beaten
       this.nextBiomeAt = Math.min(this.nextBiomeAt, this.now + 20000);
       if (!beaten) return;
-      this.award(3000);
+      const prizeMoney = this.age?.id === 'space' ? 10000 : 3000;
+      this.award(prizeMoney);
       this.audio.explosion(true);
-      this.showAlert('★ BOSS DESTROYED!  +3,000');
+      this.showAlert(`★ BOSS DESTROYED!  +${prizeMoney.toLocaleString()}`);
       this.emitAchv('giant-killer', 'Giant Killer', 1500);
       this.registerKill('boss');
       this.note('boss', []);
@@ -576,6 +590,7 @@ export class Game {
   private nextRoadAt = 0;
   private nextVillageAt = 0;
   private nextCastleAt = 0;
+  private nextWorksAt = Infinity;
   private nextHillsAt = 0;
   private nextCanyonAt = 0;
   private nextLakeAt = 0;
@@ -773,7 +788,7 @@ export class Game {
   private updateWeather(dt: number): void {
     if (this.now > this.nextWeatherAt) {
       const roll = Math.random();
-      this.weatherTarget = roll < 0.45 ? 0 : roll < 0.75 ? 0.55 : 1;
+      this.weatherTarget = this.age?.calm || roll < 0.45 ? 0 : roll < 0.75 ? 0.55 : 1;
       this.nextWeatherAt = this.now + 45000 + Math.random() * 40000;
     }
     this.weather = THREE.MathUtils.damp(this.weather, this.weatherTarget, 0.12, dt);
@@ -789,7 +804,7 @@ export class Game {
     this.lightningBoost = THREE.MathUtils.damp(this.lightningBoost, 0, 9, dt);
 
     // Day/night cycle: ~2min day, dusk, ~2min night, dawn (5-minute loop).
-    this.dayPhase += (dt * Math.PI * 2) / 300;
+    if (this.age?.id !== 'space') this.dayPhase += (dt * Math.PI * 2) / 300; // up there it is always noon
     const cyc = (this.dayPhase / (Math.PI * 2)) % 1;
     const d =
       cyc < 0.4 ? 1 :
@@ -806,7 +821,9 @@ export class Game {
     this.sun.target.position.x = this.player.position.x; // shadows follow the player across country
     this.aimSun(cyc);
     const fog = this.scene.fog as THREE.Fog;
-    paintSky(w, d, dusk, fog);
+    // In the space age the sky darkens as the last fight comes nearer.
+    this.space = THREE.MathUtils.damp(this.space, this.age?.id !== 'space' ? 0 : this.goal?.do === 'boss' || this.wonAt ? 1 : 0.6, 0.35, dt);
+    paintSky(w, d, dusk, fog, this.space);
     setNight(Math.max(1 - d, w * 0.5));
     // Haze starts just beyond the player's plane, so aircraft stand out from the fields behind them.
     const off = this.setBack;
@@ -989,6 +1006,11 @@ export class Game {
     return this.run?.mission.goals[this.run.at] ?? null;
   }
 
+  /** The age flown through in the campaign that has them all. */
+  private get age(): Age | null {
+    return this.run?.mission.age ?? null;
+  }
+
   /** Something happened that a mission may be waiting for. */
   private note(act: Goal['do'], keys: string[]): void {
     const run = this.run, goal = this.goal;
@@ -1119,6 +1141,8 @@ export class Game {
   start(plane?: PlaneType, order: { mission?: Mission; daily?: Daily } = {}): void {
     if (plane && plane !== this.planeType) this.choosePlane(plane);
     this.run = order.mission ? { mission: order.mission, at: 0, have: 0 } : null;
+    if (this.age) this.warmup.expect(this.airTraffic());
+    this.space = this.age?.id === 'space' ? 0.6 : 0;
     this.daily = order.daily ?? null;
     this.dailyPick = this.wonAt = this.nextGiftAt = this.giftsLeft = 0;
     this.endAt = this.daily ? this.now + DAILY_SECONDS * 1000 : Infinity;
@@ -1184,6 +1208,7 @@ export class Game {
     this.photo = false;
     const sky = this.run ? this.run.mission.sky ?? {} : this.daily?.sky;
     if (sky) this.setConditions(sky);
+    if (this.age) this.setAge(this.age);
     if (this.daily) {
       this.nextBossAt = this.now + 90000;
       this.bossDue = this.daily.boss;
@@ -1210,9 +1235,38 @@ export class Game {
     }
   }
 
+  /** What a flight through one age does differently: landmarks and streets sooner, and nothing out of its time. */
+  private setAge(age: Age): void {
+    const now = this.now;
+    this.nextVillageAt = now + 9000;
+    this.nextCastleAt = now + 21000;
+    this.nextRoadAt = now + 4000;
+    this.nextRailAt = now + 45000;
+    this.nextWorksAt = age.works ? now + 1500 : Infinity;
+    if (!age.rivals || age.boss.heavy) this.nextFormationAt = now + 70000;
+    if (age.id === 'pioneer') this.nextFormationAt = this.nextAceAt = Infinity;
+    // Start with the right country all the way to the horizon.
+    this.chunks.forEach((c, i) => {
+      const z = c.position.z, fresh = makeChunk(age.biomes[0]);
+      this.drop(c);
+      fresh.position.z = z;
+      this.scene.add(fresh);
+      this.chunks[i] = fresh;
+    });
+    this.showAlert(`${age.name}: ${age.years}`.toUpperCase());
+  }
+
   /** The aircraft that a flight in this one may bring on, and this one with a wingtip gone. */
   private airTraffic(): (() => THREE.Object3D)[] {
-    const foe = this.foe, heavy = bomberOf(foe), list: (() => THREE.Object3D)[] = [];
+    const foe = this.foe, heavy = bomberOf(foe), list: (() => THREE.Object3D)[] = [], player = this.player;
+    const rivals = this.age?.rivals?.(this.def), giant = this.age?.boss.heavy?.(this.def);
+    if (giant) list.push(() => makeFoe(giant).group);
+    if (rivals) {
+      if (rivals === 'drones') list.push(() => makeDrone().group, () => makeDrone(true).group, () => makeSaucer().group);
+      else list.push(...[...rivals.fighters, ...(rivals.heavy ? [rivals.heavy] : [])].map((id) => () => makeFoe(id).group));
+      list.push(() => this.wear.sample(player));
+      return list;
+    }
     if (foe) {
       list.push(() => makeFoe(foe).group, () => makeFoe(foe, true).group);
       if (FOES[foe].speed > 55) list.push(() => makeFoe('b52').group); // their flying giant
@@ -1227,24 +1281,36 @@ export class Game {
       );
     }
     list.push(() => (heavy ? makeFoe(heavy) : makeEnemyBomber()).group);
-    const player = this.player;
     list.push(() => this.wear.sample(player));
     return list;
   }
 
   /** The enemy's fighter of the player's own time, if it has one. */
   private get foe(): Foe | null {
-    return foeOf(PLANE_MAP[this.planeType]);
+    return this.age?.rivals ? null : foeOf(PLANE_MAP[this.planeType]) ?? this.age?.foe ?? null;
+  }
+
+  /** How good the fighters of the day are, when they are not the plain ones. */
+  private get rival(): { hp: number; score: number; speed: number } | null {
+    return this.age?.rival ?? (this.foe && FOES[this.foe]);
+  }
+
+  /** A fighter of the age that is being flown through; null on any other flight. */
+  private ageFighter(ace = false): PlaneModel | null {
+    const r = this.age?.rivals?.(this.def);
+    return !r ? null : r === 'drones' ? makeDrone(ace) : makeFoe(pickOne(r.fighters), ace);
   }
 
   private makeBomber(): PlaneModel {
-    const heavy = bomberOf(this.foe);
+    const r = this.age?.rivals?.(this.def);
+    if (r === 'drones') return sized(makeSaucer());
+    const heavy = r ? r.heavy : bomberOf(this.foe);
     return sized(heavy ? makeFoe(heavy) : makeEnemyBomber());
   }
 
   /** An enemy escort or parked fighter. */
   private makeEscort(): PlaneModel {
-    return sized(this.foe ? makeFoe(this.foe) : makePlane(ENEMY_FORMS.bi, 0x8c4a45, 0xc47a6e, 0xeed8d4, 'enemy-bi'));
+    return sized(this.ageFighter() ?? (this.foe ? makeFoe(this.foe) : makePlane(ENEMY_FORMS.bi, 0x8c4a45, 0xc47a6e, 0xeed8d4, 'enemy-bi')));
   }
 
   /** Current ground-scroll speed; the world slows while rolling down a runway. */
@@ -1898,8 +1964,8 @@ export class Game {
           }
         }
       } else {
-        const dims = STRUCT_HIT[o.kind];
-        if (!dims) continue;
+        const own = o.group.userData.size as [number, number] | undefined, dims = own ? { r: own[0], h: own[1] } : STRUCT_HIT[o.kind];
+        if (!dims?.r) continue;
         const h = o.dead ? 2.2 : dims.h; // wreckage is low enough to skim over
         hit = dz < dims.r && dx < dims.r && this.alt < h;
       }
@@ -1945,6 +2011,7 @@ export class Game {
     if (this.now > this.nextGroundAt) {
       this.nextGroundAt = this.now + 1700 + Math.random() * 1800;
       const roll = (): GroundKind => {
+        if (this.age) return pickTarget(this.age).kind;
         const r = Math.random();
         return r < 0.26 ? 'building' :
           r < 0.46 ? 'aagun' :
@@ -2008,12 +2075,13 @@ export class Game {
     }
     if (this.now > this.nextVillageAt) {
       this.nextVillageAt = this.spawnVillage()
-        ? this.now + 55000 + Math.random() * 35000
+        ? this.now + (this.age ? 20000 : 55000) + Math.random() * (this.age ? 12000 : 35000)
         : this.now + 8000;
     }
+    if (this.now > this.nextWorksAt) this.nextWorksAt = this.now + (this.spawnWorks() ? 1200 + Math.random() * 900 : 400);
     if (this.now > this.nextCastleAt) {
       this.nextCastleAt = this.spawnCastle()
-        ? this.now + 140000 + Math.random() * 80000
+        ? this.now + (this.age ? 34000 : 140000) + Math.random() * (this.age ? 16000 : 80000)
         : this.now + 10000;
     }
     if (this.now > this.nextHillsAt) {
@@ -2040,7 +2108,8 @@ export class Game {
       if (this.shoreAt(-620) < 300 || this.shoreAt(-420) < 300) return;
     }
     // Slow-firing guns meet a softer target.
-    this.boss.start(this.bossDue, THREE.MathUtils.clamp((130 / this.def.gunMs) ** 1.4, 0.5, 1.7), gunship);
+    const own = this.age?.boss;
+    this.boss.start(this.bossDue, { tough: THREE.MathUtils.clamp((130 / this.def.gunMs) ** 1.4, 0.5, 1.7) * (own?.tough ?? 1), wait: own?.wait, name: own?.name, stay: own && (own.kind === 'mothership' ? 540 : 240), abeam: gunship });
     this.bossDue = null;
   }
 
@@ -2085,27 +2154,28 @@ export class Game {
     return (Math.random() - 0.5) * 2 * LATERAL_RANGE;
   }
 
-  private spawnEnemy(only?: EnemyKind): void {
-    const roll = Math.random();
+  private spawnEnemy(only?: EnemyKind, from?: THREE.Vector3): void {
+    const roll = Math.random() * (this.age && !this.age.lighter ? 0.7 : 1); // no balloons in the jet age
     const kind: EnemyKind = only ??
       (      roll >= 0.84 && this.shoreAt(-480) > 0 ? 'blimp' : // no balloon can be moored at sea
       roll < 0.36 ? 'bi' : roll < 0.53 ? 'mono' : roll < 0.7 ? 'tri' : roll < 0.84 ? 'blimp' : 'balloon');
-    const foe = kind === 'blimp' || kind === 'balloon' ? null : this.foe;
-    const info = { ...ENEMY_INFO[kind], ...(foe && FOES[foe]) };
+    const lighter = kind === 'blimp' || kind === 'balloon', foe = lighter ? null : this.foe, rival = lighter ? null : this.rival;
+    const info = { ...ENEMY_INFO[kind], ...rival };
 
     // Deeper into the sortie, some fighters come from behind and overtake you.
     const fromBehind =
-      kind !== 'blimp' && kind !== 'balloon' &&
+      !lighter && !from &&
       this.now - this.startedAt > 45000 && Math.random() < 0.35;
 
     const parts = dressEnemy(
       kind === 'blimp' ? makeBlimp() :
       kind === 'balloon' ? makeBalloon() :
-      sized(foe ? makeFoe(foe) : makePlane(ENEMY_FORMS[info.shape as PlaneShape], info.body, info.wing, 0xeed8d4, `enemy-${kind}`)),
+      sized(this.ageFighter() ?? (foe ? makeFoe(foe) : makePlane(ENEMY_FORMS[info.shape as PlaneShape], info.body, info.wing, 0xeed8d4, `enemy-${kind}`))),
     );
     const { group, prop } = parts;
 
     const alt =
+      from ? THREE.MathUtils.clamp(from.y, 8, 34) :
       kind === 'blimp' ? 22 + Math.random() * 12 :
       kind === 'balloon' ? 20 + Math.random() * 8 :
       6 + Math.random() * 30;
@@ -2114,14 +2184,14 @@ export class Game {
       group.position.set(this.nearX(26), alt, 70 + this.setBack); // behind the camera
     } else {
       group.rotation.y = Math.PI; // heading toward the player
-      group.position.set(this.nearX(40), alt, -480);
+      group.position.set(from?.x ?? this.nearX(40), alt, from?.z ?? -480);
     }
     this.scene.add(group);
 
     const speed =
       kind === 'blimp' ? 8 + Math.random() * 8 :
       kind === 'balloon' ? 0 :
-      foe ? FOES[foe].speed + Math.random() * 35 :
+      rival ? rival.speed + Math.random() * 35 :
       kind === 'mono' ? 55 + Math.random() * 30 :
       kind === 'tri' ? 30 + Math.random() * 30 :
       35 + Math.random() * 40;
@@ -2145,14 +2215,21 @@ export class Game {
   private spawnGroundObj(kind: GroundKind, anywhere = false): boolean {
     const place = (): number => (anywhere ? this.anyX() : this.nearX(kind === 'runway' ? 30 : 40));
     let x = place();
-    for (let tries = 0; tries < 8 && this.blocksRunwayLane(kind, x); tries++) x = place();
-    if (this.blocksRunwayLane(kind, x)) return false;
+    const taken = (): boolean => this.blocksRunwayLane(kind, x) || (!!this.age && kind !== 'runway' && this.crowded(x, -500, 7));
+    for (let tries = 0; tries < 8 && taken(); tries++) x = place();
+    if (taken()) return false;
 
+    const make = this.age && kind !== 'runway' ? pickTarget(this.age, kind as Target['kind']).make : undefined;
     let group: THREE.Group;
     let barrel: THREE.Group | undefined;
     let vx: number | undefined;
-    if (kind === 'building') group = makeBuilding();
-    else if (kind === 'runway') group = makeRunway();
+    if (make) {
+      group = make();
+      barrel = group.getObjectByName('barrel') as THREE.Group | undefined;
+      if (kind === 'tank') vx = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 3.5);
+    }
+    else if (kind === 'building') group = makeBuilding();
+    else if (kind === 'runway') group = makeRunway(this.age?.grass);
     else if (kind === 'factory') group = makeFactory();
     else if (kind === 'depot') group = makeDepot();
     else if (kind === 'windmill') {
@@ -2198,6 +2275,7 @@ export class Game {
 
   /** Village: a church surrounded by a loose cluster of cottages. */
   private spawnVillage(): boolean {
+    if (this.age) return this.spawnTown(this.age);
     const cx = this.nearX(60);
     if (this.blocksRunwayLane('building', cx, 10)) return false;
     const church = makeChurch();
@@ -2218,11 +2296,48 @@ export class Game {
     return placed >= 4;
   }
 
+  /** Whether something already stands within `r` of here. */
+  private crowded(x: number, z: number, r: number): boolean {
+    return this.groundObjs.some((o) => !isLane(o.kind) && o.kind !== 'works' && Math.hypot(o.group.position.x - x, o.group.position.z - z) < r + 1.5 + (o.hillR ?? (o.group.userData.size as number[] | undefined)?.[0] ?? STRUCT_HIT[o.kind]?.r ?? 3));
+  }
+
+  /** Streets of the age's own houses, with the odd gap in them. */
+  private spawnTown({ town: { houses, gap } }: Age): boolean {
+    const cx = this.nearX(70), across = Math.max(3, Math.round(58 / gap));
+    if (this.blocksRunwayLane('building', cx, 10)) return false;
+    let placed = 0;
+    for (let row = 0; row < 4; row++) for (let i = 0; i < across; i++) {
+      const x = cx + (i - (across - 1) / 2 + (row % 2) * 0.3) * gap + (Math.random() - 0.5) * gap * 0.2, z = -505 - row * gap * 1.15 - Math.random() * gap * 0.2;
+      if (Math.random() < 0.2 || this.blocksRunwayLane('building', x) || this.crowded(x, z, gap * 0.4)) continue;
+      const house = pickOne(houses)();
+      house.position.set(x, 0, z);
+      house.rotation.y = Math.random() < 0.5 ? 0 : Math.PI;
+      this.scene.add(house);
+      this.groundObjs.push({ group: house, kind: 'building', hp: 2, fireAt: Infinity });
+      placed++;
+    }
+    return placed >= 4;
+  }
+
+  /** A stretch of trenches, clear of runways and roads. */
+  private spawnWorks(): boolean {
+    if (this.currentBiome !== 'front') return false;
+    let x = this.nearX(90);
+    for (let tries = 0; tries < 6 && this.blocksRunwayLane('works', x, 22); tries++) x = this.anyX();
+    if (this.blocksRunwayLane('works', x, 22)) return false;
+    const group = this.age!.works!();
+    group.position.set(x, 0, -520);
+    group.rotation.y = (Math.random() - 0.5) * 0.3;
+    this.scene.add(group);
+    this.groundObjs.push({ group, kind: 'works', hp: 99, fireAt: Infinity });
+    return true;
+  }
+
   /** Rare landmark fortress — the biggest prize on the map. */
   private spawnCastle(): boolean {
     const x = this.nearX(60);
     if (this.blocksRunwayLane('building', x, 10)) return false;
-    const castle = makeCastle();
+    const castle = this.age ? pickOne(this.age.landmarks)() : makeCastle();
     castle.position.set(x, 0, -515);
     this.scene.add(castle);
     this.groundObjs.push({ group: castle, kind: 'castle', hp: GROUND_STATS.castle.hp, fireAt: Infinity });
@@ -2256,7 +2371,7 @@ export class Game {
     const cars = 5 + Math.floor(Math.random() * 3);
     for (let i = 0; i < cars; i++) {
       const rel = startRel - dir * 7.6 * i;
-      const car = i === 0 ? makeLocomotive() : makeTrainCar();
+      const car = i === 0 ? (this.age?.engine ?? makeLocomotive)() : (this.age?.wagon ?? makeTrainCar)();
       car.position.set(baseX + riverXAt(params, rel), 0, centerZ + rel);
       this.scene.add(car);
       this.groundObjs.push({
@@ -2292,7 +2407,7 @@ export class Game {
       esc.group.rotation.y = Math.PI;
       esc.group.position.set(cx + side * Math.max(13, half + 7), alt + 2, -470);
       this.scene.add(esc.group);
-      const bi = { ...ENEMY_INFO.bi, ...(this.foe && FOES[this.foe]) };
+      const bi = { ...ENEMY_INFO.bi, ...this.rival };
       this.enemies.push({
         group: esc.group, prop: esc.prop, parts: esc, kind: 'bi', mode: 'attack', alt: alt + 2,
         speed: 26 + Math.random() * 8, wobble: Math.random() * 6,
@@ -2305,9 +2420,9 @@ export class Game {
 
   /** A named enemy ace: tough, fast, aggressive. */
   private spawnAce(): void {
-    const foe = this.foe, names = foe ? FOES[foe].aces : ACE_NAMES;
+    const foe = this.foe, names = this.age?.aces ?? (foe ? FOES[foe].aces : ACE_NAMES);
     const name = names[Math.floor(Math.random() * names.length)];
-    const model = dressEnemy(sized(foe ? makeFoe(foe, true) : makePlane(ENEMY_FORMS.tri, 0x8c1f1f, 0x1f1f22, 0xeed8d4, 'enemy-ace')));
+    const model = dressEnemy(sized(this.ageFighter(true) ?? (foe ? makeFoe(foe, true) : makePlane(ENEMY_FORMS.tri, 0x8c1f1f, 0x1f1f22, 0xeed8d4, 'enemy-ace'))));
     model.group.rotation.y = Math.PI;
     const alt = 10 + Math.random() * 20;
     model.group.position.set(this.nearX(26), alt, -480);
@@ -2333,9 +2448,10 @@ export class Game {
         group, kind, hp: GROUND_STATS[kind].hp, fireAt: this.now + 1500, ...extra,
       });
     };
-    push(makeHangar(), 'hangar', -9, 8);
-    push(makeHangar(), 'hangar', 9, 26);
-    push(makeControlTower(), 'tower', -6, 48);
+    const shed = this.age?.hangar ?? makeHangar;
+    push(shed(), 'hangar', -9, 8);
+    push(shed(), 'hangar', 9, 26);
+    push((this.age?.tower ?? makeControlTower)(), 'tower', -6, 48);
     const parkedCount = 2 + Math.floor(Math.random() * 2);
     for (let i = 0; i < parkedCount; i++) {
       const parked = this.makeEscort();
@@ -2404,8 +2520,9 @@ export class Game {
   private spawnLake(): boolean {
     const x = this.anyX();
     if (this.blocksRunwayLane('lake', x, 8)) return false;
-    const lake = makeLake();
-    lake.position.set(x, 0, -510 - Math.random() * 30);
+    const lake = makeLake(), z = -510 - Math.random() * 30, r = (lake.userData.r as number) + 8;
+    if (this.age && this.crowded(x, z, r)) return false; // not where somebody lives
+    lake.position.set(x, 0, z);
     this.scene.add(lake);
     this.groundObjs.push({ group: lake, kind: 'lake', hp: 99, fireAt: Infinity, hillR: lake.userData.r });
     return true;
@@ -2497,7 +2614,7 @@ export class Game {
           if (Math.abs(o.group.position.x + riverXAt(o.river, r) - x) < laneMargin + extra) return true;
         }
       } else if ((kind === 'runway' || o.kind === 'runway') && o.kind !== 'river') {
-        if (o.group.position.z < -380 && Math.abs(o.group.position.x - x) < 18 + extra) return true;
+        if (o.group.position.z < -380 && Math.abs(o.group.position.x - x) < 18 + extra + (o.kind === 'works' ? 26 : 0)) return true;
       }
     }
     return false;
@@ -2567,7 +2684,7 @@ export class Game {
       sideOut: Math.random() < 0.5 ? -1 : 1,
     };
     const baseX = this.nearX(40, 115);
-    const group = makeRoad(params);
+    const group = makeRoad(params, this.age?.dirt);
     const centerZ = -500 - RIVER_LEN / 2;
     group.position.set(baseX, 0, centerZ);
     this.scene.add(group);
@@ -2577,7 +2694,7 @@ export class Game {
     const carCount = 4 + Math.floor(Math.random() * 3);
     for (let i = 0; i < carCount; i++) {
       const rz = (Math.random() - 0.5) * (RIVER_LEN - 300);
-      const car = makeCar();
+      const car = this.age ? pickOne(this.age.cars)() : makeCar();
       car.position.set(baseX + riverXAt(params, rz), 0, centerZ + rz);
       this.scene.add(car);
       this.groundObjs.push({
@@ -2753,7 +2870,7 @@ export class Game {
       }
 
       // The locomotive puffs coal smoke while running.
-      if (o.kind === 'train' && o.loco && !o.damaged && pos.z > -420 && this.now > (o.nextSmokeAt ?? 0)) {
+      if (o.kind === 'train' && o.loco && !o.damaged && (!this.age || this.age.engine === makeLocomotive) && pos.z > -420 && this.now > (o.nextSmokeAt ?? 0)) {
         o.nextSmokeAt = this.now + 260;
         this.spawnSmoke(new THREE.Vector3(pos.x, 2.8, pos.z), 0.55);
       }
@@ -2783,11 +2900,11 @@ export class Game {
       if ((o.kind === 'aagun' || o.kind === 'tank') && o.barrel && !o.damaged) {
         // Track the player: AA guns swivel their whole mount, tanks just the turret.
         const toPlayer = new THREE.Vector3().subVectors(p, pos);
-        const yaw = Math.atan2(-toPlayer.x, -toPlayer.z) + Math.PI;
+        const yaw = Math.atan2(-toPlayer.x, -toPlayer.z);
         if (o.kind === 'aagun') {
           o.group.rotation.y = yaw;
           const horiz = Math.hypot(toPlayer.x, toPlayer.z);
-          o.barrel.rotation.x = Math.atan2(p.y - 2.3, horiz) + Math.PI / 2 - 0.4;
+          o.barrel.rotation.x = Math.max(0.12, Math.atan2(p.y - 2.3, horiz));
         } else {
           o.barrel.rotation.y = yaw - o.group.rotation.y;
         }
@@ -3038,7 +3155,7 @@ export class Game {
         if (t.kind === 'train' && t.host === o.host) t.vz = 0;
       }
     }
-    if (o.kind === 'castle') this.emitAchv('castle-crusher', 'Castle Crusher', 750);
+    if (o.kind === 'castle' && !this.age) this.emitAchv('castle-crusher', 'Castle Crusher', 750);
     this.registerKill(o.kind);
     o.dead = true;
     o.damaged = true;
@@ -3092,14 +3209,15 @@ export class Game {
   private updateTerrain(dt: number): void {
     world.uTime.value = (world.uTime.value + dt) % 3600;
     world.uScroll.value = (world.uScroll.value + this.scroll * dt) % SCROLL_WRAP;
-    this.ridge = THREE.MathUtils.damp(this.ridge, { alpine: 1.7, steppe: 0.7, coast: 0.8, forest: 1.1, farmland: 0.9, meadow: 1, ocean: 0.12 }[this.currentBiome], 0.15, dt);
+    this.ridge = THREE.MathUtils.damp(this.ridge, { alpine: 1.7, steppe: 0.7, coast: 0.8, forest: 1.1, farmland: 0.9, meadow: 1, ocean: 0.12, front: 0.6 }[this.currentBiome], 0.15, dt);
     this.seaView = THREE.MathUtils.damp(this.seaView, this.shoreAt(-560) > -300 ? 1 : 0, 0.4, dt);
     setHorizon(this.ridge, this.seaView);
     // The landscape drifts between biome regions over time.
     if (this.now > this.nextBiomeAt) {
       this.nextBiomeAt = this.now + 50000 + Math.random() * 40000;
-      let roll = Math.random();
-      for (const { biome, weight } of BIOMES) {
+      let roll = this.age ? -1 : Math.random();
+      if (this.age) this.currentBiome = pickOne(this.age.biomes);
+      for (const { biome, weight } of this.age ? [] : BIOMES) {
         roll -= weight;
         if (roll <= 0) {
           // A mission goes to sea only when its orders say so.
@@ -3142,7 +3260,7 @@ export class Game {
       // Drift in out of the haze and melt away before passing the camera.
       const mat = (cloud.children[0] as THREE.Sprite).material;
       const { smoothstep } = THREE.MathUtils;
-      mat.opacity = (mat.userData.opacity as number) * smoothstep(cloud.position.z, -620, -430) * (1 - smoothstep(cloud.position.z, -110, 20));
+      mat.opacity = (mat.userData.opacity as number) * smoothstep(cloud.position.z, -620, -430) * (1 - smoothstep(cloud.position.z, -110, 20)) * (1 - this.space * 0.85);
     }
     // Bird flocks flap along below the flight paths.
     for (const f of this.flocks) {
@@ -3329,6 +3447,8 @@ export class Game {
     document.getElementById('photoHint')?.classList.add('hidden');
     this.hud.refuel.classList.add('hidden');
     document.getElementById('boss')?.classList.add('hidden');
+    clearTimeout(this.alertTimer);
+    document.getElementById('alert')?.classList.add('hidden');
     if (this.run) this.onMission(this.run.mission, !!this.wonAt, reason, this.score, { ...this.killTally });
     else this.onGameOver(reason, this.score, { ...this.killTally });
   }

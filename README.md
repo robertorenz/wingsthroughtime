@@ -160,6 +160,26 @@ the Wikipedia articles they link to.
 two or three goals shown at the top of the screen, and every chapter ends with a boss. The
 aircraft are lent to you, so nothing needs unlocking first. Winning a mission opens the next.
 
+**Battle Through Time:** the second campaign, on its own tab beside the missions. Seven ages in a
+row, each flown in an aircraft drawn at random from that age, over country that belongs to it, and
+each ending with a boss that is a little harder than the last:
+
+| Age | What the country looks like | Boss |
+| --- | --- | --- |
+| The Pioneers | Flying sheds, a circus, a grandstand, carts on dirt tracks, mown runways | The Cloth Whale, an airship with four guns |
+| The Great War | Mud, trenches and shell holes, bare trunks, ruined villages, tents, light tanks | The Grey Leviathan, an armed airship |
+| Between the Wars | Art deco towers, oil derricks, filling stations, a white airport terminal | The Iron Condor, built from the Kalinin K-7 |
+| World War II | Bunkers, huts, radar masts, flak towers | The Black Admiral, a battleship out at sea |
+| The Cold War | Blocks of flats, radar domes, missile sites, a power station, diesel trains | The Doomsday Bird, built from a Tu-95 or a B-36 |
+| Modern Times | Glass towers, wind turbines, containers, solar panels, a stadium, fast trains | Nightfall, built from a Tu-160 or a B-2 |
+| The Space Age | Rockets on their pads, domes, great dishes, lasers, robot drones, a black sky with stars | The Mothership |
+
+The Mothership is fought in three stages: six guns on a ring that turns round it, then five on the
+hull, then its heart. It sends out drones all the while, and drops two extra lives and supplies when the
+ring breaks. Destroying it scores 10,000. Winning an age opens the next one and draws a new
+aircraft; so does losing. The best score in every age is kept. `src/ages.ts` describes the ages and
+`src/scenery/ages.ts` builds what stands in them.
+
 **Daily challenge:** one aircraft, sky, boss and list of objectives a day, the same for everyone,
 changing at midnight UTC. You have four minutes. Scores go on the day's own board: yours on this
 device, and everybody's when the shared leaderboard is online.

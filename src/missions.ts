@@ -1,21 +1,22 @@
+import type { Age } from './ages';
 import type { BossKind } from './boss';
 import type { JobKind } from './jobs';
 import { foeOf, PLANES, PLANE_MAP, type PlaneType } from './planes';
 import type { Biome } from './terrain';
 
 export type Goal =
-  | { do: 'kill'; key: string; need: number }
+  | { do: 'kill'; key: string; need: number; /** What they are called, one and many, when it is not the usual. */ what?: [string, string] }
   | { do: 'boss'; boss: BossKind; need: 1 }
   | { do: 'land'; on: 'runway' | 'deck'; need: number }
   | { do: 'job'; job: JobKind; need: number };
 
 export interface Conditions { biome?: Biome; /** 0 clear, 1 storm. */ weather?: number; /** Part of the day: 0 morning, 0.45 dusk, 0.7 night. */ time?: number }
 
-export interface Mission { id: string; title: string; year: number; plane: PlaneType; brief: string; goals: Goal[]; sky?: Conditions }
+export interface Mission { id: string; title: string; year: number; plane: PlaneType; brief: string; goals: Goal[]; sky?: Conditions; /** Everything on the ground and in the air belongs to this age. */ age?: Age }
 export interface Chapter { name: string; years: string; missions: Mission[] }
 
-const kill = (key: string, need: number): Goal => ({ do: 'kill', key, need });
-const boss = (kind: BossKind): Goal => ({ do: 'boss', boss: kind, need: 1 });
+export const kill = (key: string, need: number, what?: [string, string]): Goal => ({ do: 'kill', key, need, what });
+export const boss = (kind: BossKind): Goal => ({ do: 'boss', boss: kind, need: 1 });
 const land = (on: 'runway' | 'deck' = 'runway'): Goal => ({ do: 'land', on, need: 1 });
 const job = (kind: JobKind, need: number): Goal => ({ do: 'job', job: kind, need });
 
@@ -68,13 +69,13 @@ const THINGS: Record<string, [string, string]> = {
   plane: ['AN ENEMY PLANE', 'ENEMY PLANES'], balloon: ['A BALLOON', 'BALLOONS'], aagun: ['AN AA GUN', 'AA GUNS'], tank: ['A TANK', 'TANKS'],
   bomber: ['A BOMBER', 'BOMBERS'], warship: ['A WARSHIP', 'WARSHIPS'], ace: ['THE ACE', 'ACES'], depot: ['A FUEL DEPOT', 'FUEL DEPOTS'],
 };
-const BOSS: Record<BossKind, string> = { airship: 'BRING DOWN THE GIANT AIRSHIP', fortress: 'BRING DOWN THE FLYING GIANT', battleship: 'SINK THE BATTLESHIP' };
+const BOSS: Record<BossKind, string> = { airship: 'BRING DOWN THE GIANT AIRSHIP', fortress: 'BRING DOWN THE FLYING GIANT', battleship: 'SINK THE BATTLESHIP', skywhale: 'BRING DOWN THE GREAT AIRSHIP', mothership: 'DESTROY THE MOTHERSHIP' };
 
 export function goalText(g: Goal): string {
   if (g.do === 'boss') return BOSS[g.boss];
   if (g.do === 'land') return g.on === 'deck' ? 'LAND ON THE CARRIER' : 'LAND ON A RUNWAY';
   if (g.do === 'job') return g.job === 'crossing' ? 'CROSS THE SEA' : g.job === 'mail' ? 'CARRY THE MAIL THROUGH THE STORM' : g.job === 'rescue' ? `RESCUE ${g.need} CREWS` : `DROP ${g.need} LOADS OF SUPPLIES`;
-  const [one, many] = THINGS[g.key] ?? [g.key.toUpperCase(), g.key.toUpperCase()];
+  const [one, many] = g.what ?? THINGS[g.key] ?? [g.key.toUpperCase(), g.key.toUpperCase()];
   return `DESTROY ${g.need > 1 ? `${g.need} ${many}` : one}`;
 }
 

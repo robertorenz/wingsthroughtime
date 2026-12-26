@@ -115,6 +115,23 @@ export const roadMat = (): THREE.MeshLambertMaterial => once('road', () => patch
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.78, 0.75, 0.64), on * (0.65 + nC.g * 0.35));`,
 }));
 
+/** The same lane before anyone paved it: two worn ruts and a strip of grass between them. */
+export const trackMat = (): THREE.MeshLambertMaterial => once('track', () => patched('sc-track', {
+  color: 0x9c835a, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8,
+}, {
+  vertPars: 'attribute vec2 aLane;varying vec2 vLane;',
+  vert: 'vLane = aLane;',
+  fragPars: 'varying vec2 vLane;',
+  color: `vec3 nB = texture2D(uNoise, vG.xz / 36.0).rgb, nC = texture2D(uNoise, vG.xz / 6.0).rgb;
+    float a = abs(vLane.x);
+    if (a > 3.5 + nC.r * 1.3) discard;
+    diffuseColor.rgb *= 0.86 + (nB.r - 0.5) * 0.5 + (nC.g - 0.5) * 0.6;
+    float rut = 1.0 - smoothstep(0.25, 0.75, abs(a - 1.5));
+    diffuseColor.rgb *= 1.0 - 0.34 * rut;
+    float turf = (1.0 - smoothstep(0.35, 0.8, a + (nC.b - 0.5) * 0.7)) * smoothstep(0.35, 0.6, nB.g + nC.r * 0.2);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.22, 0.07), turf * 0.75);`,
+}));
+
 /** Water: moving ripples, sky reflection, sun glitter, pale shallows and foam. aShore 1 = waterline. */
 export const waterMat = (): THREE.MeshLambertMaterial => once('water', () => patched('sc-water', {
   polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8,

@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { Kit } from './scenery/kit';
+import { makeMothership, makeRing, makeSkyWhale } from './scenery/ages';
 import { makeBattleship } from './scenery/carrier';
 import { halfSpan } from './wear';
 
-export type BossKind = 'airship' | 'fortress' | 'battleship';
+export type BossKind = 'airship' | 'fortress' | 'battleship' | 'skywhale' | 'mothership';
 
 /** One thing on a boss that can be shot at. Until the guns are silenced the core is armoured. */
 export interface Part { group: THREE.Group; hp: number; hitR: number; speed: number; armoured?: boolean }
@@ -28,13 +29,22 @@ export interface BossWorld<P extends Part> {
   silenced(at: THREE.Vector3): void;
   /** Health bar; null puts it away. */
   bar(state: { name: string; guns: number; left: number; health: number } | null): void;
+  /** It sends out fighters of its own. */
+  launch(from: THREE.Vector3): void;
+  /** Something useful falls out of it. */
+  spill(from: THREE.Vector3): void;
   over(beaten: boolean, at: THREE.Vector3): void;
 }
+
+/** `tough`: how much it takes. `wait`: how long it waits between shots. `abeam`: it holds off to port, for a gunship. */
+export interface BossOrder { tough?: number; wait?: number; abeam?: boolean; name?: string; /** Seconds before it gives up and leaves. */ stay?: number }
 
 const NAMES: Record<BossKind, string[]> = {
   airship: ['THE IRON WHALE', 'THE GREY LEVIATHAN', 'THUNDERHEAD'],
   fortress: ['THE GIANT', 'THE FLYING CITADEL', 'GOLIATH'],
   battleship: ['THE IRON DUCHESS', 'THE SEA WOLF', 'BLACK ADMIRAL'],
+  skywhale: ['THE CLOTH WHALE'],
+  mothership: ['THE MOTHERSHIP'],
 };
 const GUN_HP = 15, CORE_HP = 80;
 const STAY = 120;      // seconds before it gives up and leaves
@@ -42,6 +52,8 @@ const SPAN = 50;       // from the middle of the flying giant to its wingtip
 const MOST = 4;        // the most that one hit from any weapon does
 const ABEAM = 88;      // how far off to port it keeps from a gunship
 const DYING = 2.8;
+/** On the mothership's hull, behind the ring. */
+const HULL_GUNS: [number, number, number][] = [[0, 9.6, 11], [-19, 5.2, 9], [19, 5.2, 9], [-12, -5.6, 14], [12, -5.6, 14]];
 
 /** A gun turret, barrels along +z. */
 export function makeTurret(size: number, barrels: number): THREE.Group {
@@ -83,7 +95,15 @@ export class Boss<P extends Part> {
   private hull: THREE.Group | null = null;
   private kind: BossKind = 'airship';
   private name = '';
-  private guns: { part: P; at: THREE.Vector3; fires: number }[] = [];
+  private guns: { part: P; at: THREE.Vector3; fires: number; /** The part of it they turn with. */ on?: THREE.Object3D }[] = [];
+  /** The mothership's ring of guns, until it is broken; then what is still to come. */
+  private ring: THREE.Group | null = null;
+  private hidden = 0;
+  private tough = 1;
+  private wait = 1;
+  private stay = STAY;
+  private fanAt = 0;
+  private launchAt = 0;
   private count = 0;
   private core: P | null = null;
   private coreAt = new THREE.Vector3();
@@ -114,24 +134,41 @@ export class Boss<P extends Part> {
 
   reset(): void {
     if (this.hull) this.world.drop(this.hull);
-    this.hull = this.core = null; // the parts go with the other enemies
+    this.hull = this.core = this.ring = null; // the parts go with the other enemies
     this.guns = [];
+    this.hidden = 0;
     this.world.bar(null);
   }
 
-  /** `tough` scales how much it takes, for aircraft with slower or faster guns. */
-  start(kind: BossKind, tough = 1, abeam = false): void {
+  start(kind: BossKind, { tough = 1, wait = 1, abeam = false, name, stay = STAY * (kind === 'battleship' ? 1.3 : 1) }: BossOrder = {}): void {
     this.reset();
+    this.tough = tough;
+    this.wait = wait;
+    this.stay = stay;
     const w = this.world, p = w.plane();
     this.kind = kind;
     this.abeam = abeam;
-    this.name = NAMES[kind][Math.floor(Math.random() * NAMES[kind].length)];
+    this.name = name ?? NAMES[kind][Math.floor(Math.random() * NAMES[kind].length)];
     this.animate = () => {};
     let spots: [number, number, number][], size = 1.7, barrels = 2;
     if (kind === 'airship') {
       this.hull = makeAirship();
       spots = [[0, 11, -20], [0, 10.6, 16], [-10, -10.6, -20], [10, -10.6, -20], [-10, -10.6, 18], [10, -10.6, 18]];
       this.coreAt.set(0, 0, 0);
+    } else if (kind === 'skywhale') {
+      this.hull = makeSkyWhale();
+      spots = [[0, 8.4, -5], [-1.8, -12.4, -18], [1.8, -12.4, 14.5], [0, 4.6, 32]];
+      size = 1.5;
+      barrels = 1;
+      this.coreAt.set(0, 0, 0);
+    } else if (kind === 'mothership') {
+      this.hull = makeMothership();
+      this.ring = makeRing();
+      this.hull.add(this.ring);
+      spots = Array.from({ length: 6 }, (_, i): [number, number, number] => [Math.sin(i * Math.PI / 3) * 46, 2.6, Math.cos(i * Math.PI / 3) * 46]);
+      size = 2;
+      this.hidden = HULL_GUNS.length;
+      this.coreAt.set(0, -8, 0);
     } else if (kind === 'battleship') {
       this.hull = makeBattleship();
       spots = [[0, 5.2, -31], [0, 6.4, -20], [0, 5.2, 19], [0, 5.2, 30], [-5.4, 7.4, -2], [5.4, 7.4, -2]];
@@ -174,9 +211,11 @@ export class Boss<P extends Part> {
     // The core first: a round that could strike either is taken by the gun.
     this.core = w.part(new THREE.Group(), Math.round(CORE_HP * tough * (kind === 'battleship' ? 0.75 : 1)), kind === 'battleship' ? 7 : 9);
     this.core.armoured = true;
-    this.guns = spots.map((s) => ({ part: w.part(makeTurret(size, barrels), Math.round(GUN_HP * tough * (kind === 'battleship' ? 0.75 : 1)), kind === 'battleship' ? 4.2 : 3.6), at: new THREE.Vector3(...s), fires: 0 }));
+    this.guns = spots.map((s) => ({ part: w.part(makeTurret(size, barrels), Math.round(GUN_HP * tough * (kind === 'battleship' ? 0.75 : 1)), kind === 'battleship' ? 4.2 : 3.6), at: new THREE.Vector3(...s), fires: 0, on: this.ring ?? undefined }));
     this.count = this.guns.length;
-    this.full = this.core.hp + this.guns.reduce((n, g) => n + g.part.hp, 0);
+    this.full = this.core.hp + this.guns.reduce((n, g) => n + g.part.hp, 0) + this.hidden * Math.round(GUN_HP * tough);
+    this.fanAt = w.now() + 14000;
+    this.launchAt = w.now() + 16000;
     this.nextShotAt = w.now() + 5500;
     this.volleyAt = w.now() + 11000;
     this.place();
@@ -192,7 +231,7 @@ export class Boss<P extends Part> {
     this.animate(dt);
     if (this.dying > 0) return this.sink(dt, hull);
     if (!core) return;
-    if (this.t > STAY * (this.kind === 'battleship' ? 1.3 : 1) && !this.leaving) {
+    if (this.t > this.stay && !this.leaving) {
       this.leaving = true;
       w.say(`${this.name} GOT AWAY`);
     }
@@ -218,6 +257,7 @@ export class Boss<P extends Part> {
       this.z += (-178 + Math.sin(this.t * 0.3) * 22 - this.z) * ease;
       this.x += (THREE.MathUtils.clamp(p.x, -140, 140) * 0.45 + Math.sin(this.t * 0.24) * 30 - this.x) * ease * 0.6;
     }
+    if (this.ring) this.ring.rotation.y += 0.17 * dt;
     this.place();
 
     // Hold station: weapons that lead their target allow for a drift this cancels out.
@@ -237,19 +277,20 @@ export class Boss<P extends Part> {
     }
     if (near && now > this.nextShotAt) {
       if (this.guns.length) {
-        this.nextShotAt = now + (1150 + Math.random() * 600 + (this.count - this.guns.length) * 60) * (this.abeam ? 1.7 : 1);
+        this.nextShotAt = now + (1150 + Math.random() * 600 + (this.count - this.guns.length) * 60) * (this.abeam ? 1.7 : 1) * this.wait;
         const idle = this.guns.filter((g) => !g.fires);
         if (idle.length) idle[Math.floor(Math.random() * idle.length)].fires = now + 600;
         if (now > this.volleyAt) {
-          this.volleyAt = now + 9000;
+          this.volleyAt = now + 9000 * this.wait;
           this.guns.forEach((g, i) => { if (!this.abeam || i % 2) g.fires = now + 600 + i * 90; });
         }
       } else {
         // The last few still at their posts.
-        this.nextShotAt = now + 1700;
+        this.nextShotAt = now + 1700 * this.wait;
         if (core.group.position.distanceTo(p) > 50) for (const s of [-1, 0, 1]) this.shoot(core.group.position, s * 0.1);
       }
     }
+    if (this.kind === 'mothership') this.command(near, now, core);
     if (now > this.nextPuffAt) {
       this.nextPuffAt = now + 110;
       for (const s of hull.userData.stumps as THREE.Vector3[] ?? []) if (Math.random() < 0.5) w.smoke(hull.localToWorld(s.clone()), 1);
@@ -258,16 +299,52 @@ export class Boss<P extends Part> {
     this.show();
   }
 
+  /** The mothership's own tricks: fighters, and once the ring is gone a fan of fire from its heart, which swells beforehand. */
+  private command(near: boolean, now: number, core: P): void {
+    const heart = this.hull!.getObjectByName('core')!, due = this.fanAt - now;
+    heart.scale.setScalar(1 + (!this.ring && due < 900 && due > 0 ? (1 - due / 900) * 0.35 : Math.sin(this.t * 3) * 0.03));
+    heart.scale.y *= 0.62;
+    if (!near) return;
+    if (now > this.launchAt) {
+      this.launchAt = now + 13000;
+      this.world.launch(core.group.position);
+    }
+    if (due > 0) return;
+    this.fanAt = now + 6500;
+    if (!this.ring) for (let i = -3; i <= 3; i++) this.shoot(core.group.position, i * 0.085);
+  }
+
+  /** All the ring's guns are gone: it breaks away, and the hull shows its own. */
+  private shed(hull: THREE.Group): void {
+    const w = this.world, ring = this.ring!;
+    for (let i = 0; i < 9; i++) w.explode(ring.localToWorld(new THREE.Vector3(Math.sin(i * 0.698) * 46, 0, Math.cos(i * 0.698) * 46)), 18, 13, i % 3 === 0);
+    hull.remove(ring);
+    w.drop(ring);
+    hull.userData.stumps = [];
+    this.ring = null;
+    this.hidden = 0;
+    this.guns = HULL_GUNS.map((s) => ({ part: w.part(makeTurret(2.2, 3), Math.round(GUN_HP * this.tough), 4), at: new THREE.Vector3(...s), fires: 0 }));
+    this.count = this.guns.length;
+    this.nextShotAt = w.now() + 3500;
+    this.volleyAt = w.now() + 8000;
+    this.fanAt = w.now() + 6000;
+    this.place();
+    w.spill(hull.position);
+    w.say('THE RING IS BROKEN! NOW THE GUNS ON ITS HULL');
+    w.horn();
+  }
+
   private place(): void {
     const hull = this.hull!, ship = this.kind === 'battleship';
-    hull.position.set(this.x, ship ? 0.1 : 20 + Math.sin(this.t * 0.5) * 2.5 + (hull.userData.lift ?? 0), this.z);
+    const station = this.kind === 'mothership';
+    hull.position.set(this.x, ship ? 0.1 : (station ? 26 : 20) + Math.sin(this.t * 0.5) * 2.5 + (hull.userData.lift ?? 0), this.z);
     hull.rotation.set(
-      0,
-      this.abeam ? 0 : ship ? Math.sin(this.t * 0.21) * 0.3 : Math.sin(this.t * 0.27) * (this.kind === 'airship' ? 0.95 : 0.3),
+      station ? 0.24 : 0, // leaning towards the player, so that the whole ring shows
+      this.abeam || station ? 0 : ship ? Math.sin(this.t * 0.21) * 0.3 : Math.sin(this.t * 0.27) * (this.kind === 'airship' || this.kind === 'skywhale' ? 0.95 : 0.3),
       this.kind === 'fortress' ? Math.sin(this.t * 0.27) * 0.12 : Math.sin(this.t * 0.6) * (ship ? 0.006 : 0.02),
     );
     hull.updateMatrixWorld(true);
-    for (const g of this.guns) g.part.group.position.copy(g.at).applyMatrix4(hull.matrixWorld);
+    for (const g of this.guns) g.part.group.position.copy(g.at).applyMatrix4((g.on ?? hull).matrixWorld);
     this.core?.group.position.copy(this.coreAt).applyMatrix4(hull.matrixWorld);
   }
 
@@ -277,7 +354,7 @@ export class Boss<P extends Part> {
   }
 
   private show(): void {
-    const hp = this.guns.reduce((n, g) => n + g.part.hp, 0) + (this.core?.hp ?? 0);
+    const hp = this.guns.reduce((n, g) => n + g.part.hp, 0) + (this.core?.hp ?? 0) + this.hidden * Math.round(GUN_HP * this.tough);
     this.world.bar({ name: this.name, guns: this.count, left: this.guns.length, health: Math.max(0, hp / this.full) });
   }
 
@@ -297,7 +374,7 @@ export class Boss<P extends Part> {
     w.explode(at, 4, 3.5);
     if (part.hp > 0) return;
     if (part === this.core) {
-      this.dying = DYING;
+      this.dying = this.kind === 'mothership' ? DYING * 1.7 : DYING;
       w.gone(part);
       this.core = null;
       w.bar(null);
@@ -306,14 +383,15 @@ export class Boss<P extends Part> {
     const i = this.guns.findIndex((g) => g.part === part);
     if (i < 0) return;
     const [gun] = this.guns.splice(i, 1);
-    (hull.userData.stumps ??= []).push(gun.at);
+    if (!gun.on) (hull.userData.stumps ??= []).push(gun.at);
     w.explode(part.group.position.clone(), 26, 9);
     w.silenced(part.group.position);
     w.gone(part);
     if (this.guns.length) w.say(`GUN DOWN! ${this.guns.length} LEFT`);
+    else if (this.ring) this.shed(hull);
     else if (this.core) {
       this.core.armoured = false;
-      w.say(this.kind === 'battleship' ? 'ALL GUNS SILENCED! SINK HER' : 'ALL GUNS SILENCED! BRING IT DOWN');
+      w.say(this.kind === 'battleship' ? 'ALL GUNS SILENCED! SINK HER' : this.kind === 'mothership' ? 'ITS HEART IS OPEN! FINISH IT' : 'ALL GUNS SILENCED! BRING IT DOWN');
     }
   }
 
@@ -354,6 +432,7 @@ export class Boss<P extends Part> {
     if (this.dying > 0) return;
     const at = hull.position.clone();
     for (const z of [-30, 0, 30]) w.explode(hull.localToWorld(new THREE.Vector3(0, 2, z)), 40, 22, true);
+    if (this.kind === 'mothership') for (const x of [-26, 26]) w.explode(hull.localToWorld(new THREE.Vector3(x, 2, 0)), 40, 34, true);
     this.reset();
     w.over(true, at);
   }

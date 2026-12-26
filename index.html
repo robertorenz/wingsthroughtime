@@ -366,6 +366,10 @@
     /* ---------- Campaign and daily challenge ---------- */
     #campaign .modal { width: 720px; padding: 28px 40px 36px; }
     #campaign .sub { margin-bottom: 14px; }
+    .tabs { display: flex; justify-content: center; gap: 6px; margin: 4px 0 10px; }
+    .tab { font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin: 0; padding: 8px 18px; background: transparent; color: var(--text-dim); border: 1px solid var(--panel-border); border-radius: 999px; }
+    .tab:hover { border-color: var(--steel); color: var(--text); filter: none; }
+    .tab.selected { border-color: var(--accent); background: rgba(232, 163, 61, 0.12); color: var(--accent); }
     #missionList { max-height: 292px; overflow-y: auto; margin-bottom: 14px; padding-right: 4px; text-align: left; }
     #missionList::-webkit-scrollbar { width: 8px; }
     #missionList::-webkit-scrollbar-thumb { background: var(--panel-border); border-radius: 4px; }
@@ -376,6 +380,7 @@
     .mission { font: inherit; letter-spacing: 0; text-align: left; margin: 0; padding: 9px 11px; background: transparent; color: var(--text); border: 1px solid var(--panel-border); border-radius: 8px; }
     .mission:hover:not(:disabled) { border-color: var(--steel); filter: none; }
     .mission.selected { border-color: var(--accent); background: rgba(232, 163, 61, 0.08); }
+    .mission.finale { grid-column: 1 / -1; text-align: center; }
     .mission:disabled { opacity: 0.5; cursor: not-allowed; }
     .mission b { display: block; font-size: 13px; }
     .mission span { font-size: 11px; color: var(--text-dim); }
@@ -624,6 +629,7 @@
     @media (max-width: 760px) {
       #campaign .modal, #daily .modal, #debrief .modal, #about .modal { width: auto; max-width: calc(100vw - 20px); padding: 20px 16px; }
       .missions { grid-template-columns: 1fr; }
+      .tab { padding: 8px 12px; letter-spacing: 0.6px; }
       .about-head { flex-direction: column; text-align: center; gap: 6px; }
       #aboutThumb { width: 190px; height: 110px; }
       #aboutName { font-size: 22px; }
@@ -769,7 +775,11 @@
     <div id="campaign" class="overlay hidden">
       <div class="modal wide">
         <h1 class="help-title">CAMPAIGN</h1>
-        <div class="sub">From the first fighter to the last. The aircraft are lent to you.</div>
+        <div class="tabs" role="tablist">
+          <button id="tabMissions" class="tab" role="tab">MISSIONS</button>
+          <button id="tabTime" class="tab" role="tab">BATTLE THROUGH TIME</button>
+        </div>
+        <div class="sub" id="campaignSub"></div>
         <div id="missionList"></div>
         <div id="briefing">
           <img id="briefThumb" alt="" draggable="false" />

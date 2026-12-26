@@ -13,7 +13,7 @@ const ROWS = 8;
 const PERIOD = 8; // noise cells per chunk depth
 
 /** Landscape regions the world drifts between as you fly. */
-export type Biome = 'farmland' | 'forest' | 'meadow' | 'steppe' | 'alpine' | 'coast' | 'ocean';
+export type Biome = 'farmland' | 'forest' | 'meadow' | 'steppe' | 'alpine' | 'coast' | 'ocean' | 'front';
 
 const R = Math.random;
 const smooth = (a: number, b: number, v: number): number => {
@@ -32,6 +32,7 @@ const LAND: Record<Biome, { ground: number[]; relief: number }> = {
   alpine: { ground: [0xd3dde4, 0xe6ecf0, 0xf3f6f8], relief: 150 },
   coast: { ground: [0x668f43, 0x7c9d4e, 0x93a75b], relief: 30 },
   ocean: { ground: [0x668f43, 0x7c9d4e, 0x93a75b], relief: 0 },
+  front: { ground: [0x57472f, 0x6b5a3e, 0x7a7048], relief: 26 }, // fought over until nothing grows
 };
 /** Crops: colour, row spacing in metres (0 = none), row strength. */
 const CROPS: [number, number, number][] = [
@@ -102,7 +103,7 @@ export function makeChunk(biome: Biome = 'farmland', prev: Biome = biome): THREE
     const g = LAND[b].ground, n = drift(x, z, 1) * 0.65 + drift(x * 2.3, z, 2) * 0.35;
     out.setHex(g[0]).lerp(cb.setHex(g[1]), smooth(0.2, 0.5, n)).lerp(cb.setHex(g[2]), smooth(0.5, 0.85, n));
     if (b === 'alpine' || b === 'steppe') out.lerp(cb.setHex(CLIFF[b]), smooth(b === 'alpine' ? 0.5 : 0.35, 0.95, slope));
-    else if (h > 4) out.lerp(cb.setHex(0x4c6a35), smooth(4, 26, h) * 0.55);
+    else if (h > 4 && b !== 'front') out.lerp(cb.setHex(0x4c6a35), smooth(4, 26, h) * 0.55);
     return out;
   };
   const tint = new THREE.Color();
@@ -240,6 +241,7 @@ const TREES: Record<Biome, { kinds: Plant[]; count: number; clump: number }> = {
   alpine: { kinds: ['snowPineA', 'snowPineB', 'snowPineA', 'snowPineB', 'rock'], count: 620, clump: 0.52 },
   coast: { kinds: ['oakA', 'oakC', 'poplar', 'bush', 'bush', 'pineB'], count: 340, clump: 0.6 },
   ocean: { kinds: ['bush'], count: 0, clump: 1 },
+  front: { kinds: ['snag'], count: 420, clump: 0.55 },
 };
 
 /** Woods, scrub and livestock. Trees gather into woods, thinner with wide glades where the player flies and the targets are. */
@@ -269,7 +271,7 @@ function sow(
     for (let i = 0; i < 5; i++) plants.put('sequoia', xMid + (R() - 0.5) * 26, zMid + (R() - 0.5) * 26, height(xMid, zMid), 0.8 + R() * 0.3);
   }
 
-  const herds = { meadow: 4, farmland: 3, coast: 1, steppe: 2, forest: 0, alpine: 0, ocean: 0 }[biomeAt(0, 0)];
+  const herds = { meadow: 4, farmland: 3, coast: 1, steppe: 2, forest: 0, alpine: 0, ocean: 0, front: 0 }[biomeAt(0, 0)];
   for (let h = 0; h < herds; h++) {
     const animal: Plant = R() < 0.45 ? 'sheep' : 'cow';
     const hx = (R() < 0.5 ? -1 : 1) * R() * LATERAL_RANGE, hz = (R() - 0.5) * (CHUNK_D - 40);

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Game, OBJECTIVE_POOL, type Hud } from './game';
+import { AGES, drawPlane, stageOf, type Age, type AgeId } from './ages';
 import { CAMPAIGN, DAILY_SECONDS, MISSIONS, dailyFor, goalText, utcDay, type Mission } from './missions';
 import {
   makePlane, makeFoe, ENEMY_FORMS, makeBlimp, makeBridge, makeFactory, makeTank,
@@ -605,6 +606,22 @@ const flown = new Set<string>(JSON.parse(localStorage.getItem(CAMPAIGN_KEY) ?? '
 const openMissions = (): number => MISSIONS.findIndex((m) => !flown.has(m.id)) + 1 || MISSIONS.length;
 let briefed: Mission = MISSIONS[openMissions() - 1];
 
+/** The other campaign: through every age, each in an aircraft drawn at random. */
+const TIME_KEY = 'bluemax-time';
+interface Journey { /** How many ages have been won, in order. */ won: number; drawn: Partial<Record<AgeId, PlaneType>>; best: Partial<Record<AgeId, number>>; /** Times all the way to the end. */ ends: number }
+const journey: Journey = { won: 0, drawn: {}, best: {}, ends: 0, ...JSON.parse(localStorage.getItem(TIME_KEY) ?? '{}') as Partial<Journey> };
+const saveJourney = (): void => localStorage.setItem(TIME_KEY, JSON.stringify(journey));
+let throughTime = localStorage.getItem('bluemax-campaign-tab') === 'time';
+/** The aircraft stays the same until that age has been won or lost. */
+function stage(age: Age): Mission {
+  if (!age.pool.includes(journey.drawn[age.id]!)) {
+    journey.drawn[age.id] = drawPlane(age);
+    saveJourney();
+  }
+  return stageOf(age, journey.drawn[age.id]!);
+}
+let stageAt: Age = AGES[journey.won] ?? AGES[0];
+
 function showThumb(img: HTMLImageElement, plane: PlaneType): void {
   img.onerror = () => {
     img.onerror = null;
@@ -618,7 +635,7 @@ function brief(m: Mission): void {
   document.querySelectorAll<HTMLElement>('.mission').forEach((b) => b.classList.toggle('selected', b.dataset.id === m.id));
   showThumb($('briefThumb') as HTMLImageElement, m.plane);
   $('briefTitle').textContent = m.title;
-  $('briefPlane').textContent = `${m.year} · ${PLANE_MAP[m.plane].label}`;
+  $('briefPlane').textContent = m.age ? `Drawn for you: ${PLANE_MAP[m.plane].label} (${m.year})` : `${m.year} · ${PLANE_MAP[m.plane].label}`;
   $('briefBody').textContent = m.brief;
   $('briefGoals').replaceChildren(...m.goals.map((g) => {
     const li = document.createElement('li');
@@ -627,44 +644,119 @@ function brief(m: Mission): void {
   }));
 }
 
+/** One row of the list: its heading, and somewhere to put the missions. */
+function chapter(list: HTMLElement, title: string, note: string): HTMLElement {
+  const head = document.createElement('div'), name = document.createElement('b'), years = document.createElement('span'), row = document.createElement('div');
+  head.className = 'chapter';
+  name.textContent = title.toUpperCase();
+  years.textContent = note;
+  head.append(name, years);
+  row.className = 'missions';
+  list.append(head, row);
+  return row;
+}
+
+function missionCard(id: string, title: string, sub: string, locked: boolean, done: boolean, pick: () => void): HTMLElement {
+  const b = document.createElement('button'), name = document.createElement('b'), line = document.createElement('span');
+  b.className = 'mission';
+  b.dataset.id = id;
+  b.disabled = locked;
+  name.textContent = `${locked ? '🔒 ' : ''}${title}`;
+  line.textContent = sub;
+  if (done) {
+    const tick = document.createElement('span');
+    tick.className = 'tick';
+    tick.textContent = '✔';
+    b.append(tick);
+  }
+  b.append(name, line);
+  b.addEventListener('click', pick);
+  return b;
+}
+
+/** Every age in order. An age opens once the one before it has been won. */
+function listAges(list: HTMLElement): void {
+  const total = Object.values(journey.best).reduce((n, s) => n + s, 0);
+  const row = chapter(list, 'Seven ages, seven bosses', journey.ends ? `★ Flown to the end${journey.ends > 1 ? ` ${journey.ends} times` : ''} · best scores ${total.toLocaleString()}` : total ? `Best scores ${total.toLocaleString()}` : '1903 to the edge of space');
+  AGES.forEach((age, i) => {
+    const best = journey.best[age.id];
+    const card = missionCard(`time-${age.id}`, `${i + 1}. ${age.name}`, best ? `${age.years} · ${best.toLocaleString()}` : age.years, i > journey.won, i < journey.won, () => {
+      stageAt = age;
+      brief(stage(age));
+    });
+    card.classList.toggle('finale', age.id === 'space');
+    row.append(card);
+  });
+}
+
 function openCampaign(): void {
   const list = $('missionList'), open = openMissions();
   list.replaceChildren();
+  for (const [id, on] of [['tabMissions', !throughTime], ['tabTime', throughTime]] as const) {
+    $(id).classList.toggle('selected', on);
+    $(id).setAttribute('aria-selected', String(on));
+  }
+  $('campaignSub').textContent = throughTime ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
+  $('missionBtn').textContent = throughTime ? '▶\u00a0\u00a0FLY THIS AGE' : '▶\u00a0\u00a0FLY MISSION';
+  if (throughTime) {
+    listAges(list);
+    $('campaign').classList.remove('hidden');
+    brief(stage(stageAt));
+    list.querySelector('.mission.selected')?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  if (briefed.age) briefed = MISSIONS[open - 1];
   let n = 0;
   for (const c of CAMPAIGN) {
-    const head = document.createElement('div'), name = document.createElement('b'), years = document.createElement('span');
-    head.className = 'chapter';
-    name.textContent = c.name.toUpperCase();
-    years.textContent = c.years;
-    head.append(name, years);
-    const row = document.createElement('div');
-    row.className = 'missions';
+    const row = chapter(list, c.name, c.years);
     for (const m of c.missions) {
-      const b = document.createElement('button'), title = document.createElement('b'), sub = document.createElement('span');
       const locked = n++ >= open;
-      b.className = 'mission';
-      b.dataset.id = m.id;
-      b.disabled = locked;
-      title.textContent = `${locked ? '🔒 ' : ''}${n}. ${m.title}`;
-      sub.textContent = `${m.year} · ${PLANE_MAP[m.plane].label}`;
-      if (flown.has(m.id)) {
-        const tick = document.createElement('span');
-        tick.className = 'tick';
-        tick.textContent = '✔';
-        b.append(tick);
-      }
-      b.append(title, sub);
-      b.addEventListener('click', () => brief(m));
-      row.append(b);
+      row.append(missionCard(m.id, `${n}. ${m.title}`, `${m.year} · ${PLANE_MAP[m.plane].label}`, locked, flown.has(m.id), () => brief(m)));
     }
-    list.append(head, row);
   }
   $('campaign').classList.remove('hidden');
   brief(briefed);
   list.querySelector('.mission.selected')?.scrollIntoView({ block: 'nearest' });
 }
 
+/** The end of an age: on to the next one, or once more in another aircraft. */
+function ageOver(age: Age, won: boolean, reason: string, score: number, tally: Record<string, number>): void {
+  const i = AGES.indexOf(age), next = AGES[i + 1], first = won && i >= journey.won, flew = PLANE_MAP[flownPlane()].label;
+  let bonus = first ? 1500 : 0;
+  if (won) {
+    delete journey.drawn[age.id];
+    journey.best[age.id] = Math.max(journey.best[age.id] ?? 0, score);
+    journey.won = Math.max(journey.won, i + 1);
+    if (!next) {
+      journey.ends++;
+      bonus += 5000;
+    }
+    stageAt = next ?? AGES[0];
+  } else journey.drawn[age.id] = drawPlane(age, journey.drawn[age.id]);
+  saveJourney();
+  const title = $('debriefTitle');
+  title.textContent = !won ? 'LOST IN TIME' : next ? 'ON THROUGH TIME' : 'YOU FLEW THROUGH TIME';
+  title.classList.toggle('won', won);
+  const extra = bonus ? ` +${bonus.toLocaleString()} XP.` : '';
+  $('debriefText').textContent = !won ? `${age.name}, ${flew}: ${reason.toLowerCase()}. Your next aircraft is the ${PLANE_MAP[stage(age).plane].label}.`
+    : next ? `${age.boss.name.toLowerCase().replace(/(^| )\w/g, (c) => c.toUpperCase())} is down, and the ${flew} has done its work.${extra} Next: ${next.name}, ${next.years}.`
+    : `The mothership is gone. From a field in 1903 to the edge of space: you have won the Battle Through Time!${extra}`;
+  $('debriefScore').textContent = score.toLocaleString();
+  renderTally($('debriefStats'), tally);
+  bankXp(score + bonus, $('debriefUnlocked'));
+  $('debriefGo').textContent = !won ? '↻\u00a0\u00a0TRY AGAIN' : next ? '▶\u00a0\u00a0NEXT AGE' : '↻\u00a0\u00a0START OVER';
+  $('debriefGo').onclick = () => {
+    if (!won) return fly({ kind: 'mission', mission: stage(age) });
+    $('debrief').classList.add('hidden');
+    backToMenu();
+    openCampaign();
+  };
+  $('debrief').classList.remove('hidden');
+  updateTouchVisibility();
+}
+
 game.onMission = (mission, won, reason, score, tally) => {
+  if (mission.age) return ageOver(mission.age, won, reason, score, tally);
   const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1], title = $('debriefTitle');
   title.textContent = won ? 'MISSION COMPLETE' : 'MISSION FAILED';
   title.classList.toggle('won', won);
@@ -693,6 +785,11 @@ game.onMission = (mission, won, reason, score, tally) => {
 };
 
 $('campaignBtn').addEventListener('click', openCampaign);
+for (const [id, time] of [['tabMissions', false], ['tabTime', true]] as const) $(id).addEventListener('click', () => {
+  throughTime = time;
+  localStorage.setItem('bluemax-campaign-tab', time ? 'time' : 'missions');
+  openCampaign();
+});
 $('campaignClose').addEventListener('click', () => $('campaign').classList.add('hidden'));
 $('missionBtn').addEventListener('click', () => fly({ kind: 'mission', mission: briefed }));
 $('debriefList').addEventListener('click', () => {
@@ -710,7 +807,7 @@ function openDaily(): void {
   $('dailyPlane').textContent = PLANE_MAP[d.plane].label;
   const when = sky.time < 0.3 ? 'By day' : sky.time < 0.55 ? 'Towards dusk' : sky.time < 0.8 ? 'At night' : 'Before dawn';
   const what = sky.weather > 0.8 ? 'in a storm' : sky.weather > 0.3 ? 'under cloud' : 'in clear skies';
-  const boss = { airship: 'a giant airship', fortress: 'a flying giant', battleship: 'a battleship' }[d.boss];
+  const boss = { airship: 'a giant airship', fortress: 'a flying giant', battleship: 'a battleship', skywhale: 'a great airship', mothership: 'a mothership' }[d.boss];
   $('dailyInfo').textContent = `${when}, ${what}. ${DAILY_SECONDS / 60} minutes to score as much as you can, with ${boss} on its way after ninety seconds.`;
   renderDaily($('dailyHeading'), $('dailyList'), null);
   $('daily').classList.remove('hidden');

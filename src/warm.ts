@@ -10,6 +10,7 @@ import {
 } from './models';
 import { makeRocket } from './ordnance';
 import { makeCrate } from './pickups';
+import { makeMothership } from './scenery/ages';
 import { makeBattleship, makeCarrier } from './scenery/carrier';
 import { char } from './scenery/kit';
 import { makeSmoke } from './scenery/sky';
@@ -21,13 +22,13 @@ const ball = (m: THREE.MeshBasicMaterialParameters): THREE.Mesh => new THREE.Mes
 /** Everything that can turn up during a flight, whatever is being flown. The game adds the aircraft. */
 const THINGS: (() => THREE.Object3D)[] = [
   makeCottage, makeBuilding, makeChurch, makeCastle, makeFactory, makeDepot, makeHangar, makeControlTower, makeLighthouse,
-  makeBridge, makeBrokenBridge, makeRubble, makeCar, makeLocomotive, makeTrainCar, makeShip, makeWarship, makeRunway, makeLake,
+  makeBridge, makeBrokenBridge, makeRubble, makeCar, makeLocomotive, makeTrainCar, makeShip, makeWarship, () => makeRunway(), makeLake,
   () => makeWindmill().group, () => makeAAGun().group, () => makeTank().group,
-  () => makeRiver(LANE), () => makeRoad(LANE), () => makeRailway(LANE), () => makeCanyon(LANE),
+  () => makeRiver(LANE), () => makeRoad(LANE), () => makeRoad(LANE, true), () => makeRunway(true), () => makeRailway(LANE), () => makeCanyon(LANE),
   () => makeHill(20, 10), () => makeRollingHill(20, 10, 20),
   () => burnt(makeCottage()), () => burnt(makeTank().group), () => burnt(makeFactory()), () => burnt(makeLocomotive()),
   () => makeBlimp().group, () => makeBalloon().group, () => burnt(makeBalloon().group),
-  makeAirship, () => makeTurret(1, 2), makeBattleship, makeCarrier,
+  makeAirship, makeMothership, () => makeTurret(1, 2), makeBattleship, makeCarrier,
   makeCloud, () => makeSmoke(0.5), makeLightning, makeSearchBeam,
   makeBomb, () => makeBullet(0xf2d16b), () => makeRocket(1, 0.1, 0xffffff, 0xffffff),
   () => makeCrate('life'), () => makeCrate('double'), () => makeCrate('special'), () => makeCrate('supplies'),

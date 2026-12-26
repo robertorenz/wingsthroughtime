@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Planter, type Plant } from './flora';
-import { groundMat, roadMat, soilMat, surfMat, waterMat } from './materials';
+import { groundMat, roadMat, soilMat, surfMat, trackMat, waterMat } from './materials';
 import { Kit, pooled } from './kit';
 import { canvasTexture, noise } from './textures';
 import type { Biome } from '../terrain';
@@ -114,10 +114,10 @@ export function makeRiver(p: RiverParams): THREE.Group {
 }
 
 /** Country road: gravel shoulders and worn, dashed tarmac. */
-export function makeRoad(p: RiverParams): THREE.Group {
+export function makeRoad(p: RiverParams, dirt = false): THREE.Group {
   const g = new THREE.Group();
-  g.add(ribbon(p, 17, 0.03, soilMat(), 0x9c8f70));
-  g.add(ribbon(p, 11.4, 0.08, roadMat()));
+  g.add(ribbon(p, dirt ? 11 : 17, 0.03, soilMat(), dirt ? 0x8d7c54 : 0x9c8f70));
+  g.add(ribbon(p, 11.4, 0.08, dirt ? trackMat() : roadMat()));
   return g;
 }
 
@@ -187,7 +187,7 @@ function sheet(nu: number, nv: number, snow: boolean, at: (u: number, v: number)
 const HILL: Record<Biome, [number, number, number]> = {
   farmland: [0x6f9747, 0x8b826e, 0x86a052], forest: [0x4c6c34, 0x7f7866, 0x5d7a3d], meadow: [0x76a049, 0x8b826e, 0x92b057],
   steppe: [0xb59a62, 0xa8653f, 0xc08a58], alpine: [0xe2e9ee, 0x7c838a, 0xf5f8fa], coast: [0x759a4a, 0x8f8772, 0x8ba654],
-  ocean: [0x759a4a, 0x8f8772, 0x8ba654],
+  ocean: [0x759a4a, 0x8f8772, 0x8ba654], front: [0x66553a, 0x6f6250, 0x786c46],
 };
 
 /**
@@ -318,7 +318,40 @@ export function makeHill(r: number, h: number, biome: Biome = 'farmland'): THREE
 let runwayMat: THREE.MeshLambertMaterial | null = null;
 
 /** Tarmac strip with painted markings, edge lights and a windsock. */
-export function makeRunway(): THREE.Group {
+let mownMat: THREE.MeshLambertMaterial | null = null;
+/** A mown strip with chalk lines, for the days before anybody paved one. */
+function grassMat(): THREE.MeshLambertMaterial {
+  if (mownMat) return mownMat;
+  mownMat = new THREE.MeshLambertMaterial({
+    polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -12,
+    map: canvasTexture(256, 1280, (c) => {
+      for (let i = 0; i < 16; i++) { // bands left by the mower
+        c.fillStyle = i % 2 ? '#8fb257' : '#7ea24b';
+        c.fillRect(0, i * 80, 256, 80);
+      }
+      for (let i = 0; i < 5200; i++) {
+        c.fillStyle = `rgba(${R() < 0.5 ? '60,84,34' : '196,206,128'},${0.08 + R() * 0.14})`;
+        c.fillRect(R() * 256, R() * 1280, 1 + R() * 2, 2 + R() * 6);
+      }
+      for (let i = 0; i < 18; i++) { // worn by tail skids
+        c.fillStyle = `rgba(130,108,66,${0.12 + R() * 0.16})`;
+        c.fillRect(90 + R() * 76, R() * 1100, 3 + R() * 5, 90 + R() * 160);
+      }
+      c.fillStyle = 'rgba(244,242,232,.92)';
+      for (const x of [5, 243]) for (let y = 10; y < 1270; y += 62) c.fillRect(x, y, 8, 38);
+      for (const y of [12, 1256]) c.fillRect(14, y, 228, 12);
+      c.lineWidth = 9;
+      c.strokeStyle = 'rgba(244,242,232,.92)';
+      c.beginPath();
+      c.arc(128, 640, 62, 0, 7);
+      c.stroke();
+    }, false),
+  });
+  mownMat.userData.shared = true;
+  return mownMat;
+}
+
+export function makeRunway(grass = false): THREE.Group {
   runwayMat ??= new THREE.MeshLambertMaterial({
     polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -12,
     map: canvasTexture(256, 1280, (c) => {
@@ -363,7 +396,7 @@ export function makeRunway(): THREE.Group {
     [0xe8651a, 0xf2efe6, 0xe8651a, 0xf2efe6].forEach((c, i) => k.cyl('plain', 0.42 - i * 0.06, 0.36 - i * 0.06, 0.65, c, 11.4 + i * 0.63, 4.85 - i * 0.09, 22, 'x', 10));
     return k.build();
   });
-  const strip = new THREE.Mesh(new THREE.PlaneGeometry(14, 70).rotateX(-Math.PI / 2), runwayMat);
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(14, 70).rotateX(-Math.PI / 2), grass ? grassMat() : runwayMat);
   strip.position.y = 0.12;
   strip.receiveShadow = true;
   g.add(apron(), strip);

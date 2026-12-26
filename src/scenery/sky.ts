@@ -9,6 +9,8 @@ const uniforms = {
   glow: { value: 1 }, night: { value: 0 }, storm: { value: 0 },
   /** Height of the far mountains, and how much of the left horizon is open sea. */
   ridge: { value: 1 }, sea: { value: 0 },
+  /** 1 at the edge of space: black above, a bright rim of air below. */
+  space: { value: 0 },
   uNoise: { value: null as THREE.Texture | null },
 };
 
@@ -20,11 +22,11 @@ export function makeSky(): THREE.Mesh {
     vertexShader: `varying vec3 vDir;
       void main(){ vDir = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); }`,
     fragmentShader: `varying vec3 vDir;
-      uniform vec3 top, mid, hor, sunDir, sunCol; uniform float glow, night, storm, ridge, sea, uTime; uniform sampler2D uNoise;
+      uniform vec3 top, mid, hor, sunDir, sunCol; uniform float glow, night, storm, ridge, sea, space, uTime; uniform sampler2D uNoise;
       float hash(vec3 p){ p = fract(p * 0.3183 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
       void main(){
         vec3 d = normalize(vDir); float h = d.y;
-        vec3 c = mix(hor, mid, smoothstep(0.0, 0.2, h));
+        vec3 c = mix(hor, mid, smoothstep(0.0, 0.2 - 0.09 * space, h));
         c = mix(c, top, smoothstep(0.1, 0.7, h));
         float s = max(dot(d, normalize(sunDir)), 0.0);
         c += sunCol * glow * (pow(s, 6.0) * 0.16 + pow(s, 60.0) * 0.34 + smoothstep(0.99905, 0.9994, s) * 1.4);
@@ -38,7 +40,7 @@ export function makeSky(): THREE.Mesh {
         // High thin cloud
         vec2 uv = d.xz / (max(h, 0.0) + 0.14);
         float n = texture2D(uNoise, uv * vec2(0.05, 0.13) + uTime * 0.0006).r * 0.65 + texture2D(uNoise, uv * vec2(0.16, 0.3)).b * 0.35;
-        c = mix(c, mix(hor, vec3(1.0), 0.45 * (1.0 - night)), smoothstep(0.5, 0.8, n) * smoothstep(0.03, 0.22, h) * 0.55);
+        c = mix(c, mix(hor, vec3(1.0), 0.45 * (1.0 - night)), smoothstep(0.5, 0.8, n) * smoothstep(0.03, 0.22, h) * 0.55 * (1.0 - space));
         // Two ranges of distant mountains sinking into the haze
         float a = atan(d.x, -d.z);
         float land = 1.0 - sea * smoothstep(0.12, -0.12, a);
@@ -80,15 +82,17 @@ const C = (v: THREE.ColorRepresentation): THREE.Color => new THREE.Color(v);
 const NIGHT = { top: C('#070d1a'), mid: C('#101c2e'), hor: C('#1b2836') };
 const STORM = { top: C('#38434f'), mid: C('#5a6570'), hor: C('#6b7683') };
 const DAY = { top: C(P.skyTop), mid: C(P.skyMid), hor: C(P.fog) };
+const SPACE = { top: C('#01030a'), mid: C('#040b1c'), hor: C('#4d84b4') };
 const DUSK = { top: C('#2f527c'), mid: C('#8fa3ae'), hor: C('#f2a860') };
 
 /** Colour the sky for storm w, daylight d and dusk warmth, and match the haze to its horizon. */
-export function paintSky(w: number, d: number, dusk: number, fog: THREE.Fog): void {
+export function paintSky(w: number, d: number, dusk: number, fog: THREE.Fog, space = 0): void {
   for (const k of ['top', 'mid', 'hor'] as const) {
-    uniforms[k].value.copy(DAY[k]).lerp(NIGHT[k], 1 - d).lerp(DUSK[k], dusk * 0.9).lerp(STORM[k].clone().multiplyScalar(0.18 + 0.82 * d), w);
+    uniforms[k].value.copy(DAY[k]).lerp(NIGHT[k], 1 - d).lerp(DUSK[k], dusk * 0.9).lerp(STORM[k].clone().multiplyScalar(0.18 + 0.82 * d), w).lerp(SPACE[k], space);
   }
+  uniforms.space.value = space;
   uniforms.glow.value = (1 - w) * Math.max(d, dusk);
-  uniforms.night.value = Math.max(0, 1 - d * 2);
+  uniforms.night.value = Math.max(0, 1 - d * 2, space);
   uniforms.storm.value = w;
   world.uSky.value.copy(uniforms.mid.value);
   world.uSunCol.value.set(0xfff2dd).lerp(C(0xff8a45), dusk * 0.8).multiplyScalar((1 - w * 0.9) * (0.12 + 0.88 * d));
