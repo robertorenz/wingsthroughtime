@@ -129,7 +129,8 @@ bombs, or double points for 20 seconds.
 **Bosses:** two minutes in, and every few minutes after, something huge turns up: an armed
 airship for the early aircraft, a flying fortress for later ones, or a battleship at sea. Each has
 six or seven guns. Knock those out one by one and only then does its armour give way. It leaves after
-about two minutes. Sinking one scores 3,000 and drops three crates. The battleship drops back
+about two minutes. While it is there your guns fire three times as long before they overheat, about
+90 shots instead of 30. Sinking one scores 3,000 and drops three crates. The battleship drops back
 beneath you now and then: that is the moment for bombs, and her guns cannot follow you there.
 
 **Open sea and carriers:** the landscape now and then gives way to open water, with warships that
@@ -199,7 +200,7 @@ automatically. Touch down early on the runway for a longer rollout and a fuller 
 |---------|--------|
 | ← → | Steer left / right |
 | ↑ ↓ | Climb / dive (altitude) |
-| SPACE | Machine guns (they overheat — watch the GUNS bar); hold to circle a target in the AC-130 |
+| SPACE | Machine guns (they overheat — watch the GUNS bar; three times slower against a boss); hold to circle a target in the AC-130 |
 | B | Drop bombs (hold to walk a stick of bombs across a target) |
 | X | Special weapon, on aircraft that have one; drops supplies from civil aircraft (✨ button on touch screens) |
 | Z | Zoom in on your plane for 3 seconds (you keep flying) |

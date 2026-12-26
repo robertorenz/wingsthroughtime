@@ -1500,8 +1500,9 @@ export class Game {
       const hot = this.ordnance.hot;
       this.nextGunAt = this.now + stats.gunMs * (hot ? 0.6 : 1);
       // Tuned so every airframe gets ~30 continuous shots before overheating,
-      // regardless of its fire rate (cooling runs during the burst).
-      if (!hot) this.gunHeat += 100 / 30 + 0.022 * stats.gunMs;
+      // regardless of its fire rate (cooling runs during the burst). A boss takes
+      // long, steady fire, so the guns last three times as long against one.
+      if (!hot) this.gunHeat += 100 / (this.boss.active ? 90 : 30) + 0.022 * stats.gunMs;
       if (this.gunHeat >= 100) {
         this.gunHeat = 100;
         this.overheated = true;
