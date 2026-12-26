@@ -2236,13 +2236,13 @@ export const HISTORY: Record<string, History> = {
     facts: ['One is on show in the National Museum of Aeronautics in the colours you see here, with the number E.a.-701.', 'A version with a British engine was called the 22-C.', 'Student and instructor sit one behind the other under the long glass canopy.', 'The sun on the rudder is the Sun of May, from the flag of Argentina.'],
   },
   huanquero: {
-    maker: 'DINFIA', country: 'Argentina', role: 'Trainer, transport and light bomber', mark: 'IA 35 Type 1A', flew: '21 September 1953', built: 'Fewer than 50', crew: '4, and 4 pupils',
+    maker: 'DINFIA', country: 'Argentina', role: 'Trainer, transport and light bomber', mark: 'IA 35, Ea-004', flew: '21 September 1953', built: 'Fewer than 50', crew: '4, and 4 pupils',
     engine: 'Two I.Ae. 19R El Indio 9-cylinder radials, 620 hp each', kmh: 362, span: 19.6, wiki: 'DINFIA_IA_35',
     story: [
       'Kurt Tank had designed the Fw 190, and in Argentina the Pulqui II. His next aircraft for the factory at Córdoba was a plain one, meant to do everything: teach navigators, drop practice bombs, carry seven passengers, or four stretchers, or a camera for making maps.',
       'A hundred were ordered. The first of them flew in March 1957, and production ended in the 1960s with less than half of them built. But it had a long afterlife. With turboprops it became the Guaraní, and that flew until 2007.',
     ],
-    facts: ['The tailplane is held up high with a fin at each end.', 'The engine is called El Indio. The smaller one in the I.Ae. 22 is El Gaucho.', 'One version for ten passengers was called the Pandora.', 'A-316, the one you fly here, is in the museum at Morón.'],
+    facts: ['The tailplane is held up high with a fin at each end.', 'The engine is called El Indio. The smaller one in the I.Ae. 22 is El Gaucho.', 'One version for ten passengers was called the Pandora.', 'The one you fly here is Ea-004, copied from a black and white photograph. A-316 is in the museum at Morón.'],
   },
   guarani: {
     maker: 'FMA', country: 'Argentina', role: 'Utility transport', mark: 'IA 50 Guaraní II', flew: '26 April 1963', built: '35', crew: '2, and 15 passengers',
