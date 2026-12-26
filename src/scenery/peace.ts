@@ -133,7 +133,7 @@ export function makeRoof(): THREE.Group {
 }
 
 /** Coaster with an open hold deck, and its crew waiting on the hatch. */
-export function makeCoaster(): THREE.Group {
+export function makeCoaster(waiting = true): THREE.Group {
   const k = new Kit(), hull = [0x2f4a5c, 0x7a3128, 0x3f5a45][Math.floor(Math.random() * 3)], g = new THREE.Group();
   const line: [number, number][] = [[-6.2, 13], [6.2, 13], [6.8, 6], [6.8, -10], [4.6, -17], [0, -22], [-4.6, -17], [-6.8, -10], [-6.8, 6]];
   const flat = (y: number, t: number, s: number, c: number, surf: 'plain' | 'planks' = 'plain'): void => {
@@ -148,7 +148,7 @@ export function makeCoaster(): THREE.Group {
   const ship = k.build();
   ship.rotation.y = Math.PI;
   g.add(ship);
-  target(g, 2.95, 5.6);
+  if (waiting) target(g, 2.95, 5.6);
   g.userData.size = [6.5, 4];
   return g;
 }

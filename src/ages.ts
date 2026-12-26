@@ -37,7 +37,7 @@ export interface Age {
   /** Balloons and small airships are about. */
   lighter: boolean;
 
-  boss: { kind: BossKind; name: string; /** How much it takes, against 1 for the bosses of a free flight. */ tough: number; /** How long it waits between shots, likewise. */ wait: number; /** What a flying giant is built from. */ heavy?: (own: PlaneDef) => Airframe };
+  boss: { kind: BossKind; name: string; /** How much it takes, against 1 for the bosses of a free flight. */ tough: number; /** How long it waits between shots, likewise. */ wait: number; /** What a flying giant is built from. */ heavy?: (own: PlaneDef) => Airframe; /** A warship is an aircraft carrier. */ carrier?: boolean };
 
   targets: Target[];
   /** Streets of these, `gap` metres apart. */

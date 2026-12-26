@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Game, OBJECTIVE_POOL, type Hud } from './game';
 import { AGES, drawPlane, stageOf, type Age, type AgeId } from './ages';
 import { BLUE_SKIES, MEDALS, PEACE_FLIGHTS, marksOf, type Medal } from './peace';
+import { BATTLE_MISSIONS, GREAT_BATTLES, termsOf, type GreatBattle } from './battles';
 import { CAMPAIGN, DAILY_SECONDS, MISSIONS, dailyFor, goalText, utcDay, type Mission } from './missions';
 import {
   makePlane, makeFoe, ENEMY_FORMS, makeBlimp, makeBridge, makeFactory, makeTank,
@@ -544,7 +545,7 @@ const KILL_LABELS: Record<string, string> = {
   aagun: 'AA guns', car: 'Trucks', ship: 'Barges', bridge: 'Bridges',
   depot: 'Fuel depots', windmill: 'Windmills', castle: 'Castles', train: 'Train cars',
   hangar: 'Hangars', tower: 'Control towers', parked: 'Parked planes',
-  lighthouse: 'Lighthouses', warship: 'Warships', boss: 'Bosses',
+  lighthouse: 'Lighthouses', warship: 'Warships', boss: 'Bosses', flattop: 'Aircraft carriers', tiger: 'Tiger tanks',
   supply: 'Supplies delivered', mail: 'Mail runs', rescue: 'Crews rescued', crossing: 'Sea crossings',
   drops: 'Places supplied', rings: 'Rings', poles: 'Poles rounded', fires: 'Fires put out', slot: 'Seconds in place', fine: 'Perfect ones',
 };
@@ -613,8 +614,8 @@ const TIME_KEY = 'bluemax-time';
 interface Journey { /** How many ages have been won, in order. */ won: number; drawn: Partial<Record<AgeId, PlaneType>>; best: Partial<Record<AgeId, number>>; /** Times all the way to the end. */ ends: number }
 const journey: Journey = { won: 0, drawn: {}, best: {}, ends: 0, ...JSON.parse(localStorage.getItem(TIME_KEY) ?? '{}') as Partial<Journey> };
 const saveJourney = (): void => localStorage.setItem(TIME_KEY, JSON.stringify(journey));
-type Tab = 'missions' | 'time' | 'peace';
-const TABS: [string, Tab][] = [['tabMissions', 'missions'], ['tabTime', 'time'], ['tabPeace', 'peace']];
+type Tab = 'missions' | 'time' | 'battle' | 'peace';
+const TABS: [string, Tab][] = [['tabMissions', 'missions'], ['tabTime', 'time'], ['tabBattle', 'battle'], ['tabPeace', 'peace']];
 let tab = (TABS.find(([, t]) => t === localStorage.getItem('bluemax-campaign-tab')) ?? TABS[0])[1];
 
 /** The campaign without shooting: the best medal and score of every flight. */
@@ -622,6 +623,13 @@ const PEACE_KEY = 'bluemax-peace';
 const medals: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(PEACE_KEY) ?? '{}');
 const medalOf = (m: Mission): Medal => medals[m.id]?.medal ?? 0;
 let peaceAt: Mission = PEACE_FLIGHTS.find((m) => !medalOf(m)) ?? PEACE_FLIGHTS[0];
+/** The six great battles: medals as above, kept apart, and the battle that is open in the list. */
+const BATTLE_KEY = 'bluemax-battles';
+const ribbons: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(BATTLE_KEY) ?? '{}');
+const ribbonOf = (m: Mission): Medal => ribbons[m.id]?.medal ?? 0;
+const battleOf = (m: Mission): GreatBattle => GREAT_BATTLES.find((b) => b.missions.includes(m))!;
+const nextIn = (b: GreatBattle): Mission => b.missions.find((m) => !ribbonOf(m)) ?? b.missions[0];
+let battleAt: Mission = nextIn(GREAT_BATTLES.find((b) => b.missions.some((m) => !ribbonOf(m))) ?? GREAT_BATTLES[0]);
 /** The aircraft stays the same until that age has been won or lost. */
 function stage(age: Age): Mission {
   if (!age.pool.includes(journey.drawn[age.id]!)) {
@@ -645,7 +653,7 @@ function brief(m: Mission): void {
   document.querySelectorAll<HTMLElement>('.mission').forEach((b) => b.classList.toggle('selected', b.dataset.id === m.id));
   showThumb($('briefThumb') as HTMLImageElement, m.plane);
   $('briefTitle').textContent = m.title;
-  $('briefPlane').textContent = m.age ? `Drawn for you: ${PLANE_MAP[m.plane].label} (${m.year})` : `${m.year} · ${PLANE_MAP[m.plane].label}`;
+  $('briefPlane').textContent = m.battle ? `${m.age!.years} · ${PLANE_MAP[m.plane].label}` : m.age ? `Drawn for you: ${PLANE_MAP[m.plane].label} (${m.year})` : `${m.year} · ${PLANE_MAP[m.plane].label}`;
   $('briefBody').textContent = m.brief;
   $('briefGoals').replaceChildren(...m.goals.map((g) => {
     const li = document.createElement('li');
@@ -655,6 +663,12 @@ function brief(m: Mission): void {
   if (m.peace) {
     const li = document.createElement('li'), n = marksOf(m.peace), had = medals[m.id];
     li.textContent = `${n.map((x, i) => `${MEDALS[i + 1]} ${x}`).join('   ')}${had?.medal ? `   ·   YOUR BEST: ${MEDALS[had.medal]} ${had.best.toLocaleString()}` : ''}`;
+    li.className = 'marks';
+    $('briefGoals').append(li);
+  }
+  if (m.battle) {
+    const li = document.createElement('li'), n = termsOf(m), had = ribbons[m.id];
+    li.textContent = `🥇 ${n[0]}   🥈 ${n[1]}   🥉 ${n[2]}${had?.medal ? `\nYour best: ${MEDALS[had.medal]} ${had.best.toLocaleString()}` : ''}`;
     li.className = 'marks';
     $('briefGoals').append(li);
   }
@@ -720,6 +734,32 @@ function listPeace(list: HTMLElement): void {
   }
 }
 
+/** Six battles to choose from, and the missions of the one that is chosen, each opening the next. */
+function listBattles(list: HTMLElement): void {
+  const now = battleOf(battleAt), all = BATTLE_MISSIONS.filter(ribbonOf).length;
+  const top = chapter(list, 'Choose a battle', `${all} of ${BATTLE_MISSIONS.length} missions won`);
+  top.classList.add('picker');
+  for (const b of GREAT_BATTLES) {
+    const won = b.missions.filter(ribbonOf).length;
+    const card = missionCard(`pick-${b.id}`, b.name, `${b.years} · ${won ? `${won} of ${b.missions.length} won` : `${b.missions.length} missions`}`, false, won === b.missions.length, () => {
+      battleAt = nextIn(b);
+      openCampaign();
+    });
+    card.classList.toggle('open', b === now);
+    top.append(card);
+  }
+  const row = chapter(list, now.name, now.years);
+  row.before(Object.assign(document.createElement('div'), { className: 'battle-line', textContent: now.line }));
+  now.missions.forEach((m, i) => {
+    const card = missionCard(m.id, `${i + 1}. ${m.title}`, PLANE_MAP[m.plane].label, i > 0 && !ribbonOf(now.missions[i - 1]), false, () => {
+      battleAt = m;
+      brief(m);
+    });
+    if (ribbonOf(m)) card.prepend(Object.assign(document.createElement('span'), { className: 'medal', textContent: MEDALS[ribbonOf(m)] }));
+    row.append(card);
+  });
+}
+
 function openCampaign(): void {
   const list = $('missionList'), open = openMissions();
   list.replaceChildren();
@@ -727,17 +767,20 @@ function openCampaign(): void {
     $(id).classList.toggle('selected', t === tab);
     $(id).setAttribute('aria-selected', String(t === tab));
   }
-  $('campaignSub').textContent = tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
+  document.querySelector('#campaign .modal')!.classList.toggle('broad', tab === 'battle');
+  $('missionHistory').classList.toggle('hidden', tab !== 'battle');
+  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
   $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
   if (tab !== 'missions') {
     if (tab === 'time') listAges(list);
+    else if (tab === 'battle') listBattles(list);
     else listPeace(list);
     $('campaign').classList.remove('hidden');
-    brief(tab === 'time' ? stage(stageAt) : peaceAt);
+    brief(tab === 'time' ? stage(stageAt) : tab === 'battle' ? battleAt : peaceAt);
     list.querySelector('.mission.selected')?.scrollIntoView({ block: 'nearest' });
     return;
   }
-  if (briefed.age || briefed.peace) briefed = MISSIONS[open - 1];
+  if (briefed.age || briefed.peace || briefed.battle) briefed = MISSIONS[open - 1];
   let n = 0;
   for (const c of CAMPAIGN) {
     const row = chapter(list, c.name, c.years);
@@ -816,7 +859,43 @@ function peaceOver(m: Mission, won: boolean, reason: string, score: number, tall
   updateTouchVisibility();
 }
 
+/** After a mission of a great battle: the medal, and what comes next. */
+function battleOver(m: Mission, won: boolean, reason: string, score: number, tally: Record<string, number>): void {
+  const b = battleOf(m), next = b.missions[b.missions.indexOf(m) + 1] ?? null, title = $('debriefTitle');
+  const medal: Medal = won ? game.medal : 0, had = ribbons[m.id] ?? { medal: 0, best: 0 }, whole = b.missions.every(ribbonOf);
+  let bonus = Math.max(0, medal - had.medal) * 500 + (won && !had.medal ? 1000 : 0);
+  if (won) {
+    ribbons[m.id] = { medal: Math.max(medal, had.medal) as Medal, best: Math.max(score, had.best) };
+    localStorage.setItem(BATTLE_KEY, JSON.stringify(ribbons));
+  }
+  const finished = !whole && b.missions.every(ribbonOf);
+  if (finished) bonus += 2500;
+  title.textContent = finished ? `${b.name.toUpperCase()}: WON` : won ? `${MEDALS[medal]} MISSION COMPLETE` : 'MISSION FAILED';
+  title.classList.toggle('won', won);
+  const extra = bonus ? ` +${bonus.toLocaleString()} XP.` : '', better = medal < 3 && won ? ` For ${medal === 2 ? 'gold' : 'silver'}: ${termsOf(m)[medal === 2 ? 0 : 1]}${m.battle!.raid && medal === 1 ? ' getting through' : ''}.` : '';
+  $('debriefText').textContent = !won ? `${m.title}: ${reason.toLowerCase()}.`
+    : finished ? `Every mission of ${b.name} has been won.${extra} Read what really happened, or go on to another battle.`
+    : `${m.title}, ${m.age!.years}.${extra}${better}`;
+  $('debriefScore').textContent = score.toLocaleString();
+  renderTally($('debriefStats'), tally);
+  bankXp(score + bonus, $('debriefUnlocked'));
+  battleAt = won && next ? next : m;
+  $('debriefHistory').classList.remove('hidden');
+  $('debriefHistory').onclick = () => showHistory(b);
+  $('debriefGo').textContent = !won ? '↻\u00a0\u00a0TRY AGAIN' : next ? '▶\u00a0\u00a0NEXT MISSION' : '↻\u00a0\u00a0FLY AGAIN';
+  $('debriefGo').onclick = () => {
+    if (!won || !next) return startGame();
+    $('debrief').classList.add('hidden');
+    backToMenu();
+    openCampaign();
+  };
+  $('debrief').classList.remove('hidden');
+  updateTouchVisibility();
+}
+
 game.onMission = (mission, won, reason, score, tally) => {
+  if (mission.battle) return battleOver(mission, won, reason, score, tally);
+  $('debriefHistory').classList.add('hidden');
   if (mission.peace) return peaceOver(mission, won, reason, score, tally);
   if (mission.age) return ageOver(mission.age, won, reason, score, tally);
   const at = MISSIONS.indexOf(mission), next = MISSIONS[at + 1], title = $('debriefTitle');
@@ -893,6 +972,41 @@ $('changeBtn').addEventListener('click', backToMenu);
 
 // ---------------------------------------------------------------- history
 
+const historyEl = $('history');
+let told: GreatBattle = GREAT_BATTLES[0];
+
+/** What really happened, with figures, sources, and where the game departs from it. */
+function showHistory(b: GreatBattle): void {
+  const h = b.history, make = <K extends keyof HTMLElementTagNameMap>(tag: K, text: string): HTMLElementTagNameMap[K] => Object.assign(document.createElement(tag), { textContent: text });
+  told = b;
+  $('historyWhen').textContent = h.when;
+  $('historyName').textContent = b.name;
+  $('historyWhere').textContent = `${h.where}. ${h.between}.`;
+  $('historyFigures').replaceChildren(...h.figures.map(([name, value]) => {
+    const cell = document.createElement('div');
+    cell.append(make('dt', name), make('dd', value));
+    return cell;
+  }));
+  $('historyStory').replaceChildren(...h.story.map((t) => make('p', t)));
+  $('historyFacts').replaceChildren(...h.facts.map((t) => make('li', t)));
+  $('historyHonest').textContent = h.honest;
+  $('historyLinks').replaceChildren('Read more: ', ...h.links.flatMap(([label, url], i) => {
+    const a = make('a', `${label} ↗`);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return i ? [' · ', a] : [a];
+  }));
+  historyEl.classList.remove('hidden');
+  historyEl.querySelector('.modal')!.scrollTop = 0;
+}
+const closeHistory = (): void => historyEl.classList.add('hidden');
+const turnHistory = (step: number): void => showHistory(GREAT_BATTLES[(GREAT_BATTLES.indexOf(told) + step + GREAT_BATTLES.length) % GREAT_BATTLES.length]);
+$('historyPrev').addEventListener('click', () => turnHistory(-1));
+$('historyNext').addEventListener('click', () => turnHistory(1));
+$('historyClose').addEventListener('click', closeHistory);
+$('missionHistory').addEventListener('click', () => showHistory(battleOf(battleAt)));
+
 const aboutEl = $('about');
 /** Leafed through in the order they stand in the hangar. */
 const SHELF: PlaneType[] = ERAS.flatMap((era) => planesOf(era.id).map((p) => p.id));
@@ -953,6 +1067,12 @@ $('fsBtn').addEventListener('click', toggleFullscreen);
 
 window.addEventListener('keydown', (e) => {
   if ((e.target as HTMLElement | null)?.tagName === 'INPUT') return;
+  if (!historyEl.classList.contains('hidden')) {
+    if (e.key === 'Escape') closeHistory();
+    else if (e.key === 'ArrowLeft') turnHistory(-1);
+    else if (e.key === 'ArrowRight') turnHistory(1);
+    return;
+  }
   if (!aboutEl.classList.contains('hidden')) {
     if (e.key === 'Escape') closeAbout();
     else if (e.key === 'ArrowLeft') leaf(-1);

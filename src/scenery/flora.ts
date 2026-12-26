@@ -133,6 +133,16 @@ const PROTOS = {
   oakB: () => oak(0x4c7836, 3.1, 7.2),
   oakC: () => oak(0x7a9444, 3.9, 7.8),
   birch: () => new Sprout().trunk(0.17, 0.1, 5.4, 0xdedcd2).lump(0, 5.7, 0, 1.4, 2.1, 1.4, 0x86a653, 0.2, 0, 0.45, 0.8).leaves(12, 0, 5.7, 0, 1.6, 2.4, 1.6, 1.2, 0x9ab765),
+  palm: () => {
+    const s = new Sprout().trunk(0.26, 0.17, 7.4, 0x8d7655, 0, 0, 0, 0.05).lump(-0.35, 7.1, 0, 0.45, 0.4, 0.45, 0x9a6a34, 0.15, 0, 0.6);
+    for (let i = 0; i < 10; i++) {
+      // Each frond goes up and out, then hangs.
+      const a = i * 2.4, up = i % 2 ? 0.25 : 0.5;
+      s.solid(new THREE.BoxGeometry(1.7, 0.05, 0.55).translate(0.85, 0, 0).rotateZ(up).rotateY(a).translate(-0.35, 7.4, 0), 0x64883e, 0.7, 1.05);
+      s.solid(new THREE.BoxGeometry(1.7, 0.05, 0.42).translate(0.8, 0, 0).rotateZ(-0.55).translate(1.65 * Math.cos(up), 1.65 * Math.sin(up), 0).rotateY(a).translate(-0.35, 7.4, 0), 0x587a38, 0.6, 1);
+    }
+    return s;
+  },
   poplar: () => new Sprout().trunk(0.28, 0.18, 2.6, BARK).lump(0, 6.4, 0, 1.0, 4.4, 1.0, 0x4f7a38, 0.14, 0, 0.45, 0.85).leaves(16, 0, 6.3, 0, 1.0, 4.5, 1.0, 0.95, 0x5b8740),
   pineA: () => pine(9.6, 2.7, 0x3d6137, 0),
   pineB: () => pine(7.4, 2.3, 0x46693a, 0),

@@ -186,7 +186,30 @@ ring breaks. Destroying it scores 10,000. Winning an age opens the next one and 
 aircraft; so does losing. The best score in every age is kept. `src/ages.ts` describes the ages and
 `src/scenery/ages.ts` builds what stands in them.
 
-**Blue Skies:** the third campaign, with no enemies, no guns and no bombs. Five small campaigns of three
+**Great Battles:** six air battles that were really fought, 33 missions in all. Every battle can be
+started from the beginning, and winning a mission opens the next in that battle. The aircraft are lent, with one
+life more than usual.
+
+| Battle | What the country looks like | Aircraft you fly |
+| --- | --- | --- |
+| Saint-Mihiel, 1918 | Rain and mud, then the green country behind the front | DH.4, SPAD S.XIII, Breguet 14 |
+| Battle of Britain, 1940 | White cliffs and convoys, oast houses, London along the Thames, the Blitz at night | Hurricane, Spitfire, Gladiator, Beaufighter |
+| Midway, 1942 | Open ocean, the atoll, carriers of both sides | Wildcat, Avenger, Dauntless |
+| Kursk, 1943 | Trenches, log houses, burning tanks, Tigers | Po-2, Il-2, La-7, P-39 |
+| MiG Alley, 1950–53 | Snow on the Yalu, forests, the airfield at Namsi | F-86, Skyraider, Meteor, MiG-15 |
+| El Mansoura, 1973 | The Nile delta: palms, mud-brick villages, hardened shelters | MiG-21 |
+
+Many missions are raids: formations fly for a target behind you, and the top of the screen counts how many
+got through. Too many and the battle is lost, even if you are unhurt. Gold and silver go to those who let few
+through, or who take few hits where there is no raid. Tower Bridge can be flown through for 500.
+
+**The history of each battle:** press **The history** in the campaign, or after any mission, for what really
+happened: background, figures, facts, links to the sources, and a plain note on where the game departs from
+the truth. The bosses and the names of the aces are invented, for instance, and the losses at El Mansoura are still disputed.
+`src/battles.ts` holds the missions and the history, `src/battlefield.ts` runs the scenery, escorts and raids, and
+`src/scenery/battles.ts` builds what stands there. The Val and the Kate fly only as enemies.
+
+**Blue Skies:** the peaceful campaign, with no enemies, no guns and no bombs. Five small campaigns of three
 flights each. The first flight of each is open from the start, and any medal opens the next. The
 aircraft are lent, fuel does not run out, and only a crash can cost you one.
 

@@ -6,6 +6,8 @@ import { festive, Santa } from './holiday';
 import { Jobs, makeDropZone, makeRaft, makeSupplies } from './jobs';
 import { makeDecoTower, makeDrone, makeFlats, makeGlassTower, makeSaucer } from './scenery/ages';
 import { pickOne, pickTarget, type Age, type Target } from './ages';
+import { Battlefield } from './battlefield';
+import { battleMedal, type Fight } from './battles';
 import { Course, type Medal, type Peace } from './peace';
 import { BLOCK, makeBlocks, makeSplash } from './scenery/peace';
 import { DAILY_SECONDS, goalText, meets, type Conditions, type Daily, type Goal, type Mission } from './missions';
@@ -169,6 +171,8 @@ interface AirEnemy {
   hp: number;
   hitR: number;
   score: number;
+  /** On its way to what the player is protecting; false once it has got there. */
+  raid?: boolean;
   /** One of the parts of a boss, moved by it. */
   boss?: boolean;
   armoured?: boolean;
@@ -212,6 +216,12 @@ interface GroundObj {
   dead?: boolean;
   cleared?: boolean;
   nextSmokeAt?: number;
+  /** The player has flown into it once already. */
+  struck?: boolean;
+  /** Counted as something of its own. */
+  prize?: string;
+  /** Half its length, for a ship that can be hit anywhere along it. */
+  long?: number;
 }
 
 /** Solid extents for plane-vs-structure crashes: square half-width and height. */
@@ -293,6 +303,8 @@ interface Bomb {
   /** Supplies on a parachute, or a load of water. */
   gift?: boolean;
   water?: boolean;
+  /** Dropped by a raider: it bursts, and that is all. */
+  theirs?: boolean;
   vy: number;
   vz: number;
 }
@@ -589,7 +601,51 @@ export class Game {
       }
     },
   });
-  /** What the last flight without enemies was worth. */
+  /** The country, the friends and the raids of a great battle. */
+  private field = new Battlefield({
+    now: () => this.now,
+    plane: () => this.player.position,
+    scroll: () => this.scroll,
+    shore: (z) => this.shoreAt(z),
+    room: (x, z, r) => (r < 0 ? !this.crowded(x, z, -r) : this.shoreAt(z) > 300 ? this.seaRoom(x, r * 0.8) && !this.crowded(x, z, r * 0.6) : !this.blocksRunwayLane('building', x, r - 4) && !this.crowded(x, z, r)),
+    put: (group, x, z) => {
+      group.position.set(x, group.position.y, z);
+      this.scene.add(group);
+      this.groundObjs.push({ group, kind: 'dropzone', hp: 99, fireAt: Infinity, cleared: !group.userData.clear && this.fight?.scene !== undefined && this.fight.scene !== 'cliffs' });
+    },
+    craft: (airframe) => {
+      if (!airframe) return this.ordnanceRange().wingman();
+      const model = dressEnemy(sized(makeFoe(airframe)));
+      this.scene.add(model.group);
+      let t = Math.random() * 6;
+      return {
+        group: model.group,
+        animate: (dt) => {
+          t += dt * 2.2;
+          for (const q of [model.prop, model.prop2, ...(model.propsOuter ?? [])]) if (q) q.rotation.z += 45 * dt;
+          animateEnemyParts(model, t);
+        },
+        gone: () => this.dropPlane(model.group),
+      };
+    },
+    raiders: () => this.enemies.filter((e) => e.raid),
+    targets: () => this.enemies.filter((e) => !e.armoured),
+    tracer: (from, vel) => this.spawnBullet(from, vel, false),
+    puff: (at, color, size, life) => this.addPuff(at, new THREE.Color(color).multiplyScalar(0.35 + 0.65 * this.dayness).getHex(), size, life, new THREE.Vector3(0, 0.8, 0)),
+    smoke: (at, scale) => this.spawnSmoke(at, scale),
+    flying: () => this.mode === 'flying',
+    feat: (points, text) => {
+      this.award(points);
+      this.showAlert(text);
+      this.audio.chime([67, 72, 76, 79], 0.08);
+      this.emitAchv('tower-bridge', 'Through Tower Bridge', 600);
+    },
+  });
+  /** How many times the player has been hit. */
+  private hits = 0;
+  /** Why a mission has been lost, when nobody shot the player down. */
+  private lostWhy = 'NO MEDAL THIS TIME';
+  /** What the last flight without enemies was worth, or the last battle. */
   medal: Medal = 0;
   /** When a flight that fell short closes. */
   private lostAt = 0;
@@ -1048,6 +1104,7 @@ export class Game {
     let text = ob ? `🎯 DESTROY ${ob.need} ${ob.label} (${ob.have}/${ob.need})` : '✈ FREE FLIGHT';
     if (run) text = goal ? `${run.at + 1}/${run.mission.goals.length}  ${this.jobs.text ?? `🎯 ${goalText(goal)}`}${goal.do !== 'job' && goal.do !== 'course' && goal.need > 1 ? ` (${run.have}/${goal.need})` : ''}` : '★ MISSION COMPLETE';
     else if (this.jobs.text) text = this.jobs.text;
+    if (this.fight?.raid && goal) text += `   ${this.field.text}`;
     if (this.daily) {
       const s = Math.max(0, Math.ceil((this.endAt - this.now) / 1000));
       text = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}  ${text}`;
@@ -1093,10 +1150,20 @@ export class Game {
     return this.run?.mission.peace ?? null;
   }
 
+  /** The great battle being fought. */
+  private get fight(): Fight | null {
+    return this.run?.mission.battle ?? null;
+  }
+
+  /** Nothing the player fires or drops can hurt this. */
+  private spared(o: GroundObj): boolean {
+    return isSafe(o.kind) || !!this.fight?.home;
+  }
+
   /** Something happened that a mission may be waiting for. */
   private note(act: Goal['do'], keys: string[]): void {
     const run = this.run, goal = this.goal;
-    if (!run || !goal || this.state !== 'playing' || goal.do === 'course' || !meets(goal, act, keys)) return;
+    if (!run || !goal || this.lostAt || this.state !== 'playing' || goal.do === 'course' || !meets(goal, act, keys)) return;
     if (++run.have >= goal.need) {
       run.at++;
       run.have = 0;
@@ -1107,7 +1174,8 @@ export class Game {
         this.openGoal();
       } else {
         this.wonAt = this.now + 3000;
-        this.showAlert('★ MISSION COMPLETE');
+        if (run.mission.battle) this.medal = battleMedal(run.mission, this.field.through, this.hits);
+        this.showAlert(run.mission.battle ? `★ MISSION COMPLETE ${['', '🥉', '🥈', '🥇'][this.medal]}` : '★ MISSION COMPLETE');
         this.audio.chime([60, 64, 67, 72, 76, 79, 84], 0.12);
       }
     }
@@ -1133,9 +1201,11 @@ export class Game {
     if (!g || this.now < this.nextHelpAt) return;
     this.nextHelpAt = this.now + 3500;
     const key = g.do === 'kill' ? g.key : '';
-    if (key === 'warship' || (g.do === 'land' && g.on === 'deck')) {
+    if (key === 'warship' || key === 'flattop' || (g.do === 'land' && g.on === 'deck')) {
       if (this.currentBiome !== 'ocean') this.seaFor ||= 90000;
       else this.nextBiomeAt = Math.max(this.nextBiomeAt, this.now + 40000);
+      if (this.fight?.prize && key === this.fight.prize.key) this.spawnPrize(this.fight.prize);
+      else if (this.fight && key === 'warship' && !this.groundObjs.some((o) => o.kind === 'warship' && !o.dead && o.group.position.z < -260 && Math.abs(o.group.position.x - this.player.position.x) < 45)) this.spawnWarship(30);
       return;
     }
     // Anything on land: leave the sea behind.
@@ -1144,7 +1214,12 @@ export class Game {
     const flying = (kind: EnemyKind): boolean => this.enemies.some((e) => e.kind === kind && !e.boss && e.group.position.z < PLAYER_Z - 40);
     if (key === 'ace') {
       if (!this.enemies.some((e) => e.ace)) this.spawnAce();
-    } else if (key === 'bomber') {
+    } else if (key === 'car') {
+      if (!this.groundObjs.some((o) => o.kind === 'car' && !o.dead && o.group.position.z < -150)) this.nextRoadAt = Math.min(this.nextRoadAt, this.now);
+    } else if (key === 'raider') {
+      if (!flying('bomber') && this.mode === 'flying') this.spawnRaid();
+    } else if (this.fight?.prize && key === this.fight.prize.key) this.spawnPrize(this.fight.prize);
+    else if (key === 'bomber') {
       if (!flying('bomber')) this.spawnFormation();
     } else if (key === 'balloon') {
       if (!flying('balloon') && this.shoreAt(-480) < 0) this.spawnEnemy('balloon');
@@ -1153,6 +1228,77 @@ export class Game {
     } else if (key === 'tank' || key === 'aagun' || key === 'depot') {
       if (this.groundObjs.filter((o) => o.kind === key && !o.dead && o.group.position.z < -200 && Math.abs(o.group.position.x - this.player.position.x) < 70).length < 2) this.spawnGroundObj(key);
     }
+  }
+
+  /** A formation of raiders, in the vics or the echelons they flew in. */
+  private spawnRaid(): void {
+    const raid = this.fight?.raid;
+    if (!raid) return;
+    const id = pickOne(raid.who), jet = raid.speed > 34, cx = this.nearX(this.fight?.scene === 'london' || this.fight?.scene === 'blitz' ? 34 : 24, LATERAL_RANGE - 30), alt = 15 + Math.random() * 11;
+    const score = raid.hunters ? 200 : 150 + raid.hp * 50;
+    let gap = 0, hitR = 5;
+    for (let i = 0; i < raid.size; i++) {
+      const model = dressEnemy(sized(makeFoe(id)));
+      if (!gap) {
+        const half = halfSpan(model.group) * model.group.scale.x;
+        gap = Math.max(13, half * 2 + 3);
+        hitR = THREE.MathUtils.clamp(half * 0.6, 4.6, 8.5);
+      }
+      // The leader first, and the others behind on alternate sides.
+      const rank = Math.ceil(i / 2), side = i % 2 ? -1 : 1;
+      model.group.rotation.y = Math.PI;
+      model.group.position.set(THREE.MathUtils.clamp(cx + side * rank * gap, -LATERAL_RANGE - 10, LATERAL_RANGE + 10), alt + rank * 1.2, -480 - rank * (jet ? 16 : 12));
+      this.scene.add(model.group);
+      this.enemies.push({
+        group: model.group, prop: model.prop, prop2: model.prop2, parts: model, kind: 'bomber', mode: 'attack', alt: alt + rank * 1.2,
+        speed: raid.speed, wobble: Math.random() * 6, hp: raid.hp, hitR, score, fireAt: this.now + 2600 + Math.random() * 2500, raid: true,
+      });
+    }
+    this.showAlert(`⚠ ${pickOne(this.fight!.radio ?? ['RAIDERS AHEAD'])}`);
+  }
+
+  /** A raider has reached its target. */
+  private raidThrough(e: AirEnemy): void {
+    const raid = this.fight!.raid!, pos = e.group.position;
+    e.raid = false;
+    if (!raid.hunters) for (let i = 0; i < 3; i++) {
+      const bomb = makeBomb();
+      bomb.position.set(pos.x + (Math.random() - 0.5) * 5, pos.y - 1.5 - i * 1.6, pos.z);
+      bomb.rotation.x = Math.PI / 2;
+      this.scene.add(bomb);
+      this.bombs.push({ mesh: bomb, vy: -4 - i * 3, vz: 18, theirs: true });
+    }
+    if (this.wonAt || this.lostAt) return;
+    this.field.hit();
+    if (this.field.lost) {
+      this.lostWhy = raid.hunters ? 'THE BOMBERS WERE LOST' : 'THE BOMBERS GOT THROUGH';
+      this.lostAt = this.now + 2600;
+      this.showAlert(`✖ TOO MANY GOT THROUGH TO ${raid.guard}`);
+      this.audio.chime([55, 51, 48, 43], 0.16, 'triangle', 0.16);
+    } else {
+      this.showAlert(`${raid.guard} HIT!  ${this.field.through} OF ${raid.bear}`);
+      this.audio.chime([52, 47], 0.12, 'triangle', 0.12);
+    }
+    this.updateObjectiveHud();
+  }
+
+  /** One of the big ones that this mission is about. */
+  private spawnPrize(p: NonNullable<Fight['prize']>): void {
+    if (this.groundObjs.some((o) => o.prize && !o.dead && o.group.position.z < -200)) return;
+    const ship = p.kind === 'warship', z = ship ? -560 : -500;
+    let x = this.nearX(ship ? 28 : 34);
+    const blocked = (): boolean => (ship ? this.shoreAt(z) < 300 || !this.seaRoom(x, 44) : this.blocksRunwayLane('tank', x) || this.crowded(x, z, 6));
+    for (let i = 0; i < 6 && blocked(); i++) x = this.nearX(60);
+    if (blocked()) return;
+    const group = p.make();
+    group.position.set(x, 0, z);
+    if (ship) group.rotation.y = (Math.random() - 0.5) * 0.24;
+    this.scene.add(group);
+    this.groundObjs.push({
+      group, kind: p.kind, hp: p.hp, prize: p.key, long: p.long, scoreOverride: p.score, homeX: x, fireAt: this.now + 1800,
+      barrel: group.getObjectByName('barrel') as THREE.Group | undefined, vx: ship ? undefined : (Math.random() < 0.5 ? -1 : 1) * 2.4,
+    });
+    if (ship) this.showAlert('⚓ CARRIER AHEAD: DIVE!');
   }
 
   /** Set the season of the sky and the country below it. */
@@ -1240,6 +1386,8 @@ export class Game {
     this.space = this.age?.id === 'space' ? 0.6 : 0;
     this.daily = order.daily ?? null;
     this.medal = 0;
+    this.hits = 0;
+    this.lostWhy = 'NO MEDAL THIS TIME';
     this.dailyPick = this.lostAt = this.wonAt = this.nextGiftAt = this.giftsLeft = 0;
     this.endAt = this.daily ? this.now + DAILY_SECONDS * 1000 : Infinity;
     // Clear any leftover entities from the previous sortie.
@@ -1265,6 +1413,7 @@ export class Game {
     const special = this.peace ? null : SPECIALS[this.planeType] ?? null;
     this.ordnance.reset(special);
     this.course.reset();
+    this.field.reset();
     if (special) this.showAlert(special.kind === 'gunners' ? `${special.name.toUpperCase()} ON BOARD` : `PRESS ${TOUCH ? '✨' : 'X'}: ${special.name.toUpperCase()}`);
 
     this.zoomT = -1;
@@ -1273,7 +1422,7 @@ export class Game {
     this.bombsLeft = this.maxBombs;
     this.gunHeat = 0;
     this.overheated = false;
-    this.lives = this.fullLives = PLANE_MAP[this.planeType].lives ?? 3;
+    this.lives = this.fullLives = (PLANE_MAP[this.planeType].lives ?? 3) + (this.fight ? 1 : 0); // a battle is a long day
     this.wear.mend();
     this.pickups.reset();
     this.santa.reset();
@@ -1307,6 +1456,7 @@ export class Game {
     if (sky) this.setConditions(sky);
     if (this.age) this.setAge(this.age);
     if (this.peace) this.setPeace(this.peace);
+    if (this.fight) this.setFight(this.fight);
     if (this.daily) {
       this.nextBossAt = this.now + 90000;
       this.bossDue = this.daily.boss;
@@ -1314,10 +1464,11 @@ export class Game {
     this.jobs.reset(this.run || this.daily ? [] : this.def.crossing ? ['crossing'] : isCivil(this.def) ? (this.def.floats ? ['rescue', 'supply', 'mail'] : ['supply', 'mail']) : this.def.floats ? ['rescue'] : [], this.def.crossing);
     this.pickObjective(true);
     document.getElementById('objective')?.classList.remove('hidden');
-    this.player.position.set(0, this.alt, PLAYER_Z);
-    this.camera.position.x = 0;
+    this.player.position.set(this.fight?.scene === 'cliffs' ? -112 : 0, this.alt, PLAYER_Z); // over the sea, where the cliffs show
+    this.camera.position.x = this.player.position.x;
     this.player.visible = true;
     if (this.peace) this.course.begin(this.peace, this.run!.mission.id);
+    if (this.fight) this.field.begin(this.fight);
     this.mode = 'flying';
     this.speedFactor = 1;
     this.activeRunway = null;
@@ -1346,6 +1497,19 @@ export class Game {
     if (age.id === 'pioneer') this.nextFormationAt = this.nextAceAt = Infinity;
     this.relay(age.biomes[0]);
     this.showAlert(`${age.name}: ${age.years}`.toUpperCase());
+  }
+
+  /** A great battle: what happens is what its orders say, and nothing else turns up. */
+  private setFight(f: Fight): void {
+    const now = this.now, sea = this.currentBiome === 'ocean', city = f.scene === 'london' || f.scene === 'blitz';
+    this.nextBossAt = this.nextFormationAt = this.nextAceAt = this.nextAirfieldAt = this.nextCanyonAt = Infinity;
+    if (f.home) this.nextCoastAt = Infinity;
+    if (f.thirst === 0) this.nextCarrierAt = Infinity;
+    if (f.scene || sea) this.nextRiverAt = this.nextRoadAt = this.nextRailAt = this.nextHillsAt = Infinity;
+    if (city || sea) this.nextRunwayAt = this.nextLakeAt = this.nextVillageAt = this.nextGroundAt = this.nextCastleAt = Infinity;
+    if (this.run!.mission.goals.some((g) => g.do === 'kill' && g.key === 'car')) this.nextRoadAt = now + 1500;
+    if (f.scene === 'cliffs') this.nextCastleAt = Infinity;
+    if (this.currentBiome === 'delta') this.nextHillsAt = Infinity; // as flat as a table
   }
 
   /** A flight without enemies: the country stays as it is, with nothing in it to run into on the way. */
@@ -1378,7 +1542,8 @@ export class Game {
   private airTraffic(): (() => THREE.Object3D)[] {
     const foe = this.foe, heavy = bomberOf(foe), list: (() => THREE.Object3D)[] = [], player = this.player;
     const rivals = this.age?.rivals?.(this.def), giant = this.age?.boss.heavy?.(this.def);
-    if (giant) list.push(() => makeFoe(giant).group);
+    if (giant && !this.age?.boss.carrier) list.push(() => makeFoe(giant).group);
+    for (const id of new Set([...(this.fight?.raid?.who ?? []), ...(this.fight?.charge ? [this.fight.charge] : [])])) list.push(() => makeFoe(id).group);
     if (rivals) {
       if (rivals === 'drones') list.push(() => makeDrone().group, () => makeDrone(true).group, () => makeSaucer().group);
       else list.push(...[...rivals.fighters, ...(rivals.heavy ? [rivals.heavy] : [])].map((id) => () => makeFoe(id).group));
@@ -1515,12 +1680,13 @@ export class Game {
       this.jobs.update(dt, this.mode === 'landing' && this.pad === 'water' && this.alt < 1);
       this.dropSupplies();
       this.course.update(dt);
+      this.field.update(dt);
       this.helpGoal();
       this.updateWear();
       this.updateObjectiveHud();
       this.updateHud();
       if (this.wonAt && this.now > this.wonAt) this.close('MISSION COMPLETE');
-      else if (this.lostAt && this.now > this.lostAt) this.close('NO MEDAL THIS TIME');
+      else if (this.lostAt && this.now > this.lostAt) this.close(this.lostWhy);
       else if (this.now > this.endAt) this.close('TIME UP');
     }
 
@@ -2030,11 +2196,16 @@ export class Game {
       return;
     }
     if (this.mode === 'flying') this.hud.refuel.classList.add('hidden');
+    const thirst = this.fight?.thirst ?? 1;
+    if (!thirst) {
+      this.fuel = 100; // nowhere to land here, so it lasts
+      return;
+    }
     const E = this.def.energy;
     if (E) {
       const up = this.mode === 'flying' && this.keys.has('ArrowUp') && this.alt < MAX_ALT, down = this.mode === 'flying' && this.keys.has('ArrowDown');
       this.fuel = Math.min(100, this.fuel - (up ? E.climb : down ? -E.dive : E.level) * dt);
-    } else this.fuel -= (this.burning ? 1.7 : 1.3) * (this.def.thirst ?? 1) * dt; // a holed tank leaks
+    } else this.fuel -= (this.burning ? 1.7 : 1.3) * (this.def.thirst ?? 1) * thirst * dt; // a holed tank leaks
 
     if (this.fuel <= 0) {
       this.fuel = 0;
@@ -2099,12 +2270,18 @@ export class Game {
         }
       } else {
         const own = o.group.userData.size as [number, number] | undefined, dims = own ? { r: own[0], h: own[1] } : STRUCT_HIT[o.kind];
-        if (!dims?.r) continue;
+        if (!dims?.r || o.struck) continue;
         const h = o.dead ? 2.2 : dims.h; // wreckage is low enough to skim over
         hit = dz < dims.r && dx < dims.r && this.alt < h;
       }
       if (hit) {
         this.playerHit(true); // crash explosion + lost life
+        if (this.fight && o.kind === 'dropzone') {
+          // One tall building costs one life, wherever in it the player ends up.
+          o.struck = true;
+          const top = (o.group.userData.size as [number, number])[1] + 3;
+          safeAlt = top < 31 ? Math.max(this.alt, top) : this.alt;
+        }
         this.alt = safeAlt;
         return;
       }
@@ -2139,7 +2316,7 @@ export class Game {
   private updateSpawns(): void {
     if (!this.peace) this.callBoss();
     if (this.now > this.nextEnemyAt) {
-      this.nextEnemyAt = this.now + (2300 + Math.random() * 2200) * (this.boss.active ? 2.6 : this.jobs.kind ? 1.7 : 1);
+      this.nextEnemyAt = this.now + (2300 + Math.random() * 2200) * (this.boss.active ? 2.6 : this.jobs.kind ? 1.7 : this.goal?.do === 'kill' && this.goal.key === 'raider' ? 2.3 : this.fight ? this.fight.foes ?? 1.25 : 1);
       this.spawnEnemy();
     }
     if (this.now > this.nextGroundAt) {
@@ -2245,7 +2422,7 @@ export class Game {
     }
     // Slow-firing guns meet a softer target.
     const own = this.age?.boss;
-    this.boss.start(this.bossDue, { tough: THREE.MathUtils.clamp((130 / this.def.gunMs) ** 1.4, 0.5, 1.7) * (own?.tough ?? 1), wait: own?.wait, name: own?.name, stay: own && (own.kind === 'mothership' ? 540 : 240), abeam: gunship });
+    this.boss.start(this.bossDue, { tough: THREE.MathUtils.clamp((130 / this.def.gunMs) ** 1.4, 0.5, 1.7) * (own?.tough ?? 1), wait: own?.wait, name: own?.name, stay: own && (own.kind === 'mothership' ? 540 : 240), carrier: own?.carrier, abeam: gunship });
     this.bossDue = null;
   }
 
@@ -2258,8 +2435,8 @@ export class Game {
     return this.groundObjs.every((o) => (o.kind !== 'warship' && o.kind !== 'carrier') || o.group.position.z > -400 || Math.abs(o.group.position.x - x) > gap);
   }
 
-  private spawnWarship(): void {
-    const x = Math.random() < 0.6 ? this.nearX(45) : this.anyX();
+  private spawnWarship(near = 0): void {
+    const x = near ? this.nearX(near) : Math.random() < 0.6 ? this.nearX(45) : this.anyX();
     if (this.boss.afloat || !this.seaRoom(x, 34)) return;
     const ship = makeWarship();
     ship.position.set(x, 0, -510);
@@ -2305,6 +2482,8 @@ export class Game {
 
   /** A friendly carrier steaming the same way, weaving a little. */
   private spawnCarrier(): boolean {
+    // On the way to somebody else's fleet there is only a deck for those who need one.
+    if (this.fight && !this.fight.home && this.fuel > 45 && this.goal?.do !== 'land') return false;
     const x = this.nearX(this.fuel < 40 ? 20 : 42, LATERAL_RANGE - 20);
     if (!this.seaRoom(x, 40)) return false;
     const group = makeCarrier();
@@ -2384,7 +2563,7 @@ export class Game {
   }
 
   private spawnGroundObj(kind: GroundKind, anywhere = false): boolean {
-    const place = (): number => (anywhere ? this.anyX() : this.nearX(kind === 'runway' ? 30 : 40));
+    const place = (): number => (anywhere ? this.anyX() : kind === 'runway' && this.fight?.scene === 'cliffs' ? Math.max(this.nearX(30), this.shoreAt(-500) + 58 + Math.random() * 20) : this.nearX(kind === 'runway' ? 30 : 40));
     let x = place();
     const taken = (): boolean => this.blocksRunwayLane(kind, x) || ((!!this.age || !!this.peace) && kind !== 'runway' && this.crowded(x, -500, this.peace ? 22 : 7));
     for (let tries = 0; tries < 8 && taken(); tries++) x = place();
@@ -2770,6 +2949,7 @@ export class Game {
 
   /** True when placing here would land in the sea or collide with a runway or a lane's course. */
   private blocksRunwayLane(kind: GroundKind, x: number, extra = 0): boolean {
+    if (this.fight?.scene === 'cliffs') extra += 24; // the downs behind the cliffs slope
     if ([-450, -500, -550, -600].some((z) => x < this.shoreAt(z) + 22 + extra)) return true;
     for (const o of this.groundObjs) {
       if (isLane(o.kind) && o.river) {
@@ -2932,12 +3112,25 @@ export class Game {
           Math.sin(e.wobble) * (blimp ? 0.6 : e.ace ? 6 : 3)) * dt;
         e.alt += THREE.MathUtils.clamp(heart.y - e.alt, -1, 1) * 2.4 * pursuing * dt;
         if (this.fit.large && !blimp && !bomber) this.giveWay(e, dt);
+        if (e.raid) {
+          if (this.fight?.raid?.dive) {
+            // The last stretch is a dive, steep enough to see coming.
+            const steep = THREE.MathUtils.smoothstep(pos.z, -230, -120);
+            e.alt = Math.max(9, e.alt - steep * 11 * dt);
+            e.group.rotation.x = -steep * 0.42;
+          }
+          if (pos.z > PLAYER_Z - 14) this.raidThrough(e);
+        } else if (e.raid === false) {
+          e.alt += 7 * dt;
+          e.group.rotation.x = THREE.MathUtils.damp(e.group.rotation.x, 0.2, 3, dt);
+        }
         pos.y = e.alt;
         e.group.rotation.z = Math.sin(e.wobble) * (blimp ? 0.03 : 0.15);
 
         // Fire when in the approach window.
         if (e.mode === 'attack' && this.now > e.fireAt && pos.z > -300 && pos.z < PLAYER_Z - 10) {
           e.fireAt = this.now + (
+            e.raid !== undefined && !this.fight?.raid?.hunters ? 5200 + Math.random() * 3200 : // several gunners in a formation, taking turns
             blimp || bomber ? 2600 + Math.random() * 1600 :
             e.ace ? 900 + Math.random() * 500 :
             1500 + Math.random() * 1400
@@ -2972,6 +3165,10 @@ export class Game {
       const o = this.groundObjs[i];
       const pos = o.group.position;
       pos.z += this.scroll * dt;
+      if (o.dead && o.long) { // going down by the stern
+        pos.y -= 0.9 * dt;
+        o.group.rotation.x -= 0.012 * dt;
+      }
 
       if (o.kind === 'carrier') {
         const t = this.now * 0.0004 + (o.sweepSeed ?? 0);
@@ -3169,7 +3366,9 @@ export class Game {
     this.award(e.score);
     if (e.ace) this.emitAchv('ace-hunter', 'Ace Hunter', 750);
     const key = e.kind === 'blimp' ? 'zeppelin' : e.kind === 'balloon' ? 'balloon' : 'plane';
-    this.registerKill(key, e.ace ? 'ace' : e.kind === 'bomber' ? 'bomber' : key);
+    const hunting = this.goal?.do === 'kill' && this.goal.key === 'raider';
+    this.registerKill(key, e.ace ? 'ace' : e.kind === 'bomber' && !(e.raid !== undefined && this.fight?.raid?.hunters) ? 'bomber' : key);
+    if (hunting && e.raid !== undefined) this.note('kill', ['raider']);
     this.maybeDrop(e);
     this.removeEnemy(this.enemies.indexOf(e));
   }
@@ -3185,7 +3384,10 @@ export class Game {
       if (!b.gift) b.mesh.rotation.x = Math.PI / 2 - Math.min(Math.PI / 2, -b.vy * 0.06); // noses over as it falls
 
       if (pos.y <= 0.4 + (b.gift ? this.course.floor(pos) : 0)) {
-        if (b.water) {
+        if (b.theirs) {
+          this.explode(pos, 12, 8, true);
+          for (let k = 0; k < 3; k++) this.spawnSmoke(pos, 1.5);
+        } else if (b.water) {
           this.course.landed(pos);
           for (let k = 0; k < 14; k++) this.addPuff(pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 14, 0.5, (Math.random() - 0.5) * 14)), 0xdcecf5, 2.6, 1, new THREE.Vector3((Math.random() - 0.5) * 14, 7, (Math.random() - 0.5) * 14));
         } else if (b.gift) {
@@ -3203,9 +3405,9 @@ export class Game {
   private strafe(at: THREE.Vector3, damage: number): void {
     this.boss.blast(at, 3, damage * 2);
     for (const o of this.groundObjs) {
-      if (isSafe(o.kind) || o.dead) continue;
+      if (this.spared(o) || o.dead) continue;
       const pos = o.group.position, full = GROUND_STATS[o.kind];
-      if (Math.hypot(pos.x - at.x, pos.z - at.z) >= full.radius * 0.45) continue;
+      if (Math.hypot(pos.x - at.x, Math.max(0, Math.abs(pos.z - at.z) - (o.long ?? 0))) >= full.radius * 0.45) continue;
       o.hp -= damage;
       this.explode(at.clone().setY(1.5), 3, 2.5);
       if (o.hp <= 0) this.destroyGroundObj(o);
@@ -3220,9 +3422,9 @@ export class Game {
     this.explode(at, giant ? 90 : 42, giant ? 27 : 11, true);
     if (giant) for (let i = 0; i < 14; i++) this.spawnSmoke(at.clone().add(new THREE.Vector3((Math.random() - 0.5) * 22, 0, (Math.random() - 0.5) * 22)), 2.6);
     for (const o of this.groundObjs) {
-      if (isSafe(o.kind) || o.dead) continue;
+      if (this.spared(o) || o.dead) continue;
       const pos = o.group.position;
-      const dist = Math.hypot(pos.x - at.x, pos.z - at.z);
+      const dist = Math.hypot(pos.x - at.x, Math.max(0, Math.abs(pos.z - at.z) - (o.long ?? 0)));
       if (dist >= GROUND_STATS[o.kind].radius * (giant ? 2.3 : 1)) continue;
       // Direct hits flatten the target; near misses leave it damaged and burning.
       o.hp -= giant ? 4 : dist < 9 ? 2 : 1;
@@ -3236,9 +3438,9 @@ export class Game {
     this.boss.blast(at, reach * 0.8, damage * 3);
     this.explode(at, sparks, 6);
     for (const o of this.groundObjs) {
-      if (isSafe(o.kind) || o.dead) continue;
+      if (this.spared(o) || o.dead) continue;
       const pos = o.group.position;
-      if (Math.hypot(pos.x - at.x, pos.z - at.z) > reach + (STRUCT_HIT[o.kind]?.r ?? 3) * 0.5) continue;
+      if (Math.hypot(pos.x - at.x, Math.max(0, Math.abs(pos.z - at.z) - (o.long ?? 0))) > reach + (STRUCT_HIT[o.kind]?.r ?? 3) * 0.5) continue;
       o.hp -= damage;
       if (o.hp <= 0) this.destroyGroundObj(o);
       else if (o.hp <= GROUND_STATS[o.kind].hp * 0.5) this.damageGroundObj(o);
@@ -3253,7 +3455,7 @@ export class Game {
       plane: () => this.player.position,
       scroll: () => this.scroll,
       enemies: () => this.enemies,
-      marks: () => [...this.groundObjs.filter((o) => !o.dead && GROUND_STATS[o.kind].score > 0), ...this.boss.marks()],
+      marks: () => [...this.groundObjs.filter((o) => !o.dead && !this.spared(o) && GROUND_STATS[o.kind].score > 0), ...this.boss.marks()],
       hit: (e, damage, at) => this.hitEnemy(e, damage, at),
       blast: (at, reach, damage) => this.blast(at, reach, damage),
       spark: (at, count, size) => this.explode(at, count, size),
@@ -3310,7 +3512,8 @@ export class Game {
   private damageGroundObj(o: GroundObj): void {
     if (o.damaged) return;
     o.damaged = true;
-    o.fireAt = Infinity; // damaged AA guns stop firing
+    if (!o.prize) o.fireAt = Infinity; // damaged AA guns stop firing
+    if (o.prize) return; // it burns, and fights on
     char(o.group, 0.5);
     const roof = o.group.children[o.group.children.length - 1];
     roof.rotation.z += 0.18;
@@ -3330,7 +3533,7 @@ export class Game {
       }
     }
     if (o.kind === 'castle' && !this.age) this.emitAchv('castle-crusher', 'Castle Crusher', 750);
-    this.registerKill(o.kind);
+    this.registerKill(o.prize ?? o.kind);
     o.dead = true;
     o.damaged = true;
     o.fireAt = Infinity;
@@ -3383,7 +3586,7 @@ export class Game {
   private updateTerrain(dt: number): void {
     world.uTime.value = (world.uTime.value + dt) % 3600;
     world.uScroll.value = (world.uScroll.value + this.scroll * dt) % SCROLL_WRAP;
-    this.ridge = THREE.MathUtils.damp(this.ridge, { alpine: 1.7, steppe: 0.7, coast: 0.8, forest: 1.1, farmland: 0.9, meadow: 1, ocean: 0.12, front: 0.6 }[this.currentBiome], 0.15, dt);
+    this.ridge = THREE.MathUtils.damp(this.ridge, { alpine: 1.7, steppe: 0.7, coast: 0.8, forest: 1.1, farmland: 0.9, meadow: 1, ocean: 0.12, front: 0.6, delta: 0.25 }[this.currentBiome], 0.15, dt);
     this.seaView = THREE.MathUtils.damp(this.seaView, this.shoreAt(-560) > -300 ? 1 : 0, 0.4, dt);
     setHorizon(this.ridge, this.seaView);
     // The landscape drifts between biome regions over time.
@@ -3596,7 +3799,8 @@ export class Game {
   }
 
   private playerHit(crash: boolean): void {
-    if ((this.now < this.invulnUntil && !crash) || this.wonAt) return;
+    if ((this.now < this.invulnUntil && !crash) || this.wonAt || (this.lostAt && this.fight)) return;
+    this.hits++;
     this.lastHitAt = this.now;
     this.invulnUntil = this.now + 1600;
     this.explode(this.player.position, crash ? 30 : 12);
@@ -3682,7 +3886,7 @@ export class Game {
 
   /** Big kills always leave a crate behind, others now and then. */
   private maybeDrop(e: AirEnemy): void {
-    const odds = e.ace || e.kind === 'bomber' ? 1 : e.kind === 'blimp' ? 0.6 : 0.05 + this.dryKills * 0.03;
+    const odds = e.raid !== undefined ? 0.12 : e.ace || e.kind === 'bomber' ? 1 : e.kind === 'blimp' ? 0.6 : 0.05 + this.dryKills * 0.03;
     this.dryKills++;
     if (Math.random() >= odds) return;
     this.dryKills = 0;
@@ -3734,7 +3938,7 @@ export class Game {
     const armed = !!special && special.kind !== 'gunners', civil = peace ? peace.kind === 'drops' || peace.kind === 'fires' : isCivil(this.def);
     this.hud.bombs.classList.toggle('hidden', !!peace);
     this.hud.heatbar.closest('.gauge')?.classList.toggle('hidden', !!peace);
-    this.hud.fuelbar.closest('.gauge')?.classList.toggle('hidden', !!peace && peace.kind !== 'fires');
+    this.hud.fuelbar.closest('.gauge')?.classList.toggle('hidden', (!!peace && peace.kind !== 'fires') || this.fight?.thirst === 0);
     this.hud.special.classList.toggle('hidden', !armed && !civil);
     if (civil) {
       this.hud.special.textContent = peace?.kind === 'fires' ? `💧 ${Math.floor(this.course.tank)}` : '📦 X';

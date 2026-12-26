@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Kit } from './scenery/kit';
 import { makeMothership, makeRing, makeSkyWhale } from './scenery/ages';
-import { makeBattleship } from './scenery/carrier';
+import { makeBattleship, makeFlattop } from './scenery/carrier';
 import { halfSpan } from './wear';
 
 export type BossKind = 'airship' | 'fortress' | 'battleship' | 'skywhale' | 'mothership';
@@ -37,7 +37,7 @@ export interface BossWorld<P extends Part> {
 }
 
 /** `tough`: how much it takes. `wait`: how long it waits between shots. `abeam`: it holds off to port, for a gunship. */
-export interface BossOrder { tough?: number; wait?: number; abeam?: boolean; name?: string; /** Seconds before it gives up and leaves. */ stay?: number }
+export interface BossOrder { tough?: number; wait?: number; abeam?: boolean; name?: string; /** The ship is an aircraft carrier. */ carrier?: boolean; /** Seconds before it gives up and leaves. */ stay?: number }
 
 const NAMES: Record<BossKind, string[]> = {
   airship: ['THE IRON WHALE', 'THE GREY LEVIATHAN', 'THUNDERHEAD'],
@@ -120,6 +120,7 @@ export class Boss<P extends Part> {
   private animate: (dt: number) => void = () => {};
   /** Holds off to port, where a gunship can reach it. */
   private abeam = false;
+  private flat = false;
 
   constructor(private world: BossWorld<P>) {}
 
@@ -140,7 +141,7 @@ export class Boss<P extends Part> {
     this.world.bar(null);
   }
 
-  start(kind: BossKind, { tough = 1, wait = 1, abeam = false, name, stay = STAY * (kind === 'battleship' ? 1.3 : 1) }: BossOrder = {}): void {
+  start(kind: BossKind, { tough = 1, wait = 1, abeam = false, name, carrier = false, stay = STAY * (kind === 'battleship' ? 1.3 : 1) }: BossOrder = {}): void {
     this.reset();
     this.tough = tough;
     this.wait = wait;
@@ -148,6 +149,7 @@ export class Boss<P extends Part> {
     const w = this.world, p = w.plane();
     this.kind = kind;
     this.abeam = abeam;
+    this.flat = carrier;
     this.name = name ?? NAMES[kind][Math.floor(Math.random() * NAMES[kind].length)];
     this.animate = () => {};
     let spots: [number, number, number][], size = 1.7, barrels = 2;
@@ -170,11 +172,11 @@ export class Boss<P extends Part> {
       this.hidden = HULL_GUNS.length;
       this.coreAt.set(0, -8, 0);
     } else if (kind === 'battleship') {
-      this.hull = makeBattleship();
-      spots = [[0, 5.2, -31], [0, 6.4, -20], [0, 5.2, 19], [0, 5.2, 30], [-5.4, 7.4, -2], [5.4, 7.4, -2]];
-      size = 2;
-      barrels = 3;
-      this.coreAt.set(0, 8.5, -4);
+      this.hull = carrier ? makeFlattop() : makeBattleship();
+      spots = carrier ? [-14, 14, 28].flatMap((z): [number, number, number][] => [[-10.2, 5, z], [10.2, 5, z]]) : [[0, 5.2, -31], [0, 6.4, -20], [0, 5.2, 19], [0, 5.2, 30], [-5.4, 7.4, -2], [5.4, 7.4, -2]];
+      size = carrier ? 1.6 : 2;
+      barrels = carrier ? 2 : 3;
+      this.coreAt.set(0, carrier ? 6 : 8.5, carrier ? 2 : -4);
     } else {
       const { group, animate } = w.heavy();
       this.hull = new THREE.Group().add(group);
@@ -413,6 +415,8 @@ export class Boss<P extends Part> {
   struck(p: THREE.Vector3): boolean {
     if (!this.afloat || this.dying) return false;
     const q = this.hull!.worldToLocal(p.clone());
+    // A carrier is flat, with her island to one side.
+    if (this.flat) return Math.abs(q.z) < 42 && Math.abs(q.x) < 9.5 && p.y < (Math.abs(q.x - 8.7) < 3 && Math.abs(q.z + 9) < 5 ? 12 : 5);
     return Math.abs(q.z) < 44 && Math.abs(q.x) < 7 && p.y < (Math.abs(q.z + 4) < 8 ? 13 : 4.5);
   }
 

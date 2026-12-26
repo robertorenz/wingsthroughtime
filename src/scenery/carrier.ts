@@ -70,6 +70,31 @@ export function makeCarrier(): THREE.Group {
   return g;
 }
 
+/** One of Nagumo's carriers: wooden deck, small island, the red sun painted large on the bows for her own aircraft to see. */
+export function makeFlattop(): THREE.Group {
+  const k = new Kit(), GREY = 0x6d767c, DARK = 0x50585e, WOOD = 0xb0925f, WHITE = 0xe8e6dc, w = 9.5, l = 42, h = 4.4;
+  hull(k, [[0.4, -l], [3.4, -l + 10], [6, -l + 24], [6.8, 0], [6.4, l - 12], [4.4, l - 1]], h - 1.2, GREY, 0);
+  hull(k, [[0.5, -l], [3.5, -l + 10], [6.1, -l + 24], [6.9, 0], [6.5, l - 12], [4.5, l - 1]], 0.4, 0x7a2f28, 0);
+  k.box('plain', 11, 1.2, l * 1.5, DARK, 0, h - 1.8, 2).box('planks', w * 2, 0.5, l * 2 - 10, WOOD, 0, h - 0.5, 1).box('plain', w * 1.4, 0.5, 5, DARK, 0, h - 0.5, -l + 4);
+  for (const s of [-1, 1]) for (const z of [-30, -34, 36]) k.cyl('plain', 0.2, 0.2, h - 2.4, GREY, s * 5, (h - 0.6) / 2 + 0.8, z, 'y', 6);
+  for (const x of [-3, 0, 3]) k.box('plain', 0.3, 0.03, l * 2 - 20, WHITE, x, h, 2);
+  for (const z of [-20, 4, 24]) k.box('plain', 6, 0.04, 6, 0x9a7f52, 0, h, z);
+  k.cyl('plain', 6, 6, 0.05, WHITE, 0, h + 0.03, -27, 'y', 36).cyl('plain', 5, 5, 0.05, 0xb3261e, 0, h + 0.07, -27, 'y', 36);
+  for (let i = 0; i < 5; i++) k.box('plain', w * 2 - 1, 0.04, 0.7, i % 2 ? WHITE : 0xb3261e, 0, h + 0.02, l - 7 - i * 0.75);
+  const x = w - 0.8;
+  k.box('plain', 2, 3.2, 6, GREY, x, h, -9).box('plain', 2.6, 1.4, 4, 0x7c868d, x, h + 3.2, -9.4).box('glass', 2.7, 0.6, 3, 0xffffff, x, h + 3.7, -9.6).cyl('plain', 0.15, 0.08, 6, 0x98a2aa, x, h + 7, -8, 'y', 6);
+  k.add('plain', new THREE.CylinderGeometry(1.3, 1.6, 5, 14), DARK, w + 1.8, h - 1.4, 3, 0, 0, -1.9);
+  for (const s of [-1, 1]) for (const z of [-14, 14, 28]) k.box('plain', 2, 0.8, 3.4, GREY, s * (w + 0.6), h - 1.7, z).cyl('plain', 0.12, 0.08, 2.4, DARK, s * (w + 1), h, z, 'x', 6);
+  for (const [px, pz] of [[-4, 14], [2.6, 19], [-4, 26], [2.6, 31]]) {
+    k.box('plain', 0.8, 0.9, 4.6, 0x4a5d45, px, h + 0.6, pz).box('plain', 6, 0.14, 1.5, 0x465a40, px, h + 0.8, pz - 0.6).box('plain', 2.2, 0.1, 0.8, 0x465a40, px, h + 1.1, pz + 1.9).box('plain', 0.12, 1.1, 0.9, 0x465a40, px, h + 1.2, pz + 1.9);
+    for (const s of [-1, 1]) k.cyl('plain', 0.5, 0.5, 0.02, 0xb3261e, px + s * 2.1, h + 0.96, pz - 0.6, 'y', 14);
+  }
+  const g = k.build();
+  g.add(makeWake(7, l));
+  g.userData.size = [w + 1, h + 2];
+  return g;
+}
+
 /** A battleship's hull and upperworks, bows towards -z. Her turrets are separate. */
 export function makeBattleship(): THREE.Group {
   const k = new Kit(), GREY = 0x6f7a84, DARK = 0x4c565e, DECKC = 0x8a7a5c;

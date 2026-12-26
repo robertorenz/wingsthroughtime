@@ -83,6 +83,8 @@ import { GOTHA } from './gotha';
 import { S6B } from './s6b';
 import { VEGA } from './vega';
 import { SBD } from './sbd';
+import { VAL } from './val';
+import { KATE } from './kate';
 import { ME163 } from './me163';
 import { F104 } from './f104';
 import { VIGGEN } from './viggen';
@@ -326,6 +328,8 @@ export const SCRATCH: Record<Airframe, (style: Style) => PlaneModel> = {
   s6b: (s) => assemble(S6B, s),
   vega: (s) => assemble(VEGA, s),
   sbd: (s) => assemble(SBD, s),
+  val: (s) => assemble(VAL, s),
+  kate: (s) => assemble(KATE, s),
   me163: (s) => assemble(ME163, s),
   f104: (s) => assemble(F104, s),
   viggen: (s) => assemble(VIGGEN, s),

@@ -13,7 +13,7 @@ const ROWS = 8;
 const PERIOD = 8; // noise cells per chunk depth
 
 /** Landscape regions the world drifts between as you fly. */
-export type Biome = 'farmland' | 'forest' | 'meadow' | 'steppe' | 'alpine' | 'coast' | 'ocean' | 'front';
+export type Biome = 'farmland' | 'forest' | 'meadow' | 'steppe' | 'alpine' | 'coast' | 'ocean' | 'front' | 'delta';
 
 const R = Math.random;
 const smooth = (a: number, b: number, v: number): number => {
@@ -33,6 +33,7 @@ const LAND: Record<Biome, { ground: number[]; relief: number }> = {
   coast: { ground: [0x668f43, 0x7c9d4e, 0x93a75b], relief: 30 },
   ocean: { ground: [0x668f43, 0x7c9d4e, 0x93a75b], relief: 0 },
   front: { ground: [0x57472f, 0x6b5a3e, 0x7a7048], relief: 26 }, // fought over until nothing grows
+  delta: { ground: [0x5c8a3a, 0x7c9c48, 0xb3ab68], relief: 7 },
 };
 /** Crops: colour, row spacing in metres (0 = none), row strength. */
 const CROPS: [number, number, number][] = [
@@ -149,7 +150,7 @@ export function makeChunk(biome: Biome = 'farmland', prev: Biome = biome): THREE
       const mx = (A[0] + B[0] + C[0] + D[0]) / 4, mz = (A[1] + B[1] + C[1] + D[1]) / 4;
       const b = biomeAt(mx, mz);
       const inland = wet ? mx - shore(mz) : 999;
-      const farmed = (b === 'farmland' || b === 'coast') && inland > 44 && Math.abs(mx) < 620;
+      const farmed = (b === 'farmland' || b === 'coast' || b === 'delta') && inland > 44 && Math.abs(mx) < 620;
       // Mostly green wherever the player can fly: tan and brown planes vanish against wheat and ploughland.
       const crop = farmed ? pick(Math.abs(mx) < LATERAL_RANGE + 50 && R() < 0.8 ? GREENS : CROPS) : null;
       const k = b === 'alpine' ? 2 : b === 'meadow' ? 1 : 0;
@@ -179,7 +180,7 @@ export function makeChunk(biome: Biome = 'farmland', prev: Biome = biome): THREE
         }
       }
       if (farmed) {
-        const hedged = Math.abs(mx) < LATERAL_RANGE ? 0.2 : 0.38; // fewer behind the action
+        const hedged = b === 'delta' ? 0 : Math.abs(mx) < LATERAL_RANGE ? 0.2 : 0.38; // fewer behind the action
         if (R() < hedged) hedge(A, B);
         if (R() < hedged) hedge(A, D);
         if (crop && crop[0] === 0xd2b765) { // bales left on the stubble
@@ -242,6 +243,7 @@ const TREES: Record<Biome, { kinds: Plant[]; count: number; clump: number }> = {
   coast: { kinds: ['oakA', 'oakC', 'poplar', 'bush', 'bush', 'pineB'], count: 340, clump: 0.6 },
   ocean: { kinds: ['bush'], count: 0, clump: 1 },
   front: { kinds: ['snag'], count: 420, clump: 0.55 },
+  delta: { kinds: ['palm', 'palm', 'palm', 'palm', 'bush', 'reed'], count: 520, clump: 0.5 },
 };
 
 /** Woods, scrub and livestock. Trees gather into woods, thinner with wide glades where the player flies and the targets are. */
@@ -271,7 +273,7 @@ function sow(
     for (let i = 0; i < 5; i++) plants.put('sequoia', xMid + (R() - 0.5) * 26, zMid + (R() - 0.5) * 26, height(xMid, zMid), 0.8 + R() * 0.3);
   }
 
-  const herds = { meadow: 4, farmland: 3, coast: 1, steppe: 2, forest: 0, alpine: 0, ocean: 0, front: 0 }[biomeAt(0, 0)];
+  const herds = { meadow: 4, farmland: 3, coast: 1, steppe: 2, forest: 0, alpine: 0, ocean: 0, front: 0, delta: 1 }[biomeAt(0, 0)];
   for (let h = 0; h < herds; h++) {
     const animal: Plant = R() < 0.45 ? 'sheep' : 'cow';
     const hx = (R() < 0.5 ? -1 : 1) * R() * LATERAL_RANGE, hz = (R() - 0.5) * (CHUNK_D - 40);

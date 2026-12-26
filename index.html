@@ -365,7 +365,11 @@
 
     /* ---------- Campaign and daily challenge ---------- */
     #campaign .modal { width: 720px; padding: 28px 40px 36px; }
+    #campaign .modal.broad { width: 960px; }
+    .broad .picker { grid-template-columns: repeat(6, 1fr); }
+    .broad .picker .mission { padding: 8px 9px; }
     #campaign .sub { margin-bottom: 14px; }
+    .modal { scrollbar-width: thin; scrollbar-color: var(--panel-border) transparent; }
     .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
     .tab { font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin: 0; padding: 8px 18px; background: transparent; color: var(--text-dim); border: 1px solid var(--panel-border); border-radius: 999px; }
     .tab:hover { border-color: var(--steel); color: var(--text); filter: none; }
@@ -380,6 +384,7 @@
     .mission { font: inherit; letter-spacing: 0; text-align: left; margin: 0; padding: 9px 11px; background: transparent; color: var(--text); border: 1px solid var(--panel-border); border-radius: 8px; }
     .mission:hover:not(:disabled) { border-color: var(--steel); filter: none; }
     .mission.selected { border-color: var(--accent); background: rgba(232, 163, 61, 0.08); }
+    .mission.open { border-color: var(--steel); background: rgba(127, 160, 186, 0.12); }
     .mission.finale { grid-column: 1 / -1; text-align: center; }
     .mission:disabled { opacity: 0.5; cursor: not-allowed; }
     .mission b { display: block; font-size: 13px; }
@@ -399,7 +404,7 @@
     #dailyInfo { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
 
     /* ---------- An aircraft's history ---------- */
-    #about .modal { width: 720px; padding: 26px 40px 36px; text-align: left; }
+    #about .modal, #history .modal { width: 720px; padding: 26px 40px 36px; text-align: left; }
     .about-head { display: flex; align-items: center; gap: 22px; margin-bottom: 16px; }
     #aboutThumb { width: 220px; height: 128px; object-fit: contain; flex: none; }
     #aboutName { font-size: 26px; letter-spacing: 1px; color: var(--accent); margin: 2px 0 4px; }
@@ -417,6 +422,22 @@
     #aboutFacts li { margin-top: 4px; }
     #aboutMore { font-size: 13px; margin-bottom: 18px; }
     #aboutMore a { color: var(--steel); }
+    #historyWhen { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--steel); }
+    #historyName { font-size: 26px; letter-spacing: 1px; color: var(--accent); margin: 2px 0 4px; }
+    #historyWhere { font-size: 14px; color: var(--text-dim); line-height: 1.5; margin-bottom: 14px; }
+    .figures { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--panel-border); border: 1px solid var(--panel-border); border-radius: 8px; overflow: hidden; margin: 0 0 16px; }
+    .figures div { background: var(--panel); padding: 8px 12px; }
+    .figures dt { font-size: 11px; color: var(--text-dim); }
+    .figures dd { font-size: 14px; font-weight: 700; line-height: 1.35; margin: 0; }
+    #historyStory p { font-size: 15px; line-height: 1.6; margin: 0 0 10px; }
+    #historyFacts { padding-left: 16px; margin: 0; font-size: 14px; line-height: 1.55; }
+    #historyFacts li { margin-top: 4px; }
+    .honest { border-left-color: var(--steel); }
+    .honest b { color: var(--steel); }
+    #historyHonest { font-size: 14px; line-height: 1.55; margin: 4px 0 0; }
+    #historyLinks { font-size: 13px; line-height: 1.9; color: var(--text-dim); margin-bottom: 18px; }
+    #historyLinks a { color: var(--steel); }
+    .battle-line { font-size: 12px; line-height: 1.5; color: var(--text-dim); margin: 0 2px 8px; }
     /* ---------- The hangar: header, eras, the aircraft beside the one being looked at, and the buttons ---------- */
     #menu .modal {
       display: flex; flex-direction: column;
@@ -628,9 +649,14 @@
       .touch-btn { width: 64px; height: 64px; font-size: 24px; }
       .touch-buttons { right: 14px; bottom: 18px; gap: 12px; }
     }
+    @media (min-width: 761px) and (max-width: 1000px) {
+      #campaign .modal.broad { width: calc(100vw - 20px); }
+      .broad .picker { grid-template-columns: repeat(3, 1fr); }
+    }
     @media (max-width: 760px) {
-      #campaign .modal, #daily .modal, #debrief .modal, #about .modal { width: auto; max-width: calc(100vw - 20px); padding: 20px 16px; }
+      #campaign .modal.broad, #campaign .modal, #daily .modal, #debrief .modal, #about .modal, #history .modal { width: auto; max-width: calc(100vw - 20px); padding: 20px 16px; }
       .missions { grid-template-columns: 1fr; }
+      .broad .picker { grid-template-columns: repeat(2, 1fr); }
       .tab { padding: 8px 12px; letter-spacing: 0.6px; }
       .about-head { flex-direction: column; text-align: center; gap: 6px; }
       #aboutThumb { width: 190px; height: 110px; }
@@ -780,6 +806,7 @@
         <div class="tabs" role="tablist">
           <button id="tabMissions" class="tab" role="tab">MISSIONS</button>
           <button id="tabTime" class="tab" role="tab">BATTLE THROUGH TIME</button>
+          <button id="tabBattle" class="tab" role="tab">GREAT BATTLES</button>
           <button id="tabPeace" class="tab" role="tab">BLUE SKIES</button>
         </div>
         <div class="sub" id="campaignSub"></div>
@@ -795,6 +822,7 @@
         </div>
         <div class="menu-buttons">
           <button id="missionBtn">▶&nbsp;&nbsp;FLY MISSION</button>
+          <button id="missionHistory" class="secondary hidden">📖&nbsp;&nbsp;THE HISTORY</button>
           <button id="missionAbout" class="secondary">ⓘ&nbsp;&nbsp;ABOUT THE PLANE</button>
           <button id="campaignClose" class="secondary">✕&nbsp;&nbsp;CLOSE</button>
         </div>
@@ -811,6 +839,7 @@
         <div id="debriefUnlocked" class="unlocked hidden"></div>
         <div class="menu-buttons">
           <button id="debriefGo"></button>
+          <button id="debriefHistory" class="secondary hidden">📖&nbsp;&nbsp;THE HISTORY</button>
           <button id="debriefList" class="secondary">🎖&nbsp;&nbsp;CAMPAIGN</button>
         </div>
       </div>
@@ -829,6 +858,24 @@
           <button id="dailyGo">▶&nbsp;&nbsp;FLY</button>
           <button id="dailyAbout" class="secondary">ⓘ&nbsp;&nbsp;ABOUT THE PLANE</button>
           <button id="dailyClose" class="secondary">✕&nbsp;&nbsp;CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="history" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="historyName">
+      <div class="modal">
+        <div id="historyWhen"></div>
+        <h2 id="historyName"></h2>
+        <div id="historyWhere"></div>
+        <dl id="historyFigures" class="figures"></dl>
+        <div id="historyStory"></div>
+        <div class="about-facts"><b>Did you know?</b><ul id="historyFacts"></ul></div>
+        <div class="about-facts honest"><b>In the game, and in truth</b><p id="historyHonest"></p></div>
+        <div id="historyLinks"></div>
+        <div class="menu-buttons">
+          <button id="historyPrev" class="secondary" aria-label="Previous battle">◀</button>
+          <button id="historyClose">✕&nbsp;&nbsp;CLOSE</button>
+          <button id="historyNext" class="secondary" aria-label="Next battle">▶</button>
         </div>
       </div>
     </div>
