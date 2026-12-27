@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { AudioFx } from './audio';
 import { Ordnance, type Mark, type Range } from './ordnance';
 import { Boss, type BossKind } from './boss';
-import { festive, Santa } from './holiday';
+import { Santa, santaSeason, wintry } from './holiday';
 import { Jobs, makeDropZone, makeRaft, makeSupplies } from './jobs';
 import { makeDecoTower, makeDrone, makeFlats, makeGlassTower, makeSaucer } from './scenery/ages';
 import { pickOne, pickTarget, type Age, type Target } from './ages';
@@ -764,7 +764,8 @@ export class Game {
   private seaFor = 0;
   private nextCarrierAt = 0;
   private wear = new Wear();
-  private snowy = festive();
+  private snowy = wintry();
+  private santaDue = santaSeason();
   private santa = new Santa({
     scene: this.scene,
     plane: () => this.player.position,
@@ -1303,7 +1304,7 @@ export class Game {
     return !!this.peace || (!!this.strange && !this.strange.armed);
   }
 
-  /** It is festive outside, and only there. */
+  /** It is winter outside, and only there. */
   private get snows(): boolean {
     return this.snowy && !this.strange;
   }
@@ -1866,7 +1867,7 @@ export class Game {
       this.updateBombs(dt);
       this.ordnance.update(dt, this.keys.has('x'), this.mode === 'flying');
       this.pickups.update(dt, this.mode === 'flying');
-      if (this.snows) this.santa.update(dt, this.mode === 'flying');
+      if (this.santaDue && !this.strange) this.santa.update(dt, this.mode === 'flying');
       this.jobs.update(dt, this.mode === 'landing' && this.pad === 'water' && this.alt < 1);
       this.dropSupplies();
       this.course.update(dt);

@@ -280,9 +280,10 @@ another. Seven record breakers have one of their own between fights:
 **Battle damage:** the first hit leaves you trailing smoke, the next takes off a wingtip, and
 when one more would finish you the engine burns and fuel leaks faster. Every landing repairs one hit.
 
-**Christmas:** from 10 December to 6 January snow lies on the fields and Santa flies past now
-and then. Keep him company for a present; shoot him and you are on the naughty list. Add
-`?snow=1` to the address to see it at any time of year, or `?snow=0` to turn it off.
+**Winter and Christmas:** snow lies on the fields from 1 December to 20 March, and from 1 to 25
+December Santa flies past now and then, staying beside you for about 45 seconds. Keep him company
+for a present; shoot him and you are on the naughty list. Add `?snow=1` to the address to see both
+at any time of year, or `?snow=0` to turn both off.
 
 **High scores:** arcade-style 3-letter initials feed a **shared global leaderboard**
 (Supabase, read/insert-only via row-level security), with a local top-10 fallback

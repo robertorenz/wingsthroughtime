@@ -1,12 +1,21 @@
 import * as THREE from 'three';
 import { Kit } from './scenery/kit';
 
-/** Snow and Santa from 10 December to 6 January, by the player's own calendar. */
-export function festive(d = new Date()): boolean {
-  const forced = new URLSearchParams(location.search).get('snow');
-  if (forced) return forced !== '0';
-  const m = d.getMonth(), day = d.getDate();
-  return (m === 11 && day >= 10) || (m === 0 && day <= 6);
+/** `?snow=1` in the address brings both snow and Santa at any time of year, `?snow=0` neither. */
+function forced(): boolean | null {
+  const v = new URLSearchParams(location.search).get('snow');
+  return v ? v !== '0' : null;
+}
+
+/** Snow from 1 December to the end of winter, 20 March, by the player's own calendar. */
+export function wintry(d = new Date()): boolean {
+  const m = d.getMonth();
+  return forced() ?? (m === 11 || m <= 1 || (m === 2 && d.getDate() <= 20));
+}
+
+/** Santa from 1 to 25 December. */
+export function santaSeason(d = new Date()): boolean {
+  return forced() ?? (d.getMonth() === 11 && d.getDate() <= 25);
 }
 
 /** Santa, his sleigh and nine reindeer, flying towards -z. */
@@ -63,11 +72,11 @@ export interface SkyWorld {
   jingle(): void;
 }
 
-const TOGETHER = 3, CLOSE = 14, STAY = 17;
+const TOGETHER = 3, CLOSE = 14, STAY = 45;
 
 /** Santa passes now and then: fly beside him for a present, but do not shoot. */
 export class Santa {
-  sleigh: { group: THREE.Group; deer: THREE.Group[]; t: number; side: number; /** The course he keeps, off to one side of where he found you. */ homeX: number; near: number; done: boolean; nextStarAt: number } | null = null;
+  sleigh: { group: THREE.Group; deer: THREE.Group[]; t: number; side: number; /** The course he keeps, off to one side of where he found you. */ homeX: number; near: number; /** He has handed over his present. */ given: boolean; /** On his way out. */ done: boolean; nextStarAt: number } | null = null;
   private wait = 0;
 
   constructor(private world: SkyWorld) {}
@@ -86,7 +95,7 @@ export class Santa {
       model.group.scale.setScalar(1.15);
       model.group.position.set(p.x + side * 60, 34, 70);
       this.world.scene.add(model.group);
-      this.sleigh = { ...model, t: 0, side, homeX: THREE.MathUtils.clamp(p.x + side * 36, -165, 165), near: 0, done: false, nextStarAt: 0 };
+      this.sleigh = { ...model, t: 0, side, homeX: THREE.MathUtils.clamp(p.x + side * 36, -165, 165), near: 0, given: false, done: false, nextStarAt: 0 };
       this.world.jingle();
       return;
     }
@@ -108,10 +117,10 @@ export class Santa {
       s.nextStarAt = s.t + 0.05;
       this.world.sparkle(pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 2, 0, 3)));
     }
-    if (!leaving && flying && Math.hypot(pos.x - p.x, pos.y - p.y) < CLOSE && Math.abs(pos.z - p.z) < 26) {
+    if (!leaving && !s.given && flying && Math.hypot(pos.x - p.x, pos.y - p.y) < CLOSE && Math.abs(pos.z - p.z) < 26) {
       s.near += dt;
       if (s.near > TOGETHER) {
-        s.done = true;
+        s.given = true;
         this.world.greet(pos);
       }
     }
