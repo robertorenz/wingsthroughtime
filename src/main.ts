@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { Game, OBJECTIVE_POOL, type Hud } from './game';
 import { AGES, drawPlane, stageOf, type Age, type AgeId } from './ages';
 import { BLUE_SKIES, MEDALS, PEACE_FLIGHTS, marksOf, type Medal } from './peace';
-import { STRANGE_SKIES, clock, strangeTerms } from './strange';
+import { RULES, STRANGE_SETS, STRANGE_SKIES, figure, strangeTerms } from './strange';
 import { BATTLE_MISSIONS, GREAT_BATTLES, termsOf, type GreatBattle } from './battles';
 import { CAMPAIGN, DAILY_SECONDS, MISSIONS, dailyFor, goalText, utcDay, type Mission } from './missions';
 import {
@@ -603,6 +603,8 @@ const KILL_LABELS: Record<string, string> = {
   supply: 'Supplies delivered', mail: 'Mail runs', rescue: 'Crews rescued', crossing: 'Sea crossings',
   drops: 'Places supplied', rings: 'Rings', poles: 'Poles rounded', fires: 'Fires put out', slot: 'Seconds in place', fine: 'Perfect ones',
   stars: 'Gold stars', boosts: 'Blue hoops', sondes: 'Instruments dropped', bonfires: 'Bonfires', rocks: 'Rocks shot',
+  flares: 'Flares followed', landers: 'Landers woken', naps: 'Pterosaurs asleep', king: 'Kings asleep', pylons: 'Tight turns', turrets: 'Guns shot out', marks: 'Targets hit', photos: 'Photographs',
+  flags: 'Flags', barns: 'Barns', balloons_: 'Balloons burst',
 };
 
 /** Sortie report, biggest hauls first. */
@@ -678,16 +680,13 @@ const PEACE_KEY = 'bluemax-peace';
 const medals: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(PEACE_KEY) ?? '{}');
 const medalOf = (m: Mission): Medal => medals[m.id]?.medal ?? 0;
 let peaceAt: Mission = PEACE_FLIGHTS.find((m) => !medalOf(m)) ?? PEACE_FLIGHTS[0];
-/** The strange levels: medals, and the best figure of each: seconds in the canyon, hits taken in the volcano, and otherwise how many. */
+/** The strange levels: medals, and the best figure of each. */
 const STRANGE_KEY = 'bluemax-strange';
 const wonders: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(STRANGE_KEY) ?? '{}');
 const wonderOf = (m: Mission): Medal => wonders[m.id]?.medal ?? 0;
 let strangeAt: Mission = STRANGE_SKIES.find((m) => !wonderOf(m)) ?? STRANGE_SKIES[0];
 /** That figure in words. */
-const feat = (m: Mission, v: number): string => {
-  const land = m.strange!.land;
-  return land === 'canyon' ? clock(v) : land === 'volcano' ? (v === 1 ? '1 hit' : `${v} hits`) : `${v} ${{ house: 'stars', storm: 'instruments', andes: 'fires' }[land]}`;
-};
+const feat = (m: Mission, v: number): string => figure(m.strange!, v);
 /** The six great battles: medals as above, kept apart, and the battle that is open in the list. */
 const BATTLE_KEY = 'bluemax-battles';
 const ribbons: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(BATTLE_KEY) ?? '{}');
@@ -805,17 +804,21 @@ function listPeace(list: HTMLElement): void {
   }
 }
 
-/** Five strange places, all of them open. */
+/** Fifteen strange levels in three sets, all of them open. */
 function listStrange(list: HTMLElement): void {
-  const won = STRANGE_SKIES.filter(wonderOf).length, row = chapter(list, 'Five strange places', won ? `${won} of ${STRANGE_SKIES.length} flown, ${STRANGE_SKIES.filter((m) => wonderOf(m) === 3).length} of them for gold` : 'Fly them in any order');
-  STRANGE_SKIES.forEach((m, i) => {
-    const card = missionCard(m.id, `${i + 1}. ${m.title}`, `${PLANE_MAP[m.plane].label}${wonderOf(m) ? ` · ${feat(m, wonders[m.id].best)}` : ''}`, false, false, () => {
+  let i = 0;
+  for (const set of STRANGE_SETS) {
+    const all = set.ids.map((id) => STRANGE_SKIES.find((m) => m.strange!.land === id)!), won = all.filter(wonderOf).length, row = chapter(list, set.name, won ? `${won} of ${all.length} flown, ${all.filter((m) => wonderOf(m) === 3).length} for gold` : 'Fly them in any order');
+    for (const m of all) row.append(wonderCard(m, ++i));
+  }
+}
+function wonderCard(m: Mission, n: number): HTMLElement {
+    const card = missionCard(m.id, `${n}. ${m.title}`, `${PLANE_MAP[m.plane].label}${wonderOf(m) ? ` · ${feat(m, wonders[m.id].best)}` : ''}`, false, false, () => {
       strangeAt = m;
       brief(m);
     });
     if (wonderOf(m)) card.prepend(Object.assign(document.createElement('span'), { className: 'medal', textContent: MEDALS[wonderOf(m)] }));
-    row.append(card);
-  });
+    return card;
 }
 
 /** Six battles to choose from, and the missions of the one that is chosen, each opening the next. */
@@ -853,7 +856,7 @@ function openCampaign(): void {
   }
   document.querySelector('#campaign .modal')!.classList.toggle('broad', tab === 'battle');
   $('missionHistory').classList.toggle('hidden', tab !== 'battle');
-  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Five places where nobody flies. Each one has rules of its own.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
+  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Fifteen flights where nobody flies. Each one has rules of its own.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
   $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' || tab === 'strange' ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
   if (tab !== 'missions') {
     if (tab === 'time') listAges(list);
@@ -947,18 +950,18 @@ function peaceOver(m: Mission, won: boolean, reason: string, score: number, tall
 /** After one of the strange levels. */
 function strangeOver(m: Mission, won: boolean, reason: string, score: number, tally: Record<string, number>): void {
   const s = m.strange!, medal: Medal = won ? game.medal : 0, had = wonders[m.id], v = game.feat, title = $('debriefTitle');
-  const less = s.land === 'canyon' || s.land === 'volcano', better = won && (!had || (less ? v < had.best : v > had.best));
+  const { less, pad } = RULES[s.land], better = won && (!had || (less ? v < had.best : v > had.best));
   const bonus = Math.max(0, medal - (had?.medal ?? 0)) * 750;
   if (won) {
     wonders[m.id] = { medal: Math.max(medal, had?.medal ?? 0) as Medal, best: better ? v : had.best };
     localStorage.setItem(STRANGE_KEY, JSON.stringify(wonders));
   }
-  title.textContent = won ? `${MEDALS[medal]} ${['', 'BRONZE', 'SILVER', 'GOLD'][medal]} MEDAL` : reason === 'CRASHED' || reason === 'SHOT DOWN' ? 'DOWN YOU WENT' : 'NO MEDAL THIS TIME';
+  title.textContent = won ? `${MEDALS[medal]} ${['', 'BRONZE', 'SILVER', 'GOLD'][medal]} MEDAL` : reason === 'CRASHED' || reason === 'SHOT DOWN' ? 'DOWN YOU WENT' : reason === 'YOU WERE SEEN' ? reason : 'NO MEDAL THIS TIME';
   title.classList.toggle('won', won);
   $('debriefText').textContent = won
-    ? `${m.title}: ${feat(m, v)}.${better && had ? ' That is a new best.' : had && !better ? ` Your best is ${feat(m, had.best)}.` : ''}${bonus ? ` +${bonus.toLocaleString()} XP.` : ''}${medal < 3 ? ` For ${medal === 2 ? 'gold' : 'silver'}: ${strangeTerms(s)[medal as 1 | 2]}${s.land === 'house' ? ', and down on the first bookcase you can' : ''}.` : ''}`
+    ? `${m.title}: ${feat(m, v)}.${better && had ? ' That is a new best.' : had && !better ? ` Your best is ${feat(m, had.best)}.` : ''}${bonus ? ` +${bonus.toLocaleString()} XP.` : ''}${medal < 3 ? ` For ${medal === 2 ? 'gold' : 'silver'}: ${strangeTerms(s)[medal as 1 | 2]}${pad ? ', and down at the first try' : ''}.` : ''}`
     : reason === 'CRASHED' || reason === 'SHOT DOWN' ? `${m.title}: that was the last of your lives. Have another go.`
-    : `${m.title}: ${s.land === 'house' ? 'you have to land on one of the bookcases' : `${feat(m, v)}, and bronze takes ${strangeTerms(s)[0]}`}.`;
+    : `${m.title}: ${reason === 'YOU WERE SEEN' ? 'fly low to shrink the rings, and keep out of the beams' : pad ? `you have to land on ${pad.name}` : `${feat(m, v)}, and bronze takes ${strangeTerms(s)[0]}`}.`;
   $('debriefScore').textContent = score.toLocaleString();
   renderTally($('debriefStats'), tally);
   bankXp(score + bonus, $('debriefUnlocked'));
@@ -1213,7 +1216,7 @@ let touchEnabled = false;
 function updateTouchVisibility(): void {
   const peace = flight.kind === 'mission' ? flight.mission.peace : undefined, odd = flight.kind === 'mission' ? flight.mission.strange : undefined, unarmed = !!peace || (!!odd && !odd.armed);
   touchEl.classList.toggle('hidden', !(touchEnabled && game.state === 'playing'));
-  $('specialBtn').classList.toggle('hidden', unarmed && odd ? odd.land !== 'storm' : peace ? peace.kind !== 'drops' && peace.kind !== 'fires' : (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && !isCivil(PLANE_MAP[flownPlane()]));
+  $('specialBtn').classList.toggle('hidden', odd && (unarmed || odd.land === 'jungle' || odd.land === 'side') ? !RULES[odd.land].x : peace ? peace.kind !== 'drops' && peace.kind !== 'fires' : (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && !isCivil(PLANE_MAP[flownPlane()]));
   for (const id of ['bombBtn', 'fireBtn']) $(id).classList.toggle('hidden', unarmed);
 }
 

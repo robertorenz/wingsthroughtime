@@ -219,7 +219,7 @@ the truth. The bosses and the names of the aces are invented, for instance, and 
 `src/battles.ts` holds the missions and the history, `src/battlefield.ts` runs the scenery, escorts and raids, and
 `src/scenery/battles.ts` builds what stands there. The Val and the Kate fly only as enemies.
 
-**Strange Skies:** five places where nobody flies, each with rules of its own. All of them are open from the
+**Strange Skies:** fifteen flights where nobody flies, each with rules of its own. All of them are open from the
 start, the aircraft are lent, and fuel does not run out.
 
 | Level | What you do | Aircraft | Medals for |
@@ -229,11 +229,24 @@ start, the aircraft are lent, and fuel does not run out.
 | Hurricane Hunter | Through the storm wall and its waterspouts into the eye, instruments over ten buoys with X, and out through the other wall | C-130 | instruments on their buoys |
 | Andes Mail | Over nine passes by moonlight, close above the bonfires, with the wind at its worst on the ridges | Breguet 14 | fires flown over |
 | Inside the Volcano | Over the rim and down, among lava streams, vents, hot air that throws you up and falling rocks that can be shot, then the giant that rises out of the lava | A-10 | hits taken |
+| Whiteout | Antarctica: whales, ice cliffs and the southern lights, then snow so thick that only the red flares show the way, and a landing on the ice at a camp | Twin Otter | flares followed; a missed landing costs a medal, and there are three |
+| Thin Air | Mars: the aircraft swings wide after every turn, and climbing costs speed until it stalls. Wake the old landers by flying low over them | U-2 | landers woken |
+| Above the Clouds | Floating islands and no ground. No engine either: it sinks all the time, and only columns of warm air lift it. Down on the back of an airship | Lilienthal glider | lanterns; a missed airship costs a medal |
+| The Lost World | Up a river among long-necks, pterosaurs and snapping jaws, with sleeping darts in the guns, to a T. rex whose only weak spot is his open mouth | P-40 | hits taken |
+| Pylon Race | Three laps against seven rivals. Pass each pylon on its right, close to it, and use the slipstream | Bearcat | the place |
+| Side On | Seen from the side, like an old arcade machine: waves of fighters, more guns for every whole wave shot down, and a great airship | P-38 | aircraft shot down |
+| Not to Be Seen | By night among radars and searchlights. The radar rings shrink for those who fly low, where the masts and wires are. Fill the bar and it is over | F-117 | targets bombed with X |
+| Pearl Harbor to Tokyo Bay | Five years in one flight: do what the year asks, land on the carrier, and take off in the next aircraft | P-40, Wildcat, Avenger, Hellcat, Corsair | hits taken |
+| Photo Safari | Photograph the herds with X. Closer is better, but low and straight at them scares them off | Tiger Moth | stars for the pictures |
+| The Flying Circus | Through barns, flags off with a wingtip, balloons, and down on the roof of a moving train | Jenny | tricks |
 
 The best medal and figure of each are kept. The ground of a level follows from how far along it one is, so it is the
 same every time. `src/strange.ts` holds the levels and runs them, `src/scenery/oddland.ts` is their country and
-`src/scenery/strange.ts` what stands in it. Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
-night, the bonfires and the Breguet are the game's own.
+`src/scenery/strange.ts` what stands in it; the rules of the last ten are in `src/twists.ts` and their things in
+`src/scenery/wonders.ts`. Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
+night, the bonfires and the Breguet are the game's own. Whiteout was inspired by the flight that fetched a sick doctor
+from the South Pole in April 2001, but the flares, whales and camp are invented; so are the course and rivals of the
+Pylon Race, and the P-40s of 7 December 1941 flew from an airfield, not towards a carrier.
 
 **Blue Skies:** the peaceful campaign, with no enemies, no guns and no bombs. Five small campaigns of three
 flights each. The first flight of each is open from the start, and any medal opens the next. The

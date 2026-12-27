@@ -12,7 +12,7 @@ export type Solid = [number, number, number, number, number, number];
 const CREAM = 0xf0e9da, RED = 0xc0392b, BLUE = 0x2f6f9f, TEAL = 0x3f8f86, GOLD = 0xf2b544, GREEN = 0x5c9450, OAK = 0xa87446, WALNUT = 0x6b4329, PINE = 0xd0a066, STEEL = 0xb4bdc2, DARK = 0x2c3236, WHITE = 0xf6f4ee;
 
 /** A kit that remembers what is solid. */
-class Things extends Kit {
+export class Things extends Kit {
   readonly solids: Solid[] = [];
   /** A box, standing on y, that can be hit. */
   hard(...a: Parameters<Kit['box']>): this {
@@ -32,7 +32,7 @@ class Things extends Kit {
   }
 }
 const pick = <T>(a: readonly T[], i: number): T => a[((i % a.length) + a.length) % a.length];
-const glow = (color: number, opacity = 1): THREE.MeshBasicMaterial => new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity, depthWrite: opacity === 1, side: THREE.DoubleSide });
+export const glow = (color: number, opacity = 1): THREE.MeshBasicMaterial => new THREE.MeshBasicMaterial({ color, transparent: opacity < 1, opacity, depthWrite: opacity === 1, side: THREE.DoubleSide });
 
 // ---------------------------------------------------------------- seeing through things
 
@@ -335,6 +335,7 @@ export function makeBookshelf(): THREE.Group {
     arrow.position.y = h + 9 + Math.sin(t * 4) * 1.6;
   };
   g.userData.arrow = arrow;
+  g.userData.pad = SHELF;
   return g;
 }
 
@@ -390,7 +391,7 @@ export function makeFinish(wide: number, text: 'finish' | 'gate' = 'finish'): TH
 // ---------------------------------------------------------------- the canyon
 
 const SANDSTONE = [0xb7683a, 0xd39a62, 0x8e4a29], BASALT = [0x3b3432, 0x54443d, 0x2b2526];
-function boulder(k: Kit, x: number, y: number, z: number, rx: number, ry: number, rz: number, color: number, seed: number): void {
+export function boulder(k: Kit, x: number, y: number, z: number, rx: number, ry: number, rz: number, color: number, seed: number): void {
   const g = new THREE.IcosahedronGeometry(1, 2), p = g.getAttribute('position');
   for (let i = 0; i < p.count; i++) {
     const n = 1 + 0.17 * Math.sin(p.getX(i) * 5 + seed) * Math.cos(p.getY(i) * 6 + seed * 2) + 0.12 * Math.sin(p.getZ(i) * 7 + seed);
@@ -401,8 +402,8 @@ function boulder(k: Kit, x: number, y: number, z: number, rx: number, ry: number
 }
 
 /** A natural bridge from wall to wall, `under` metres of air beneath it. */
-export function makeRockArch(half: number, under: number, dark = false): THREE.Group {
-  const k = new Things(), n = 11, tones = dark ? BASALT : SANDSTONE;
+export function makeRockArch(half: number, under: number, dark: boolean | number[] = false): THREE.Group {
+  const k = new Things(), n = 11, tones = Array.isArray(dark) ? dark : dark ? BASALT : SANDSTONE;
   for (let i = 0; i <= n; i++) {
     const u = (i / n) * 2 - 1, x = u * (half + 14), y = under + 7 - u * u * 5;
     boulder(k, x, y, Math.sin(i * 2.1) * 2, 8, 5.5 + Math.abs(u) * 4, 8 + (i % 3), pick(tones, i), i);
@@ -413,8 +414,8 @@ export function makeRockArch(half: number, under: number, dark = false): THREE.G
 }
 
 /** A tower of rock in the middle of the way. */
-export function makeSpire(h: number, r: number, seed: number, dark = false): THREE.Group {
-  const k = new Things(), n = Math.ceil(h / 9), tones = dark ? BASALT : SANDSTONE;
+export function makeSpire(h: number, r: number, seed: number, dark: boolean | number[] = false): THREE.Group {
+  const k = new Things(), n = Math.ceil(h / 9), tones = Array.isArray(dark) ? dark : dark ? BASALT : SANDSTONE;
   for (let i = 0; i < n; i++) {
     const q = r * (1.15 - (i / n) * 0.4 + (i === n - 1 ? 0.35 : 0) + Math.sin(i * 2 + seed) * 0.12);
     boulder(k, Math.sin(i + seed) * 0.7, (i + 0.5) * (h / n), Math.cos(i * 1.7 + seed) * 0.7, q, (h / n) * 0.72, q, pick(tones, i + seed), i + seed);
@@ -515,8 +516,8 @@ export function makeSquall(): THREE.LineSegments {
 }
 
 /** A waterspout: it turns, leans and wanders. */
-export function makeWaterspout(): THREE.Group {
-  const g = new THREE.Group(), rings: THREE.Mesh[] = [], mat = new THREE.MeshLambertMaterial({ color: 0xa9b8c0, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, emissive: 0x3d4b54 });
+export function makeWaterspout(color = 0xa9b8c0, shade = 0x3d4b54): THREE.Group {
+  const g = new THREE.Group(), rings: THREE.Mesh[] = [], mat = new THREE.MeshLambertMaterial({ color, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, emissive: shade });
   const n = 40, H = 1.9, r = (y: number): number => 2.6 + (y / 74) ** 2.2 * 17;
   for (let i = 0; i < n; i++) {
     const y = i * H, m = new THREE.Mesh(new THREE.CylinderGeometry(r(y + H), r(y), H, 20, 1, true), mat);
@@ -576,8 +577,8 @@ export function makeSonde(): THREE.Group {
 // ---------------------------------------------------------------- the volcano
 
 /** Heat rising: a column of streaks. Anything that flies into it goes up. */
-export function makeThermal(r: number): THREE.Group {
-  const g = new THREE.Group(), mat = glow(0xffa24a, 0.34), bits: THREE.Mesh[] = [], geo = new THREE.PlaneGeometry(0.5, 7);
+export function makeThermal(r: number, color = 0xffa24a): THREE.Group {
+  const g = new THREE.Group(), mat = glow(color, 0.34), bits: THREE.Mesh[] = [], geo = new THREE.PlaneGeometry(0.5, 7);
   geo.userData.shared = false;
   for (let i = 0; i < 26; i++) {
     const m = new THREE.Mesh(geo, mat), a = i * 2.4, q = r * Math.sqrt((i + 0.5) / 26);
@@ -585,7 +586,7 @@ export function makeThermal(r: number): THREE.Group {
     bits.push(m);
     g.add(m);
   }
-  const mark = new THREE.Mesh(new THREE.RingGeometry(r * 0.86, r, 40), glow(0xffb45a, 0.55));
+  const mark = new THREE.Mesh(new THREE.RingGeometry(r * 0.86, r, 40), glow(color, 0.55));
   mark.rotation.x = -Math.PI / 2;
   mark.position.y = 0.8;
   g.add(mark);
@@ -745,7 +746,7 @@ export function makeBonfire(): THREE.Group {
   return g;
 }
 let glowTex: THREE.Texture | null = null;
-function glowTexture(): THREE.Texture {
+export function glowTexture(): THREE.Texture {
   if (glowTex) return glowTex;
   const c = document.createElement('canvas'), x = c.getContext('2d')!, r = x.createRadialGradient(64, 64, 0, 64, 64, 64);
   c.width = c.height = 128;

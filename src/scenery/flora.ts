@@ -196,8 +196,11 @@ export const DENSITY = typeof matchMedia === 'function' && matchMedia('(pointer:
 /** Collects plant positions and turns them into one instanced mesh per kind. */
 export class Planter {
   private spots = new Map<Plant, number[]>();
+  /** A strip along the way where nothing grows: its middle and half its width. */
+  bare: [number, number] | null = null;
 
   put(kind: Plant, x: number, z: number, y = 0, scale = 0.8 + R() * 0.45, turn = R() * 7, stretch = 1): void {
+    if (this.bare && Math.abs(x - this.bare[0]) < this.bare[1]) return;
     const list = this.spots.get(kind) ?? [];
     list.push(x, y, z, scale, turn, stretch);
     this.spots.set(kind, list);

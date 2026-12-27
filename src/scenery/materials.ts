@@ -157,7 +157,7 @@ export const waterMat = (): THREE.MeshLambertMaterial => once('water', () => pat
 
 /**
  * The ground of the strange levels. aKind: 0 canyon rock, 1 sand, 2 floorboards, 3 tiles, 4 carpet,
- * 5 wallpaper, 6 the high Andes, 7 the floor and walls of a crater, 9 plain paint. Whatever rises behind the player
+ * 5 wallpaper, 6 the high Andes, 7 the floor and walls of a crater, 8 ice and snow, 9 plain paint. Whatever rises behind the player
  * sinks away, or it would stand between the aircraft and the camera.
  */
 export const oddMat = (): THREE.MeshLambertMaterial => once('odd', () => patched('sc-odd', { vertexColors: true, side: THREE.DoubleSide }, {
@@ -208,13 +208,16 @@ export const oddMat = (): THREE.MeshLambertMaterial => once('odd', () => patched
       vec3 c = mix(rock, low, smoothstep(0.72, 0.93, vUp) * smoothstep(20.0, 5.0, vG.y));
       float snow = smoothstep(4.0, 17.0, vG.y + (nB.r - 0.5) * 22.0 + (nA.b - 0.5) * 16.0 + (wall.r - 0.5) * 12.0) * smoothstep(0.32, 0.68, vUp + (wall.b - 0.5) * 0.3);
       diffuseColor.rgb *= mix(c * (1.0 + grain * 0.6), vec3(0.86, 0.91, 0.97), snow);
-    } else if (vKind < 8.5) {
+    } else if (vKind < 7.5) {
       vec3 wall = texture2D(uNoise, vec2(vG.z + vG.x * 0.7, vG.y * 0.6 + vG.x * 0.2) / 48.0).rgb;
       vec3 rock = mix(vec3(0.075, 0.066, 0.07), vec3(0.17, 0.12, 0.11), nB.r) * (1.0 + grain + (wall.g - 0.5) * 0.9);
       diffuseColor.rgb *= rock;
       float crack = 1.0 - smoothstep(0.0, 0.035, abs(texture2D(uNoise, vG.xz / 72.0).r - 0.5));
       ember = crack * smoothstep(0.42, 0.62, nA.b) * smoothstep(8.0, 1.0, vG.y) * (0.75 + 0.25 * sin(uTime * 1.7 + nA.r * 20.0));
       ember += (1.0 - smoothstep(0.0, 0.03, abs(wall.r - 0.5))) * smoothstep(0.55, 0.7, nA.r) * smoothstep(70.0, 6.0, vG.y) * 0.55;
+    } else if (vKind < 8.5) {
+      float layer = texture2D(uNoise, vec2((vG.z + vG.x) / 160.0, vG.y / 14.0)).r;
+      diffuseColor.rgb *= (1.0 + grain * 0.22) * mix(0.72 + layer * 0.5, 1.0, smoothstep(0.35, 0.8, vUp));
     }`,
   light: 'outgoingLight += vec3(1.0, 0.27, 0.035) * ember;',
 }));

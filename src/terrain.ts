@@ -67,7 +67,7 @@ function hills(b: Biome, x: number, z: number, win: number, seed: number): numbe
  * so regions flow into each other. The chunk's `userData.shore(z)` gives the
  * x of the waterline.
  */
-export function makeChunk(biome: Biome = 'farmland', prev: Biome = biome): THREE.Group {
+export function makeChunk(biome: Biome = 'farmland', prev: Biome = biome, bare: [number, number] | null = null): THREE.Group {
   const group = new THREE.Group();
   const seed = 100 + Math.floor(R() * 5000);
   const near = (z: number): number => (CHUNK_D / 2 - z) / CHUNK_D; // 0 at the near edge, 1 at the far one
@@ -121,6 +121,7 @@ export function makeChunk(biome: Biome = 'farmland', prev: Biome = biome): THREE
 
   const pos: number[] = [], nor: number[] = [], col: number[] = [], plot: number[] = [], cell: number[] = [], kind: number[] = [], idx: number[] = [];
   const plants = new Planter();
+  plants.bare = bare;
 
   // Jittered field corners; the chunk's own edges stay straight so chunks tile.
   const cw = CHUNK_W / COLS, cd = CHUNK_D / ROWS;

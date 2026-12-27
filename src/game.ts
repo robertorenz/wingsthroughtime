@@ -89,12 +89,12 @@ export const OBJECTIVE_POOL: { key: string; label: string; need: number; bonus: 
 import { makeChunk, CHUNK_D, LATERAL_RANGE, CHUNK_COUNT, type Biome } from './terrain';
 import { makeSky, makeSmoke, paintSky, setHorizon, sunDirection, tintSky } from './scenery/sky';
 import { makeOddChunk } from './scenery/oddland';
-import { makeSonde } from './scenery/strange';
-import { Oddity, type Mood, type Strange } from './strange';
+import { isPlain } from './scenery/oddland';
+import { Oddity, RULES, type Mood, type Strange } from './strange';
 import { SCROLL_WRAP, setNight, world } from './scenery/materials';
 import { clearPlants, thinPlants } from './scenery/flora';
 import { char, disposeGroup } from './scenery/kit';
-import { DECK, makeCarrier } from './scenery/carrier';
+import { DECK, makeBattleship, makeCarrier } from './scenery/carrier';
 
 const BIOMES: { biome: Biome; weight: number }[] = [
   { biome: 'farmland', weight: 0.2 },
@@ -557,6 +557,10 @@ export class Game {
       const up = Math.min(10, streak);
       if (kind === 'good') this.audio.chime([67 + up, 74 + up], 0.07, 'triangle', 0.14);
       else if (kind === 'boost') this.audio.chime([55, 62, 67, 74], 0.05, 'sawtooth', 0.06);
+      else if (kind === 'lift') this.audio.chime([72, 76, 79], 0.09, 'sine', 0.07);
+      else if (kind === 'roar') this.audio.chime([38, 33, 36, 29], 0.2, 'sawtooth', 0.16);
+      else if (kind === 'screech') this.audio.chime([86, 91, 84], 0.09, 'sawtooth', 0.05);
+      else if (kind === 'beep') this.audio.chime([76 + streak], 0.05, 'square', 0.06);
       else if (kind === 'meow') this.audio.chime([69, 74, 72, 66], 0.1, 'sawtooth', 0.07);
       else this.audio.chime([52, 47], 0.12, 'triangle', 0.12);
     },
@@ -573,6 +577,57 @@ export class Game {
     },
     explode: (at, size) => this.explode(at, 12, size),
     strike: () => this.strikeLightning(),
+    fail: (why) => {
+      this.lostWhy = why;
+      this.lostAt = this.now + 2600;
+      this.showAlert(why);
+    },
+    held: (key) => this.keys.has(key),
+    hits: () => this.hits,
+    mend: () => {
+      if (this.lives >= this.fullLives) return false;
+      this.lives++;
+      return true;
+    },
+    home: () => PLAYER_Z,
+    craft: (type, i) => {
+      const d = PLANE_MAP[type], m = sized(makePlane(d.form, i % 2 ? d.wing : d.body, i % 2 ? d.body : d.wing, d.detail, d.id));
+      m.group.userData.spin = (dt: number): void => { for (const q of [m.prop, m.prop2, ...(m.propsOuter ?? [])]) if (q) q.rotation.z += 45 * dt; };
+      return m.group;
+    },
+    foe: (heavy) => {
+      const m = dressEnemy(sized(makeFoe(heavy ? 'he111' : pickOne(['bf109', 'fw190'] as const))));
+      m.group.userData.spin = (dt: number): void => { for (const q of [m.prop, m.prop2, ...(m.propsOuter ?? [])]) if (q) q.rotation.z += 45 * dt; };
+      return m.group;
+    },
+    fire: (from, vel) => this.spawnBullet(from, vel, true),
+    bar: (name, health) => this.oddBar(name, health),
+    flash: () => {
+      const f = document.getElementById('flash');
+      this.audio.chime([96, 84], 0.03, 'square', 0.05);
+      if (!f) return;
+      f.style.opacity = '0.6';
+      setTimeout(() => { f.style.opacity = '0'; }, 90);
+    },
+    swap: (type) => {
+      this.choosePlane(type);
+      this.bombsLeft = this.maxBombs;
+      this.gunHeat = 0;
+      this.overheated = false;
+      this.ordnance.reset(SPECIALS[type] ?? null);
+      if (this.lives < this.fullLives) this.lives++;
+      this.wear.mend();
+      this.invulnUntil = this.now + 6000; // off the deck first
+      this.audio.chime([67, 71, 74, 79], 0.09);
+    },
+    ship: (kind) => { const g = kind === 'battleship' ? makeBattleship() : kind === 'carrier' ? makeCarrier() : makeWarship(); if (kind === 'cruiser') g.scale.setScalar(1.3); return g; },
+    fighter: () => this.spawnEnemy('mono'),
+    warship: () => {
+      this.spawnWarship(24);
+      const o = this.groundObjs[this.groundObjs.length - 1];
+      if (o?.kind === 'warship' && !o.dead) o.hp = 1; // an Avenger needs one good hit
+    },
+    carrier: () => this.spawnCarrier(),
     rock: (group, hp, hitR) => {
       const e: AirEnemy = { group, prop: group, kind: 'bomber', mode: 'attack', alt: 0, speed: 0, wobble: 0, hp, hitR, score: 0, fireAt: Infinity, boss: true };
       this.enemies.push(e);
@@ -1179,6 +1234,7 @@ export class Game {
   }
 
   private registerKill(key: string, tallyKey = key): void {
+    this.odd.twist?.killed?.(key);
     this.killTally[tallyKey] = (this.killTally[tallyKey] ?? 0) + 1;
     this.sortieKills++;
     if (this.sortieKills === 1) this.emitAchv('first-blood', 'First Blood', 250);
@@ -1204,7 +1260,7 @@ export class Game {
 
   /** The figure that a strange level is remembered by. */
   get feat(): number {
-    return this.strange?.land === 'volcano' ? this.hits : this.odd.result;
+    return this.strange && RULES[this.strange.land].less === 'hits' ? this.hits : this.odd.result;
   }
 
   /** A flight without enemies has come to its end. */
@@ -1450,9 +1506,10 @@ export class Game {
   /** Civil aircraft carry supplies where others have a special weapon. */
   private dropSupplies(): void {
     if (this.strange) {
-      if (this.strange.land !== 'storm' || this.mode !== 'flying' || this.alt < 3 || !this.keys.has('x') || this.now < this.nextGiftAt) return;
+      if (!RULES[this.strange.land].x || this.mode !== 'flying' || !this.keys.has('x') || this.now < this.nextGiftAt) return;
       this.nextGiftAt = this.now + 800;
-      const p = this.player.position, mesh = makeSonde();
+      const p = this.player.position, mesh = this.odd.press();
+      if (!mesh) return;
       mesh.position.set(p.x, p.y - 1, p.z);
       this.scene.add(mesh);
       this.bombs.push({ mesh, vy: 0, vz: 0, gift: true });
@@ -1494,7 +1551,7 @@ export class Game {
   start(plane?: PlaneType, order: { mission?: Mission; daily?: Daily } = {}): void {
     if (plane && plane !== this.planeType) this.choosePlane(plane);
     this.run = order.mission ? { mission: order.mission, at: 0, have: 0 } : null;
-    if (this.age) this.warmup.expect(this.airTraffic());
+    if (this.age || this.strange) this.warmup.expect(this.airTraffic());
     this.space = this.age?.id === 'space' ? 0.6 : 0;
     this.daily = order.daily ?? null;
     this.medal = 0;
@@ -1522,7 +1579,7 @@ export class Game {
     this.seaFor = 0;
     this.nextCarrierAt = 0;
 
-    const special = this.unarmed ? null : SPECIALS[this.planeType] ?? null;
+    const special = this.unarmed || this.strange?.land === 'jungle' || this.strange?.land === 'side' ? null : SPECIALS[this.planeType] ?? null;
     this.ordnance.reset(special);
     this.course.reset();
     this.odd.reset();
@@ -1536,6 +1593,7 @@ export class Game {
     this.gunHeat = 0;
     this.overheated = false;
     this.lives = this.fullLives = (PLANE_MAP[this.planeType].lives ?? 3) + (this.fight ? 1 : 0); // a battle is a long day
+    if (this.strange) this.lives = this.fullLives = Math.max(this.fullLives, RULES[this.strange.land].lives ?? 3);
     this.wear.mend();
     this.pickups.reset();
     this.santa.reset();
@@ -1585,6 +1643,7 @@ export class Game {
     if (this.strange) {
       this.odd.begin(this.strange, this.run!.mission.id);
       if (this.strange.land === 'volcano') this.alt = this.player.position.y = 34;
+      if (this.strange.land === 'isles') this.alt = this.player.position.y = 30;
       this.relay(this.currentBiome);
     } else if (this.chunks[0].userData.s0 !== undefined) this.relay(this.currentBiome); // back in the ordinary world
     for (const o of [...this.clouds, ...this.flocks.map((f) => f.group)]) o.visible = true;
@@ -1651,7 +1710,7 @@ export class Game {
   private relay(biome: Biome): void {
     const land = this.strange?.land;
     this.chunks.forEach((c, i) => {
-      const z = c.position.z, fresh = land && land !== 'storm' ? makeOddChunk(land, PLAYER_Z - z - CHUNK_D / 2) : makeChunk(biome);
+      const z = c.position.z, fresh = land && !isPlain(land) ? makeOddChunk(land, PLAYER_Z - z - CHUNK_D / 2) : makeChunk(biome, biome, land === 'circus' ? [34, 13] : null);
       this.drop(c);
       fresh.position.z = z;
       this.scene.add(fresh);
@@ -1662,6 +1721,10 @@ export class Game {
   /** The aircraft that a flight in this one may bring on, and this one with a wingtip gone. */
   private airTraffic(): (() => THREE.Object3D)[] {
     const foe = this.foe, heavy = bomberOf(foe), list: (() => THREE.Object3D)[] = [], player = this.player;
+    for (const id of this.strange ? RULES[this.strange.land].cast ?? [] : []) {
+      const d = PLANE_MAP[id];
+      list.push(() => makePlane(d.form, d.body, d.wing, d.detail, d.id).group);
+    }
     const special = SPECIALS[this.planeType];
     if (special?.kind === 'wingmen' && special.who) {
       const d = PLANE_MAP[special.who];
@@ -1696,6 +1759,7 @@ export class Game {
 
   /** The enemy's fighter of the player's own time, if it has one. */
   private get foe(): Foe | null {
+    if (this.strange?.land === 'pacific') return 'zero';
     return this.age?.rivals ? null : foeOf(PLANE_MAP[this.planeType]) ?? this.age?.foe ?? null;
   }
 
@@ -1890,7 +1954,7 @@ export class Game {
       const leave = this.pad
         ? this.keys.has('ArrowUp') || (this.fuel >= 100 && this.bombsLeft >= this.maxBombs && !this.repairing && !this.jobs.boarding)
         : (this.fuel >= 100 && !this.repairing) || runwayEnding;
-      if (leave) {
+      if (leave && !this.odd.busy) {
         this.mode = 'takeoff';
         this.hud.refuel.textContent = this.def.energy?.off ?? 'TAKING OFF';
       }
@@ -1920,7 +1984,7 @@ export class Game {
       return;
     }
 
-    const stats = this.def;
+    const stats = this.def, [turn, rise, fall] = this.odd.twist?.hand?.() ?? [1, 1, 1], aside = this.odd.view === 'side';
     let bank = 0;
     let pitch = 0;
 
@@ -1928,19 +1992,21 @@ export class Game {
     if (this.orbit) {
       // Flown by flyGunship until the trigger is released or the pilot steers away.
     } else if (this.keys.has('ArrowLeft')) {
-      p.x -= stats.steer * dt;
-      bank = 0.42;
+      if (aside) p.z += stats.steer * 0.8 * dt;
+      else p.x -= stats.steer * turn * dt;
+      bank = aside ? 0 : 0.42;
     } else if (this.keys.has('ArrowRight')) {
-      p.x += stats.steer * dt;
-      bank = -0.42;
+      if (aside) p.z -= stats.steer * 0.8 * dt;
+      else p.x += stats.steer * turn * dt;
+      bank = aside ? 0 : -0.42;
     }
     if (this.orbit) {
       this.alt = THREE.MathUtils.damp(this.alt, Math.max(this.alt, ORBIT_ALT), 1.6, dt);
     } else if (this.keys.has('ArrowUp') && !(stats.energy && this.fuel <= 0)) {
-      this.alt = Math.min(MAX_ALT, this.alt + stats.climb * dt);
+      this.alt = Math.min(MAX_ALT, this.alt + stats.climb * (aside ? 1.5 : rise) * dt);
       pitch = 0.28; // nose up
     } else if (this.keys.has('ArrowDown')) {
-      this.alt -= stats.dive * dt;
+      this.alt = aside ? Math.max(3, this.alt - stats.dive * 1.2 * dt) : this.alt - stats.dive * fall * dt;
       pitch = -0.3; // nose down
     }
 
@@ -1949,7 +2015,8 @@ export class Game {
     this.alt = Math.min(MAX_ALT, this.alt + (this.alt > 5 ? gust.y : 0) * dt);
 
     const reach = (this.strange ? this.odd.reach : LATERAL_RANGE) + (this.orbit ? ORBIT_R * 1.5 : 0);
-    p.x = THREE.MathUtils.clamp(p.x, -reach, reach);
+    p.x = aside ? 0 : THREE.MathUtils.clamp(p.x, -reach, reach);
+    if (aside) p.z = THREE.MathUtils.clamp(p.z, PLAYER_Z - 26, PLAYER_Z + 30);
     p.y = Math.max(0.2, this.alt) + this.sit;
     this.player.rotation.z = THREE.MathUtils.lerp(this.player.rotation.z, bank, 0.12);
     this.player.rotation.x = THREE.MathUtils.lerp(this.player.rotation.x, pitch, 0.12);
@@ -1998,7 +2065,7 @@ export class Game {
       // Tuned so every airframe gets ~30 continuous shots before overheating,
       // regardless of its fire rate (cooling runs during the burst). A boss takes
       // long, steady fire, so the guns last three times as long against one.
-      if (!hot) this.gunHeat += 100 / (this.boss.active ? 90 : 30) + 0.022 * stats.gunMs;
+      if (!hot) this.gunHeat += 100 / (this.boss.active || this.odd.steady ? 90 : 30) + 0.022 * stats.gunMs;
       if (this.gunHeat >= 100) {
         this.gunHeat = 100;
         this.overheated = true;
@@ -2021,6 +2088,7 @@ export class Game {
         );
         const b = this.bullets[this.bullets.length - 1];
         b.own = true;
+        if (aside) this.fan(p, gx);
         if (!hot) continue;
         b.hot = 3;
         b.mesh.scale.set(2.2, 2.2, 2);
@@ -2043,6 +2111,28 @@ export class Game {
     // Damage blink.
     this.player.visible =
       this.now > this.invulnUntil || Math.floor(this.now / 90) % 2 === 0;
+  }
+
+  /** The side view has everything in one plane, and more guns for those who earn them. */
+  private fan(p: THREE.Vector3, gx: number): void {
+    const own = this.bullets[this.bullets.length - 1], n = this.odd.spread;
+    own.mesh.position.set(0, p.y + (n || gx > 0 ? gx * 1.1 : 0) + 0.3, p.z - 4);
+    if (gx < 0) return;
+    for (const a of [[], [0.16], [0.16, -0.16], [0.16, -0.16, 0.34, -0.34]][n]) {
+      this.spawnBullet(new THREE.Vector3(0, p.y + 0.3, p.z - 4), new THREE.Vector3(0, Math.sin(a) * 200, -Math.cos(a) * 200), false, 0xffd27a);
+      this.bullets[this.bullets.length - 1].own = true;
+    }
+  }
+
+  /** The health of something big in a strange level, on the same plate as a boss's. */
+  private oddBar(name: string | null, health: number): void {
+    const el = document.getElementById('boss');
+    if (!el) return;
+    el.classList.toggle('hidden', !name);
+    if (!name) return;
+    el.querySelector('.name')!.textContent = name;
+    el.querySelector('.pips')!.textContent = '';
+    el.querySelector<HTMLElement>('.bar div')!.style.width = `${Math.max(0, health) * 100}%`;
   }
 
   private dropBomb(giant?: boolean, light = false, dx = 0): void {
@@ -2160,6 +2250,7 @@ export class Game {
     this.emitAchv('tailhook', 'Tailhook', 1000);
     this.jobs.touchdown(true);
     this.note('land', ['deck']);
+    this.odd.twist?.aboard?.();
   }
 
   private nearRunway(x: number, z: number): boolean {
@@ -2313,6 +2404,7 @@ export class Game {
   private updateFuel(dt: number): void {
     if (this.peace || this.strange) {
       this.fuel = 100; // short flights, and no field to land on
+      if (this.mode === 'landing') this.repairT += dt; // or it would wait on a deck for ever
       this.hud.refuel.classList.add('hidden');
       return;
     }
@@ -3489,7 +3581,7 @@ export class Game {
 
   /** A round, rocket or blast strikes an enemy aircraft. */
   private hitEnemy(e: AirEnemy, damage: number, at: THREE.Vector3): void {
-    if (e.boss && this.odd.shot(e, damage)) return;
+    if (e.boss && this.odd.shot(e, damage, at)) return;
     if (e.boss) return this.boss.damage(e, damage, at.clone());
     e.hp -= damage;
     if (e.hp > 0) {
@@ -3729,7 +3821,7 @@ export class Game {
     world.uScroll.value = (world.uScroll.value + this.scroll * dt) % SCROLL_WRAP;
     this.ridge = THREE.MathUtils.damp(this.ridge, { alpine: 1.7, steppe: 0.7, coast: 0.8, forest: 1.1, farmland: 0.9, meadow: 1, ocean: 0.12, front: 0.6, delta: 0.25 }[this.currentBiome], 0.15, dt);
     this.seaView = THREE.MathUtils.damp(this.seaView, this.shoreAt(-560) > -300 ? 1 : 0, 0.4, dt);
-    setHorizon(this.strange?.land === 'house' ? 0 : this.ridge, this.seaView);
+    setHorizon(this.strange?.land === 'house' || this.strange?.land === 'isles' ? 0 : this.ridge, this.seaView);
     // The landscape drifts between biome regions over time.
     if (this.now > this.nextBiomeAt && !this.strange) {
       this.nextBiomeAt = this.now + 50000 + Math.random() * 40000;
@@ -3762,7 +3854,7 @@ export class Game {
         // The chunk nearer the camera sets how this one's near edge must look.
         const next = this.chunks.find((c) => Math.abs(c.position.z - z - CHUNK_D) < CHUNK_D / 2);
         const land = this.strange?.land;
-        const fresh = land && land !== 'storm' ? makeOddChunk(land, (chunk.userData.s0 as number) + CHUNK_D * CHUNK_COUNT) : makeChunk(this.currentBiome, next?.userData.biome as Biome | undefined);
+        const fresh = land && !isPlain(land) ? makeOddChunk(land, (chunk.userData.s0 as number) + CHUNK_D * CHUNK_COUNT) : makeChunk(this.currentBiome, next?.userData.biome as Biome | undefined, land === 'circus' ? [34, 13] : null);
         fresh.position.z = z;
         for (const o of this.groundObjs) this.makeClearing(o, [fresh]);
         if (this.pace.saving === 2) thinPlants(fresh);
@@ -3894,6 +3986,14 @@ export class Game {
     this.camera.position.x = THREE.MathUtils.damp(this.camera.position.x, focus, this.orbit ? 1.4 : 2.6, dt);
     // A large aircraft at its true size is watched from further off, along the same line.
     const back = this.fit.back;
+    if (this.odd.view === 'side') {
+      // From abeam, far enough off to see what is coming on any screen.
+      const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), off = Math.max(56, 82 / (2 * tan * this.camera.aspect));
+      this.camera.up.set(0, 1, 0);
+      this.camera.position.set(off, 21, PLAYER_Z - 15);
+      this.camera.lookAt(0, 19, PLAYER_Z - 15);
+      return;
+    }
     this.camera.position.y = 38 * back + p.y * 0.22;
     this.camera.position.z = PLAYER_Z + CAMERA_BACK * back;
     // Roll the horizon gently with the player's bank.
@@ -4076,14 +4176,14 @@ export class Game {
     const bombCount = Math.floor(this.bombsLeft);
     this.hud.bombs.textContent = `💣 ${bombCount}`;
     this.hud.bombs.style.color = bombCount <= Math.min(5, this.maxBombs / 6) ? 'var(--danger)' : 'var(--text)';
-    const peace = this.unarmed, dropping = this.peace?.kind === 'drops' || this.peace?.kind === 'fires' || this.strange?.land === 'storm', fires = this.peace?.kind === 'fires', special = peace ? null : SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
+    const peace = this.unarmed, dropping = this.peace?.kind === 'drops' || this.peace?.kind === 'fires' || (!!this.strange && !!RULES[this.strange.land].x), fires = this.peace?.kind === 'fires', special = peace || this.strange?.land === 'jungle' || this.strange?.land === 'side' ? null : SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
     const armed = !!special && special.kind !== 'gunners', civil = peace ? dropping : isCivil(this.def);
     this.hud.bombs.classList.toggle('hidden', peace);
     this.hud.heatbar.closest('.gauge')?.classList.toggle('hidden', peace);
     this.hud.fuelbar.closest('.gauge')?.classList.toggle('hidden', (peace && !fires) || !!this.strange || this.fight?.thirst === 0);
     this.hud.special.classList.toggle('hidden', !armed && !civil);
     if (civil) {
-      this.hud.special.textContent = fires ? `💧 ${Math.floor(this.course.tank)}` : this.strange ? '📡 X' : '📦 X';
+      this.hud.special.textContent = fires ? `💧 ${Math.floor(this.course.tank)}` : this.strange ? `${RULES[this.strange.land].x} X` : '📦 X';
       this.hud.special.style.color = this.now > this.nextGiftAt ? 'var(--accent)' : 'var(--text-dim)';
     }
     if (armed) {
