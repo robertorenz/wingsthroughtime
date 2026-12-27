@@ -219,6 +219,22 @@ the truth. The bosses and the names of the aces are invented, for instance, and 
 `src/battles.ts` holds the missions and the history, `src/battlefield.ts` runs the scenery, escorts and raids, and
 `src/scenery/battles.ts` builds what stands there. The Val and the Kate fly only as enemies.
 
+**Strange Skies:** five places where nobody flies, each with rules of its own. All of them are open from the
+start, the aircraft are lent, and fuel does not run out.
+
+| Level | What you do | Aircraft | Medals for |
+| --- | --- | --- | --- |
+| The Giant's House | The size of a toy, through a kitchen, a dining room, a living room, a playroom and a study: under the tables, past the fans, the cat and a toy train, and down on a bookcase | Pitts Special | gold stars; a missed bookcase costs a medal, and there are three |
+| Canyon Run | No enemies, only the clock. It narrows, twists and gets faster. Low is fast, the blue hoops throw you forward, and touching rock costs a life and most of your speed | Gripen | the time |
+| Hurricane Hunter | Through the storm wall and its waterspouts into the eye, instruments over ten buoys with X, and out through the other wall | C-130 | instruments on their buoys |
+| Andes Mail | Over nine passes by moonlight, close above the bonfires, with the wind at its worst on the ridges | Breguet 14 | fires flown over |
+| Inside the Volcano | Over the rim and down, among lava streams, vents, hot air that throws you up and falling rocks that can be shot, then the giant that rises out of the lava | A-10 | hits taken |
+
+The best medal and figure of each are kept. The ground of a level follows from how far along it one is, so it is the
+same every time. `src/strange.ts` holds the levels and runs them, `src/scenery/oddland.ts` is their country and
+`src/scenery/strange.ts` what stands in it. Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
+night, the bonfires and the Breguet are the game's own.
+
 **Blue Skies:** the peaceful campaign, with no enemies, no guns and no bombs. Five small campaigns of three
 flights each. The first flight of each is open from the start, and any medal opens the next. The
 aircraft are lent, fuel does not run out, and only a crash can cost you one.

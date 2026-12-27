@@ -371,7 +371,7 @@
     #campaign .sub { margin-bottom: 14px; }
     .modal { scrollbar-width: thin; scrollbar-color: var(--panel-border) transparent; }
     .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 10px; }
-    .tab { font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin: 0; padding: 8px 18px; background: transparent; color: var(--text-dim); border: 1px solid var(--panel-border); border-radius: 999px; }
+    .tab { font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.3px; margin: 0; padding: 8px 9px; background: transparent; color: var(--text-dim); border: 1px solid var(--panel-border); border-radius: 999px; }
     .tab:hover { border-color: var(--steel); color: var(--text); filter: none; }
     .tab.selected { border-color: var(--accent); background: rgba(232, 163, 61, 0.12); color: var(--accent); }
     #missionList { max-height: 292px; overflow-y: auto; margin-bottom: 14px; padding-right: 4px; text-align: left; }
@@ -682,7 +682,7 @@
       #campaign .modal.broad, #campaign .modal, #daily .modal, #debrief .modal, #about .modal, #history .modal { width: auto; max-width: calc(100vw - 20px); padding: 20px 16px; }
       .missions { grid-template-columns: 1fr; }
       .broad .picker { grid-template-columns: repeat(2, 1fr); }
-      .tab { padding: 8px 12px; letter-spacing: 0.6px; }
+      .tab { padding: 8px 11px; }
       .about-head { flex-direction: column; text-align: center; gap: 6px; }
       #aboutThumb { width: 190px; height: 110px; }
       #aboutName { font-size: 22px; }
@@ -839,6 +839,7 @@
           <button id="tabTime" class="tab" role="tab">BATTLE THROUGH TIME</button>
           <button id="tabBattle" class="tab" role="tab">GREAT BATTLES</button>
           <button id="tabPeace" class="tab" role="tab">BLUE SKIES</button>
+          <button id="tabStrange" class="tab" role="tab">STRANGE SKIES</button>
         </div>
         <div class="sub" id="campaignSub"></div>
         <div id="missionList"></div>

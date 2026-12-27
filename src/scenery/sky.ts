@@ -99,6 +99,17 @@ export function paintSky(w: number, d: number, dusk: number, fog: THREE.Fog, spa
   fog.color.copy(uniforms.hor.value);
 }
 
+/** Paint the sky over in colours of its own, and the haze with it. */
+export function tintSky(top: number, mid: number, hor: number, fog: THREE.Fog, glow = 0): void {
+  uniforms.top.value.setHex(top);
+  uniforms.mid.value.setHex(mid);
+  uniforms.hor.value.setHex(hor);
+  uniforms.glow.value = glow;
+  uniforms.night.value = 0;
+  world.uSky.value.setHex(mid);
+  fog.color.setHex(hor);
+}
+
 export function setHorizon(ridge: number, sea: number): void {
   uniforms.ridge.value = ridge;
   uniforms.sea.value = sea;

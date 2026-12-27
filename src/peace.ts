@@ -119,7 +119,7 @@ const G = 25, LOW = 12, HIGH = 31;
 const LOADS = 3;
 
 /** The same course every time for the same seed. */
-function seeded(text: string): () => number {
+export function seeded(text: string): () => number {
   let s = 2166136261;
   for (const c of text) s = Math.imul(s ^ c.charCodeAt(0), 16777619);
   return () => {

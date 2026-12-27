@@ -87,7 +87,10 @@ export const OBJECTIVE_POOL: { key: string; label: string; need: number; bonus: 
   { key: 'train', label: 'TRAIN CARS', need: 3, bonus: 600 },
 ];
 import { makeChunk, CHUNK_D, LATERAL_RANGE, CHUNK_COUNT, type Biome } from './terrain';
-import { makeSky, makeSmoke, paintSky, setHorizon, sunDirection } from './scenery/sky';
+import { makeSky, makeSmoke, paintSky, setHorizon, sunDirection, tintSky } from './scenery/sky';
+import { makeOddChunk } from './scenery/oddland';
+import { makeSonde } from './scenery/strange';
+import { Oddity, type Mood, type Strange } from './strange';
 import { SCROLL_WRAP, setNight, world } from './scenery/materials';
 import { clearPlants, thinPlants } from './scenery/flora';
 import { char, disposeGroup } from './scenery/kit';
@@ -536,6 +539,59 @@ export class Game {
     },
     say: (text) => this.showAlert(text),
   });
+  /** The rooms, canyons and craters of the strange levels, and what waits in them. */
+  private odd = new Oddity<AirEnemy>({
+    now: () => this.now,
+    plane: () => this.player.position,
+    alt: () => this.alt,
+    setAlt: (v) => { this.player.position.y = this.alt = Math.min(MAX_ALT, v); },
+    scroll: () => this.scroll,
+    agility: () => this.def,
+    add: (o) => this.scene.add(o),
+    drop: (o) => this.drop(o),
+    puff: (at, color, size, life, vel = new THREE.Vector3(0, 5, 0)) => this.addPuff(at.clone(), color, size, life, vel),
+    burst: (at, color) => {
+      for (let i = 0; i < 9; i++) this.addPuff(at.clone(), color, 1, 0.5, new THREE.Vector3(Math.cos(i * 0.7) * 17, Math.sin(i * 0.7) * 17, 0));
+    },
+    sound: (kind, streak) => {
+      const up = Math.min(10, streak);
+      if (kind === 'good') this.audio.chime([67 + up, 74 + up], 0.07, 'triangle', 0.14);
+      else if (kind === 'boost') this.audio.chime([55, 62, 67, 74], 0.05, 'sawtooth', 0.06);
+      else if (kind === 'meow') this.audio.chime([69, 74, 72, 66], 0.1, 'sawtooth', 0.07);
+      else this.audio.chime([52, 47], 0.12, 'triangle', 0.12);
+    },
+    earn: (points, text, tally) => {
+      this.award(points);
+      if (text) this.showAlert(text);
+      if (tally) this.killTally[tally] = (this.killTally[tally] ?? 0) + 1;
+    },
+    say: (text) => this.showAlert(text),
+    hurt: () => {
+      if (this.now < this.invulnUntil || this.wonAt || this.lostAt) return false;
+      this.playerHit(true);
+      return true;
+    },
+    explode: (at, size) => this.explode(at, 12, size),
+    strike: () => this.strikeLightning(),
+    rock: (group, hp, hitR) => {
+      const e: AirEnemy = { group, prop: group, kind: 'bomber', mode: 'attack', alt: 0, speed: 0, wobble: 0, hp, hitR, score: 0, fireAt: Infinity, boss: true };
+      this.enemies.push(e);
+      this.scene.add(group);
+      return e;
+    },
+    gone: (e) => {
+      const i = this.enemies.indexOf(e);
+      if (i >= 0) this.removeEnemy(i);
+    },
+    over: (medal) => this.courseOver(medal),
+    next: () => {
+      if (!this.run) return;
+      this.run.at++;
+      this.run.have = 0;
+      this.openGoal();
+      this.nextBossAt = this.now + 1800;
+    },
+  });
   /** Rings, poles, fires and the like, on a flight without enemies. */
   private course = new Course({
     now: () => this.now,
@@ -586,20 +642,7 @@ export class Game {
       if (tally) this.killTally[tally] = (this.killTally[tally] ?? 0) + 1;
     },
     say: (text) => this.showAlert(text),
-    over: (medal) => {
-      this.medal = medal;
-      if (medal && this.run) {
-        this.run.at++;
-        this.award(medal * 500);
-        this.wonAt = this.now + 3600;
-        this.showAlert(`${['', '🥉 BRONZE', '🥈 SILVER', '🥇 GOLD'][medal]} MEDAL!  +${medal * 500}`);
-        this.audio.chime([60, 64, 67, 72, 76, 79, 84], 0.12);
-        if (medal === 3) this.emitAchv('gold-medal', 'Gold Medal', 1000);
-      } else {
-        this.lostAt = this.now + 2600;
-        this.showAlert('NOT ENOUGH THIS TIME');
-      }
-    },
+    over: (medal) => this.courseOver(medal),
   });
   /** The country, the friends and the raids of a great battle. */
   private field = new Battlefield({
@@ -914,7 +957,7 @@ export class Game {
 
   /** Slow weather cycles: clear → overcast → rain and back. */
   private updateWeather(dt: number): void {
-    if (this.now > this.nextWeatherAt) {
+    if (this.now > this.nextWeatherAt && !this.strange) {
       const roll = Math.random();
       this.weatherTarget = this.age?.calm || roll < 0.45 ? 0 : roll < 0.75 ? 0.55 : 1;
       this.nextWeatherAt = this.now + 45000 + Math.random() * 40000;
@@ -923,7 +966,7 @@ export class Game {
     const w = this.weather;
 
     // Lightning strikes during a full storm.
-    if (w > 0.85 && this.now > this.nextStrikeAt) {
+    if (w > 0.85 && this.now > this.nextStrikeAt && !this.strange) {
       this.strikeLightning();
       this.nextStrikeAt = this.now + 3500 + Math.random() * 8500;
     } else if (w < 0.5) {
@@ -932,7 +975,7 @@ export class Game {
     this.lightningBoost = THREE.MathUtils.damp(this.lightningBoost, 0, 9, dt);
 
     // Day/night cycle: ~2min day, dusk, ~2min night, dawn (5-minute loop).
-    if (this.age?.id !== 'space') this.dayPhase += (dt * Math.PI * 2) / 300; // up there it is always noon
+    if (this.age?.id !== 'space' && !this.strange) this.dayPhase += (dt * Math.PI * 2) / 300; // up there it is always noon
     const cyc = (this.dayPhase / (Math.PI * 2)) % 1;
     const d =
       cyc < 0.4 ? 1 :
@@ -946,6 +989,8 @@ export class Game {
     this.hemi.intensity =
       THREE.MathUtils.lerp(0.95, 0.55, w) * THREE.MathUtils.lerp(0.32, 1, d) + this.lightningBoost * 1.3;
     this.sun.color.set(0xfff2dd).lerp(new THREE.Color(0xff9a5a), dusk * 0.7).lerp(new THREE.Color(0xb9cdf0), d < 0.05 ? 1 : 0);
+    this.hemi.color.set(0xbfd6e8);
+    this.hemi.groundColor.set(0x3a5230);
     this.sun.target.position.x = this.player.position.x; // shadows follow the player across country
     this.aimSun(cyc);
     const fog = this.scene.fog as THREE.Fog;
@@ -960,16 +1005,22 @@ export class Game {
     for (const m of this.cloudMats) {
       m.color.set(0xffffff).lerp(new THREE.Color(0xf2a679), dusk * 0.75).lerp(new THREE.Color(0x4b525c), w * 0.85).lerp(new THREE.Color(0x1d2735), (1 - d) * 0.92);
     }
+    const mood = this.strange ? this.odd.mood() : null;
+    if (mood) this.setMood(mood, fog, off);
+    if (this.strange?.land === 'andes') { // by moonlight
+      this.sun.intensity *= 4.2;
+      this.hemi.intensity *= 2.3;
+    }
     // Rain streaks fade in past the overcast stage.
-    const rainAmount = Math.max(this.snowy ? 0.6 : 0, THREE.MathUtils.clamp((w - 0.6) / 0.4, 0, 1));
+    const rainAmount = mood ? 0 : Math.max(this.snows ? 0.6 : 0, THREE.MathUtils.clamp((w - 0.6) / 0.4, 0, 1));
     this.rain.visible = rainAmount > 0.02;
     this.rain.position.set(this.camera.position.x, 0, off);
     this.rain.scale.y = this.fit.back;
     (this.rain.material as THREE.PointsMaterial).opacity = 0.55 * rainAmount;
     if (this.rain.visible) {
       for (let i = 0; i < this.rainPos.length; i += 3) {
-        this.rainPos[i + 1] -= (this.snowy ? 9 : 58) * dt;
-        if (this.snowy) {
+        this.rainPos[i + 1] -= (this.snows ? 9 : 58) * dt;
+        if (this.snows) {
           this.rainPos[i] += Math.sin(this.now * 0.001 + i) * 2.5 * dt;
           this.rainPos[i + 2] += this.scroll * dt;
           if (this.rainPos[i + 2] > 60) this.rainPos[i + 2] -= 500;
@@ -982,7 +1033,22 @@ export class Game {
       }
       (this.rain.geometry.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
     }
-    this.audio.setRain(this.snowy ? 0 : rainAmount);
+    this.audio.setRain(mood ? mood.rain : this.snows ? 0 : rainAmount);
+  }
+
+  /** The light, the haze and the sky of a place that has its own. */
+  private setMood(m: Mood, fog: THREE.Fog, off: number): void {
+    this.sun.intensity = m.sun + this.lightningBoost * 0.9;
+    this.sun.color.set(m.sunColor);
+    this.hemi.intensity = m.hemi + this.lightningBoost * 1.3;
+    this.hemi.color.set(m.above);
+    this.hemi.groundColor.set(m.below);
+    fog.near = m.near + off;
+    fog.far = m.far + off;
+    tintSky(m.top, m.mid, m.hor, fog, m.glow);
+    setNight(m.night);
+    if (m.clouds) return;
+    for (const o of [...this.clouds, ...this.flocks.map((f) => f.group)]) o.visible = false;
   }
 
   /** One lightning strike: bolt in the distance, screen flash, delayed thunder. */
@@ -1096,8 +1162,8 @@ export class Game {
     const el = document.getElementById('objective');
     if (!el) return;
     const ob = this.objective, goal = this.goal, run = this.run;
-    if (this.peace) {
-      const line = this.course.text ?? '';
+    if (this.peace || (this.strange && goal?.do === 'course')) {
+      const line = (this.peace ? this.course : this.odd).text ?? '';
       if (el.textContent !== line) el.textContent = line;
       return;
     }
@@ -1136,6 +1202,27 @@ export class Game {
 
   // ---------------------------------------------------------- missions
 
+  /** The figure that a strange level is remembered by. */
+  get feat(): number {
+    return this.strange?.land === 'volcano' ? this.hits : this.odd.result;
+  }
+
+  /** A flight without enemies has come to its end. */
+  private courseOver(medal: Medal): void {
+    this.medal = medal;
+    if (medal && this.run) {
+      this.run.at++;
+      this.award(medal * 500);
+      this.wonAt = this.now + 3600;
+      this.showAlert(`${['', '🥉 BRONZE', '🥈 SILVER', '🥇 GOLD'][medal]} MEDAL!  +${medal * 500}`);
+      this.audio.chime([60, 64, 67, 72, 76, 79, 84], 0.12);
+      if (medal === 3) this.emitAchv('gold-medal', 'Gold Medal', 1000);
+    } else {
+      this.lostAt = this.now + 2600;
+      this.showAlert('NOT ENOUGH THIS TIME');
+    }
+  }
+
   private get goal(): Goal | null {
     return this.run?.mission.goals[this.run.at] ?? null;
   }
@@ -1148,6 +1235,21 @@ export class Game {
   /** The course of a flight without enemies. */
   private get peace(): Peace | null {
     return this.run?.mission.peace ?? null;
+  }
+
+  /** The strange place being flown through. */
+  private get strange(): Strange | null {
+    return this.run?.mission.strange ?? null;
+  }
+
+  /** What the pilot of an unarmed flight has the X key for. */
+  private get unarmed(): boolean {
+    return !!this.peace || (!!this.strange && !this.strange.armed);
+  }
+
+  /** It is festive outside, and only there. */
+  private get snows(): boolean {
+    return this.snowy && !this.strange;
   }
 
   /** The great battle being fought. */
@@ -1175,7 +1277,8 @@ export class Game {
       } else {
         this.wonAt = this.now + 3000;
         if (run.mission.battle) this.medal = battleMedal(run.mission, this.field.through, this.hits);
-        this.showAlert(run.mission.battle ? `★ MISSION COMPLETE ${['', '🥉', '🥈', '🥇'][this.medal]}` : '★ MISSION COMPLETE');
+        else if (run.mission.strange) this.medal = this.odd.medal(this.hits);
+        this.showAlert(run.mission.battle || run.mission.strange ? `★ MISSION COMPLETE ${['', '🥉', '🥈', '🥇'][this.medal]}` : '★ MISSION COMPLETE');
         this.audio.chime([60, 64, 67, 72, 76, 79, 84], 0.12);
       }
     }
@@ -1346,6 +1449,15 @@ export class Game {
 
   /** Civil aircraft carry supplies where others have a special weapon. */
   private dropSupplies(): void {
+    if (this.strange) {
+      if (this.strange.land !== 'storm' || this.mode !== 'flying' || this.alt < 3 || !this.keys.has('x') || this.now < this.nextGiftAt) return;
+      this.nextGiftAt = this.now + 800;
+      const p = this.player.position, mesh = makeSonde();
+      mesh.position.set(p.x, p.y - 1, p.z);
+      this.scene.add(mesh);
+      this.bombs.push({ mesh, vy: 0, vz: 0, gift: true });
+      return;
+    }
     const course = this.peace;
     if (course) {
       const water = course.kind === 'fires';
@@ -1410,9 +1522,10 @@ export class Game {
     this.seaFor = 0;
     this.nextCarrierAt = 0;
 
-    const special = this.peace ? null : SPECIALS[this.planeType] ?? null;
+    const special = this.unarmed ? null : SPECIALS[this.planeType] ?? null;
     this.ordnance.reset(special);
     this.course.reset();
+    this.odd.reset();
     this.field.reset();
     if (special) this.showAlert(special.kind === 'gunners' ? `${special.name.toUpperCase()} ON BOARD` : `PRESS ${TOUCH ? '✨' : 'X'}: ${special.name.toUpperCase()}`);
 
@@ -1457,6 +1570,7 @@ export class Game {
     if (this.age) this.setAge(this.age);
     if (this.peace) this.setPeace(this.peace);
     if (this.fight) this.setFight(this.fight);
+    if (this.strange) this.showAlert(this.run!.mission.title.toUpperCase());
     if (this.daily) {
       this.nextBossAt = this.now + 90000;
       this.bossDue = this.daily.boss;
@@ -1468,6 +1582,12 @@ export class Game {
     this.camera.position.x = this.player.position.x;
     this.player.visible = true;
     if (this.peace) this.course.begin(this.peace, this.run!.mission.id);
+    if (this.strange) {
+      this.odd.begin(this.strange, this.run!.mission.id);
+      if (this.strange.land === 'volcano') this.alt = this.player.position.y = 34;
+      this.relay(this.currentBiome);
+    } else if (this.chunks[0].userData.s0 !== undefined) this.relay(this.currentBiome); // back in the ordinary world
+    for (const o of [...this.clouds, ...this.flocks.map((f) => f.group)]) o.visible = true;
     if (this.fight) this.field.begin(this.fight);
     this.mode = 'flying';
     this.speedFactor = 1;
@@ -1529,8 +1649,9 @@ export class Game {
 
   /** Lay the same country all the way to the horizon. */
   private relay(biome: Biome): void {
+    const land = this.strange?.land;
     this.chunks.forEach((c, i) => {
-      const z = c.position.z, fresh = makeChunk(biome);
+      const z = c.position.z, fresh = land && land !== 'storm' ? makeOddChunk(land, PLAYER_Z - z - CHUNK_D / 2) : makeChunk(biome);
       this.drop(c);
       fresh.position.z = z;
       this.scene.add(fresh);
@@ -1649,7 +1770,7 @@ export class Game {
     // A hovering plane rises clear before it moves off; the gunship holds its target in view while it circles.
     const still = this.pad && (this.mode === 'landing' || (this.pad === 'hover' && this.alt < 5 + this.perch));
     if (this.orbit) this.speedFactor = THREE.MathUtils.clamp((PLAYER_Z - this.orbit.group.position.z) / 40, 0, 1);
-    else this.speedFactor = THREE.MathUtils.damp(this.speedFactor, still ? (this.pad === 'deck' ? SHIP_SPEED / WORLD_SPEED : 0) : this.mode === 'landing' ? 0.35 : this.mode === 'flying' ? this.ordnance.pace * (this.def.cruise ?? 1) : 1, still ? this.padBrake : 2.5, dt);
+    else this.speedFactor = THREE.MathUtils.damp(this.speedFactor, still ? (this.pad === 'deck' ? SHIP_SPEED / WORLD_SPEED : 0) : this.mode === 'landing' ? 0.35 : this.mode === 'flying' ? this.ordnance.pace * (this.strange ? this.odd.pace : this.def.cruise ?? 1) : 1, still ? this.padBrake : 2.5, dt);
     if (still || this.orbit || this.ordnance.pace !== 1 || this.def.cruise) this.delaySpawns(dt * 1000 * (1 - this.speedFactor));
 
     if (this.state === 'playing') {
@@ -1681,10 +1802,11 @@ export class Game {
       this.updateBombs(dt);
       this.ordnance.update(dt, this.keys.has('x'), this.mode === 'flying');
       this.pickups.update(dt, this.mode === 'flying');
-      if (this.snowy) this.santa.update(dt, this.mode === 'flying');
+      if (this.snows) this.santa.update(dt, this.mode === 'flying');
       this.jobs.update(dt, this.mode === 'landing' && this.pad === 'water' && this.alt < 1);
       this.dropSupplies();
       this.course.update(dt);
+      this.odd.update(dt);
       this.field.update(dt);
       this.helpGoal();
       this.updateWear();
@@ -1790,6 +1912,14 @@ export class Game {
       return;
     }
 
+    if (this.odd.landed !== null) {
+      // Down on top of a bookcase.
+      p.y = this.alt = THREE.MathUtils.damp(this.alt, this.odd.landed, 8, dt);
+      this.player.rotation.x = THREE.MathUtils.damp(this.player.rotation.x, 0, 6, dt);
+      this.player.rotation.z = THREE.MathUtils.damp(this.player.rotation.z, 0, 6, dt);
+      return;
+    }
+
     const stats = this.def;
     let bank = 0;
     let pitch = 0;
@@ -1814,11 +1944,11 @@ export class Game {
       pitch = -0.3; // nose down
     }
 
-    const gust = this.jobs.gust();
+    const gust = this.strange ? this.odd.gust() : this.jobs.gust();
     p.x += gust.x * dt;
     this.alt = Math.min(MAX_ALT, this.alt + (this.alt > 5 ? gust.y : 0) * dt);
 
-    const reach = LATERAL_RANGE + (this.orbit ? ORBIT_R * 1.5 : 0);
+    const reach = (this.strange ? this.odd.reach : LATERAL_RANGE) + (this.orbit ? ORBIT_R * 1.5 : 0);
     p.x = THREE.MathUtils.clamp(p.x, -reach, reach);
     p.y = Math.max(0.2, this.alt) + this.sit;
     this.player.rotation.z = THREE.MathUtils.lerp(this.player.rotation.z, bank, 0.12);
@@ -1841,7 +1971,7 @@ export class Game {
           this.addPuff(new THREE.Vector3(p.x, 0.5, p.z + 6), 0xe4f1f7, 1.8, 0.6, new THREE.Vector3(0, 4, 0));
         }
       }
-    } else if (this.setDown(stats)) return;
+    } else if (!this.strange && this.setDown(stats)) return;
 
     // Ground contact: touching down on a runway starts the landing rollout;
     // anywhere else it's a crash.
@@ -1861,7 +1991,7 @@ export class Game {
     // Guns build heat with every shot; overheating locks them until they cool.
     this.gunHeat = Math.max(0, this.gunHeat - 22 * dt);
     if (this.overheated && this.gunHeat <= 55) this.overheated = false;
-    const fired = !this.peace && this.keys.has(' ') && this.now > this.nextGunAt && (!this.overheated || this.ordnance.hot);
+    const fired = !this.unarmed && this.keys.has(' ') && this.now > this.nextGunAt && (!this.overheated || this.ordnance.hot);
     if (fired) {
       const hot = this.ordnance.hot;
       this.nextGunAt = this.now + stats.gunMs * (hot ? 0.6 : 1);
@@ -1902,7 +2032,7 @@ export class Game {
       this.spawnBullet(from, new THREE.Vector3((Math.random() - 0.5) * 6, -from.y / t, -230), false);
       this.bullets[this.bullets.length - 1].strafe = 0.5;
     }
-    if (!this.peace && this.keys.has('b') && this.now > this.nextBombAt && this.alt > 3 && this.bombsLeft >= 1) {
+    if (!this.unarmed && this.keys.has('b') && this.now > this.nextBombAt && this.alt > 3 && this.bombsLeft >= 1) {
       // Quick stick drops: hold B to walk bombs across a target.
       this.nextBombAt = this.now + (stats.giant ? 1500 : stats.broadside ? 900 : 320);
       this.bombsLeft -= 1;
@@ -2181,7 +2311,7 @@ export class Game {
   }
 
   private updateFuel(dt: number): void {
-    if (this.peace) {
+    if (this.peace || this.strange) {
       this.fuel = 100; // short flights, and no field to land on
       this.hud.refuel.classList.add('hidden');
       return;
@@ -2319,6 +2449,10 @@ export class Game {
   // ------------------------------------------------------------- spawning
 
   private updateSpawns(): void {
+    if (this.strange) {
+      if (this.goal?.do === 'boss') this.callBoss();
+      return;
+    }
     if (!this.peace) this.callBoss();
     if (this.now > this.nextEnemyAt) {
       this.nextEnemyAt = this.now + (2300 + Math.random() * 2200) * (this.boss.active ? 2.6 : this.jobs.kind ? 1.7 : this.goal?.do === 'kill' && this.goal.key === 'raider' ? 2.3 : this.fight ? this.fight.foes ?? 1.25 : 1);
@@ -2426,8 +2560,8 @@ export class Game {
       if (this.shoreAt(-620) < 300 || this.shoreAt(-420) < 300) return;
     }
     // Slow-firing guns meet a softer target.
-    const own = this.age?.boss;
-    this.boss.start(this.bossDue, { tough: THREE.MathUtils.clamp((130 / this.def.gunMs) ** 1.4, 0.5, 1.7) * (own?.tough ?? 1), wait: own?.wait, name: own?.name, stay: own && (own.kind === 'mothership' ? 540 : 240), carrier: own?.carrier, abeam: gunship });
+    const own = this.age?.boss ?? this.strange?.boss;
+    this.boss.start(this.bossDue, { tough: THREE.MathUtils.clamp((130 / this.def.gunMs) ** 1.4, 0.5, 1.7) * (own?.tough ?? 1), wait: own?.wait, name: own?.name, stay: own && (own.kind === 'mothership' || own.kind === 'colossus' ? 540 : 240), carrier: this.age?.boss.carrier, abeam: gunship });
     this.bossDue = null;
   }
 
@@ -3355,6 +3489,7 @@ export class Game {
 
   /** A round, rocket or blast strikes an enemy aircraft. */
   private hitEnemy(e: AirEnemy, damage: number, at: THREE.Vector3): void {
+    if (e.boss && this.odd.shot(e, damage)) return;
     if (e.boss) return this.boss.damage(e, damage, at.clone());
     e.hp -= damage;
     if (e.hp > 0) {
@@ -3396,7 +3531,7 @@ export class Game {
           this.course.landed(pos);
           for (let k = 0; k < 14; k++) this.addPuff(pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 14, 0.5, (Math.random() - 0.5) * 14)), 0xdcecf5, 2.6, 1, new THREE.Vector3((Math.random() - 0.5) * 14, 7, (Math.random() - 0.5) * 14));
         } else if (b.gift) {
-          if (!this.course.landed(pos) && !this.jobs.landed(pos)) this.spawnSmoke(pos.clone().setY(-0.5), 0.5);
+          if (!this.odd.dropped(pos) && !this.course.landed(pos) && !this.jobs.landed(pos)) this.spawnSmoke(pos.clone().setY(-0.5), 0.5);
           for (let k = 0; k < 6; k++) this.addPuff(pos, 0xe9e2cf, 1, 0.7, new THREE.Vector3((Math.random() - 0.5) * 12, 3, (Math.random() - 0.5) * 12));
         } else if (b.light) this.blast(pos, 10, 2, 12);
         else this.detonate(pos, b.giant);
@@ -3594,9 +3729,9 @@ export class Game {
     world.uScroll.value = (world.uScroll.value + this.scroll * dt) % SCROLL_WRAP;
     this.ridge = THREE.MathUtils.damp(this.ridge, { alpine: 1.7, steppe: 0.7, coast: 0.8, forest: 1.1, farmland: 0.9, meadow: 1, ocean: 0.12, front: 0.6, delta: 0.25 }[this.currentBiome], 0.15, dt);
     this.seaView = THREE.MathUtils.damp(this.seaView, this.shoreAt(-560) > -300 ? 1 : 0, 0.4, dt);
-    setHorizon(this.ridge, this.seaView);
+    setHorizon(this.strange?.land === 'house' ? 0 : this.ridge, this.seaView);
     // The landscape drifts between biome regions over time.
-    if (this.now > this.nextBiomeAt) {
+    if (this.now > this.nextBiomeAt && !this.strange) {
       this.nextBiomeAt = this.now + 50000 + Math.random() * 40000;
       let roll = this.age ? -1 : Math.random();
       if (this.age) this.currentBiome = pickOne(this.age.biomes);
@@ -3626,7 +3761,8 @@ export class Game {
         this.drop(chunk);
         // The chunk nearer the camera sets how this one's near edge must look.
         const next = this.chunks.find((c) => Math.abs(c.position.z - z - CHUNK_D) < CHUNK_D / 2);
-        const fresh = makeChunk(this.currentBiome, next?.userData.biome as Biome | undefined);
+        const land = this.strange?.land;
+        const fresh = land && land !== 'storm' ? makeOddChunk(land, (chunk.userData.s0 as number) + CHUNK_D * CHUNK_COUNT) : makeChunk(this.currentBiome, next?.userData.biome as Biome | undefined);
         fresh.position.z = z;
         for (const o of this.groundObjs) this.makeClearing(o, [fresh]);
         if (this.pace.saving === 2) thinPlants(fresh);
@@ -3813,7 +3949,7 @@ export class Game {
     this.shedPieces();
     if (--this.lives <= 0) {
       this.gameOver(crash ? 'CRASHED' : 'SHOT DOWN');
-    } else if (this.burning) this.showAlert('🔥 ON FIRE! LAND TO REPAIR');
+    } else if (this.burning) this.showAlert(this.strange ? '🔥 ON FIRE! ONE LIFE LEFT' : '🔥 ON FIRE! LAND TO REPAIR');
   }
 
   private gameOver(reason: string): void {
@@ -3940,14 +4076,14 @@ export class Game {
     const bombCount = Math.floor(this.bombsLeft);
     this.hud.bombs.textContent = `💣 ${bombCount}`;
     this.hud.bombs.style.color = bombCount <= Math.min(5, this.maxBombs / 6) ? 'var(--danger)' : 'var(--text)';
-    const peace = this.peace, special = peace ? null : SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
-    const armed = !!special && special.kind !== 'gunners', civil = peace ? peace.kind === 'drops' || peace.kind === 'fires' : isCivil(this.def);
-    this.hud.bombs.classList.toggle('hidden', !!peace);
-    this.hud.heatbar.closest('.gauge')?.classList.toggle('hidden', !!peace);
-    this.hud.fuelbar.closest('.gauge')?.classList.toggle('hidden', (!!peace && peace.kind !== 'fires') || this.fight?.thirst === 0);
+    const peace = this.unarmed, dropping = this.peace?.kind === 'drops' || this.peace?.kind === 'fires' || this.strange?.land === 'storm', fires = this.peace?.kind === 'fires', special = peace ? null : SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
+    const armed = !!special && special.kind !== 'gunners', civil = peace ? dropping : isCivil(this.def);
+    this.hud.bombs.classList.toggle('hidden', peace);
+    this.hud.heatbar.closest('.gauge')?.classList.toggle('hidden', peace);
+    this.hud.fuelbar.closest('.gauge')?.classList.toggle('hidden', (peace && !fires) || !!this.strange || this.fight?.thirst === 0);
     this.hud.special.classList.toggle('hidden', !armed && !civil);
     if (civil) {
-      this.hud.special.textContent = peace?.kind === 'fires' ? `💧 ${Math.floor(this.course.tank)}` : '📦 X';
+      this.hud.special.textContent = fires ? `💧 ${Math.floor(this.course.tank)}` : this.strange ? '📡 X' : '📦 X';
       this.hud.special.style.color = this.now > this.nextGiftAt ? 'var(--accent)' : 'var(--text-dim)';
     }
     if (armed) {
@@ -3955,8 +4091,8 @@ export class Game {
       this.hud.special.textContent = left ? `🔥 ${Math.ceil(left)}s` : ready ? `🚀 ${ready}` : `🚀 ${Math.floor((this.ordnance.ready % 1) * 100)}%`;
       this.hud.special.style.color = ready || left ? 'var(--accent)' : 'var(--text-dim)';
     }
-    const level = peace?.kind === 'fires' ? this.course.water * 100 : this.fuel;
-    this.hud.fuellabel.textContent = peace?.kind === 'fires' ? 'WATER' : this.def.energy?.label ?? 'FUEL';
+    const level = fires ? this.course.water * 100 : this.fuel;
+    this.hud.fuellabel.textContent = fires ? 'WATER' : this.def.energy?.label ?? 'FUEL';
     (this.hud.fuelbar as HTMLElement).style.width = `${Math.max(0, level)}%`;
     (this.hud.fuelbar as HTMLElement).style.background =
       level < 25 ? 'var(--danger)' : peace ? 'var(--steel)' : 'var(--good)';

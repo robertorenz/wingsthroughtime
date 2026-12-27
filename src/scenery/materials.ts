@@ -155,6 +155,82 @@ export const waterMat = (): THREE.MeshLambertMaterial => once('water', () => pat
     outgoingLight = mix(outgoingLight, uSky * 0.25 + reflectedLight.directDiffuse * 2.0 + vec3(0.22), foam * 0.6);`,
 }));
 
+/**
+ * The ground of the strange levels. aKind: 0 canyon rock, 1 sand, 2 floorboards, 3 tiles, 4 carpet,
+ * 5 wallpaper, 6 the high Andes, 7 the floor and walls of a crater, 9 plain paint. Whatever rises behind the player
+ * sinks away, or it would stand between the aircraft and the camera.
+ */
+export const oddMat = (): THREE.MeshLambertMaterial => once('odd', () => patched('sc-odd', { vertexColors: true, side: THREE.DoubleSide }, {
+  vertPars: 'attribute float aKind;varying float vKind;varying float vUp;',
+  vert: `vKind = aKind; vUp = normal.y;
+    float back = smoothstep(-36.0, -4.0, (modelMatrix * vec4(transformed, 1.0)).z);
+    if (aKind < 1.5 || (aKind > 5.5 && aKind < 8.5)) transformed.y = mix(transformed.y, min(transformed.y, 5.0), back);`,
+  fragPars: 'varying float vKind;varying float vUp;float ember = 0.0;',
+  color: `
+    vec3 nA = texture2D(uNoise, vG.xz / 300.0).rgb, nB = texture2D(uNoise, vG.xz / 60.0).rgb, nC = texture2D(uNoise, vG.xz / 9.0).rgb;
+    float grain = (nB.b - 0.5) * 0.5 + (nC.g - 0.5) * 0.7;
+    if (vKind < 0.5) {
+      float y = vG.y + (nB.r - 0.5) * 7.0 + (nA.b - 0.5) * 6.0;
+      float b = fract(y / 11.0), t = fract(y / 3.1);
+      vec3 rock = mix(vec3(0.42, 0.15, 0.07), vec3(0.72, 0.36, 0.17), smoothstep(0.1, 0.45, b));
+      rock = mix(rock, vec3(0.8, 0.55, 0.33), smoothstep(0.62, 0.7, b) * smoothstep(0.98, 0.86, b));
+      rock *= 0.86 + 0.2 * smoothstep(0.2, 0.5, t);
+      vec3 wall = texture2D(uNoise, vec2(vG.z + vG.x, vG.y * 0.35) / 24.0).rgb;
+      rock *= 1.0 + (wall.g - 0.5) * 0.9 + (wall.b - 0.5) * 0.5;
+      rock = mix(rock, vec3(0.7, 0.44, 0.24), smoothstep(0.75, 0.97, vUp) * 0.8);
+      diffuseColor.rgb *= rock * (1.0 + grain * 0.5);
+    } else if (vKind < 1.5) diffuseColor.rgb *= 1.0 + grain * 0.8;
+    else if (vKind < 2.5) {
+      float col = floor(vG.x / 9.0), run = (vG.z + mod(col * 37.0, 80.0)) / 80.0, id = fract(sin(col * 12.9 + floor(run) * 78.2) * 437.5);
+      vec3 w = texture2D(uNoise, vec2(vG.x / 9.0 + id, vG.z / 144.0)).rgb;
+      diffuseColor.rgb *= 0.82 + id * 0.3 + (w.g - 0.5) * 0.7 + (w.r - 0.5) * 0.3;
+      float gap = min(min(fract(vG.x / 9.0), 1.0 - fract(vG.x / 9.0)) * 9.0, min(fract(run), 1.0 - fract(run)) * 80.0);
+      diffuseColor.rgb *= mix(0.42, 1.0, smoothstep(0.08, 0.3 + fwidth(vG.x), gap));
+    } else if (vKind < 3.5) {
+      vec2 q = vG.xz / 24.0; vec2 f = fract(q); float odd_ = mod(floor(q.x) + floor(q.y), 2.0);
+      diffuseColor.rgb *= mix(vec3(1.0), vec3(0.36, 0.5, 0.56), odd_) * (1.0 + (nB.b - 0.5) * 0.14 + (nC.g - 0.5) * 0.14);
+      float e = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)) * 24.0;
+      diffuseColor.rgb = mix(vec3(0.42, 0.4, 0.36), diffuseColor.rgb, smoothstep(0.12, 0.35 + fwidth(vG.z) * 0.5, e));
+    } else if (vKind < 4.5) {
+      float pile = texture2D(uNoise, vG.xz / 4.0).g;
+      vec2 q = fract(vG.xz / 40.0) - 0.5; float r = abs(q.x) + abs(q.y);
+      diffuseColor.rgb *= (0.8 + pile * 0.4) * mix(1.0, 1.32, smoothstep(0.03, 0.02, abs(r - 0.32))) * mix(1.0, 0.76, step(r, 0.12));
+    } else if (vKind < 5.5) {
+      float s = fract(vG.z / 12.0);
+      vec2 q = vec2(fract(vG.z / 12.0) - 0.5, fract(vG.y / 14.0 + 0.5 * step(0.5, fract(vG.z / 24.0))) - 0.5);
+      diffuseColor.rgb *= (vG.y > 22.0 ? 1.0 - 0.09 * step(0.5, s) - 0.16 * step(length(q * vec2(1.0, 1.5)), 0.13) : 1.0);
+      if (vG.y < 22.0) { float p = abs(fract(vG.z / 16.0) - 0.5) * 16.0; diffuseColor.rgb = mix(vec3(0.72, 0.68, 0.6), vec3(0.5, 0.47, 0.41), step(p, 0.5) + step(20.6, vG.y) * 0.5); }
+      diffuseColor.rgb *= smoothstep(-6.0, 26.0, vG.y) * 0.35 + 0.65;
+    } else if (vKind < 6.5) {
+      vec3 wall = texture2D(uNoise, vec2(vG.z + vG.x * 0.6, vG.y * 0.7 + vG.x * 0.3) / 60.0).rgb;
+      vec3 rock = vec3(0.27, 0.24, 0.23) * (1.0 + (wall.g - 0.5) * 1.1 + (wall.b - 0.5) * 0.8);
+      vec3 low = mix(vec3(0.2, 0.2, 0.17), vec3(0.34, 0.32, 0.27), nB.r);
+      vec3 c = mix(rock, low, smoothstep(0.72, 0.93, vUp) * smoothstep(20.0, 5.0, vG.y));
+      float snow = smoothstep(4.0, 17.0, vG.y + (nB.r - 0.5) * 22.0 + (nA.b - 0.5) * 16.0 + (wall.r - 0.5) * 12.0) * smoothstep(0.32, 0.68, vUp + (wall.b - 0.5) * 0.3);
+      diffuseColor.rgb *= mix(c * (1.0 + grain * 0.6), vec3(0.86, 0.91, 0.97), snow);
+    } else if (vKind < 8.5) {
+      vec3 wall = texture2D(uNoise, vec2(vG.z + vG.x * 0.7, vG.y * 0.6 + vG.x * 0.2) / 48.0).rgb;
+      vec3 rock = mix(vec3(0.075, 0.066, 0.07), vec3(0.17, 0.12, 0.11), nB.r) * (1.0 + grain + (wall.g - 0.5) * 0.9);
+      diffuseColor.rgb *= rock;
+      float crack = 1.0 - smoothstep(0.0, 0.035, abs(texture2D(uNoise, vG.xz / 72.0).r - 0.5));
+      ember = crack * smoothstep(0.42, 0.62, nA.b) * smoothstep(8.0, 1.0, vG.y) * (0.75 + 0.25 * sin(uTime * 1.7 + nA.r * 20.0));
+      ember += (1.0 - smoothstep(0.0, 0.03, abs(wall.r - 0.5))) * smoothstep(0.55, 0.7, nA.r) * smoothstep(70.0, 6.0, vG.y) * 0.55;
+    }`,
+  light: 'outgoingLight += vec3(1.0, 0.27, 0.035) * ember;',
+}));
+
+/** Molten rock, crusting over and breaking open again. aShore 1 = the edge. */
+export const lavaMat = (): THREE.MeshLambertMaterial => once('lava', () => patched('sc-lava', { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }, {
+  vertPars: 'attribute float aShore;varying float vShore;',
+  vert: 'vShore = aShore;',
+  fragPars: 'varying float vShore;',
+  light: `float a = texture2D(uNoise, vG.xz / 36.0 + vec2(0.004, 0.022) * uTime).r, b = texture2D(uNoise, vG.xz / 14.4 - vec2(0.006, -0.03) * uTime).b, c = texture2D(uNoise, vG.xz / 90.0 + vec2(0.0, 0.01) * uTime).b;
+    float heat = smoothstep(0.34, 0.66, a * 0.55 + b * 0.35 + c * 0.2 - vShore * vShore * 0.2);
+    outgoingLight = mix(vec3(0.12, 0.018, 0.008), vec3(0.95, 0.17, 0.015), smoothstep(0.0, 0.4, heat));
+    outgoingLight = mix(outgoingLight, vec3(1.0, 0.56, 0.08), smoothstep(0.4, 0.75, heat));
+    outgoingLight = mix(outgoingLight, vec3(1.0, 0.88, 0.45), smoothstep(0.78, 1.0, heat));`,
+}));
+
 /** Leaves, bark, hedges and livestock: vertex colours over leaf clumps, swaying a little. */
 export const floraMat = (): THREE.MeshLambertMaterial => once('flora', () => patched('sc-flora', {
   map: leafTexture(), vertexColors: true, alphaTest: 0.45, side: THREE.DoubleSide,

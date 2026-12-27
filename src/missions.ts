@@ -1,3 +1,4 @@
+import type { Strange } from './strange';
 import type { Age } from './ages';
 import type { Fight } from './battles';
 import type { BossKind } from './boss';
@@ -15,7 +16,7 @@ export type Goal =
 
 export interface Conditions { biome?: Biome; /** 0 clear, 1 storm. */ weather?: number; /** Part of the day: 0 morning, 0.45 dusk, 0.7 night. */ time?: number }
 
-export interface Mission { id: string; title: string; year: number; plane: PlaneType; brief: string; goals: Goal[]; sky?: Conditions; /** Everything on the ground and in the air belongs to this age. */ age?: Age; /** No enemies and no guns: a course to fly instead. */ peace?: Peace; /** One of the six great battles: raids, friends and something to protect. */ battle?: Fight }
+export interface Mission { id: string; title: string; year: number; plane: PlaneType; brief: string; goals: Goal[]; sky?: Conditions; /** Everything on the ground and in the air belongs to this age. */ age?: Age; /** No enemies and no guns: a course to fly instead. */ peace?: Peace; /** One of the six great battles: raids, friends and something to protect. */ battle?: Fight; /** A flight through somewhere strange. */ strange?: Strange }
 export interface Chapter { name: string; years: string; missions: Mission[] }
 
 export const kill = (key: string, need: number, what?: [string, string]): Goal => ({ do: 'kill', key, need, what });
@@ -72,7 +73,7 @@ const THINGS: Record<string, [string, string]> = {
   plane: ['AN ENEMY PLANE', 'ENEMY PLANES'], balloon: ['A BALLOON', 'BALLOONS'], aagun: ['AN AA GUN', 'AA GUNS'], tank: ['A TANK', 'TANKS'],
   bomber: ['A BOMBER', 'BOMBERS'], warship: ['A WARSHIP', 'WARSHIPS'], ace: ['THE ACE', 'ACES'], depot: ['A FUEL DEPOT', 'FUEL DEPOTS'],
 };
-const BOSS: Record<BossKind, string> = { airship: 'BRING DOWN THE GIANT AIRSHIP', fortress: 'BRING DOWN THE FLYING GIANT', battleship: 'SINK THE BATTLESHIP', skywhale: 'BRING DOWN THE GREAT AIRSHIP', mothership: 'DESTROY THE MOTHERSHIP' };
+const BOSS: Record<BossKind, string> = { airship: 'BRING DOWN THE GIANT AIRSHIP', fortress: 'BRING DOWN THE FLYING GIANT', battleship: 'SINK THE BATTLESHIP', skywhale: 'BRING DOWN THE GREAT AIRSHIP', mothership: 'DESTROY THE MOTHERSHIP', colossus: 'BRING DOWN WHAT LIVES IN THE LAVA' };
 
 export function goalText(g: Goal): string {
   if (g.do === 'course') return g.text;

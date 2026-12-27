@@ -14,6 +14,8 @@ import { makeMothership } from './scenery/ages';
 import { makeBattleship, makeCarrier } from './scenery/carrier';
 import { char } from './scenery/kit';
 import { makeSmoke } from './scenery/sky';
+import { ghost, lavaDisc, makeFan, makeLavaBomb } from './scenery/strange';
+import { makeOddChunk } from './scenery/oddland';
 
 const LANE: RiverParams = { amp: 20, waveLen: 300, phase: 0, amp2: 8, waveLen2: 120, phase2: 0, sideIn: 1, sideOut: -1 };
 const burnt = (g: THREE.Group): THREE.Group => (char(g, 0.3), g);
@@ -32,6 +34,7 @@ const THINGS: (() => THREE.Object3D)[] = [
   makeCloud, () => makeSmoke(0.5), makeLightning, makeSearchBeam,
   makeBomb, () => makeBullet(0xf2d16b), () => makeRocket(1, 0.1, 0xffffff, 0xffffff),
   () => makeCrate('life'), () => makeCrate('double'), () => makeCrate('special'), () => makeCrate('supplies'),
+  () => makeOddChunk('house', 0), () => lavaDisc(1), makeFan, () => { const g = makeFan(); ghost(g); return g; }, () => makeLavaBomb(1),
   makeSupplies, makeDropZone, makeRaft, () => makeSleigh().group,
   () => ball({ color: 0xffffff }), // sparks
   () => ball({ transparent: true, opacity: 0.5 }), // flashes

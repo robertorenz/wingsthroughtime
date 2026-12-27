@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { Kit } from './scenery/kit';
 import { makeMothership, makeRing, makeSkyWhale } from './scenery/ages';
 import { makeBattleship, makeFlattop } from './scenery/carrier';
+import { lavaDisc, makeColossus, makeFlareVent } from './scenery/strange';
 import { halfSpan } from './wear';
 
-export type BossKind = 'airship' | 'fortress' | 'battleship' | 'skywhale' | 'mothership';
+export type BossKind = 'airship' | 'fortress' | 'battleship' | 'skywhale' | 'mothership' | 'colossus';
 
 /** One thing on a boss that can be shot at. Until the guns are silenced the core is armoured. */
 export interface Part { group: THREE.Group; hp: number; hitR: number; speed: number; armoured?: boolean }
@@ -45,6 +46,7 @@ const NAMES: Record<BossKind, string[]> = {
   battleship: ['THE IRON DUCHESS', 'THE SEA WOLF', 'BLACK ADMIRAL'],
   skywhale: ['THE CLOTH WHALE'],
   mothership: ['THE MOTHERSHIP'],
+  colossus: ['THE LORD OF THE MOUNTAIN'],
 };
 const GUN_HP = 15, CORE_HP = 80;
 const STAY = 120;      // seconds before it gives up and leaves
@@ -99,6 +101,8 @@ export class Boss<P extends Part> {
   /** The mothership's ring of guns, until it is broken; then what is still to come. */
   private ring: THREE.Group | null = null;
   private hidden = 0;
+  /** The lava that a giant stands in. */
+  private pool: THREE.Object3D | null = null;
   private tough = 1;
   private wait = 1;
   private stay = STAY;
@@ -135,7 +139,8 @@ export class Boss<P extends Part> {
 
   reset(): void {
     if (this.hull) this.world.drop(this.hull);
-    this.hull = this.core = this.ring = null; // the parts go with the other enemies
+    if (this.pool) this.world.drop(this.pool);
+    this.hull = this.core = this.ring = this.pool = null; // the parts go with the other enemies
     this.guns = [];
     this.hidden = 0;
     this.world.bar(null);
@@ -152,7 +157,7 @@ export class Boss<P extends Part> {
     this.flat = carrier;
     this.name = name ?? NAMES[kind][Math.floor(Math.random() * NAMES[kind].length)];
     this.animate = () => {};
-    let spots: [number, number, number][], size = 1.7, barrels = 2;
+    let spots: [number, number, number][], size = 1.7, barrels = 2, ons: (THREE.Object3D | undefined)[] = [];
     if (kind === 'airship') {
       this.hull = makeAirship();
       spots = [[0, 11, -20], [0, 10.6, 16], [-10, -10.6, -20], [10, -10.6, -20], [-10, -10.6, 18], [10, -10.6, 18]];
@@ -171,6 +176,16 @@ export class Boss<P extends Part> {
       size = 2;
       this.hidden = HULL_GUNS.length;
       this.coreAt.set(0, -8, 0);
+    } else if (kind === 'colossus') {
+      this.hull = makeColossus();
+      const pool = lavaDisc(44), arms = ['left', 'right'].map((n) => this.hull!.getObjectByName(n)!);
+      pool.name = 'pool';
+      w.scene.add(pool);
+      this.pool = pool;
+      spots = [[-22, 19, 5], [22, 19, 5], [0, 26, 14], [-9, -8, 27], [9, -8, 27]];
+      ons = [undefined, undefined, undefined, ...arms];
+      size = 1.9;
+      this.coreAt.set(0, 3.5, 14);
     } else if (kind === 'battleship') {
       this.hull = carrier ? makeFlattop() : makeBattleship();
       spots = carrier ? [-14, 14, 28].flatMap((z): [number, number, number][] => [[-10.2, 5, z], [10.2, 5, z]]) : [[0, 5.2, -31], [0, 6.4, -20], [0, 5.2, 19], [0, 5.2, 30], [-5.4, 7.4, -2], [5.4, 7.4, -2]];
@@ -209,11 +224,11 @@ export class Boss<P extends Part> {
     this.t = this.dying = 0;
     this.leaving = false;
     this.x = abeam ? p.x - ABEAM : THREE.MathUtils.clamp(p.x, -120, 120);
-    this.z = kind === 'battleship' ? -520 : -480;
+    this.z = kind === 'battleship' ? -520 : kind === 'colossus' ? -290 : -480;
     // The core first: a round that could strike either is taken by the gun.
     this.core = w.part(new THREE.Group(), Math.round(CORE_HP * tough * (kind === 'battleship' ? 0.75 : 1)), kind === 'battleship' ? 7 : 9);
     this.core.armoured = true;
-    this.guns = spots.map((s) => ({ part: w.part(makeTurret(size, barrels), Math.round(GUN_HP * tough * (kind === 'battleship' ? 0.75 : 1)), kind === 'battleship' ? 4.2 : 3.6), at: new THREE.Vector3(...s), fires: 0, on: this.ring ?? undefined }));
+    this.guns = spots.map((s, i) => ({ part: w.part(kind === 'colossus' ? makeFlareVent(size) : makeTurret(size, barrels), Math.round(GUN_HP * tough * (kind === 'battleship' ? 0.75 : 1)), kind === 'battleship' ? 4.2 : 3.6), at: new THREE.Vector3(...s), fires: 0, on: this.ring ?? ons[i] }));
     this.count = this.guns.length;
     this.full = this.core.hp + this.guns.reduce((n, g) => n + g.part.hp, 0) + this.hidden * Math.round(GUN_HP * tough);
     this.fanAt = w.now() + 14000;
@@ -240,7 +255,7 @@ export class Boss<P extends Part> {
     const ease = 1 - Math.exp(-0.9 * dt);
     if (this.leaving) {
       this.z -= 75 * dt;
-      if (this.kind !== 'battleship') hull.userData.lift = (hull.userData.lift ?? 0) + 7 * dt;
+      if (this.kind !== 'battleship') hull.userData.lift = (hull.userData.lift ?? 0) + (this.kind === 'colossus' ? -22 : 7) * dt;
       if (this.z < -560) {
         for (const g of this.guns) w.gone(g.part);
         w.gone(core);
@@ -293,6 +308,7 @@ export class Boss<P extends Part> {
       }
     }
     if (this.kind === 'mothership') this.command(near, now, core);
+    else if (this.kind === 'colossus') this.rage(near, now, core);
     if (now > this.nextPuffAt) {
       this.nextPuffAt = now + 110;
       for (const s of hull.userData.stumps as THREE.Vector3[] ?? []) if (Math.random() < 0.5) w.smoke(hull.localToWorld(s.clone()), 1);
@@ -314,6 +330,24 @@ export class Boss<P extends Part> {
     if (due > 0) return;
     this.fanAt = now + 6500;
     if (!this.ring) for (let i = -3; i <= 3; i++) this.shoot(core.group.position, i * 0.085);
+  }
+
+  /** The giant swings its arms as it wades, and roars before it spits a fan of fire. */
+  private rage(near: boolean, now: number, core: P): void {
+    const hull = this.hull!, due = this.fanAt - now, wind = due < 1200 && due > 0 ? 1 - due / 1200 : 0;
+    for (const [name, s] of [['left', 1], ['right', -1]] as const) {
+      const arm = hull.getObjectByName(name)!;
+      arm.rotation.x = -0.35 + Math.sin(this.t * 0.9 + s) * 0.3 - wind * 0.9;
+      arm.rotation.z = s * wind * 0.25;
+    }
+    hull.getObjectByName('core')!.scale.setScalar(1 + Math.sin(this.t * (core.armoured ? 3 : 8)) * 0.08 + wind * 0.3);
+    if (Math.random() < 0.3) this.world.smoke(hull.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 60, 0, (Math.random() - 0.5) * 30)).setY(1), 1.2);
+    if (due > 0) return;
+    this.fanAt = now + 7500 * this.wait;
+    if (!near) return;
+    const from = hull.localToWorld(new THREE.Vector3(0, 16, 16));
+    for (let i = -2; i <= 2; i++) this.shoot(from, i * 0.11);
+    this.world.explode(from, 10, 7);
   }
 
   /** All the ring's guns are gone: it breaks away, and the hull shows its own. */
@@ -339,7 +373,8 @@ export class Boss<P extends Part> {
   private place(): void {
     const hull = this.hull!, ship = this.kind === 'battleship';
     const station = this.kind === 'mothership';
-    hull.position.set(this.x, ship ? 0.1 : (station ? 26 : 20) + Math.sin(this.t * 0.5) * 2.5 + (hull.userData.lift ?? 0), this.z);
+    const giant = this.kind === 'colossus', up = Math.min(1, this.t / 4.5);
+    hull.position.set(this.x, ship ? 0.1 : giant ? 7 - (1 - up) ** 2 * 66 + Math.sin(this.t * 0.8) * 1.2 + (hull.userData.lift ?? 0) : (station ? 26 : 20) + Math.sin(this.t * 0.5) * 2.5 + (hull.userData.lift ?? 0), this.z);
     hull.rotation.set(
       station ? 0.24 : 0, // leaning towards the player, so that the whole ring shows
       this.abeam || station ? 0 : ship ? Math.sin(this.t * 0.21) * 0.3 : Math.sin(this.t * 0.27) * (this.kind === 'airship' || this.kind === 'skywhale' ? 0.95 : 0.3),
@@ -348,6 +383,7 @@ export class Boss<P extends Part> {
     hull.updateMatrixWorld(true);
     for (const g of this.guns) g.part.group.position.copy(g.at).applyMatrix4((g.on ?? hull).matrixWorld);
     this.core?.group.position.copy(this.coreAt).applyMatrix4(hull.matrixWorld);
+    this.pool?.position.set(this.x, 0.55, this.z);
   }
 
   private shoot(from: THREE.Vector3, aside: number): void {
@@ -368,7 +404,7 @@ export class Boss<P extends Part> {
       w.explode(at, 2, 1.6);
       if (w.now() > this.toldAt) {
         this.toldAt = w.now() + 9000;
-        w.say('ARMOURED! KNOCK OUT ITS GUNS FIRST');
+        w.say(this.kind === 'colossus' ? 'SOLID ROCK! PUT OUT ITS FIRES FIRST' : 'ARMOURED! KNOCK OUT ITS GUNS FIRST');
       }
       return;
     }
@@ -389,11 +425,11 @@ export class Boss<P extends Part> {
     w.explode(part.group.position.clone(), 26, 9);
     w.silenced(part.group.position);
     w.gone(part);
-    if (this.guns.length) w.say(`GUN DOWN! ${this.guns.length} LEFT`);
+    if (this.guns.length) w.say(`${this.kind === 'colossus' ? 'FIRE OUT' : 'GUN DOWN'}! ${this.guns.length} LEFT`);
     else if (this.ring) this.shed(hull);
     else if (this.core) {
       this.core.armoured = false;
-      w.say(this.kind === 'battleship' ? 'ALL GUNS SILENCED! SINK HER' : this.kind === 'mothership' ? 'ITS HEART IS OPEN! FINISH IT' : 'ALL GUNS SILENCED! BRING IT DOWN');
+      w.say(this.kind === 'battleship' ? 'ALL GUNS SILENCED! SINK HER' : this.kind === 'mothership' || this.kind === 'colossus' ? 'ITS HEART IS OPEN! FINISH IT' : 'ALL GUNS SILENCED! BRING IT DOWN');
     }
   }
 
@@ -425,6 +461,8 @@ export class Boss<P extends Part> {
     this.dying -= dt;
     hull.position.y -= (ship ? 2.6 : 3 + (DYING - this.dying) * 5) * dt;
     hull.position.z += w.scroll() * (ship ? 0.25 : 0.12) * dt;
+    if (this.kind === 'colossus') hull.position.y -= 9 * dt;
+    this.pool?.position.setZ(hull.position.z);
     hull.rotation.z += (ship ? 0.16 : 0.1) * dt;
     hull.rotation.x += (ship ? 0.05 : -0.16) * dt;
     if (w.now() > this.nextPuffAt) {
