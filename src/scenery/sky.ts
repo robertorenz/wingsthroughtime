@@ -99,6 +99,12 @@ export function paintSky(w: number, d: number, dusk: number, fog: THREE.Fog, spa
   fog.color.copy(uniforms.hor.value);
 }
 
+/** Stars, no clouds and no land in sight; to be said again every frame. */
+export function bareSky(): void {
+  uniforms.space.value = 1;
+  uniforms.ridge.value = 0;
+}
+
 /** Paint the sky over in colours of its own, and the haze with it. */
 export function tintSky(top: number, mid: number, hor: number, fog: THREE.Fog, glow = 0): void {
   uniforms.top.value.setHex(top);

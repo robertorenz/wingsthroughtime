@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { Route, type Way } from './route';
 
 /**
  * The shape of the Hollow Mountain: canyons and caves as one field of numbers, below zero in the air and
@@ -6,7 +7,7 @@ import * as THREE from 'three';
  * aircraft runs into, so the two always agree.
  */
 
-const { clamp, lerp, smoothstep } = THREE.MathUtils;
+const { clamp, smoothstep } = THREE.MathUtils;
 type V3 = THREE.Vector3;
 const V = (x: number, y: number, z: number): V3 => new THREE.Vector3(x, y, z);
 
@@ -31,11 +32,7 @@ export const ZONES: Record<Zone, { name: string; rock: [number, number]; /** How
   out: { name: 'DAYLIGHT', rock: [0xb5653a, 0xdba569], teeth: 0 },
 };
 
-/** A point of a way through: where, how wide, how flat (1 is round) and what the place is called from here on. */
-type Stop = [x: number, y: number, z: number, r: number, flat?: number, zone?: Zone];
-interface Way { id: string; stops: Stop[]; /** In the open: the canyon is dug separately. */ open?: boolean; next: number[] }
-
-const WAYS: Way[] = [
+const WAYS: Way<Zone>[] = [
   { id: 'canyon', open: true, next: [1], stops: [[0, 27, 20, 20, 1, 'canyon'], [6, 27, -60, 20], [34, 28, -170, 20], [-22, 27, -310, 20], [18, 24, -440, 20], [2, 21, -545, 19]] },
   { id: 'mouth', next: [2, 3], stops: [[2, 21, -545, 20, 1, 'teeth'], [14, 15, -650, 19], [60, 3, -745, 19], [120, -9, -830, 23, 0.9], [166, -14, -885, 46, 0.68], [226, -19, -955, 60, 0.6], [290, -25, -1030, 46, 0.68], [346, -35, -1112, 22], [392, -42, -1195, 27, 0.85]] },
   { id: 'narrows', next: [4], stops: [[392, -42, -1195, 27, 0.85, 'narrows'], [356, -43, -1285, 16], [330, -57, -1390, 14.5], [376, -69, -1505, 15], [428, -80, -1625, 27, 0.9]] },
@@ -48,8 +45,6 @@ const WAYS: Way[] = [
   { id: 'last', next: [10], stops: [[-62, -38, -3806, 22, 1, 'loose'], [-28, -49, -3896, 22], [54, -57, -3982, 29, 0.9], [156, -56, -4062, 31, 0.9], [254, -46, -4126, 29, 0.9], [322, -40, -4186, 46, 0.72, 'cathedral'], [386, -34, -4262, 66, 0.62], [430, -28, -4352, 60, 0.66], [452, -12, -4442, 30], [454, 8, -4520, 22], [450, 22, -4590, 21]] },
   { id: 'out', open: true, next: [], stops: [[450, 22, -4590, 20, 1, 'out'], [440, 28, -4700, 20], [474, 30, -4840, 20], [452, 32, -4980, 20], [490, 34, -5140, 20]] },
 ];
-/** The way that one sets out on. */
-export const FIRST = 0;
 /** Where the gate stands on the last one, as a share of its length. */
 export const GATE = 0.36;
 
@@ -69,18 +64,6 @@ const BARS: Bar[] = [
   [-168, 12, -3420, 9, -66, 2, -3440, 7], [-136, -76, -3505, 7, -133, -14, -3508, 3], [-206, -44, -3560, 8, -106, -36, -3574, 6], [-176, 14, -3640, 8, -78, 20, -3652, 7], [-128, -76, -3728, 7, -125, -8, -3730, 3],
   [390, 56, -4752, 9, 520, 48, -4772, 7], [470, -4, -4900, 8, 466, 44, -4903, 3.2],
 ];
-
-/** One step along a way. */
-export interface Step {
-  i: number; way: number; at: V3; r: number; flat: number; zone: Zone;
-  /** Metres from the start; the two sides of a fork run from the same figure to the same figure. */
-  q: number;
-  /** Straight on from here. */
-  on: V3;
-  /** A line that swings from side to side, and stays clear of everything: whoever keeps to it gets through. */
-  safe: V3;
-}
-const STEP = 9;
 
 interface Part { a: V3; d: V3; len2: number; r0: number; r1: number; f0: number; f1: number; lo: V3; hi: V3 }
 
@@ -106,38 +89,17 @@ const smax = (a: number, b: number, k: number): number => -smin(-a, -b, k);
 interface Near { parts: Part[]; bars: Part[]; open: boolean }
 const CELL = 40;
 
-export class Hollow {
-  readonly steps: Step[] = [];
-  /** First and last step of each way. */
-  readonly ways: { id: string; from: number; to: number; next: number[]; open: boolean }[] = [];
-  readonly length: number;
+export class Hollow extends Route<Zone> {
   private parts: Part[] = [];
   private bars: Part[] = [];
   private near = new Map<number, Near>();
   private cuts: { floor: number; half: number; line: THREE.Vector2[] }[];
 
   constructor() {
+    super();
     this.cuts = CANYONS.map((c) => ({ ...c, line: new THREE.CatmullRomCurve3(c.line.map(([x, z]) => V(x, 0, z))).getSpacedPoints(c.line.length * 8).map((p) => new THREE.Vector2(p.x, p.z)) }));
-    const start: number[] = [], span = WAYS.map((w) => this.curve(w).getLength());
-    // Both sides of a fork count as the same distance.
-    const fork = new Map<number, number>();
-    for (const w of WAYS) if (w.next.length > 1) for (const n of w.next) fork.set(n, w.next.reduce((s, k) => s + span[k], 0) / w.next.length);
-    start[FIRST] = 0;
-    WAYS.forEach((w, i) => { for (const n of w.next) start[n] = start[i] + (fork.get(i) ?? span[i]); });
-    this.length = start[WAYS.length - 1] + span[WAYS.length - 1] * GATE;
-    WAYS.forEach((w, way) => {
-      const curve = this.curve(w), n = Math.ceil(span[way] / STEP), from = this.steps.length, last = w.stops.length - 1;
-      for (let i = 0; i <= n; i++) {
-        const t = curve.getUtoTmapping(i / n, 0) * last, k = Math.min(last - 1, Math.floor(t)), u = t - k, e = smoothstep(u, 0, 1);
-        const a = w.stops[k], b = w.stops[k + 1];
-        let zone: Zone = 'canyon';
-        for (let j = 0; j <= k; j++) zone = w.stops[j][5] ?? zone;
-        const at = curve.getPointAt(i / n);
-        this.steps.push({ i: this.steps.length, way, at, r: lerp(a[3], b[3], e), flat: lerp(a[4] ?? 1, b[4] ?? 1, e), zone, q: start[way] + (i / n) * (fork.get(way) ?? span[way]), on: curve.getTangentAt(i / n), safe: at.clone() });
-      }
-      this.ways.push({ id: w.id, from, to: this.steps.length - 1, next: w.next, open: !!w.open });
-      if (!w.open) for (let i = from; i < this.steps.length - 1; i++) this.parts.push(part(this.steps[i].at, this.steps[i + 1].at, this.steps[i].r, this.steps[i + 1].r, this.steps[i].flat, this.steps[i + 1].flat));
-    });
+    this.lay(WAYS, GATE);
+    for (const w of this.ways) if (!w.open) for (let i = w.from; i < w.to; i++) this.parts.push(part(this.steps[i].at, this.steps[i + 1].at, this.steps[i].r, this.steps[i + 1].r, this.steps[i].flat, this.steps[i + 1].flat));
     const h = SKYLIGHT;
     this.parts.push(part(V(h.x, h.bottom, h.z), V(h.x + 4, h.top, h.z), h.r + 3, h.r, 1, 1));
     for (const [ax, ay, az, ra, bx, by, bz, rb] of BARS) this.bars.push(part(V(ax, ay, az), V(bx, by, bz), ra, rb, 1, 1));
@@ -145,21 +107,6 @@ export class Hollow {
     this.pillars();
     this.near.clear();
     this.clear();
-  }
-
-  private curve(w: Way): THREE.CatmullRomCurve3 {
-    const c = new THREE.CatmullRomCurve3(w.stops.map(([x, y, z]) => V(x, y, z)), false, 'centripetal');
-    c.arcLengthDivisions = 400;
-    return c;
-  }
-
-  /** A slalom down the middle of every way, wider where there is more room. */
-  private swing(): void {
-    for (const w of this.ways) for (let i = w.from; i <= w.to; i++) {
-      const s = this.steps[i], k = (i - w.from) / (w.to - w.from), ends = smoothstep(Math.min(k, 1 - k), 0, 0.12);
-      const room = Math.max(0, Math.min(s.r - 13, 26)), side = V(-s.on.z, 0, s.on.x).normalize();
-      s.safe.addScaledVector(side, Math.sin(s.q / 46) * room * 0.6 * ends).add(V(0, Math.sin(s.q / 61 + 1) * Math.max(0, s.r * s.flat - 14) * 0.4 * ends, 0));
-    }
   }
 
   /** Columns from floor to roof in the halls, each on the other side of the slalom. */
@@ -173,19 +120,6 @@ export class Hollow {
       const c = s.at.clone().addScaledVector(side, -Math.sign(off) * s.r * (0.2 + 0.16 * (lumps(i, 3.3, 7.7) + 1))), high = s.r * s.flat + 6, lean = lumps(i * 1.7, 9, 2) * 6;
       const mid = V(c.x + lean, c.y + lean * 0.5, c.z);
       this.bars.push(part(c.clone().setY(c.y - high), mid, 12, 4.6, 1, 1), part(mid, V(c.x + lean * 1.6, c.y + high, c.z), 4.6, 13, 1, 1));
-    }
-  }
-
-  /** Bend the slalom clear of the walls and of everything that stands in the way, and keep it smooth. */
-  private clear(): void {
-    const g = V(0, 0, 0);
-    for (let n = 0; n < 60; n++) for (const w of this.ways) {
-      for (let i = w.from + 1; i < w.to; i++) {
-        const p = this.steps[i].safe, v = this.at(p.x, p.y, p.z);
-        if (v > -10.5) p.addScaledVector(this.slope(p, g), -Math.min(2.5, (v + 10.5) * 0.4));
-      }
-      const was = this.steps.slice(w.from, w.to + 1).map((s) => s.safe.clone());
-      for (let i = 1; i < was.length - 1; i++) this.steps[w.from + i].safe.lerp(g.copy(was[i - 1]).add(was[i + 1]).multiplyScalar(0.5), 0.5);
     }
   }
 
@@ -231,22 +165,6 @@ export class Hollow {
     return v > 12 || v < -12 ? v : v + lumps(x / 24, y / 19, z / 24) * 3.6 + lumps(x / 8.5 + 40, y / 7, z / 8.5) * 1.3;
   }
 
-  /** The way into the rock. */
-  slope(p: V3, out: V3, e = 1.6): V3 {
-    return out.set(this.at(p.x + e, p.y, p.z) - this.at(p.x - e, p.y, p.z), this.at(p.x, p.y + e, p.z) - this.at(p.x, p.y - e, p.z), this.at(p.x, p.y, p.z + e) - this.at(p.x, p.y, p.z - e)).normalize();
-  }
-
-  /** How far it is to the rock that way, or `far` if there is none. */
-  cast(from: V3, dir: V3, far: number): number {
-    let d = 0;
-    while (d < far) {
-      const v = this.at(from.x + dir.x * d, from.y + dir.y * d, from.z + dir.z * d);
-      if (v > -0.05) return d;
-      d += Math.max(0.35, -v * 0.55);
-    }
-    return far;
-  }
-
   private beside(line: THREE.Vector2[], x: number, z: number): number {
     let best = Infinity;
     for (let i = 1; i < line.length; i++) {
@@ -283,28 +201,6 @@ export class Hollow {
       soft = Math.min(soft, (-v / t) * 7);
     }
     return soft;
-  }
-
-  /** The step that a place belongs to: the one it lies deepest inside. */
-  find(p: V3): Step {
-    let best = this.steps[0], d = Infinity;
-    for (const s of this.steps) {
-      const e = s.at.distanceToSquared(p) / (s.r * s.r);
-      if (e < d) { d = e; best = s; }
-    }
-    return best;
-  }
-
-  /** So many steps further on, over the joins; at a fork along the way that lies nearer `p`. */
-  ahead(s: Step, n: number, p: V3 = s.at): Step {
-    for (; n > 0; n--) {
-      const w = this.ways[s.way];
-      if (s.i < w.to) { s = this.steps[s.i + 1]; continue; }
-      if (!w.next.length) return s;
-      const ways = w.next.map((k) => this.steps[this.ways[k].from + 1]), probe = (q: Step): number => this.steps[q.i + 8].at.distanceToSquared(p);
-      s = ways.reduce((a, b) => (probe(b) < probe(a) ? b : a));
-    }
-    return s;
   }
 }
 

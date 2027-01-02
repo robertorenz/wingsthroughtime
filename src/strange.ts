@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BossKind } from './boss';
-import type { Cavern } from './cavern';
+import type { Inside } from './inside';
 import type { Mission } from './missions';
 import { MEDALS, seeded, type Medal } from './peace';
 import type { PlaneType } from './planes';
@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies: sixteen flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies: seventeen flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -37,6 +37,8 @@ interface Rule {
   /** Aircraft that turn up on the way. */
   cast?: PlaneType[];
   lives?: number;
+  /** Flown in full 3D, where the aircraft turns, climbs and dives through a place that stays where it is. */
+  free?: boolean;
 }
 export const RULES: Record<Land, Rule> = {
   house: { icon: '⭐', unit: ['star', 'stars'], count: 'star', pad: { name: 'one of the bookcases', down: 'DOWN ON THE BOOKCASE!', again: 'MISSED IT. THERE IS ANOTHER ONE AHEAD', last: 'ONE MORE BOOKCASE LEFT' } },
@@ -54,7 +56,8 @@ export const RULES: Record<Land, Rule> = {
   pacific: { less: 'hits', cast: ['wildcat', 'tbf', 'hellcat', 'corsair'], lives: 5 },
   savanna: { icon: '📸', unit: ['star', 'stars'], x: '📸' },
   circus: { icon: '🎪', unit: ['trick', 'tricks'], pad: { name: 'the train', down: 'DOWN ON THE TRAIN!', again: 'MISSED IT. THERE IS ANOTHER TRAIN AHEAD', last: 'THE LAST TRAIN IS COMING UP' } },
-  caves: { icon: '🔶', unit: ['gem', 'gems'], lives: 5 },
+  caves: { icon: '🔶', unit: ['gem', 'gems'], lives: 5, free: true },
+  titanic: { icon: '🛟', unit: ['lifebelt', 'lifebelts'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -125,17 +128,21 @@ export const STRANGE_SKIES: Mission[] = [
   level('caves', 'The Hollow Mountain', 2021, 'extra300', 'FIND THE WAY THROUGH THE CAVES TO DAYLIGHT',
     'This one is flown in all three dimensions: you turn, climb and dive, and the camera stays behind your tail. Down a canyon, into the mountain, and around the stalactites and stalagmites to the light at the far end. There are forks, a plunge, a black lake and a roof that will not stay up. Space is faster, B is slower, and the map shows the caves round about. In September 2021 Dario Costa flew a race plane through two road tunnels near Istanbul. Those were straight.',
     { biome: 'steppe', time: 0.1 }, { land: 'caves', marks: [0, 30, 48] }),
+  level('titanic', 'The Giant Titanic', 1912, 'deperdussin', 'FIND THE WAY OUT OF THE SHIP BEFORE SHE IS GONE',
+    'A Titanic ten times the size of the real one, and she is going down. Everybody is safe in the boats, and now you fly in. Dive through a cargo hatch and find the way out: along Scotland Road, up around the Grand Staircase, across the ballroom, down the lift shaft, between the boilers and the engines, and up the fourth funnel into the night. Space is faster, B is slower, and the map shows the rooms on your deck. The real ship had no ballroom, and about 1,500 people lost their lives with her on 15 April 1912. Her fourth funnel really was mostly there for air.',
+    { biome: 'ocean', time: 0.6 }, { land: 'titanic', marks: [0, 30, 50] }),
 ];
 
 /** The same levels, sorted for the list. */
 export const STRANGE_SETS: { name: string; ids: Land[] }[] = [
-  { name: 'Strange places', ids: ['caves', 'house', 'volcano', 'ice', 'mars', 'isles', 'jungle'] },
+  { name: 'Real 3D: fly anywhere', ids: ['caves', 'titanic'] },
+  { name: 'Strange places', ids: ['house', 'volcano', 'ice', 'mars', 'isles', 'jungle'] },
   { name: 'Strange rules', ids: ['canyon', 'storm', 'race', 'side', 'night', 'pacific'] },
   { name: 'For the joy of it', ids: ['andes', 'savanna', 'circus'] },
 ];
 
 /** How a place looks, where that is not the weather's business. */
-export interface Mood { top: number; mid: number; hor: number; /** The haze, where it is not the colour of the horizon. */ haze?: number; near: number; far: number; sun: number; sunColor: number; hemi: number; above: number; below: number; night: number; rain: number; glow: number; clouds: boolean }
+export interface Mood { top: number; mid: number; hor: number; /** The haze, where it is not the colour of the horizon. */ haze?: number; near: number; far: number; sun: number; sunColor: number; hemi: number; above: number; below: number; night: number; rain: number; glow: number; clouds: boolean; /** Nothing but stars, down to a level horizon. */ clear?: boolean }
 
 export interface StrangeWorld<R> {
   now(): number;
@@ -245,7 +252,7 @@ export class Oddity<R> {
   /** Watched from somewhere else than usual. */
   view: 'side' | null = null;
   /** The one place that is flown in three dimensions: it has its own way of flying, and its own camera. */
-  cave: Cavern | null = null;
+  cave: Inside | null = null;
   /** Extra guns. */
   spread = 0;
   /** Long, steady fire is asked for, as against a boss. */

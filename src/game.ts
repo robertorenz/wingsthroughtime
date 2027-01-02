@@ -87,13 +87,12 @@ export const OBJECTIVE_POOL: { key: string; label: string; need: number; bonus: 
   { key: 'train', label: 'TRAIN CARS', need: 3, bonus: 600 },
 ];
 import { makeChunk, CHUNK_D, LATERAL_RANGE, CHUNK_COUNT, type Biome } from './terrain';
-import { makeSky, makeSmoke, paintSky, setHorizon, sunDirection, tintSky } from './scenery/sky';
-import { LAKE, RIM } from './scenery/hollow';
+import { bareSky, makeSky, makeSmoke, paintSky, setHorizon, sunDirection, tintSky } from './scenery/sky';
 import { makeOddChunk } from './scenery/oddland';
 import { isPlain } from './scenery/oddland';
 import { Oddity, RULES, type Mood, type Strange } from './strange';
 import { SCROLL_WRAP, setNight, world } from './scenery/materials';
-import { HALF, SPEED } from './cavern';
+import { HALF, SPEED } from './inside';
 import { clearPlants, thinPlants } from './scenery/flora';
 import { char, disposeGroup } from './scenery/kit';
 import { DECK, makeBattleship, makeCarrier } from './scenery/carrier';
@@ -1109,6 +1108,7 @@ export class Game {
     fog.far = m.far + off;
     tintSky(m.top, m.mid, m.hor, fog, m.glow);
     if (m.haze !== undefined) fog.color.setHex(m.haze);
+    if (m.clear) bareSky();
     setNight(m.night);
     if (m.clouds) return;
     for (const o of [...this.clouds, ...this.flocks.map((f) => f.group)]) o.visible = false;
@@ -1904,15 +1904,16 @@ export class Game {
     else if (this.now > this.endAt) this.close('TIME UP');
   }
 
-  // ------------------------------------------------------------- the caves, in three dimensions
+  // ------------------------------------------------------------- the levels in three dimensions
 
-  /** Put the scrolling land away for a flight through the caves, or bring it back after one. */
+  /** Put the scrolling land away for a flight in three dimensions, or bring it back after one. */
   private enterCave(): void {
     const c = this.odd.cave;
     for (const o of this.chunks) o.visible = !c;
     this.camera.fov = c ? 64 : 55;
+    this.camera.far = c?.sight ?? 900;
     this.camera.updateProjectionMatrix();
-    this.hud.altlabel.textContent = c ? 'DEEP' : 'ALT';
+    this.hud.altlabel.textContent = c ? c.gauge().label : 'ALT';
     this.player.rotation.set(0, 0, 0, c ? 'YXZ' : 'XYZ');
     this.player.scale.setScalar(this.fit.scale);
     this.caveFit = null;
@@ -4265,9 +4266,9 @@ export class Game {
     (this.hud.fuelbar as HTMLElement).style.width = `${Math.max(0, level)}%`;
     (this.hud.fuelbar as HTMLElement).style.background =
       level < 25 ? 'var(--danger)' : peace ? 'var(--steel)' : 'var(--good)';
-    const deep = this.odd.cave ? Math.max(0, RIM - this.alt) : 0; // below the country above
-    (this.hud.altbar as HTMLElement).style.width = `${(this.odd.cave ? deep / (RIM - LAKE) : this.alt / MAX_ALT) * 100}%`;
-    this.hud.altval.textContent = String(Math.round(this.odd.cave ? deep : this.alt));
+    const gauge = this.odd.cave?.gauge();
+    (this.hud.altbar as HTMLElement).style.width = `${(gauge?.share ?? this.alt / MAX_ALT) * 100}%`;
+    this.hud.altval.textContent = gauge?.value ?? String(Math.round(this.alt));
     (this.hud.heatbar as HTMLElement).style.width = `${this.gunHeat}%`;
     (this.hud.heatbar as HTMLElement).style.background =
       this.overheated ? 'var(--danger)' : this.gunHeat > 60 ? 'var(--accent)' : 'var(--steel)';

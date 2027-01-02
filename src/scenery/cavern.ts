@@ -1,8 +1,11 @@
 import * as THREE from 'three';
-import { Hollow, LAKE, RIM, SKYLIGHT, STREAM, ZONES, lumps, type Step, type Zone } from './hollow';
+import { Hollow, LAKE, RIM, SKYLIGHT, STREAM, ZONES, lumps, type Zone } from './hollow';
+import type { Step as AnyStep } from './route';
 import { noise } from './textures';
 
 /** What the Hollow Mountain looks like: its rock, its stalactites, and everything in it that shines. */
+
+type Step = AnyStep<Zone>;
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 type V3 = THREE.Vector3;
@@ -22,7 +25,7 @@ export const cave = {
 };
 
 /** Tiling rock: slopes in red and green, height in blue, broad blotches in alpha. */
-function grain(): THREE.Texture {
+export function grain(): THREE.Texture {
   if (cave.uGrain.value) return cave.uGrain.value;
   const N = 256, h = new Float32Array(N * N), data = new Uint8Array(N * N * 4);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -135,7 +138,7 @@ const poolMat = (open: boolean): THREE.ShaderMaterial => once(`pool${open}`, () 
 })));
 
 /** A curtain of falling water. */
-const fallMat = (): THREE.ShaderMaterial => once('fall', () => (grain(), new THREE.ShaderMaterial({
+export const fallMat = (): THREE.ShaderMaterial => once('fall', () => (grain(), new THREE.ShaderMaterial({
   uniforms: cave, transparent: true, depthWrite: false, side: THREE.DoubleSide,
   vertexShader: `varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
   fragmentShader: `varying vec2 vUv; varying vec3 vW; uniform vec3 uHead; uniform float uTime; uniform sampler2D uGrain; ${HAZE}
@@ -172,7 +175,7 @@ const batMat = (): THREE.MeshBasicMaterial => once('bat', () => new THREE.MeshBa
 
 let halo: THREE.Texture | null = null;
 /** A round spot of light with a soft edge. */
-function soft(): THREE.Texture {
+export function soft(): THREE.Texture {
   if (!halo) {
     const el = document.createElement('canvas'), c = el.getContext('2d')!, g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
     el.width = el.height = 128;
@@ -183,10 +186,25 @@ function soft(): THREE.Texture {
   }
   return halo;
 }
-function makeHalo(color: number, size: number, strength: number): THREE.Sprite {
+export function makeHalo(color: number, size: number, strength: number): THREE.Sprite {
   const s = new THREE.Sprite(once(`halo${color}-${strength}`, () => new THREE.SpriteMaterial({ map: soft(), color, opacity: strength, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })));
   s.scale.setScalar(size);
   return s;
+}
+
+export function makeDust(rnd: () => number): THREE.Points {
+  const g = new THREE.BufferGeometry(), at = new Float32Array(260 * 3);
+  for (let i = 0; i < at.length; i++) at[i] = rnd() * 90;
+  g.setAttribute('position', new THREE.BufferAttribute(at, 3));
+  const p = new THREE.Points(g, dustMat());
+  p.frustumCulled = false;
+  return p;
+}
+/** The same handful of dust, wherever one goes. */
+export function blowDust(dust: THREE.Points, eye: V3): void {
+  const at = dust.geometry.getAttribute('position') as THREE.BufferAttribute, a = at.array as Float32Array, c = [eye.x, eye.y, eye.z];
+  for (let i = 0; i < a.length; i++) { const m = c[i % 3] - 45; a[i] = m + ((((a[i] - m) % 90) + 90) % 90); }
+  at.needsUpdate = true;
 }
 
 // ---------------------------------------------------------------- rock
@@ -220,8 +238,8 @@ export interface Tooth {
 /** How thick it is at a share `t` of its length. */
 export const thick = (q: Tooth, t: number): number => q.r * (q.waist + (1 - q.waist) * (q.up > 0 ? (1 - t) ** 0.8 * 0.95 : (1 - t) ** 1.25) + 0.7 * Math.exp(-t * 9)) + 0.1;
 
-export interface Gem { at: V3; mesh: THREE.Group; taken: boolean; step: Step }
-interface Job { q: number; run: () => void }
+export interface Gem { at: V3; mesh: THREE.Group; taken: boolean; step: AnyStep }
+export interface Job { q: number; run: () => void }
 
 const CUBE = 48, GRID = 16, H = CUBE / GRID, D = GRID + 2;
 const field = new Float32Array(D * D * D), corner = new Int32Array(D * D * D);
@@ -246,7 +264,7 @@ export class CaveScene {
     this.layGems();
     this.pour();
     this.plan();
-    this.dust = this.makeDust();
+    this.dust = makeDust(rnd);
     this.root.add(this.dust);
   }
 
@@ -442,15 +460,6 @@ export class CaveScene {
     }
   }
 
-  private makeDust(): THREE.Points {
-    const g = new THREE.BufferGeometry(), at = new Float32Array(260 * 3);
-    for (let i = 0; i < at.length; i++) at[i] = this.rnd() * 90;
-    g.setAttribute('position', new THREE.BufferAttribute(at, 3));
-    const p = new THREE.Points(g, dustMat());
-    p.frustumCulled = false;
-    return p;
-  }
-
   // -------------------------------------------------------------- cutting it out
 
   /** The list of blocks to cut and teeth to carve, nearest first. */
@@ -583,10 +592,7 @@ export class CaveScene {
     cave.uTime.value += dt;
     for (const s of this.spin) s.rotation.y += dt * 2.2;
     for (const g of this.gems) g.mesh.visible = !g.taken && g.at.distanceToSquared(p) < 330 * 330;
-    // The same handful of dust, wherever one goes.
-    const at = this.dust.geometry.getAttribute('position') as THREE.BufferAttribute, a = at.array as Float32Array, c = [eye.x, eye.y, eye.z];
-    for (let i = 0; i < a.length; i++) { const m = c[i % 3] - 45; a[i] = m + ((((a[i] - m) % 90) + 90) % 90); }
-    at.needsUpdate = true;
+    blowDust(this.dust, eye);
     for (const b of this.bats) {
       if (b.t < 0 && b.from.distanceTo(p) < 150) { b.t = 0; b.mesh.visible = true; }
       if (b.t < 0 || b.t > 9) { b.mesh.visible = false; continue; }
