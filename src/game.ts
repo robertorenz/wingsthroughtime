@@ -580,6 +580,14 @@ export class Game {
       else if (kind === 'trumpet') { this.audio.chime([50, 57, 55, 50], 0.16, 'triangle', 0.09); this.audio.chime([62, 69, 67, 62], 0.16, 'sawtooth', 0.018); }
       else if (kind === 'shriek') this.audio.chime([84, 88, 81, 86, 79], 0.06, 'sawtooth', 0.03);
       else if (kind === 'boom') { this.audio.chime([24, 21, 19, 17], 0.3, 'triangle', 0.13 * streak); this.audio.chime([31, 26, 22], 0.22, 'sawtooth', 0.045 * streak); }
+      else if (kind === 'organ') { this.audio.chime([60 + streak], 0.17, 'square', 0.02); this.audio.chime([72 + streak], 0.17, 'triangle', 0.045); }
+      else if (kind === 'pop') { this.audio.chime([50], 0.03, 'square', 0.09); this.audio.chime([84 + streak * 2], 0.08, 'sine', 0.07); }
+      else if (kind === 'rocket') this.audio.chime([72, 76, 80, 84, 88].map((n) => n + streak), 0.11, 'sine', 0.022);
+      else if (kind === 'crackle') { this.audio.chime([30, 25, 22], 0.16, 'triangle', 0.12 * streak); this.audio.chime([98, 91, 96, 89, 94, 101, 92], 0.05, 'square', 0.008 * streak); }
+      else if (kind === 'clack') this.audio.chime([55], 0.02, 'square', 0.02);
+      else if (kind === 'whee') this.audio.chime([72, 76, 79, 82, 84, 83, 81, 78, 74], 0.1, 'triangle', 0.06);
+      else if (kind === 'ghost') this.audio.chime([62, 63, 65, 66, 65, 63, 61, 58].map((n) => n + streak), 0.19, 'sine', 0.06);
+      else if (kind === 'jackpot') { this.audio.chime([72, 76, 79, 84, 79, 84, 88, 91], 0.07, 'triangle', 0.12); this.audio.chime([96, 91, 96, 91, 96, 91, 96, 91], 0.07, 'sine', 0.05); }
       else if (kind === 'cuckoo') this.audio.chime([79, 75], 0.26, 'triangle', 0.11);
       else if (kind === 'meow') this.audio.chime([69, 74, 72, 66], 0.1, 'sawtooth', 0.07);
       else this.audio.chime([52, 47], 0.12, 'triangle', 0.12);

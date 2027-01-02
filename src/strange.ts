@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies and Real 3D: twenty-four flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies and Real 3D: twenty-five flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -65,6 +65,7 @@ export const RULES: Record<Land, Rule> = {
   peak: { icon: '🏮', unit: ['lantern', 'lanterns'], lives: 5, free: true },
   clock: { icon: '🗝️', unit: ['key', 'keys'], lives: 5, free: true },
   dinos: { icon: '🟠', unit: ['piece of amber', 'pieces of amber'], lives: 5, free: true },
+  fair: { icon: '🎟️', unit: ['ticket', 'tickets'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -159,11 +160,14 @@ export const STRANGE_SKIES: Mission[] = [
   level('dinos', 'Dinosaur Valley', 1938, 'catalina', 'REACH THE SHORE',
     'A valley that is on no map, with a volcano at the end of it. Over the lagoon and up the river, where the long necks graze. With the stampede across the plain or between the giants of the swamp, through a canyon full of wings, and up the black slopes while the volcano throws rocks. Over its crater or down a lava tube, in and out of three skeletons, and past the king. Pick up the amber. Space is faster, B is slower. In June 1938 Richard Archbold looked down from a Catalina on a wide valley in New Guinea that no outsider had known of, with fields and villages from end to end.',
     { biome: 'meadow', time: 0.3 }, { land: 'dinos', marks: [0, 35, 58] }),
+  level('fair', 'The Midnight Fair', 1923, 'jenny', 'FLY OUT UNDER THE FIREWORKS',
+    'Everybody has gone home, and the rides start by themselves. Down the midway through the balloons, along the inside of a corkscrew with the roller coaster going round you, and between the spokes of the big wheel. The ghost train or the tunnel of love, then round the carousel with the horses, and after that the big top with its hoops of fire or the inside of a pinball machine. Under the pirate ship and out over the lake, where all the rockets go off. Ten tickets win a prize, and a prize mends a hit. Space is faster, B is slower. In the 1920s barnstormers took Jennies left over from the war from fair to fair, sold rides, and walked on the wings.',
+    { biome: 'meadow', time: 0.6 }, { land: 'fair', marks: [0, 40, 65] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
 export const REAL_3D: { name: string; ids: Land[] }[] = [
-  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak', 'clock', 'dinos'] },
+  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak', 'clock', 'dinos', 'fair'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */

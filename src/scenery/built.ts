@@ -18,7 +18,7 @@ export class Built<B extends Building = Building> implements Place {
   /** The building, tilted as it is. */
   protected hull = new THREE.Group();
   private jobs: Job[] = [];
-  private blocks: { mesh: THREE.Object3D; at: V3; r: number; outside: boolean }[] = [];
+  protected blocks: { mesh: THREE.Object3D; at: V3; r: number; outside: boolean }[] = [];
   private looked = 0;
   private spin: THREE.Object3D[] = [];
   private dust: THREE.Points | null = null;
@@ -130,7 +130,7 @@ export class Built<B extends Building = Building> implements Place {
     for (const mesh of this.skins(m.pieces, this.lights(m.room), m.room, m.x, m.y, m.z)) {
       mesh.matrixAutoUpdate = false;
       mesh.matrix = m.now; // the building keeps it where it is now
-      mesh.frustumCulled = !m.path;
+      mesh.frustumCulled = !m.path && !m.pose;
       this.dress(mesh);
       this.blocks.push({ mesh, at: V(m.x, m.y, m.z).applyMatrix4(this.rock.tilt), r: mesh.geometry.boundingSphere!.radius + 20 + m.size, outside: false });
       this.hull.add(mesh);

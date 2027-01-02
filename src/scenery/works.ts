@@ -11,10 +11,9 @@ type V3 = THREE.Vector3;
 const { PI, cos, sin } = Math;
 
 /** What polished metal shows of the room around it: light from above, warm from below, and lamps. */
-const ROOM = `vec3 room_(vec3 r){ float up = r.y; vec3 c = mix(vec3(0.16, 0.085, 0.035), vec3(0.95, 0.78, 0.52), smoothstep(-0.25, 0.85, up)) * (0.55 + 0.45 * smoothstep(0.1, 0.5, abs(fract(atan(r.x, r.z) * 1.9) - 0.5) * 2.0)); return c + vec3(1.5, 1.2, 0.8) * pow(max(dot(r, normalize(vec3(0.35, 0.8, 0.45))), 0.0), 26.0) + vec3(1.1, 0.8, 0.45) * pow(max(dot(r, normalize(vec3(-0.6, 0.5, 0.6))), 0.0), 40.0); }`;
-const clockMat = (): THREE.ShaderMaterial => plateMat('clock', {
-  more: ROOM,
-  looks: `else if (k == ${LOOK.gear}) { // brushed round its middle
+export const ROOM = `vec3 room_(vec3 r){ float up = r.y; vec3 c = mix(vec3(0.16, 0.085, 0.035), vec3(0.95, 0.78, 0.52), smoothstep(-0.25, 0.85, up)) * (0.55 + 0.45 * smoothstep(0.1, 0.5, abs(fract(atan(r.x, r.z) * 1.9) - 0.5) * 2.0)); return c + vec3(1.5, 1.2, 0.8) * pow(max(dot(r, normalize(vec3(0.35, 0.8, 0.45))), 0.0), 26.0) + vec3(1.1, 0.8, 0.45) * pow(max(dot(r, normalize(vec3(-0.6, 0.5, 0.6))), 0.0), 40.0); }`;
+/** Polished metal, house fronts, cobbles, cloth on the wall and a painted sky; the fair has these too. */
+export const METAL = `else if (k == ${LOOK.gear}) { // brushed round its middle
         float r = a.z > 0.7 ? length(vL.xy) : a.y > 0.7 ? length(vL.xz) : u.y, turn = a.z > 0.7 ? atan(vL.y, vL.x) : a.y > 0.7 ? atan(vL.z, vL.x) : 0.0, line = texture2D(uGrain, vec2(r * 0.31, turn * 0.25)).b, tone = texture2D(uGrain, u / 61.0).a;
         vec3 m = normalize(vN), rf = reflect(-eye, normalize(m + (line - 0.5) * 0.22 * vec3(1.0, 0.6, 1.0))); float rim = pow(1.0 - max(dot(m, eye), 0.0), 3.0);
         c *= (0.62 + 0.4 * tone) * (0.86 + 0.3 * line); c = mix(c, c * vec3(0.55, 0.42, 0.32), smoothstep(0.62, 0.85, tone * 0.5 + grit * 0.5) * 0.6);
@@ -37,8 +36,8 @@ const clockMat = (): THREE.ShaderMaterial => plateMat('clock', {
       } else if (k == ${LOOK.brick}) { float row = floor(u.y / 9.0), x = u.x + 9.0 * mod(row, 2.0), line = max(seam(x, 18.0, 0.2), seam(u.y, 9.0, 0.2)); c *= (0.68 + 0.4 * hash(vec2(floor(x / 18.0 + 0.5), row))) * (0.72 + 0.35 * dirt + 0.1 * grit); c *= 1.0 - 0.5 * line; h = -line * 0.35 * near + grit * 0.1 * near; gloss = 0.2; }
       else if (k == ${LOOK.paint} || k == ${LOOK.dial}) { c *= 0.9 + 0.12 * dirt; gloss = 1.2; }
       else if (k == ${LOOK.leafy}) { c *= 0.5 + 0.9 * grit; h = grit * 0.8 * near; }
-      else if (k == ${LOOK.bark}) { float w = abs(fract(u.y / 1.9 + 0.5 * mod(floor(u.x / 2.2), 2.0)) - 0.5); c *= 0.55 + 1.1 * w; h = w * near; }`,
-});
+      else if (k == ${LOOK.bark}) { float w = abs(fract(u.y / 1.9 + 0.5 * mod(floor(u.x / 2.2), 2.0)) - 0.5); c *= 0.55 + 1.1 * w; h = w * near; }`;
+const clockMat = (): THREE.ShaderMaterial => plateMat('clock', { more: ROOM, looks: METAL });
 
 /** The face of a clock: with its hands at five to twelve, or without any. */
 function face(hands: boolean): THREE.Texture {

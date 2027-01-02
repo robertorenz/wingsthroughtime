@@ -39,14 +39,16 @@ export function gapTo(q: Piece, x: number, y: number, z: number): number {
 
 /** Something that moves: its pieces are given from its own middle, and `set` puts it where it is now. */
 export interface Mover {
-  /** To and fro on a chain, sideways, up and down, once down, on the water, slowly up and down; round an upright axle, one that lies along and one that lies across, and along `path`. */
-  kind: 'swing' | 'slide' | 'pump' | 'door' | 'float' | 'lift' | 'spin' | 'wheel' | 'roll' | 'ride'; room: string; x: number; y: number; z: number; pieces: Piece[];
+  /** To and fro on a chain, sideways, up and down, once down, on the water, slowly up and down; round an upright axle, one that lies along and one that lies across, along `path`, and however `pose` has it. */
+  kind: 'swing' | 'slide' | 'pump' | 'door' | 'float' | 'lift' | 'spin' | 'wheel' | 'roll' | 'ride' | 'track'; room: string; x: number; y: number; z: number; pieces: Piece[];
   /** How far it goes, how fast, and where in its round it begins. */
   far: number; rate: number; phase: number;
   /** How far its parts stick out from its middle, if that is a long way. */
   size: number;
   /** Where it is after so many seconds, and which way it faces. */
   path?: (time: number, at: V3) => number;
+  /** All of where it is, for what turns over as well. */
+  pose?: (time: number, now: THREE.Matrix4) => void;
   /** All the room that it may take up, for those who lay the way. */
   reach: Piece[];
   /** 0 until somebody comes near, for what waits. */
@@ -74,11 +76,11 @@ export class Fitter {
   }
   vent(room: string, x: number, y: number, s: number, dx: number, dy: number, ds: number): this { this.vents.push({ at: V(x, y, -s), dir: V(dx, dy, -ds), room }); return this; }
   /** What is put in by `make` moves together, around the point x, y, s. */
-  move(kind: Mover['kind'], room: string, x: number, y: number, s: number, o: { far: number; rate?: number; phase?: number; size?: number; path?: Mover['path'] }, reach: Piece[], make: () => void): this {
+  move(kind: Mover['kind'], room: string, x: number, y: number, s: number, o: { far: number; rate?: number; phase?: number; size?: number; path?: Mover['path']; pose?: Mover['pose'] }, reach: Piece[], make: () => void): this {
     const pieces: Piece[] = (this.into = []);
     make();
     this.into = null;
-    this.movers.push({ kind, room, x, y, z: -s, pieces, far: o.far, rate: o.rate ?? 1, phase: o.phase ?? 0, size: o.size ?? 0, path: o.path, reach, t: 0, now: new THREE.Matrix4(), back: new THREE.Matrix4(), group: null });
+    this.movers.push({ kind, room, x, y, z: -s, pieces, far: o.far, rate: o.rate ?? 1, phase: o.phase ?? 0, size: o.size ?? 0, path: o.path, pose: o.pose, reach, t: 0, now: new THREE.Matrix4(), back: new THREE.Matrix4(), group: null });
     return this;
   }
 }
@@ -183,6 +185,12 @@ export abstract class Building<Z extends string = string> extends Route<Z> {
     for (const m of this.movers) {
       const d = Math.hypot(m.x - q.x, m.y - q.y, m.z - q.z);
       if (d > 420 + m.size) continue;
+      if (m.pose) {
+        m.pose(time * m.rate + m.phase, m.now);
+        m.back.copy(m.now).invert();
+        if (M.setFromMatrixPosition(m.now).distanceTo(q) < 130) this.live.push(m);
+        continue;
+      }
       const w = Math.sin(time * m.rate * 2 + m.phase);
       E.set(0, 0, 0);
       M.set(m.x, m.y, m.z);
