@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies and Real 3D: twenty flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies and Real 3D: twenty-one flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -61,6 +61,7 @@ export const RULES: Record<Land, Rule> = {
   mall: { icon: '🛍️', unit: ['bag', 'bags'], lives: 5, free: true },
   farm: { icon: '🥚', unit: ['golden egg', 'golden eggs'], lives: 5, free: true },
   sun: { icon: '❄️', unit: ['ice crystal', 'ice crystals'], lives: 5, free: true },
+  river: { icon: '🍁', unit: ['maple leaf', 'maple leaves'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -143,11 +144,14 @@ export const STRANGE_SKIES: Mission[] = [
   level('sun', 'Through the Sun', 1966, 'sr71', 'FLY THROUGH THE SUN AND OUT ON THE OTHER SIDE',
     'Between rocks towards the sun, and low over its surface, where arches of fire stand as high as mountains. Then straight down a sunspot, through the boiling zone, round the core and out at the back, where the Earth is waiting. Wherever the ground starts to glow, a jet of fire comes out a second later. Your aircraft gets hotter all the time, and only ice crystals cool it: at a hundred per cent something melts. Space is faster, B is slower. The Blackbird was built of titanium because it ran hot, some 300 degrees at three times the speed of sound. The surface of the sun has about 5,500.',
     { biome: 'steppe', time: 0.1 }, { land: 'sun', marks: [0, 35, 58] }),
+  level('river', 'The Great River', 1947, 'beaver', 'FOLLOW THE RIVER DOWN TO THE SEA',
+    'September in the north. From a lake in the mountains through the pine forest, where old trees come down without much warning. Then the rapids between their boulders or the brush that has closed over the water, and over the Great Falls: 160 metres, nose down. Below lies the red canyon with its arches and falling rocks. After that it is the slot or the stairs, the Horseshoe, the old woods, and the sea. The Beaver is on floats, so touching the water does no harm. Space is faster, B is slower. Before they designed it, the makers asked bush pilots what they wanted. One of the answers was doors wide enough for an oil drum.',
+    { biome: 'meadow', time: 0.1 }, { land: 'river', marks: [0, 35, 58] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
 export const REAL_3D: { name: string; ids: Land[] }[] = [
-  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun'] },
+  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */

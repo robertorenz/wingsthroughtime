@@ -123,9 +123,10 @@ const iceMat = (): THREE.ShaderMaterial => once('ice crystal', () => new THREE.S
 // ---------------------------------------------------------------- shapes
 
 const EDGES: [number, number][] = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-const CELLS = 12, SIZE = 8, BLOCK = CELLS * SIZE;
+export const CELLS = 12;
+const BLOCK = CELLS * 8;
 /** One block of the walls, cut from the field. */
-function net(field: (x: number, y: number, z: number) => number, x0: number, y0: number, z0: number): THREE.BufferGeometry | null {
+export function net(field: (x: number, y: number, z: number) => number, x0: number, y0: number, z0: number, SIZE = 8): THREE.BufferGeometry | null {
   const N = CELLS + 2, val = new Float32Array(N ** 3), id = (x: number, y: number, z: number): number => ((x + 1) * N + y + 1) * N + z + 1;
   let low = 0, high = 0;
   for (let x = -1; x <= CELLS; x++) for (let y = -1; y <= CELLS; y++) for (let z = -1; z <= CELLS; z++) { const v = (val[id(x, y, z)] = field(x0 + x * SIZE, y0 + y * SIZE, z0 + z * SIZE)); if (v < 0) low++; else high++; }
@@ -162,7 +163,7 @@ function net(field: (x: number, y: number, z: number) => number, x0: number, y0:
 }
 
 /** A rope along a line of points, as thick at each as it says. */
-function rope(f: Pick<Flame, 'points' | 'r'>, sides = 12): THREE.BufferGeometry {
+export function rope(f: Pick<Flame, 'points' | 'r'>, sides = 12): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(f.points), n = f.points.length * 3, pos: number[] = [], nor: number[] = [], uv: number[] = [], fat: number[] = [], idx: number[] = [], long = curve.getLength(), on = V(), side = V(), up = V(), ref = V(0, 1, 0);
   curve.getTangent(0, on);
   if (Math.abs(on.y) > 0.9) ref.set(1, 0, 0);

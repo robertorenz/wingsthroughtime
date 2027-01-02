@@ -47,7 +47,7 @@ export const GATE_Z = -6390;
 /** A tapering rod with round ends, or a ball if both ends are one. */
 export interface Rod { a: V3; b: V3; r0: number; r1: number }
 const Q = V();
-function gap(k: Rod, x: number, y: number, z: number): number {
+export function gap(k: Rod, x: number, y: number, z: number): number {
   const dx = k.b.x - k.a.x, dy = k.b.y - k.a.y, dz = k.b.z - k.a.z, l = dx * dx + dy * dy + dz * dz, t = l ? clamp(((x - k.a.x) * dx + (y - k.a.y) * dy + (z - k.a.z) * dz) / l, 0, 1) : 0;
   return hypot(x - k.a.x - dx * t, y - k.a.y - dy * t, z - k.a.z - dz * t) - k.r0 - (k.r1 - k.r0) * t;
 }

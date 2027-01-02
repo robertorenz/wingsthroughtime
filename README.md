@@ -256,6 +256,7 @@ open from the start, with lent aircraft and no end to the fuel.
 | The Giant Mall | A shopping mall ten times the real size, from the front doors to the garage. Up three floors of shop fronts, through a toy shop and a department store, past a carousel, across a cinema, twice round a clock tower and down through an indoor fair with a roller coaster. Two forks: books or electronics, arcade or ice rink. At closing time the lights go down | Piper Cub | getting out, then shopping bags |
 | The Giant's Farm | A farm fifty times as large as life, on a summer's morning. Under the cows, through the cowshed between two rows of tails, under a tractor and a parade of geese, past the horses, up through a hatch into the hayloft and out of its door, past sheep that jump to be counted, and over the farmer asleep under his oak. Two forks: hen house or pigsty, cornfield or duck pond. He wakes in five minutes, and sooner for every bump, but he only wants to wave | Cessna AGwagon | getting across, then golden eggs |
 | Through the Sun | In space, and straight at it. Between drifting rocks and others with tails of fire, low over the surface with its dark spots, then down a sunspot, through the boiling zone, round the core and out at the back under five loops of fire, with the Earth ahead. Two forks: the fire arches or the flare storm, the pillars of fire or the bursts. Wherever the ground glows, a jet of fire comes out a second later. The heat rises all the time and only ice brings it down: at a hundred per cent it costs a life | SR-71 Blackbird | getting through, then ice crystals |
+| The Great River | Eight kilometres of river in September, from a lake in the mountains down to the sea. Through the pine forest, where old trees come down across the water, and over the Great Falls: 160 metres, nose down. Then the red canyon, with arches, needles, water to fly through and rocks that break from the rim, the Horseshoe, the old woods and the mouth. Two forks: the rapids between their boulders or the brush that has closed over the water, the slot canyon or the stairs with their four falls. On floats, so touching the water does no harm | DHC-2 Beaver | reaching the sea, then maple leaves |
 
 These levels work differently from everything else: elsewhere the land scrolls towards an aircraft that moves
 up, down and sideways, while here the land stays put and the aircraft flies through it. `src/inside.ts` has what they
@@ -294,6 +295,9 @@ For Through the Sun, `src/scenery/furnace.ts` has the way and everything that bu
 the look, and `src/sun.ts` the rules (`HEAT` is how fast it gets hot in each place, `ICE` what a crystal takes away). All
 that stands or moves keeps clear of a safe line through the level, except for the rocks and jets marked `cross`: those have
 to be evaded.
+
+For The Great River, `src/scenery/valley.ts` has the course of the river, the land worked out from it, and all that
+stands or falls in the way, `src/scenery/wilds.ts` has the water, the rock and the woods, and `src/river.ts` has the rules.
 
 Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
 night, the bonfires and the Breguet are the game's own. Whiteout was inspired by the flight that fetched a sick doctor
