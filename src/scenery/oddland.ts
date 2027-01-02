@@ -6,16 +6,16 @@ import { noise } from './textures';
 
 /** The country of the strange levels. Every point of it follows from how far along the way it lies, so a level is the same each time. */
 
-export type Land = 'house' | 'canyon' | 'storm' | 'volcano' | 'andes' | 'ice' | 'mars' | 'isles' | 'jungle' | 'savanna' | 'race' | 'side' | 'night' | 'pacific' | 'circus' | 'caves' | 'titanic' | 'mall' | 'farm';
+export type Land = 'house' | 'canyon' | 'storm' | 'volcano' | 'andes' | 'ice' | 'mars' | 'isles' | 'jungle' | 'savanna' | 'race' | 'side' | 'night' | 'pacific' | 'circus' | 'caves' | 'titanic' | 'mall' | 'farm' | 'sun';
 /** The ones that lie in ordinary country, or over the open sea; those in full 3D bring their own. */
-export type Plain = 'storm' | 'race' | 'side' | 'night' | 'pacific' | 'circus' | 'caves' | 'titanic' | 'mall' | 'farm';
-const PLAIN: readonly Land[] = ['storm', 'race', 'side', 'night', 'pacific', 'circus', 'caves', 'titanic', 'mall', 'farm'];
+export type Plain = 'storm' | 'race' | 'side' | 'night' | 'pacific' | 'circus' | 'caves' | 'titanic' | 'mall' | 'farm' | 'sun';
+const PLAIN: readonly Land[] = ['storm', 'race', 'side', 'night', 'pacific', 'circus', 'caves', 'titanic', 'mall', 'farm', 'sun'];
 export const isPlain = (l: Land): l is Plain => PLAIN.includes(l);
 
 const mix = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp, smooth = (a: number, b: number, v: number): number => THREE.MathUtils.smoothstep(v, a, b);
 
 /** How far it is through each level, in metres; for the volcano, as far as what lives in it. */
-export const LENGTH = { house: 5700, canyon: 7600, storm: 5750, andes: 5750, volcano: 3700, ice: 5700, mars: 5600, isles: 3900, jungle: 3900, savanna: 4700, race: 7230, side: 4500, night: 5300, pacific: Infinity, circus: 5800, caves: Infinity, titanic: Infinity, mall: Infinity, farm: Infinity } as const;
+export const LENGTH = { house: 5700, canyon: 7600, storm: 5750, andes: 5750, volcano: 3700, ice: 5700, mars: 5600, isles: 3900, jungle: 3900, savanna: 4700, race: 7230, side: 4500, night: 5300, pacific: Infinity, circus: 5800, caves: Infinity, titanic: Infinity, mall: Infinity, farm: Infinity, sun: Infinity } as const;
 
 /** The rooms, one after another: walls, floor, and where the door out of each one is. */
 export const ROOM = 1000, WALL_X = 100, CEILING = 96;

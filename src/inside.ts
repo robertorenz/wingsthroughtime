@@ -88,6 +88,8 @@ export abstract class Inside<R extends Route = Route, P extends Place = Place> {
   protected lid = Infinity;
   /** What lies further up or down than this is not on the map. */
   protected readonly storey: number = Infinity;
+  /** Where it is so bright that words need something dark behind them. */
+  protected readonly bright: boolean = false;
   /** The sign of what there is to collect. */
   protected abstract readonly sign: string;
   /** The places where one hit is mended. */
@@ -299,6 +301,7 @@ export abstract class Inside<R extends Route = Route, P extends Place = Place> {
     this.nextMap = this.world.now() + 50;
     if (!this.map) {
       this.map = Object.assign(document.createElement('canvas'), { id: 'cavemap', width: MAP * 2, height: MAP * 2 });
+      this.map.classList.toggle('bright', this.bright);
       this.map.setAttribute('role', 'img');
       this.map.setAttribute('aria-label', 'Map of what is near, with the way you are facing at the top');
       document.getElementById('app')?.append(this.map);

@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies and Real 3D: nineteen flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies and Real 3D: twenty flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -60,6 +60,7 @@ export const RULES: Record<Land, Rule> = {
   titanic: { icon: '🛟', unit: ['lifebelt', 'lifebelts'], lives: 5, free: true },
   mall: { icon: '🛍️', unit: ['bag', 'bags'], lives: 5, free: true },
   farm: { icon: '🥚', unit: ['golden egg', 'golden eggs'], lives: 5, free: true },
+  sun: { icon: '❄️', unit: ['ice crystal', 'ice crystals'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -139,11 +140,14 @@ export const STRANGE_SKIES: Mission[] = [
   level('farm', 'The Giant’s Farm', 1966, 'agwagon', 'CROSS THE FARM BEFORE THE GIANT WAKES UP',
     'A farm fifty times as large as life. The cows are as tall as a cathedral, and you fly under them. Through the cowshed between two rows of swishing tails, then the hen house or the pigsty, under a tractor, past the noses in the stable and up through a hatch into the hayloft. After that it is the cornfield or the duck pond, a flock of sheep that jump to be counted, and the farmer himself, asleep under his oak. Space is faster, B is slower. He wakes in five minutes, and sooner for every bump. The AGwagon is a real farm aircraft: it carried about a thousand litres of spray in its nose.',
     { biome: 'meadow', time: 0.1 }, { land: 'farm', marks: [0, 35, 58] }),
+  level('sun', 'Through the Sun', 1966, 'sr71', 'FLY THROUGH THE SUN AND OUT ON THE OTHER SIDE',
+    'Between rocks towards the sun, and low over its surface, where arches of fire stand as high as mountains. Then straight down a sunspot, through the boiling zone, round the core and out at the back, where the Earth is waiting. Wherever the ground starts to glow, a jet of fire comes out a second later. Your aircraft gets hotter all the time, and only ice crystals cool it: at a hundred per cent something melts. Space is faster, B is slower. The Blackbird was built of titanium because it ran hot, some 300 degrees at three times the speed of sound. The surface of the sun has about 5,500.',
+    { biome: 'steppe', time: 0.1 }, { land: 'sun', marks: [0, 35, 58] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
 export const REAL_3D: { name: string; ids: Land[] }[] = [
-  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm'] },
+  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */
