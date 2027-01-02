@@ -20,12 +20,13 @@ export interface Room { id: string; zone: string; x0: number; x1: number; y0: nu
 export const room = (id: string, zone: string, [x0, x1]: [number, number], [y0, y1]: [number, number], [s0, s1]: [number, number], wall: Coat, floor: Coat, roof: Coat, wet?: number): Room => ({ id, zone, x0, x1, y0, y1, s0, s1, wall, floor, roof, wet });
 
 /** Something solid, or only to be looked at: a box, an upright or lying cylinder (`r1` is the far end), or a ball. Half sizes. */
-export interface Piece { t: 'box' | 'cyl' | 'ball'; x: number; y: number; z: number; a: number; b: number; c: number; r1?: number; axis?: 'x' | 'y' | 'z'; yaw?: number; /** Leaning over; only for what is not solid. */ tip?: number; look: Look; color: number; ghost?: boolean }
+export interface Piece { t: 'box' | 'cyl' | 'ball'; x: number; y: number; z: number; a: number; b: number; c: number; r1?: number; axis?: 'x' | 'y' | 'z'; yaw?: number; /** Leaning to the side, counter to the clock as one flies in. */ roll?: number; /** Leaning over; only for what is not solid. */ tip?: number; look: Look; color: number; ghost?: boolean }
 
 /** From a point to the side of it; below zero inside. */
 export function gapTo(q: Piece, x: number, y: number, z: number): number {
   let u = x - q.x, v = y - q.y, w = z - q.z;
   if (q.yaw) { const c = Math.cos(q.yaw), s = Math.sin(q.yaw), k = u; u = k * c - w * s; w = k * s + w * c; }
+  if (q.roll) { const c = Math.cos(q.roll), s = Math.sin(q.roll), k = u; u = k * c + v * s; v = v * c - k * s; }
   if (q.t === 'box') {
     const a = Math.abs(u) - q.a, b = Math.abs(v) - q.b, c = Math.abs(w) - q.c, m = Math.max(a, b, c);
     return m <= 0 ? m : Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(c, 0));
@@ -38,8 +39,8 @@ export function gapTo(q: Piece, x: number, y: number, z: number): number {
 
 /** Something that moves: its pieces are given from its own middle, and `set` puts it where it is now. */
 export interface Mover {
-  /** To and fro on a chain, sideways, up and down, once down, on the water, slowly up and down; round an upright and round a lying axle, and along `path`. */
-  kind: 'swing' | 'slide' | 'pump' | 'door' | 'float' | 'lift' | 'spin' | 'wheel' | 'ride'; room: string; x: number; y: number; z: number; pieces: Piece[];
+  /** To and fro on a chain, sideways, up and down, once down, on the water, slowly up and down; round an upright axle, one that lies along and one that lies across, and along `path`. */
+  kind: 'swing' | 'slide' | 'pump' | 'door' | 'float' | 'lift' | 'spin' | 'wheel' | 'roll' | 'ride'; room: string; x: number; y: number; z: number; pieces: Piece[];
   /** How far it goes, how fast, and where in its round it begins. */
   far: number; rate: number; phase: number;
   /** How far its parts stick out from its middle, if that is a long way. */
@@ -57,7 +58,7 @@ export interface Mover {
 export interface Lamp { x: number; y: number; z: number; r: number; g: number; b: number; far: number; room: string }
 /** Where steam comes out, or water. */
 export interface Vent { at: V3; dir: V3; room: string }
-type Opt = Partial<Pick<Piece, 'yaw' | 'tip' | 'ghost' | 'axis' | 'r1'>>;
+type Opt = Partial<Pick<Piece, 'yaw' | 'roll' | 'tip' | 'ghost' | 'axis' | 'r1'>>;
 /** Puts things into rooms. Here `y` is where a thing stands, and `s` counts along the way in. */
 export class Fitter {
   pieces: Piece[] = []; movers: Mover[] = []; lamps: Lamp[] = []; vents: Vent[] = [];
@@ -194,6 +195,7 @@ export abstract class Building<Z extends string = string> extends Route<Z> {
         M.y -= m.far * smoothstep(m.t, 0, 1) - 0.5;
       } else if (m.kind === 'spin') E.y = m.phase + time * m.rate;
       else if (m.kind === 'wheel') E.z = m.phase + time * m.rate;
+      else if (m.kind === 'roll') E.x = m.phase + time * m.rate;
       else if (m.kind === 'ride') E.y = m.path!(time * m.rate + m.phase, M);
       else this.float(m, time, w, M, E);
       m.now.makeRotationFromEuler(E).setPosition(M);

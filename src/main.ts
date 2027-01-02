@@ -605,7 +605,7 @@ const KILL_LABELS: Record<string, string> = {
   drops: 'Places supplied', rings: 'Rings', poles: 'Poles rounded', fires: 'Fires put out', slot: 'Seconds in place', fine: 'Perfect ones',
   stars: 'Gold stars', boosts: 'Blue hoops', sondes: 'Instruments dropped', bonfires: 'Bonfires', rocks: 'Rocks shot',
   flares: 'Flares followed', landers: 'Landers woken', naps: 'Pterosaurs asleep', king: 'Kings asleep', pylons: 'Tight turns', turrets: 'Guns shot out', marks: 'Targets hit', photos: 'Photographs',
-  gems: 'Gold found', belts: 'Lifebelts', bags: 'Shopping bags', eggs: 'Golden eggs', ice: 'Ice crystals', leaves: 'Maple leaves', lanterns: 'Lanterns', flags: 'Flags', barns: 'Barns', balloons_: 'Balloons burst',
+  gems: 'Gold found', belts: 'Lifebelts', bags: 'Shopping bags', eggs: 'Golden eggs', ice: 'Ice crystals', leaves: 'Maple leaves', lanterns: 'Lanterns', keys: 'Winding keys', flags: 'Flags', barns: 'Barns', balloons_: 'Balloons burst',
 };
 
 /** Sortie report, biggest hauls first. */

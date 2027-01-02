@@ -571,6 +571,12 @@ export class Game {
       else if (kind === 'cluck') this.audio.chime([79, 76, 79, 86], 0.08, 'triangle', 0.07);
       else if (kind === 'honk') this.audio.chime([63, 58], 0.11, 'sawtooth', 0.045);
       else if (kind === 'neigh') this.audio.chime([82, 79, 81, 77, 79, 74, 70], 0.07, 'sawtooth', 0.035);
+      else if (kind === 'tick') this.audio.chime([91 + streak], 0.02, 'square', 0.022);
+      else if (kind === 'bell') for (const [n, long, loud] of [[38, 1.3, 1], [50, 1.1, 0.8], [53, 0.8, 0.6], [57, 0.6, 0.35], [62, 0.45, 0.4], [74, 0.2, 0.2]]) this.audio.chime([n], long, 'sine', loud * streak * 0.03);
+      else if (kind === 'ding') for (const [n, long, loud] of [[0, 0.55, 0.09], [12, 0.35, 0.05], [15, 0.22, 0.035], [24, 0.14, 0.025]]) this.audio.chime([60 + streak + n], long, 'sine', loud);
+      else if (kind === 'box') { this.audio.chime([72 + streak], 0.3, 'triangle', 0.05); this.audio.chime([91 + streak], 0.06, 'sine', 0.025); }
+      else if (kind === 'whistle') for (const n of [79, 83, 86]) this.audio.chime([n + streak], 0.34, 'triangle', 0.03);
+      else if (kind === 'cuckoo') this.audio.chime([79, 75], 0.26, 'triangle', 0.11);
       else if (kind === 'meow') this.audio.chime([69, 74, 72, 66], 0.1, 'sawtooth', 0.07);
       else this.audio.chime([52, 47], 0.12, 'triangle', 0.12);
     },

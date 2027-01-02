@@ -6,7 +6,7 @@ import type { Lamp, Piece } from './rooms';
 
 /** How a surface looks: the shader knows these by number. */
 export const LOOK = { plain: 0, steel: 1, oak: 2, gilt: 3, carpet: 4, check: 5, parquet: 6, coffer: 7, planks: 8, rust: 9, hull: 10, brass: 11, lamp: 12, night: 13, stained: 14, ice: 15, cloth: 16, tiles: 17, glass: 18, marble: 19, skylight: 20, concrete: 21, paint: 22, stripe: 23, goods: 24, books: 25, screen: 26, neon: 27, globe: 28, movie: 29, shutter: 30, brick: 31, facade: 32, asphalt: 33, rink: 34, mural: 35,
-  hide: 36, patch: 37, wool: 38, plume: 39, tabby: 40, hay: 41, litter: 42, board: 43, tin: 44, ground: 45, leaf: 46, pane: 47, mud: 48, pond: 49, stone: 50, shirt: 51, sign: 52 } as const;
+  hide: 36, patch: 37, wool: 38, plume: 39, tabby: 40, hay: 41, litter: 42, board: 43, tin: 44, ground: 45, leaf: 46, pane: 47, mud: 48, pond: 49, stone: 50, shirt: 51, sign: 52, gear: 53, dial: 54, house: 55, velvet: 56, moon: 57, spring: 58, leafy: 59, bark: 60 } as const;
 export type Look = keyof typeof LOOK;
 
 /** What the surfaces read, besides the time and the headlight; the level sets them once a frame. */
@@ -151,9 +151,9 @@ export class Skin {
   }
   piece(q: Piece): void {
     this.coat(q.look, q.color);
-    const from = this.pos.length / 3, c = Math.cos(q.yaw ?? 0), s = Math.sin(q.yaw ?? 0), ct = Math.cos(q.tip ?? 0), st = Math.sin(q.tip ?? 0);
+    const from = this.pos.length / 3, c = Math.cos(q.yaw ?? 0), s = Math.sin(q.yaw ?? 0), ct = Math.cos(q.tip ?? 0), st = Math.sin(q.tip ?? 0), cr = Math.cos(q.roll ?? 0), sr = Math.sin(q.roll ?? 0);
     const put = (u: number, v: number, w: number, nu: number, nv: number, nw: number): number => {
-      const turn = (a: number, b: number, e: number): [number, number, number] => { const y = b * ct - e * st, z = b * st + e * ct; return [a * c + z * s, y, -a * s + z * c]; };
+      const turn = (i: number, j: number, e: number): [number, number, number] => { const a = i * cr - j * sr, b = i * sr + j * cr, y = b * ct - e * st, z = b * st + e * ct; return [a * c + z * s, y, -a * s + z * c]; };
       const [x, y, z] = turn(u, v, w), [nx, ny, nz] = turn(nu, nv, nw);
       return this.put(q.x + x, q.y + y, q.z + z, nx, ny, nz);
     };

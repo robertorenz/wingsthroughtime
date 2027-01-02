@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BossKind } from './boss';
-import type { Inside, Voice } from './inside';
+import type { Inside, Tone, Voice } from './inside';
 import type { Mission } from './missions';
 import { MEDALS, seeded, type Medal } from './peace';
 import type { PlaneType } from './planes';
@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies and Real 3D: twenty-two flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies and Real 3D: twenty-three flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -63,6 +63,7 @@ export const RULES: Record<Land, Rule> = {
   sun: { icon: '❄️', unit: ['ice crystal', 'ice crystals'], lives: 5, free: true },
   river: { icon: '🍁', unit: ['maple leaf', 'maple leaves'], lives: 5, free: true },
   peak: { icon: '🏮', unit: ['lantern', 'lanterns'], lives: 5, free: true },
+  clock: { icon: '🗝️', unit: ['key', 'keys'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -151,11 +152,14 @@ export const STRANGE_SKIES: Mission[] = [
   level('peak', 'The White Mountain', 1965, 'twinotter', 'GET DOWN TO THE FROZEN SEA',
     'The far north on a clear day, with the sun low over the snow. Along the summit ridge, over the edge into the couloir, and down the glacier into its great crevasse, under the bridges of snow. Then the Blue Cave or the crevasses, and the long slope: snowballs as large as houses, and on some days an avalanche. Fly faster than it, or higher. After that the ice fall or the snowed-in forest, the Ice Palace where the polar bears live, and the sea. Space is faster, B is slower. In June 2016, in the middle of winter, a Twin Otter flew to the South Pole and brought out two sick people while a second one stood by on the coast.',
     { biome: 'steppe', time: 0.41 }, { land: 'peak', marks: [0, 35, 58] }),
+  level('clock', 'The Great Clock', 1909, 'bleriot', 'GET OUT UNDER THE GREAT BELL',
+    'Three minutes and a bit to twelve, and a clock as large as a town. In through the hole for its winding key, and then through the wheels themselves: between their spokes, under the anchor of the escapement and past five pendulums, each with its own time. Round and round into the mainspring and up through its eye. The carillon or the music box, the winding engine with its steam whistles, twice round the weights, the cuckoos or the parade, and out at the top under the great bell. It strikes twelve whether you are out or not. Space is faster, B is slower. Louis Blériot crossed the Channel in one of these in July 1909, in 36 minutes and without a compass.',
+    { biome: 'meadow', time: 0.6 }, { land: 'clock', marks: [0, 35, 58] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
 export const REAL_3D: { name: string; ids: Land[] }[] = [
-  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak'] },
+  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak', 'clock'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */
@@ -179,7 +183,7 @@ export interface StrangeWorld<R> {
   drop(o: THREE.Object3D): void;
   puff(at: THREE.Vector3, color: number, size: number, life: number, vel?: THREE.Vector3): void;
   burst(at: THREE.Vector3, color: number): void;
-  sound(kind: 'good' | 'miss' | 'boost' | 'meow' | 'lift' | 'roar' | 'screech' | 'beep' | Voice, streak: number): void;
+  sound(kind: 'good' | 'miss' | 'boost' | 'meow' | 'lift' | 'roar' | 'screech' | 'beep' | Voice | Tone, streak: number): void;
   earn(points: number, text: string | null, tally: string): void;
   say(text: string): void;
   /** The player has run into something. False if that did not count, so soon after the last time. */

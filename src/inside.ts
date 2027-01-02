@@ -28,6 +28,8 @@ export interface Stick { x: number; y: number; fast: boolean; slow: boolean }
 
 /** The voices of animals. */
 export type Voice = 'moo' | 'baa' | 'oink' | 'cluck' | 'honk' | 'neigh';
+/** What clocks and fairs sound like; for `ding` and `box` the streak is a note above middle C, for `bell` it is how loud, and for `tick` how high. */
+export type Tone = 'tick' | 'bell' | 'ding' | 'box' | 'whistle' | 'cuckoo';
 
 /** What such a level needs from the game; the tests have one of their own. */
 export interface World {
@@ -35,7 +37,7 @@ export interface World {
   now(): number;
   hurt(): boolean;
   say(text: string): void;
-  sound(kind: 'good' | 'miss' | 'boost' | 'lift' | 'screech' | 'roar' | Voice, streak: number): void;
+  sound(kind: 'good' | 'miss' | 'boost' | 'lift' | 'screech' | 'roar' | Voice | Tone, streak: number): void;
   puff(at: V3, color: number, size: number, life: number, vel?: V3): void;
   mend(): boolean;
   /** One of the things to collect has been taken. */
