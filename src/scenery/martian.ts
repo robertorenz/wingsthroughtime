@@ -101,6 +101,12 @@ export const heartGeometry = (): THREE.BufferGeometry => join([[new Mason().coat
 /** One of the five plates that cover the heart; it turns about its outer edge. */
 export const petalGeometry = (): THREE.BufferGeometry => join([[new Mason().coat('metal', 0x7a5d38).quad([-0.21, 0, 0], [0.21, 0, 0], [0.02, -0.07, -0.36], [-0.02, -0.07, -0.36]).quad([0.21, 0.03, 0], [-0.21, 0.03, 0], [-0.02, -0.03, -0.36], [0.02, -0.03, -0.36])]]);
 
+/** A saucer, as the radar saw them in 1952: nine metres across the rim. */
+export function saucerGeometry(): THREE.BufferGeometry {
+  const m = new Mason().coat('metal', 0xaab2b6).turned(0, 0, 0, [[1.6, -1.5], [5.4, -0.9], [8.4, -0.25], [8.9, 0], [8.4, 0.3], [5, 1.1], [3, 1.6]], 30).coat('metal', 0xa88246).turned(0, 0, 0, [[8.7, -0.18], [9.4, 0], [8.7, 0.18]], 30).coat('glow', 0xbfffd0).turned(0, 1.5, 0, [[2.9, 0], [2.6, 1.1], [1.5, 1.9], [0, 2.2]], 18).coat('glow', GREEN).turned(0, 0, 0, [[0, -1.9], [1.5, -1.75], [1.7, -1.4]], 16);
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * PI * 2; m.coat('glow', i % 2 ? 0xffb04a : GREEN).ball(sin(a) * 6.9, -0.75, cos(a) * 6.9, 0.6, 0.4, 7); }
+  return m.geometry();
+}
 /** The one that flies: a flat thing like a ray in the sea, 15 metres from tip to tip. */
 export function mantaGeometry(): THREE.BufferGeometry {
   const m = new Mason(), n = 22, w = 7.6, edge = (u: number): [number, number] => { const a = abs(u); return [-3.1 + 6.4 * a ** 1.7, 3.5 * (1 - a) ** 0.62 + 2.9 * a ** 1.4]; }, rows = [0, 0.08, 0.25, 0.5, 0.78, 1];

@@ -328,6 +328,11 @@ whole city to fight over, and one goes where one is needed. Open from the start,
 | Level | What it is | Aircraft | Medals |
 | --- | --- | --- | --- |
 | Martians over London | In the book by H. G. Wells, of 1898, nobody had anything that could fly. Now it is 1917, and somebody has. Five acts at dusk over the Thames: cylinders fall and tripods climb out of them; flying machines come in over the barrage balloons; HMS Thunder Child steams up through Tower Bridge and needs cover; smoke throwers fill the streets with black smoke; and at last the Queen rises out of the river, on five legs and as high as a cathedral. Shoot out her five lungs, then get underneath and shoot her heart. | S.E.5a | any win, then how much of London is left |
+| Martians over New York | The night before Halloween, 1938, when Orson Welles put the Martians on the wireless. This time it is not a play. From the harbour past Liberty and between the towers: tripods in Central Park, flying machines over Broadway, the Normandie leaving with four thousand children aboard and no guns, black smoke on Wall Street, and a spider with eight legs that walks out of the East River and climbs the Empire State Building. Shoot the five boilers on its back, then the heart at its tail. | P-26 Peashooter | any win, then how much of New York is left |
+| Martians over San Francisco | December 1942, with fog in the Golden Gate and something walking through the water under it. The cruiser San Francisco is on her way home and needs cover, and the Kraken takes hold of the bridge. Shoot the bulbs on its six arms before it pulls the bridge down; the arms it has left over are for whoever flies. Then the eye. | P-38 Lightning | any win, then how much of San Francisco is left |
+| Martians over Chicago | The winter of 1943: ice on the lake, snow on the roofs, trains going round the Loop. USS Wolverine, a paddle steamer with a flight deck on which the Navy really trained its pilots, has to get through. Then a great wheel in the clouds lets down a tornado that pulls at the aircraft and tears up the streets. Shoot the six engines that fly round it, then the heart under the wheel. | Wildcat | any win, then how much of Chicago is left |
+| Martians over Washington | July 1952, on a clear day, when the radar at National Airport followed objects over the capital that nobody could explain. Saucers first, then tripods on the Mall, then the President's aircraft takes off and wants company. Last comes the mothership, three hundred metres across, which goes from one great building to the next and burns straight down. Shoot the eight generators under its rim, then fly under it and shoot the reactor. | F-86 Sabre | any win, then how much of Washington is left |
+| Martians over Mexico City | 1956, in the evening: in over the canals of Xochimilco, with the Torre Latinoamericana just finished and Popocatépetl awake. The night train has to reach its station, the volcano throws rocks, and under the Zócalo lies a feathered serpent of metal, two hundred metres long. Put out the seven suns on its back, then shoot into its open jaws when it comes for you. | P-47 Thunderbolt | any win, then how much of Mexico City is left |
 
 | Key | What it does |
 | --- | --- |
@@ -339,15 +344,24 @@ whole city to fight over, and one goes where one is needed. Open from the start,
 
 Brackets show what there is to shoot at and how far off it is, a small ring where to aim at something that moves, and arrows
 what is out of sight. A tripod gathers itself for a moment before it fires its heat-ray, which is the time to turn away. Burning
-landmarks cost London, and at nothing it is lost. A gasholder takes everything near it along. Crates on parachutes mend a hit and
+landmarks cost the city, and at nothing it is lost. A gasholder takes everything near it along. Crates on parachutes mend a hit and
 fill the rockets, and one hit is mended after every act.
 
 `src/hunter.ts` has what such a level needs whatever it is about: guns, heat, rockets, the sights, the radar, fire and
-explosions. `src/flyer.ts` is the flying that it shares with Real 3D. `src/martians.ts` has the five acts and the enemies,
-`src/scenery/london.ts` the city (the Thames with its bridges, Parliament, the Abbey, St Paul's, the Tower and some two thousand
-blocks of houses), `src/scenery/martian.ts` the machines and how they walk, `src/scenery/mason.ts` walls, windows and how they burn,
-and `src/scenery/sparks.ts` smoke, fire, tracers and rays. A new one extends `Hunter` and belongs in `SHOOTERS` in `src/strange.ts`.
-London is not to scale: the sights stand closer together than they do, and the Crystal Palace has been moved a long way.
+explosions. `src/flyer.ts` is the flying that it shares with Real 3D. `src/war.ts` is the battle that
+all the cities have in common: cylinders, tripods, flying machines, rays, smoke, friends and crates, and `src/ally.ts` whoever has to be
+covered. Each city is a `Plan` with its acts, its weather and its last enemy: `src/martians.ts` (London), `src/newyork.ts`,
+`src/frisco.ts`, `src/chicago.ts`, `src/washington.ts` and `src/mexico.ts`. The last enemies are in `src/queen.ts`, `src/spider.ts`,
+`src/kraken.ts`, `src/twister.ts`, `src/mothership.ts` and `src/serpent.ts`.
+
+The cities themselves are in `src/scenery/` under the same names (London's in `london.ts`), on top of `city.ts`, which has coasts, hills,
+streets, bridges and what one can fly into. `blocks.ts` has the houses, `vessels.ts` the ships, the train and the airliner, `fog.ts` the fog,
+`martian.ts` the machines and how they walk, `mason.ts` walls, windows, snow and how they burn, and `sparks.ts` smoke, fire, tracers and
+rays. A new city extends `Coast`, gets a `Plan`, and belongs in `SHOOTERS` in `src/strange.ts`.
+
+No city is to scale: the sights stand closer together than they do. The Crystal Palace has been moved a long way, and so has the Pyramid
+of the Sun, which is at Teotihuacan. Popocatépetl is nearer and on the wrong side of town, and the tower of the National Cathedral in
+Washington was not finished until 1964.
 
 Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
 night, the bonfires and the Breguet are the game's own. Whiteout was inspired by the flight that fetched a sick doctor

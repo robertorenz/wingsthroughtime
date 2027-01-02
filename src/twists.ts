@@ -6,6 +6,8 @@ import { martians as london } from './martians';
 import { newyork } from './newyork';
 import { frisco } from './frisco';
 import { chicago } from './chicago';
+import { washington } from './washington';
+import { mexico } from './mexico';
 import { fair } from './midnight';
 import { farm } from './farm';
 import { mall } from './mall';
@@ -629,7 +631,7 @@ const circus: Make = (o) => ({
   mood: () => ({ ...DAY, top: 0x3f7fc0, hor: 0xf0e3c4, sunColor: 0xffe6b4, glow: 0.6 }),
 });
 
-export const TWISTS: Record<Late, Make> = { ice, mars, isles, jungle, race, side, night, pacific, savanna, circus, caves, titanic, mall, farm, sun, river, peak, clock, dinos, fair, london, newyork, frisco, chicago };
+export const TWISTS: Record<Late, Make> = { ice, mars, isles, jungle, race, side, night, pacific, savanna, circus, caves, titanic, mall, farm, sun, river, peak, clock, dinos, fair, london, newyork, frisco, chicago, washington, mexico };
 
 // ---------------------------------------------------------------- where everything stands
 
@@ -712,7 +714,7 @@ export const PLACES: Record<Late, (rnd: () => number) => Thing[]> = {
   clock: () => [],
   dinos: () => [],
   fair: () => [],
-  london: () => [], newyork: () => [], frisco: () => [], chicago: () => [],
+  london: () => [], newyork: () => [], frisco: () => [], chicago: () => [], washington: () => [], mexico: () => [],
   savanna: (rnd) => {
     const list: Thing[] = [], what: [W.Beast, string, number][] = [['zebra', 'ZEBRA', 27], ['elephant', 'ELEPHANTS', 22], ['giraffe', 'GIRAFFES', 24], ['flamingo', 'FLAMINGOS', 30], ['lion', 'LIONS', 20], ['rhino', 'RHINOS', 19]];
     for (let i = 0; i < 18; i++) {

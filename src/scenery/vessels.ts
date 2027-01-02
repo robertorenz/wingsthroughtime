@@ -70,3 +70,17 @@ export function express(): THREE.Group {
   C.forEach((c, i) => { const z = -28 + i * 19; m.coat('plain', c).box(0, 1.1, z, 3.1, 1.7, 17.6).coat('lamp', 0xffd28a).box(0, 2.8, z, 3, 1.1, 16.6).coat('plain', c).box(0, 3.9, z, 3.1, 0.5, 17.6).coat('slate', 0x4a4238).gable(0, 4.4, z, 17.6, 0.8, 3.2, ['plain', c], PI / 2); for (const q of [-6, 6]) m.coat('iron', K).box(0, 0.3, z + q, 2.6, 0.9, 3); });
   const q = mesh(m); q.scale.setScalar(1.7); g.add(q); return g;
 }
+
+/** An airliner with four engines, as the President had; the propellers turn. */
+export function airliner(): { ship: THREE.Group; props: THREE.Group } {
+  const m = new Mason(), g = new THREE.Group(), props = new THREE.Group(), S = 0xd4d8da, B = 0x2c5f8a;
+  m.coat('metal', S).bar([0, 0, -15], [0, 0, 9], 2.1, 16).bar([0, 0, 9], [0, 1, 20], 2.1, 16, 0.4).bar([0, -0.1, -15], [0, -0.3, -19], 2.1, 16, 0.5).coat('plain', B).bar([0, 0.35, -15.4], [0, 0.35, 8.8], 2.12, 16).coat('metal', S).bar([0, 0.62, -15.2], [0, 0.62, 9], 2, 16).bar([0, -0.3, -15.3], [0, -0.3, 9], 2.12, 16);
+  for (const e of [-1, 1]) {
+    const q = (x: number, y: number, z: number): P3 => [e * x, y, z], wing = (a: P3, b: P3, c: P3, d: P3, t: number): void => { const up = (p: P3, k: number): P3 => [p[0], p[1] + k, p[2]]; if (e > 0) m.quad(up(a, t), up(b, t), up(c, t), up(d, t)).quad(up(d, -t), up(c, -t), up(b, -t), up(a, -t)).quad(up(c, -t), up(d, -t), up(d, t), up(c, t)).quad(up(a, -t), up(b, -t), up(b, t), up(a, t)); else m.quad(up(d, t), up(c, t), up(b, t), up(a, t)).quad(up(a, -t), up(b, -t), up(c, -t), up(d, -t)).quad(up(d, -t), up(c, -t), up(c, t), up(d, t)).quad(up(b, -t), up(a, -t), up(a, t), up(b, t)); };
+    m.coat('metal', S); wing(q(1, -1, 2.6), q(18, 0.6, 0.6), q(18, 0.6, -1.4), q(1, -1, -4), 0.28); wing(q(0.4, 1.2, 19.5), q(7, 1.8, 19), q(7, 1.8, 17.4), q(0.4, 1.2, 16), 0.14);
+    for (const x of [5.6, 10.8]) { m.coat('metal', 0xb9bfc2).bar([e * x, -0.5 + x * 0.05, -6.4], [e * x, -0.5 + x * 0.05, 1], 0.95, 12, 0.4); const p = new THREE.Group(), b = new Mason().coat('plain', 0x2a2c2e); for (let i = 0; i < 3; i++) { const a = (i / 3) * PI * 2; b.bar([0, 0, 0], [sin(a) * 2.2, cos(a) * 2.2, 0], 0.16, 4, 0.1); } b.coat('plain', 0xd8a02a).bar([0, 0, 0.3], [0, 0, -0.7], 0.3, 8, 0.05); p.add(mesh(b)); p.position.set(e * x, -0.5 + x * 0.05, -6.7); props.add(p); }
+    for (let z = -12; z < 9; z += 1.5) m.coat('lamp', 0x5a6a72).box(e * 2.06, 0.3, z, 0.12, 0.6, 0.6);
+  }
+  m.coat('metal', S).quad([0.14, 1.4, 19.6], [0.14, 1.4, 15], [0.14, 6.6, 18.4], [0.14, 6.6, 20.2]).quad([-0.14, 1.4, 15], [-0.14, 1.4, 19.6], [-0.14, 6.6, 20.2], [-0.14, 6.6, 18.4]).coat('glow', 0x24303a).box(0, 0.9, -16.1, 2.4, 0.8, 1.4);
+  const whole = mesh(m); g.add(whole, props); g.scale.setScalar(1.5); const out = new THREE.Group(); out.add(g); return { ship: out, props };
+}

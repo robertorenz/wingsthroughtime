@@ -9,7 +9,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies, Real 3D and World Against the Martians: twenty-six flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies, Real 3D and World Against the Martians: thirty-one flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -70,7 +70,7 @@ export const RULES: Record<Land, Rule> = {
   clock: { icon: '🗝️', unit: ['key', 'keys'], lives: 5, free: true },
   dinos: { icon: '🟠', unit: ['piece of amber', 'pieces of amber'], lives: 5, free: true },
   fair: { icon: '🎟️', unit: ['ticket', 'tickets'], lives: 5, free: true },
-  london: city('🏛️', 'London'), newyork: city('🗽', 'New York'), frisco: city('🌁', 'San Francisco'), chicago: city('🌬️', 'Chicago'),
+  london: city('🏛️', 'London'), newyork: city('🗽', 'New York'), frisco: city('🌁', 'San Francisco'), chicago: city('🌬️', 'Chicago'), washington: city('🦅', 'Washington'), mexico: city('🌋', 'Mexico City'),
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -180,6 +180,12 @@ export const STRANGE_SKIES: Mission[] = [
   level('chicago', 'Martians over Chicago', 1943, 'wildcat', 'SAVE WHAT YOU CAN OF CHICAGO',
     'Lake Michigan is frozen along the shore, the Navy is training on a paddle steamer with a flight deck, and the clouds have begun to turn.',
     { biome: 'meadow', time: 0.3 }, { land: 'chicago', armed: true, marks: [0, 55, 72] }),
+  level('washington', 'Martians over Washington', 1952, 'f86', 'SAVE WHAT YOU CAN OF WASHINGTON',
+    'In July 1952 the radar at National Airport followed objects over the capital that nobody could explain. Now they have come down to be looked at.',
+    { biome: 'meadow', time: 0.35 }, { land: 'washington', armed: true, marks: [0, 55, 72] }),
+  level('mexico', 'Martians over Mexico City', 1956, 'p47', 'SAVE WHAT YOU CAN OF MEXICO CITY',
+    'The tallest tower in Latin America has just been finished, Popocatépetl is awake, and something very old lies under the great square.',
+    { biome: 'meadow', time: 0.55 }, { land: 'mexico', armed: true, marks: [0, 55, 72] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
@@ -189,7 +195,7 @@ export const REAL_3D: { name: string; ids: Land[] }[] = [
 
 /** World Against the Martians: shooters in full 3D, where one flies where one likes, and hunts. */
 export const SHOOTERS: { name: string; ids: Land[] }[] = [
-  { name: 'The cities', ids: ['london', 'newyork', 'frisco', 'chicago'] },
+  { name: 'The cities', ids: ['london', 'newyork', 'frisco', 'chicago', 'washington', 'mexico'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */
