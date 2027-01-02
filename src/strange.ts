@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BossKind } from './boss';
-import type { Inside } from './inside';
+import type { Inside, Voice } from './inside';
 import type { Mission } from './missions';
 import { MEDALS, seeded, type Medal } from './peace';
 import type { PlaneType } from './planes';
@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies and Real 3D: eighteen flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies and Real 3D: nineteen flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -59,6 +59,7 @@ export const RULES: Record<Land, Rule> = {
   caves: { icon: '🔶', unit: ['gem', 'gems'], lives: 5, free: true },
   titanic: { icon: '🛟', unit: ['lifebelt', 'lifebelts'], lives: 5, free: true },
   mall: { icon: '🛍️', unit: ['bag', 'bags'], lives: 5, free: true },
+  farm: { icon: '🥚', unit: ['golden egg', 'golden eggs'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -135,11 +136,14 @@ export const STRANGE_SKIES: Mission[] = [
   level('mall', 'The Giant Mall', 1986, 'cub', 'FLY FROM THE FRONT DOORS TO THE FAR END BEFORE IT CLOSES',
     'A shopping mall ten times as large as it should be, and everybody has gone home. In at the front doors, along three floors of shops, through the toy shop and up the moving stairs of a department store. Then books or electronics, around the carousel in the food court, across a cinema, and up the clock tower to a fair with a roller coaster. The way out is through the supermarket and the garage. The mall closes in five minutes; after that only half the lights stay on. Space is faster, B is slower, and the map shows your floor. Every shop in it is made up.',
     { biome: 'meadow', time: 0.45 }, { land: 'mall', marks: [0, 35, 58] }),
+  level('farm', 'The Giant’s Farm', 1966, 'agwagon', 'CROSS THE FARM BEFORE THE GIANT WAKES UP',
+    'A farm fifty times as large as life. The cows are as tall as a cathedral, and you fly under them. Through the cowshed between two rows of swishing tails, then the hen house or the pigsty, under a tractor, past the noses in the stable and up through a hatch into the hayloft. After that it is the cornfield or the duck pond, a flock of sheep that jump to be counted, and the farmer himself, asleep under his oak. Space is faster, B is slower. He wakes in five minutes, and sooner for every bump. The AGwagon is a real farm aircraft: it carried about a thousand litres of spray in its nose.',
+    { biome: 'meadow', time: 0.1 }, { land: 'farm', marks: [0, 35, 58] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
 export const REAL_3D: { name: string; ids: Land[] }[] = [
-  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall'] },
+  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */
@@ -163,7 +167,7 @@ export interface StrangeWorld<R> {
   drop(o: THREE.Object3D): void;
   puff(at: THREE.Vector3, color: number, size: number, life: number, vel?: THREE.Vector3): void;
   burst(at: THREE.Vector3, color: number): void;
-  sound(kind: 'good' | 'miss' | 'boost' | 'meow' | 'lift' | 'roar' | 'screech' | 'beep', streak: number): void;
+  sound(kind: 'good' | 'miss' | 'boost' | 'meow' | 'lift' | 'roar' | 'screech' | 'beep' | Voice, streak: number): void;
   earn(points: number, text: string | null, tally: string): void;
   say(text: string): void;
   /** The player has run into something. False if that did not count, so soon after the last time. */

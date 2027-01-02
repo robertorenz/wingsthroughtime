@@ -26,13 +26,16 @@ const STEEPEST = 1.38, TURN = 1.35, TILT = 1.15;
 
 export interface Stick { x: number; y: number; fast: boolean; slow: boolean }
 
+/** The voices of animals. */
+export type Voice = 'moo' | 'baa' | 'oink' | 'cluck' | 'honk' | 'neigh';
+
 /** What such a level needs from the game; the tests have one of their own. */
 export interface World {
   at: V3;
   now(): number;
   hurt(): boolean;
   say(text: string): void;
-  sound(kind: 'good' | 'miss' | 'boost' | 'lift' | 'screech', streak: number): void;
+  sound(kind: 'good' | 'miss' | 'boost' | 'lift' | 'screech' | Voice, streak: number): void;
   puff(at: V3, color: number, size: number, life: number, vel?: V3): void;
   mend(): boolean;
   /** One of the things to collect has been taken. */
@@ -79,6 +82,8 @@ export abstract class Inside<R extends Route = Route, P extends Place = Place> {
   private nextMap = 0;
   /** How far one can see. */
   readonly sight: number = 900;
+  /** In daylight: how far round about things cast shadows. */
+  readonly shade: number = 0;
   /** Nobody gets higher than this. */
   protected lid = Infinity;
   /** What lies further up or down than this is not on the map. */

@@ -5,7 +5,8 @@ import type { Lamp, Piece } from './rooms';
 /** What the surfaces of a building are made of, and how its parts become meshes. */
 
 /** How a surface looks: the shader knows these by number. */
-export const LOOK = { plain: 0, steel: 1, oak: 2, gilt: 3, carpet: 4, check: 5, parquet: 6, coffer: 7, planks: 8, rust: 9, hull: 10, brass: 11, lamp: 12, night: 13, stained: 14, ice: 15, cloth: 16, tiles: 17, glass: 18, marble: 19, skylight: 20, concrete: 21, paint: 22, stripe: 23, goods: 24, books: 25, screen: 26, neon: 27, globe: 28, movie: 29, shutter: 30, brick: 31, facade: 32, asphalt: 33, rink: 34, mural: 35 } as const;
+export const LOOK = { plain: 0, steel: 1, oak: 2, gilt: 3, carpet: 4, check: 5, parquet: 6, coffer: 7, planks: 8, rust: 9, hull: 10, brass: 11, lamp: 12, night: 13, stained: 14, ice: 15, cloth: 16, tiles: 17, glass: 18, marble: 19, skylight: 20, concrete: 21, paint: 22, stripe: 23, goods: 24, books: 25, screen: 26, neon: 27, globe: 28, movie: 29, shutter: 30, brick: 31, facade: 32, asphalt: 33, rink: 34, mural: 35,
+  hide: 36, patch: 37, wool: 38, plume: 39, tabby: 40, hay: 41, litter: 42, board: 43, tin: 44, ground: 45, leaf: 46, pane: 47, mud: 48, pond: 49, stone: 50, shirt: 51, sign: 52 } as const;
 export type Look = keyof typeof LOOK;
 
 /** What the surfaces read, besides the time and the headlight; the level sets them once a frame. */
@@ -28,12 +29,14 @@ export const HAZE = `uniform vec3 uAir; uniform float uThick;
   vec3 haze(vec3 c, float d){ float f = d * uThick; return mix(c, uAir, 1.0 - exp(-f * f)); }
   vec3 film(vec3 c){ return 1.0 - exp(-c * 1.3); }`;
 
-/** Every solid surface of a building. `kind` is a number from `LOOK` and how open a corner is; the patterns are in its own metres. `own` is shader code for what only this one has: holes to leave out, more looks, and functions for them. */
-export const plateMat = (name: string, own: { hole?: string; looks?: string; more?: string } = {}): THREE.ShaderMaterial => once(`plate ${name}`, () => (grain(), new THREE.ShaderMaterial({
-  uniforms: indoor,
-  vertexShader: `attribute vec3 tint, glow; attribute vec2 kind; varying vec3 vW, vN, vL, vM, vTint, vGlow; varying vec2 vKind;
-    void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = mat3(modelMatrix) * normal; vL = position; vM = normal; vTint = tint; vGlow = glow; vKind = kind; gl_Position = projectionMatrix * viewMatrix * w; }`,
-  fragmentShader: `varying vec3 vW, vN, vL, vM, vTint, vGlow; varying vec2 vKind; uniform vec3 uHead, uHeadDir; uniform float uPower, uTime, uOpen; uniform vec3 uRoom, uSky; uniform sampler2D uGrain; ${HAZE}
+/** Every solid surface of a building. `kind` is a number from `LOOK` and how open a corner is; the patterns are in its own metres. `own` is shader code for what only this one has: holes to leave out, more looks, and functions for them. With `sun` it
+ * is out in daylight, with the shadows that the game casts; with `open` it always is outside or inside, wherever one looks from. */
+export const plateMat = (name: string, own: { hole?: string; looks?: string; more?: string; sun?: string; open?: 0 | 1; reads?: Record<string, THREE.IUniform> } = {}): THREE.ShaderMaterial => once(`plate ${name}`, () => (grain(), new THREE.ShaderMaterial({
+  uniforms: { ...(own.sun ? THREE.UniformsUtils.clone(THREE.UniformsLib.lights) : {}), ...indoor, ...own.reads }, lights: !!own.sun,
+  vertexShader: `${own.sun ? '#include <common>\n#include <shadowmap_pars_vertex>\n' : ''}attribute vec3 tint, glow; attribute vec2 kind; varying vec3 vW, vN, vL, vM, vTint, vGlow; varying vec2 vKind; flat varying float vSeed, vLook;
+    void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = mat3(modelMatrix) * normal; vL = position; vM = normal; vTint = tint; vGlow = glow; vSeed = floor(kind.y * 0.5); vLook = kind.x; vKind = vec2(kind.x, kind.y - vSeed * 2.0); gl_Position = projectionMatrix * viewMatrix * w;
+      ${own.sun ? 'vec3 transformedNormal = normalMatrix * normal; vec4 worldPosition = w;\n#include <shadowmap_vertex>\n' : ''}}`,
+  fragmentShader: `${own.sun ? '#include <common>\n#include <bsdfs>\n#include <lights_pars_begin>\n#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>\n' : ''}varying vec3 vW, vN, vL, vM, vTint, vGlow; varying vec2 vKind; flat varying float vSeed, vLook; uniform vec3 uHead, uHeadDir; uniform float uPower, uTime${own.open === undefined ? ', uOpen' : `; const float uOpen = ${own.open}.0`}; uniform vec3 uRoom, uSky; uniform sampler2D uGrain; ${HAZE}
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     ${own.more ?? ''}
     float seam(float u, float every, float w){ float d = abs(fract(u / every + 0.5) - 0.5) * every, f = fwidth(u) + 1e-4; return (1.0 - smoothstep(w, w + f * 1.5, d)) * min(1.0, w * 2.5 / f); }
@@ -42,7 +45,7 @@ export const plateMat = (name: string, own: { hole?: string; looks?: string; mor
       ${own.hole ?? ''}
       vec3 a = abs(vM), c = vTint, self = vec3(0.0); vec2 u = a.y > 0.7 ? vL.xz : a.x > a.z ? vL.zy : vL.xy;
       vec3 eye = cameraPosition - vW; float far = length(eye); eye /= far;
-      float near = clamp(1.0 - far / 190.0, 0.0, 1.0), h = 0.0, gloss = 0.15; int k = int(vKind.x + 0.5); bool flat_ = a.y > 0.7;
+      float near = clamp(1.0 - far / 190.0, 0.0, 1.0), h = 0.0, gloss = 0.15; int k = int(vLook + 0.5); bool flat_ = a.y > 0.7;
       float dirt = texture2D(uGrain, u / 47.0).a, grit = texture2D(uGrain, u / 9.0).b;
       if (k == ${LOOK.plain}) { c *= 0.82 + 0.3 * texture2D(uGrain, vec2(u.x / 2.5, u.y / 21.0)).b; gloss = 0.25; }
       else if (k == ${LOOK.steel} || k == ${LOOK.rust}) {
@@ -94,7 +97,7 @@ export const plateMat = (name: string, own: { hole?: string; looks?: string; mor
       else { self = vTint * 0.32 * uPower * (1.0 - uOpen * 0.5); c *= 0.5; gloss = 1.0; }
       vec3 n = bend(normalize(vN), h * (1.0 - smoothstep(60.0, 190.0, far))), l = uHead - vW; float d = length(l); l /= d;
       float lamp = (smoothstep(0.62, 0.95, dot(-l, uHeadDir)) * 1.5 + 0.16) / (1.0 + d * d / 3200.0), nook = vKind.y, edge = pow(1.0 - max(dot(n, eye), 0.0), 4.0);
-      vec3 light = vec3(1.0, 0.93, 0.8) * lamp * (max(dot(n, l), 0.0) * 0.9 + 0.1) + vGlow * uPower * (0.35 + 0.65 * nook) * (0.75 + 0.25 * dot(n, normalize(vN))) + mix(uRoom, uSky * (0.8 + 0.5 * n.y), uOpen) * (0.5 + 0.5 * nook);
+      vec3 light = vec3(1.0, 0.93, 0.8) * lamp * (max(dot(n, l), 0.0) * 0.9 + 0.1) + vGlow * uPower * (0.35 + 0.65 * nook) * (0.75 + 0.25 * dot(n, normalize(vN))) + mix(uRoom, uSky * (0.8 + 0.5 * n.y), uOpen) * (0.5 + 0.5 * nook)${own.sun ? ` + ${own.sun}` : ''};
       vec3 o = c * light + self + vec3(1.0, 0.93, 0.8) * pow(max(dot(n, normalize(l + eye)), 0.0), 60.0) * lamp * gloss * 0.7;
       o += vGlow * uPower * gloss * (edge * 0.35 + 0.03);
       if (k == ${LOOK.brass}) o += c * vGlow * uPower * pow(max(0.0, dot(reflect(-eye, n), normalize(vec3(0.2, 1.0, 0.1)))), 3.0) * 1.3;

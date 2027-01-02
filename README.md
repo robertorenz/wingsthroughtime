@@ -254,6 +254,7 @@ open from the start, with lent aircraft and no end to the fuel.
 | The Hollow Mountain | Down a canyon and through a system of caves to daylight. In and around stalactites and stalagmites, two forks, a plunge, a black lake, waterfalls and a roof that comes down | Extra 300 | reaching the end, then gold crystals |
 | The Giant Titanic | A Titanic ten times the real size, going down. In through a cargo hatch, along Scotland Road under its closing doors, up around the Grand Staircase, through the ballroom, round the lift shaft, between the boilers and the engines, and out of the fourth funnel. Two forks, chandeliers and a grand piano on the loose | Deperdussin | getting out, then lifebelts |
 | The Giant Mall | A shopping mall ten times the real size, from the front doors to the garage. Up three floors of shop fronts, through a toy shop and a department store, past a carousel, across a cinema, twice round a clock tower and down through an indoor fair with a roller coaster. Two forks: books or electronics, arcade or ice rink. At closing time the lights go down | Piper Cub | getting out, then shopping bags |
+| The Giant's Farm | A farm fifty times as large as life, on a summer's morning. Under the cows, through the cowshed between two rows of tails, under a tractor and a parade of geese, past the horses, up through a hatch into the hayloft and out of its door, past sheep that jump to be counted, and over the farmer asleep under his oak. Two forks: hen house or pigsty, cornfield or duck pond. He wakes in five minutes, and sooner for every bump, but he only wants to wave | Cessna AGwagon | getting across, then golden eggs |
 
 These levels work differently from everything else: elsewhere the land scrolls towards an aircraft that moves
 up, down and sideways, while here the land stays put and the aircraft flies through it. `src/inside.ts` has what they
@@ -281,6 +282,12 @@ For The Giant Mall, `src/scenery/mall.ts` has the rooms, the way and the furnitu
 `src/scenery/stores.ts` the look, and `src/mall.ts` the rules and the closing time. To add a shop, add a line to `SHOPS`
 with its name, its colors and what it sells: the sign and the goods behind the window follow from that. All the shop
 names are made up.
+
+For The Giant's Farm, `src/scenery/farm.ts` has the way, the barns (`BARNS`, `ROOMS`) and where every animal stands,
+`src/scenery/acres.ts` the look, from hides and feathers to grass and corn, and `src/farm.ts` the rules. The animals have
+no model files: `src/scenery/beasts.ts` describes each one as rods and eggs that melt into one another, in metres as in life,
+and `src/scenery/flesh.ts` cuts the surface from that, a little in every frame. The aircraft is checked against the same
+shape, so one can fly between the legs of a cow. To add an animal to the herd, add a `put` line in `farm.ts`.
 
 Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
 night, the bonfires and the Breguet are the game's own. Whiteout was inspired by the flight that fetched a sick doctor

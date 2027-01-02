@@ -100,7 +100,7 @@ export abstract class Building<Z extends string = string> extends Route<Z> {
   /** The movers close by. */
   private live: Mover[] = [];
   /** While the way is being laid, all the room that the movers need counts as solid. */
-  private laying = true;
+  protected laying = true;
   private solid: Piece[];
 
   /** `tilt` is from the building's own measure to the world's. */

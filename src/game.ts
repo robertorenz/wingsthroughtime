@@ -565,6 +565,12 @@ export class Game {
       else if (kind === 'roar') this.audio.chime([38, 33, 36, 29], 0.2, 'sawtooth', 0.16);
       else if (kind === 'screech') this.audio.chime([86, 91, 84], 0.09, 'sawtooth', 0.05);
       else if (kind === 'beep') this.audio.chime([76 + streak], 0.05, 'square', 0.06);
+      else if (kind === 'moo') this.audio.chime([46, 45, 43, 42, 40], 0.17, 'sawtooth', 0.05);
+      else if (kind === 'baa') this.audio.chime([62, 60, 62, 60, 62, 59], 0.06, 'sawtooth', 0.04);
+      else if (kind === 'oink') this.audio.chime([45, 51, 43], 0.08, 'sawtooth', 0.05);
+      else if (kind === 'cluck') this.audio.chime([79, 76, 79, 86], 0.08, 'triangle', 0.07);
+      else if (kind === 'honk') this.audio.chime([63, 58], 0.11, 'sawtooth', 0.045);
+      else if (kind === 'neigh') this.audio.chime([82, 79, 81, 77, 79, 74, 70], 0.07, 'sawtooth', 0.035);
       else if (kind === 'meow') this.audio.chime([69, 74, 72, 66], 0.1, 'sawtooth', 0.07);
       else this.audio.chime([52, 47], 0.12, 'triangle', 0.12);
     },
@@ -947,12 +953,20 @@ export class Game {
   private aimSun(cycle: number): void {
     const dir = sunDirection(cycle, world.uSunDir.value);
     // The light stays a little above the sun you see, or shadows would run on for ever.
-    this.sun.position.set(dir.x, Math.max(dir.y, 0.34), dir.z).normalize().multiplyScalar(320).add(this.sun.target.position);
+    const wide = this.odd.cave?.shade ?? 0, at = this.sun.target.position, light = this.sun.position.set(dir.x, Math.max(dir.y, 0.34), dir.z).normalize();
+    if (wide) { // in steps of one dot of the shadow map, or the edges of all shadows would crawl
+      const right = new THREE.Vector3(light.z, 0, -light.x).normalize(), up = light.clone().cross(right), dot = (wide * 2) / 2048;
+      for (const v of [right, up]) { const d = at.dot(v); at.addScaledVector(v, Math.round(d / dot) * dot - d); }
+    }
+    light.multiplyScalar(wide ? wide * 1.6 : 320).add(at);
     const cam = this.sun.shadow.camera;
-    const top = dir.z > 0 ? 300 : 160;
-    if (cam.top !== top) {
+    const top = wide || (dir.z > 0 ? 300 : 160), side = wide || 160;
+    if (cam.top !== top || cam.right !== side) {
       cam.top = top;
-      cam.bottom = top - 460;
+      cam.bottom = wide ? -wide : top - 460;
+      cam.left = -side;
+      cam.right = side;
+      cam.far = wide ? wide * 3.2 : 760;
       cam.updateProjectionMatrix();
     }
   }
@@ -1051,7 +1065,7 @@ export class Game {
     this.sun.color.set(0xfff2dd).lerp(new THREE.Color(0xff9a5a), dusk * 0.7).lerp(new THREE.Color(0xb9cdf0), d < 0.05 ? 1 : 0);
     this.hemi.color.set(0xbfd6e8);
     this.hemi.groundColor.set(0x3a5230);
-    if (this.odd.cave) this.sun.target.position.copy(this.player.position);
+    if (this.odd.cave) this.sun.target.position.copy(this.player.position).addScaledVector(this.odd.cave.forward, this.odd.cave.shade * 0.6);
     else this.sun.target.position.set(this.player.position.x, 0, -120); // shadows follow the player across country
     this.aimSun(cyc);
     const fog = this.scene.fog as THREE.Fog;

@@ -27,6 +27,8 @@ export class Built<B extends Building = Building> implements Place {
   protected glass: THREE.Material | null = null;
   /** How far off a part is still shown. */
   protected range = 560;
+  /** The same for what is out of doors; 0 if that shows from wherever there is sky. */
+  protected far = 0;
 
   constructor(readonly rock: B, protected readonly mat: THREE.Material) {
     this.hull.matrixAutoUpdate = false;
@@ -35,6 +37,10 @@ export class Built<B extends Building = Building> implements Place {
     this.root.add(this.hull);
   }
 
+  /** What the things in a room are made of; `out` is under the sky. */
+  protected paint(_room: string): THREE.Material { return this.mat; }
+  /** A last touch to every mesh. */
+  protected dress(_mesh: THREE.Object3D): void { /* as it is */ }
   protected light(l: Lamp): void { const list = this.shine.get(l.room); if (list) list.push(l); else this.shine.set(l.room, [l]); }
   protected addDust(rnd: () => number): void { this.root.add((this.dust = makeDust(rnd))); }
   protected lights(room: string): Lamp[] { return this.shine.get(room) ?? []; }
@@ -60,13 +66,14 @@ export class Built<B extends Building = Building> implements Place {
     const n = Math.ceil(this.blocks.length / 10);
     for (let i = 0; i < n; i++) {
       const b = this.blocks[(this.looked = (this.looked + 1) % this.blocks.length)];
-      b.mesh.visible = b.outside ? open > 0.02 : b.at.distanceTo(p) < this.range + b.r;
+      b.mesh.visible = b.outside && !this.far ? open > 0.02 : b.at.distanceTo(p) < (b.outside ? this.far : this.range) + b.r;
     }
   }
   protected block(mesh: THREE.Mesh | null, outside = false): void {
     if (!mesh) return;
     const b = mesh.geometry.boundingSphere!;
     mesh.matrixAutoUpdate = false;
+    this.dress(mesh);
     this.blocks.push({ mesh, at: b.center.clone().applyMatrix4(this.rock.tilt), r: b.radius, outside });
     this.hull.add(mesh);
   }
@@ -87,20 +94,20 @@ export class Built<B extends Building = Building> implements Place {
       lot.list.push(p);
       lots.set(key, lot);
     }
-    for (const lot of lots.values()) this.jobs.push({ q: lot.q, run: () => { const z = lot.list.map((p) => p.z), lo = Math.min(...z) - 200, hi = Math.max(...z) + 200, lamps = this.lights(lot.room).filter((l) => l.z > lo - l.far && l.z < hi + l.far); for (const m of this.skins(lot.list, lamps)) this.block(m, lot.room === 'out'); this.halos(lot.list.filter((p) => p.look === 'lamp' && p.t === 'ball')); } });
-    for (const m of rock.movers) this.jobs.push({ q: Math.min(first.get(m.room)!, when(m.x, m.y, m.z, 60)) - 160, run: () => this.mover(m) });
+    for (const lot of lots.values()) this.jobs.push({ q: lot.q, run: () => { const z = lot.list.map((p) => p.z), lo = Math.min(...z) - 200, hi = Math.max(...z) + 200, lamps = this.lights(lot.room).filter((l) => l.z > lo - l.far && l.z < hi + l.far); for (const m of this.skins(lot.list, lamps, lot.room)) this.block(m, lot.room === 'out'); this.halos(lot.list.filter((p) => p.look === 'lamp' && p.t === 'ball')); } });
+    for (const m of rock.movers) this.jobs.push({ q: Math.min(first.get(m.room) ?? Infinity, when(m.x, m.y, m.z, 60)) - 160, run: () => this.mover(m) });
     this.jobs.push(...more(first));
     this.jobs.sort((a, b) => a.q - b.q);
   }
 
   /** These pieces as meshes: one for what is solid to look at, and one for glass. */
-  private skins(list: readonly Piece[], lamps: readonly Lamp[], x = 0, y = 0, z = 0): THREE.Mesh[] {
+  private skins(list: readonly Piece[], lamps: readonly Lamp[], room: string, x = 0, y = 0, z = 0): THREE.Mesh[] {
     const made: THREE.Mesh[] = [];
     for (const clear of this.glass ? [false, true] : [false]) {
       const skin = new Skin();
       skin.lamps = lamps; skin.ox = x; skin.oy = y; skin.oz = z;
       for (const p of list) if (!this.glass || (p.look === 'glass') === clear) skin.piece(p);
-      const mesh = skin.mesh(clear ? this.glass! : this.mat);
+      const mesh = skin.mesh(clear ? this.glass! : this.paint(room));
       if (mesh) made.push(mesh);
     }
     return made;
@@ -120,10 +127,11 @@ export class Built<B extends Building = Building> implements Place {
 
   private mover(m: Mover): void {
     m.now.makeTranslation(m.x, m.y, m.z);
-    for (const mesh of this.skins(m.pieces, this.lights(m.room), m.x, m.y, m.z)) {
+    for (const mesh of this.skins(m.pieces, this.lights(m.room), m.room, m.x, m.y, m.z)) {
       mesh.matrixAutoUpdate = false;
       mesh.matrix = m.now; // the building keeps it where it is now
       mesh.frustumCulled = !m.path;
+      this.dress(mesh);
       this.blocks.push({ mesh, at: V(m.x, m.y, m.z).applyMatrix4(this.rock.tilt), r: mesh.geometry.boundingSphere!.radius + 20 + m.size, outside: false });
       this.hull.add(mesh);
     }
@@ -152,7 +160,7 @@ export class Built<B extends Building = Building> implements Place {
       if (others.some((o) => u > o.lo[i] && u < o.hi[i] && v > o.lo[j] && v < o.hi[j]) || rock.hull(p[0], p[1], p[2]) > 0) continue;
       skin.quad(corner(a - 1, b - 1), corner(a - 1, b), corner(a, b - 1), corner(a, b));
     }
-    this.block(skin.mesh(this.mat));
+    this.block(skin.mesh(this.paint(r.id)));
   }
 
   /** Put things down for the taking: most of them on the way, some of them off it; `every` so many steps. */
