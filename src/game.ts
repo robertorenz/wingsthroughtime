@@ -88,10 +88,12 @@ export const OBJECTIVE_POOL: { key: string; label: string; need: number; bonus: 
 ];
 import { makeChunk, CHUNK_D, LATERAL_RANGE, CHUNK_COUNT, type Biome } from './terrain';
 import { makeSky, makeSmoke, paintSky, setHorizon, sunDirection, tintSky } from './scenery/sky';
+import { LAKE, RIM } from './scenery/hollow';
 import { makeOddChunk } from './scenery/oddland';
 import { isPlain } from './scenery/oddland';
 import { Oddity, RULES, type Mood, type Strange } from './strange';
 import { SCROLL_WRAP, setNight, world } from './scenery/materials';
+import { HALF, SPEED } from './cavern';
 import { clearPlants, thinPlants } from './scenery/flora';
 import { char, disposeGroup } from './scenery/kit';
 import { DECK, makeBattleship, makeCarrier } from './scenery/carrier';
@@ -337,6 +339,7 @@ export interface Hud {
   special: HTMLElement;
   fuelbar: HTMLElement;
   fuellabel: HTMLElement;
+  altlabel: HTMLElement;
   altbar: HTMLElement;
   heatbar: HTMLElement;
   altval: HTMLElement;
@@ -374,6 +377,8 @@ export class Game {
   private yaw = 0;
   private cameraRoll = 0;
   private activeRunway: GroundObj | null = null;
+  /** The aircraft that has been made the right size for the caves. */
+  private caveFit: THREE.Group | null = null;
 
   private scene = new THREE.Scene();
   private camera: THREE.PerspectiveCamera;
@@ -1047,7 +1052,8 @@ export class Game {
     this.sun.color.set(0xfff2dd).lerp(new THREE.Color(0xff9a5a), dusk * 0.7).lerp(new THREE.Color(0xb9cdf0), d < 0.05 ? 1 : 0);
     this.hemi.color.set(0xbfd6e8);
     this.hemi.groundColor.set(0x3a5230);
-    this.sun.target.position.x = this.player.position.x; // shadows follow the player across country
+    if (this.odd.cave) this.sun.target.position.copy(this.player.position);
+    else this.sun.target.position.set(this.player.position.x, 0, -120); // shadows follow the player across country
     this.aimSun(cyc);
     const fog = this.scene.fog as THREE.Fog;
     // In the space age the sky darkens as the last fight comes nearer.
@@ -1102,6 +1108,7 @@ export class Game {
     fog.near = m.near + off;
     fog.far = m.far + off;
     tintSky(m.top, m.mid, m.hor, fog, m.glow);
+    if (m.haze !== undefined) fog.color.setHex(m.haze);
     setNight(m.night);
     if (m.clouds) return;
     for (const o of [...this.clouds, ...this.flocks.map((f) => f.group)]) o.visible = false;
@@ -1179,6 +1186,7 @@ export class Game {
     document.getElementById('hud')?.classList.toggle('hidden', this.photo);
     document.getElementById('objective')?.classList.toggle('hidden', this.photo);
     document.getElementById('touch')?.classList.add('hidden');
+    document.getElementById('cavemap')?.classList.toggle('hidden', this.photo);
     document.getElementById('photoHint')?.classList.toggle('hidden', !this.photo);
     if (this.photo) this.audio.setEngine(0.1);
   }
@@ -1645,9 +1653,10 @@ export class Game {
       this.odd.begin(this.strange, this.run!.mission.id);
       if (this.strange.land === 'volcano') this.alt = this.player.position.y = 34;
       if (this.strange.land === 'isles') this.alt = this.player.position.y = 30;
-      this.relay(this.currentBiome);
+      if (!this.odd.cave) this.relay(this.currentBiome);
     } else if (this.chunks[0].userData.s0 !== undefined) this.relay(this.currentBiome); // back in the ordinary world
     for (const o of [...this.clouds, ...this.flocks.map((f) => f.group)]) o.visible = true;
+    this.enterCave();
     if (this.fight) this.field.begin(this.fight);
     this.mode = 'flying';
     this.speedFactor = 1;
@@ -1789,7 +1798,7 @@ export class Game {
 
   /** Current ground-scroll speed; the world slows while rolling down a runway. */
   private get scroll(): number {
-    return WORLD_SPEED * this.speedFactor;
+    return this.odd.cave ? 0 : WORLD_SPEED * this.speedFactor; // in the caves it is the aircraft that moves
   }
 
   /** Touch-control hooks: virtual buttons feed the same key set as the keyboard. */
@@ -1852,7 +1861,8 @@ export class Game {
     }
     this.updateSiren(dt);
 
-    if (this.state === 'playing') {
+    if (this.state === 'playing' && this.odd.cave) this.flyCave(dt);
+    else if (this.state === 'playing') {
       if (this.now - this.lastHitAt > 180000) {
         this.emitAchv('untouchable', 'Untouchable (3 min unhit)', 600);
       }
@@ -1874,19 +1884,64 @@ export class Game {
       this.odd.update(dt);
       this.field.update(dt);
       this.helpGoal();
-      this.updateWear();
-      this.updateObjectiveHud();
-      this.updateHud();
-      if (this.wonAt && this.now > this.wonAt) this.close('MISSION COMPLETE');
-      else if (this.lostAt && this.now > this.lostAt) this.close(this.lostWhy);
-      else if (this.now > this.endAt) this.close('TIME UP');
+      this.wrapUp();
     }
 
-    this.updateTerrain(dt);
+    if (!this.odd.cave) this.updateTerrain(dt);
     this.updateWeather(dt);
     this.updateEffects(dt);
     this.updateCamera(dt);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** The last of every frame in the air: damage, the figures at the top, and whether it is over. */
+  private wrapUp(): void {
+    this.updateWear();
+    this.updateObjectiveHud();
+    this.updateHud();
+    if (this.wonAt && this.now > this.wonAt) this.close('MISSION COMPLETE');
+    else if (this.lostAt && this.now > this.lostAt) this.close(this.lostWhy);
+    else if (this.now > this.endAt) this.close('TIME UP');
+  }
+
+  // ------------------------------------------------------------- the caves, in three dimensions
+
+  /** Put the scrolling land away for a flight through the caves, or bring it back after one. */
+  private enterCave(): void {
+    const c = this.odd.cave;
+    for (const o of this.chunks) o.visible = !c;
+    this.camera.fov = c ? 64 : 55;
+    this.camera.updateProjectionMatrix();
+    this.hud.altlabel.textContent = c ? 'DEEP' : 'ALT';
+    this.player.rotation.set(0, 0, 0, c ? 'YXZ' : 'XYZ');
+    this.player.scale.setScalar(this.fit.scale);
+    this.caveFit = null;
+    if (!c) return;
+    this.poseInCave();
+    this.renderer.compile(this.scene, this.camera); // all of it now, or it would stop for a moment at the first waterfall
+  }
+
+  /** Turn the aircraft the way it is flying, at the same size whichever it is. */
+  private poseInCave(): void {
+    const c = this.odd.cave!;
+    if (this.caveFit !== this.player) {
+      this.caveFit = this.player;
+      this.player.rotation.order = 'YXZ';
+      this.player.scale.setScalar(HALF / halfSpan(this.player));
+    }
+    this.player.rotation.set(c.pitch, c.yaw, c.roll);
+  }
+
+  private flyCave(dt: number): void {
+    const c = this.odd.cave!, on = (k: string): boolean => this.keys.has(k);
+    c.fly(dt, { x: (on('ArrowRight') ? 1 : 0) - (on('ArrowLeft') ? 1 : 0), y: (on('ArrowUp') ? 1 : 0) - (on('ArrowDown') ? 1 : 0), fast: on(' '), slow: on('b') });
+    this.alt = this.player.position.y;
+    this.speedFactor = c.speed / SPEED.usual;
+    this.poseInCave();
+    this.player.visible = this.now > this.invulnUntil || Math.floor(this.now / 90) % 2 === 0;
+    this.updateFuel(dt);
+    this.odd.update(dt);
+    this.wrapUp();
   }
 
   // ------------------------------------------------------------- player
@@ -3981,6 +4036,12 @@ export class Game {
   }
 
   private updateCamera(dt: number): void {
+    if (this.odd.cave) {
+      this.poseInCave(); // after the control surfaces, which turn it a little
+      this.odd.cave.watch(this.camera, this.state === 'playing' ? dt : 0);
+      this.applyZoom(dt);
+      return;
+    }
     const p = this.player.position;
     // Follow the player across country; the lag lets the plane swing out to the side in a turn.
     const focus = this.orbit ? this.orbit.group.position.x : p.x; // steady on the target while the gunship circles it
@@ -4068,6 +4129,7 @@ export class Game {
     document.getElementById('photoHint')?.classList.add('hidden');
     this.hud.refuel.classList.add('hidden');
     document.getElementById('boss')?.classList.add('hidden');
+    this.odd.cave?.close();
     clearTimeout(this.alertTimer);
     document.getElementById('alert')?.classList.add('hidden');
     if (this.run) this.onMission(this.run.mission, !!this.wonAt, reason, this.score, { ...this.killTally });
@@ -4093,6 +4155,12 @@ export class Game {
     if (this.now < this.nextTrailAt) return;
     this.nextTrailAt = this.now + (this.burning ? 45 : 75);
     const p = this.player.position, jitter = () => (Math.random() - 0.5) * 0.9;
+    if (this.odd.cave) { // thin, and quickly gone: the camera comes along right behind
+      const at = p.clone().add(new THREE.Vector3(jitter() * 0.5, 0.5, jitter() * 0.5)), along = this.odd.cave.forward.clone().multiplyScalar(this.odd.cave.speed);
+      this.addPuff(at, lost > 1 || this.burning ? 0x2a2624 : 0x6a655e, 0.6, 0.5, along.clone().multiplyScalar(0.55).setY(along.y * 0.55 + 3));
+      if (this.burning) this.addPuff(at, Math.random() < 0.5 ? 0xffb43a : 0xff6a1f, 0.55, 0.25, along.multiplyScalar(0.9));
+      return;
+    }
     const at = new THREE.Vector3(p.x + 0.8 + jitter(), p.y + Math.max(1.5, this.fit.heart + 1) + jitter() * 0.5, p.z + 0.5);
     const shade = (lost > 1 || this.burning ? 0.09 : 0.42) * (0.3 + 0.7 * this.dayness);
     this.addPuff(at, new THREE.Color().setScalar(shade).getHex(), lost > 1 || this.burning ? 2.3 : 1.5, 1.5, new THREE.Vector3(0, 2.2, -8));
@@ -4197,8 +4265,9 @@ export class Game {
     (this.hud.fuelbar as HTMLElement).style.width = `${Math.max(0, level)}%`;
     (this.hud.fuelbar as HTMLElement).style.background =
       level < 25 ? 'var(--danger)' : peace ? 'var(--steel)' : 'var(--good)';
-    (this.hud.altbar as HTMLElement).style.width = `${(this.alt / MAX_ALT) * 100}%`;
-    this.hud.altval.textContent = String(Math.round(this.alt));
+    const deep = this.odd.cave ? Math.max(0, RIM - this.alt) : 0; // below the country above
+    (this.hud.altbar as HTMLElement).style.width = `${(this.odd.cave ? deep / (RIM - LAKE) : this.alt / MAX_ALT) * 100}%`;
+    this.hud.altval.textContent = String(Math.round(this.odd.cave ? deep : this.alt));
     (this.hud.heatbar as HTMLElement).style.width = `${this.gunHeat}%`;
     (this.hud.heatbar as HTMLElement).style.background =
       this.overheated ? 'var(--danger)' : this.gunHeat > 60 ? 'var(--accent)' : 'var(--steel)';

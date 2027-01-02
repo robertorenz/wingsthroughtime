@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit } from './kit';
+import { Kit, pooled } from './kit';
 import { lavaMat, world } from './materials';
 import { CEILING, WALL_X } from './oddland';
 
@@ -442,8 +442,10 @@ export function makeRopeBridge(half: number, y: number): THREE.Group {
 }
 
 /** Something that grows at the foot of the walls. */
-export function makeCactus(seed: number): THREE.Group {
-  const k = new Kit(), h = 7 + (seed % 3) * 2, c = 0x55733f;
+/** Three sizes of cactus, each built once. */
+export const makeCactus = (seed: number): THREE.Group => pooled(`cactus${seed % 3}`, 1, () => growCactus(7 + (seed % 3) * 2));
+function growCactus(h: number): THREE.Group {
+  const k = new Kit(), c = 0x55733f;
   k.cyl('plain', 1, 0.9, h, c, 0, h / 2, 0, 'y', 10).ball('plain', 0.9, 0.9, 0.9, c, 0, h, 0, 10);
   for (const s of [-1, 1]) {
     const y = h * (0.4 + 0.12 * s);

@@ -219,11 +219,12 @@ the truth. The bosses and the names of the aces are invented, for instance, and 
 `src/battles.ts` holds the missions and the history, `src/battlefield.ts` runs the scenery, escorts and raids, and
 `src/scenery/battles.ts` builds what stands there. The Val and the Kate fly only as enemies.
 
-**Strange Skies:** fifteen flights where nobody flies, each with rules of its own. All of them are open from the
+**Strange Skies:** sixteen flights where nobody flies, each with rules of its own. All of them are open from the
 start, the aircraft are lent, and fuel does not run out.
 
 | Level | What you do | Aircraft | Medals for |
 | --- | --- | --- | --- |
+| The Hollow Mountain | The one level in full 3D: turn, climb and dive freely, with the camera behind the tail, down a canyon and through a system of caves to daylight. In and around stalactites and stalagmites, two forks, a plunge, a black lake, waterfalls and a roof that comes down. Space is faster, B slower, and a map shows the caves nearby | Extra 300 | reaching the end, then gold crystals |
 | The Giant's House | The size of a toy, through a kitchen, a dining room, a living room, a playroom and a study: under the tables, past the fans, the cat and a toy train, and down on a bookcase | Pitts Special | gold stars; a missed bookcase costs a medal, and there are three |
 | Canyon Run | No enemies, only the clock. It narrows, twists and gets faster. Low is fast, the blue hoops throw you forward, and touching rock costs a life and most of your speed | Gripen | the time |
 | Hurricane Hunter | Through the storm wall and its waterspouts into the eye, instruments over ten buoys with X, and out through the other wall | C-130 | instruments on their buoys |
@@ -243,7 +244,16 @@ start, the aircraft are lent, and fuel does not run out.
 The best medal and figure of each are kept. The ground of a level follows from how far along it one is, so it is the
 same every time. `src/strange.ts` holds the levels and runs them, `src/scenery/oddland.ts` is their country and
 `src/scenery/strange.ts` what stands in it; the rules of the last ten are in `src/twists.ts` and their things in
-`src/scenery/wonders.ts`. Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
+`src/scenery/wonders.ts`.
+
+The Hollow Mountain works differently from everything else: elsewhere the land scrolls towards an aircraft that moves
+up, down and sideways, while here the land stays put and the aircraft flies through it. `src/scenery/hollow.ts` describes
+the canyons and caves as one field of numbers, below zero in the air and above it in the rock. The rock on the screen is
+cut from that field, a few blocks a frame, and the aircraft is checked against the same field, so what you see is what
+you hit. To change the route, edit the points in `WAYS`. `src/scenery/cavern.ts` makes the rock, stalactites, crystals,
+water and light, and `src/cavern.ts` has the flying, the camera, the map and the rules.
+
+Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
 night, the bonfires and the Breguet are the game's own. Whiteout was inspired by the flight that fetched a sick doctor
 from the South Pole in April 2001, but the flares, whales and camp are invented; so are the course and rivals of the
 Pylon Race, and the P-40s of 7 December 1941 flew from an airfield, not towards a carrier.

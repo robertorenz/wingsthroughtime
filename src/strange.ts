@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { BossKind } from './boss';
+import type { Cavern } from './cavern';
 import type { Mission } from './missions';
 import { MEDALS, seeded, type Medal } from './peace';
 import type { PlaneType } from './planes';
@@ -7,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies: fifteen flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies: sixteen flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -53,6 +54,7 @@ export const RULES: Record<Land, Rule> = {
   pacific: { less: 'hits', cast: ['wildcat', 'tbf', 'hellcat', 'corsair'], lives: 5 },
   savanna: { icon: '📸', unit: ['star', 'stars'], x: '📸' },
   circus: { icon: '🎪', unit: ['trick', 'tricks'], pad: { name: 'the train', down: 'DOWN ON THE TRAIN!', again: 'MISSED IT. THERE IS ANOTHER TRAIN AHEAD', last: 'THE LAST TRAIN IS COMING UP' } },
+  caves: { icon: '🔶', unit: ['gem', 'gems'], lives: 5 },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -65,7 +67,7 @@ export function figure(s: Strange, v: number): string {
 export function strangeTerms(s: Strange): [string, string, string] {
   const { less, unit } = RULES[s.land], most = (n: number): string => (n === 0 ? 'not hit once' : n === 1 ? 'hit once at most' : `hit ${n} times at most`);
   if (less === 'hits') return ['any win', most(s.marks[1]), most(s.marks[2])];
-  return s.marks.map((m) => (less === 'time' ? `under ${clock(m)}` : less === 'place' ? place(m) : `${m} ${unit![1]}`)) as [string, string, string];
+  return s.marks.map((m) => (m === 0 ? 'reach the end' : less === 'time' ? `under ${clock(m)}` : less === 'place' ? place(m) : `${m} ${unit![1]}`)) as [string, string, string];
 }
 export const clock = (t: number): string => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
@@ -120,17 +122,20 @@ export const STRANGE_SKIES: Mission[] = [
   level('circus', 'The Flying Circus', 1925, 'jenny', 'DO THE TRICKS, THEN LAND ON THE TRAIN',
     'After the First World War anybody could buy a surplus Curtiss Jenny for a few hundred dollars, and some made a living by scaring farmers with it. Fly through the barns, carry off the flags with a wingtip, burst the balloons, and for the finish put her down on the roof of a moving train. The pilots of the 1920s climbed from cars to aeroplanes in flight, so why not.',
     { biome: 'farmland', time: 0.3 }, { land: 'circus', marks: [9, 14, 19] }),
+  level('caves', 'The Hollow Mountain', 2021, 'extra300', 'FIND THE WAY THROUGH THE CAVES TO DAYLIGHT',
+    'This one is flown in all three dimensions: you turn, climb and dive, and the camera stays behind your tail. Down a canyon, into the mountain, and around the stalactites and stalagmites to the light at the far end. There are forks, a plunge, a black lake and a roof that will not stay up. Space is faster, B is slower, and the map shows the caves round about. In September 2021 Dario Costa flew a race plane through two road tunnels near Istanbul. Those were straight.',
+    { biome: 'steppe', time: 0.1 }, { land: 'caves', marks: [0, 30, 48] }),
 ];
 
 /** The same levels, sorted for the list. */
 export const STRANGE_SETS: { name: string; ids: Land[] }[] = [
-  { name: 'Strange places', ids: ['house', 'volcano', 'ice', 'mars', 'isles', 'jungle'] },
+  { name: 'Strange places', ids: ['caves', 'house', 'volcano', 'ice', 'mars', 'isles', 'jungle'] },
   { name: 'Strange rules', ids: ['canyon', 'storm', 'race', 'side', 'night', 'pacific'] },
   { name: 'For the joy of it', ids: ['andes', 'savanna', 'circus'] },
 ];
 
 /** How a place looks, where that is not the weather's business. */
-export interface Mood { top: number; mid: number; hor: number; near: number; far: number; sun: number; sunColor: number; hemi: number; above: number; below: number; night: number; rain: number; glow: number; clouds: boolean }
+export interface Mood { top: number; mid: number; hor: number; /** The haze, where it is not the colour of the horizon. */ haze?: number; near: number; far: number; sun: number; sunColor: number; hemi: number; above: number; below: number; night: number; rain: number; glow: number; clouds: boolean }
 
 export interface StrangeWorld<R> {
   now(): number;
@@ -239,6 +244,8 @@ export class Oddity<R> {
   place = 1;
   /** Watched from somewhere else than usual. */
   view: 'side' | null = null;
+  /** The one place that is flown in three dimensions: it has its own way of flying, and its own camera. */
+  cave: Cavern | null = null;
   /** Extra guns. */
   spread = 0;
   /** Long, steady fire is asked for, as against a boss. */
