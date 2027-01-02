@@ -35,7 +35,7 @@ export interface World {
   now(): number;
   hurt(): boolean;
   say(text: string): void;
-  sound(kind: 'good' | 'miss' | 'boost' | 'lift' | 'screech' | Voice, streak: number): void;
+  sound(kind: 'good' | 'miss' | 'boost' | 'lift' | 'screech' | 'roar' | Voice, streak: number): void;
   puff(at: V3, color: number, size: number, life: number, vel?: V3): void;
   mend(): boolean;
   /** One of the things to collect has been taken. */

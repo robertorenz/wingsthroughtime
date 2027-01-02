@@ -4282,6 +4282,7 @@ export class Game {
       level < 25 ? 'var(--danger)' : peace ? 'var(--steel)' : 'var(--good)';
     const gauge = this.odd.cave?.gauge();
     (this.hud.altbar as HTMLElement).style.width = `${(gauge?.share ?? this.alt / MAX_ALT) * 100}%`;
+    if (gauge && this.hud.altlabel.textContent !== gauge.label) this.hud.altlabel.textContent = gauge.label;
     this.hud.altval.textContent = gauge?.value ?? String(Math.round(this.alt));
     (this.hud.heatbar as HTMLElement).style.width = `${this.gunHeat}%`;
     (this.hud.heatbar as HTMLElement).style.background =

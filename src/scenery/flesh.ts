@@ -291,3 +291,21 @@ export class Beast {
     });
   }
 }
+
+/** A body for somewhere else than the farm: one surface with its colours in it, `k` times as large as life. */
+export function model(flesh: Flesh, bits: readonly Piece[], cell: number, k: number, dyes: readonly number[]): THREE.BufferGeometry {
+  const work = cut(flesh, bits, cell, k, dyes.length);
+  let r = work.next();
+  while (!r.done) r = work.next();
+  const f = r.value, g = new THREE.BufferGeometry(), n = f.pos.count, color = new Float32Array(n * 3), C = dyes.map((d) => new THREE.Color(d));
+  for (let i = 0; i < n; i++) {
+    const m = f.mix[i], c = [0, 0, 0];
+    if (m) C.forEach((d, j) => { c[0] += d.r * m[j]; c[1] += d.g * m[j]; c[2] += d.b * m[j]; });
+    else for (let j = 0; j < 3; j++) c[j] = f.own[(i - f.mix.length) * 3 + j];
+    for (let j = 0; j < 3; j++) color[i * 3 + j] = c[j] * (0.45 + 0.55 * f.nook[i]);
+  }
+  g.setAttribute('position', f.pos); g.setAttribute('normal', f.nor); g.setAttribute('color', new THREE.BufferAttribute(color, 3));
+  g.setIndex(f.idx);
+  g.computeBoundingSphere();
+  return g;
+}
