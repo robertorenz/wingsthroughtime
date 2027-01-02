@@ -32,7 +32,7 @@ const landMat = (): THREE.MeshLambertMaterial => lit('land', {}, {
   normal: 'normal = normalize(normal - (viewMatrix * vec4(tilt, 0.0)).xyz);',
 });
 
-const barkMat = (): THREE.MeshLambertMaterial => lit('bark', { color: 0x6a5643 }, {
+export const barkMat = (): THREE.MeshLambertMaterial => lit('bark', { color: 0x6a5643 }, {
   vars: 'varying vec2 vB;', give: 'vB = uv;',
   color: 'float s = texture2D(uGrain, vec2(vB.y * 2.0, vB.x / 19.0)).b, moss = smoothstep(0.5, 0.75, texture2D(uGrain, vec2(vB.y, vB.x / 31.0)).a + (normalize(vNormal).y) * 0.15); diffuseColor.rgb *= 0.35 + 1.1 * s; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.1, 0.14, 0.035) * (0.5 + s), moss * 0.7); relief = s * 0.16;',
   normal: 'normal = bend(normal, relief);',

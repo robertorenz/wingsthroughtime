@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies and Real 3D: twenty-three flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies and Real 3D: twenty-four flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -64,6 +64,7 @@ export const RULES: Record<Land, Rule> = {
   river: { icon: '🍁', unit: ['maple leaf', 'maple leaves'], lives: 5, free: true },
   peak: { icon: '🏮', unit: ['lantern', 'lanterns'], lives: 5, free: true },
   clock: { icon: '🗝️', unit: ['key', 'keys'], lives: 5, free: true },
+  dinos: { icon: '🟠', unit: ['piece of amber', 'pieces of amber'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -155,11 +156,14 @@ export const STRANGE_SKIES: Mission[] = [
   level('clock', 'The Great Clock', 1909, 'bleriot', 'GET OUT UNDER THE GREAT BELL',
     'Three minutes and a bit to twelve, and a clock as large as a town. In through the hole for its winding key, and then through the wheels themselves: between their spokes, under the anchor of the escapement and past five pendulums, each with its own time. Round and round into the mainspring and up through its eye. The carillon or the music box, the winding engine with its steam whistles, twice round the weights, the cuckoos or the parade, and out at the top under the great bell. It strikes twelve whether you are out or not. Space is faster, B is slower. Louis Blériot crossed the Channel in one of these in July 1909, in 36 minutes and without a compass.',
     { biome: 'meadow', time: 0.6 }, { land: 'clock', marks: [0, 35, 58] }),
+  level('dinos', 'Dinosaur Valley', 1938, 'catalina', 'REACH THE SHORE',
+    'A valley that is on no map, with a volcano at the end of it. Over the lagoon and up the river, where the long necks graze. With the stampede across the plain or between the giants of the swamp, through a canyon full of wings, and up the black slopes while the volcano throws rocks. Over its crater or down a lava tube, in and out of three skeletons, and past the king. Pick up the amber. Space is faster, B is slower. In June 1938 Richard Archbold looked down from a Catalina on a wide valley in New Guinea that no outsider had known of, with fields and villages from end to end.',
+    { biome: 'meadow', time: 0.3 }, { land: 'dinos', marks: [0, 35, 58] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
 export const REAL_3D: { name: string; ids: Land[] }[] = [
-  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak', 'clock'] },
+  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak', 'clock', 'dinos'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */
