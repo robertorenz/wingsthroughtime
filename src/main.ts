@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { Game, OBJECTIVE_POOL, type Hud } from './game';
 import { AGES, drawPlane, stageOf, type Age, type AgeId } from './ages';
 import { BLUE_SKIES, MEDALS, PEACE_FLIGHTS, marksOf, type Medal } from './peace';
-import { RULES, STRANGE_SETS, STRANGE_SKIES, figure, strangeTerms } from './strange';
+import { REAL_3D, RULES, STRANGE_SETS, STRANGE_SKIES, figure, strangeTerms } from './strange';
 import { BATTLE_MISSIONS, GREAT_BATTLES, termsOf, type GreatBattle } from './battles';
 import { CAMPAIGN, DAILY_SECONDS, MISSIONS, dailyFor, goalText, utcDay, type Mission } from './missions';
 import {
@@ -672,8 +672,8 @@ const TIME_KEY = 'bluemax-time';
 interface Journey { /** How many ages have been won, in order. */ won: number; drawn: Partial<Record<AgeId, PlaneType>>; best: Partial<Record<AgeId, number>>; /** Times all the way to the end. */ ends: number }
 const journey: Journey = { won: 0, drawn: {}, best: {}, ends: 0, ...JSON.parse(localStorage.getItem(TIME_KEY) ?? '{}') as Partial<Journey> };
 const saveJourney = (): void => localStorage.setItem(TIME_KEY, JSON.stringify(journey));
-type Tab = 'missions' | 'time' | 'battle' | 'peace' | 'strange';
-const TABS: [string, Tab][] = [['tabMissions', 'missions'], ['tabTime', 'time'], ['tabBattle', 'battle'], ['tabPeace', 'peace'], ['tabStrange', 'strange']];
+type Tab = 'missions' | 'time' | 'battle' | 'peace' | 'strange' | 'real';
+const TABS: [string, Tab][] = [['tabMissions', 'missions'], ['tabTime', 'time'], ['tabBattle', 'battle'], ['tabPeace', 'peace'], ['tabStrange', 'strange'], ['tabReal', 'real']];
 let tab = (TABS.find(([, t]) => t === localStorage.getItem('bluemax-campaign-tab')) ?? TABS[0])[1];
 
 /** The campaign without shooting: the best medal and score of every flight. */
@@ -685,7 +685,10 @@ let peaceAt: Mission = PEACE_FLIGHTS.find((m) => !medalOf(m)) ?? PEACE_FLIGHTS[0
 const STRANGE_KEY = 'bluemax-strange';
 const wonders: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(STRANGE_KEY) ?? '{}');
 const wonderOf = (m: Mission): Medal => wonders[m.id]?.medal ?? 0;
-let strangeAt: Mission = STRANGE_SKIES.find((m) => !wonderOf(m)) ?? STRANGE_SKIES[0];
+/** The levels in full 3D have a tab of their own, and each of the two tabs remembers which level is open. */
+const isReal = (m: Mission): boolean => REAL_3D.some((set) => set.ids.includes(m.strange!.land));
+const firstOf = (all: Mission[]): Mission => all.find((m) => !wonderOf(m)) ?? all[0];
+const strangeAt = { strange: firstOf(STRANGE_SKIES.filter((m) => !isReal(m))), real: firstOf(STRANGE_SKIES.filter(isReal)) };
 /** That figure in words. */
 const feat = (m: Mission, v: number): string => figure(m.strange!, v);
 /** The six great battles: medals as above, kept apart, and the battle that is open in the list. */
@@ -805,17 +808,17 @@ function listPeace(list: HTMLElement): void {
   }
 }
 
-/** Eighteen strange levels in four sets, all of them open. */
-function listStrange(list: HTMLElement): void {
+/** The strange levels, or those in full 3D, in their sets and all of them open. */
+function listStrange(list: HTMLElement, sets: typeof STRANGE_SETS): void {
   let i = 0;
-  for (const set of STRANGE_SETS) {
+  for (const set of sets) {
     const all = set.ids.map((id) => STRANGE_SKIES.find((m) => m.strange!.land === id)!), won = all.filter(wonderOf).length, row = chapter(list, set.name, won ? `${won} of ${all.length} flown, ${all.filter((m) => wonderOf(m) === 3).length} for gold` : 'Fly them in any order');
     for (const m of all) row.append(wonderCard(m, ++i));
   }
 }
 function wonderCard(m: Mission, n: number): HTMLElement {
     const card = missionCard(m.id, `${n}. ${m.title}`, `${PLANE_MAP[m.plane].label}${wonderOf(m) ? ` · ${feat(m, wonders[m.id].best)}` : ''}`, false, false, () => {
-      strangeAt = m;
+      strangeAt[isReal(m) ? 'real' : 'strange'] = m;
       brief(m);
     });
     if (wonderOf(m)) card.prepend(Object.assign(document.createElement('span'), { className: 'medal', textContent: MEDALS[wonderOf(m)] }));
@@ -857,15 +860,15 @@ function openCampaign(): void {
   }
   document.querySelector('#campaign .modal')!.classList.toggle('broad', tab === 'battle');
   $('missionHistory').classList.toggle('hidden', tab !== 'battle');
-  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Eighteen flights where nobody flies. Each one has rules of its own.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
-  $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' || tab === 'strange' ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
+  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Fifteen flights where nobody flies. Each one has rules of its own.' : tab === 'real' ? 'Turn, climb and dive wherever you like, with the camera behind your tail. Find the way out in one piece.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
+  $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' || tab === 'strange' || tab === 'real' ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
   if (tab !== 'missions') {
     if (tab === 'time') listAges(list);
     else if (tab === 'battle') listBattles(list);
-    else if (tab === 'strange') listStrange(list);
+    else if (tab === 'strange' || tab === 'real') listStrange(list, tab === 'real' ? REAL_3D : STRANGE_SETS);
     else listPeace(list);
     $('campaign').classList.remove('hidden');
-    brief(tab === 'time' ? stage(stageAt) : tab === 'battle' ? battleAt : tab === 'strange' ? strangeAt : peaceAt);
+    brief(tab === 'time' ? stage(stageAt) : tab === 'battle' ? battleAt : tab === 'strange' || tab === 'real' ? strangeAt[tab] : peaceAt);
     list.querySelector('.mission.selected')?.scrollIntoView({ block: 'nearest' });
     return;
   }
@@ -966,7 +969,7 @@ function strangeOver(m: Mission, won: boolean, reason: string, score: number, ta
   $('debriefScore').textContent = score.toLocaleString();
   renderTally($('debriefStats'), tally);
   bankXp(score + bonus, $('debriefUnlocked'));
-  strangeAt = m;
+  strangeAt[isReal(m) ? 'real' : 'strange'] = m;
   $('debriefGo').textContent = '↻\u00a0\u00a0FLY AGAIN';
   $('debriefGo').onclick = () => startGame();
   $('debrief').classList.remove('hidden');

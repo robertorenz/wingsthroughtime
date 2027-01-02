@@ -219,16 +219,11 @@ the truth. The bosses and the names of the aces are invented, for instance, and 
 `src/battles.ts` holds the missions and the history, `src/battlefield.ts` runs the scenery, escorts and raids, and
 `src/scenery/battles.ts` builds what stands there. The Val and the Kate fly only as enemies.
 
-**Strange Skies:** eighteen flights where nobody flies, each with rules of its own. All of them are open from the
-start, the aircraft are lent, and fuel does not run out. The first group in the list, **Real 3D: fly anywhere**, holds
-the levels where the aircraft turns, climbs and dives freely with the camera behind its tail: The Hollow Mountain, The
-Giant Titanic and The Giant Mall. In those, Space is faster, B is slower, and a round map shows what is near.
+**Strange Skies:** fifteen flights where nobody flies, each with rules of its own. All of them are open from the
+start, the aircraft are lent, and fuel does not run out.
 
 | Level | What you do | Aircraft | Medals for |
 | --- | --- | --- | --- |
-| The Hollow Mountain | In full 3D: down a canyon and through a system of caves to daylight. In and around stalactites and stalagmites, two forks, a plunge, a black lake, waterfalls and a roof that comes down | Extra 300 | reaching the end, then gold crystals |
-| The Giant Titanic | In full 3D: a Titanic ten times the real size, going down. In through a cargo hatch, along Scotland Road under its closing doors, up around the Grand Staircase, through the ballroom, round the lift shaft, between the boilers and the engines, and out of the fourth funnel. Two forks, chandeliers and a grand piano on the loose | Deperdussin | getting out, then lifebelts |
-| The Giant Mall | In full 3D: a shopping mall ten times the real size, from the front doors to the garage. Up three floors of shop fronts, through a toy shop and a department store, past a carousel, across a cinema, twice round a clock tower and down through an indoor fair with a roller coaster. Two forks: books or electronics, arcade or ice rink. At closing time the lights go down | Piper Cub | getting out, then shopping bags |
 | The Giant's House | The size of a toy, through a kitchen, a dining room, a living room, a playroom and a study: under the tables, past the fans, the cat and a toy train, and down on a bookcase | Pitts Special | gold stars; a missed bookcase costs a medal, and there are three |
 | Canyon Run | No enemies, only the clock. It narrows, twists and gets faster. Low is fast, the blue hoops throw you forward, and touching rock costs a life and most of your speed | Gripen | the time |
 | Hurricane Hunter | Through the storm wall and its waterspouts into the eye, instruments over ten buoys with X, and out through the other wall | C-130 | instruments on their buoys |
@@ -250,10 +245,20 @@ same every time. `src/strange.ts` holds the levels and runs them, `src/scenery/o
 `src/scenery/strange.ts` what stands in it; the rules of the last ten are in `src/twists.ts` and their things in
 `src/scenery/wonders.ts`.
 
-The levels in full 3D work differently from everything else: elsewhere the land scrolls towards an aircraft that moves
+**Real 3D:** a tab of its own next to Strange Skies, for the levels where the aircraft turns, climbs and dives freely
+with the camera behind its tail. Space is faster, B is slower, and a round map shows what is near. These too are all
+open from the start, with lent aircraft and no end to the fuel.
+
+| Level | What you do | Aircraft | Medals for |
+| --- | --- | --- | --- |
+| The Hollow Mountain | Down a canyon and through a system of caves to daylight. In and around stalactites and stalagmites, two forks, a plunge, a black lake, waterfalls and a roof that comes down | Extra 300 | reaching the end, then gold crystals |
+| The Giant Titanic | A Titanic ten times the real size, going down. In through a cargo hatch, along Scotland Road under its closing doors, up around the Grand Staircase, through the ballroom, round the lift shaft, between the boilers and the engines, and out of the fourth funnel. Two forks, chandeliers and a grand piano on the loose | Deperdussin | getting out, then lifebelts |
+| The Giant Mall | A shopping mall ten times the real size, from the front doors to the garage. Up three floors of shop fronts, through a toy shop and a department store, past a carousel, across a cinema, twice round a clock tower and down through an indoor fair with a roller coaster. Two forks: books or electronics, arcade or ice rink. At closing time the lights go down | Piper Cub | getting out, then shopping bags |
+
+These levels work differently from everything else: elsewhere the land scrolls towards an aircraft that moves
 up, down and sideways, while here the land stays put and the aircraft flies through it. `src/inside.ts` has what they
 share: the flying, the camera, the map, hits and medals. `src/scenery/route.ts` is the way through, with its forks. A new
-one needs a shape, a look and a few rules, and belongs in the group `Real 3D` of `STRANGE_SETS`.
+one needs a shape, a look and a few rules, and belongs in `REAL_3D` in `src/strange.ts`.
 
 The Giant Titanic and The Giant Mall are both buildings, and share how those work. In `src/scenery/rooms.ts` a building
 is a list of rooms, the things that stand in them and the things that move. Walls are drawn and run into from the same

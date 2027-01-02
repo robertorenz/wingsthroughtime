@@ -367,7 +367,7 @@
     .menu-buttons #startBtn { padding: 12px 30px; }
 
     /* ---------- Campaign and daily challenge ---------- */
-    #campaign .modal { width: 720px; padding: 28px 40px 36px; }
+    #campaign .modal { width: min(800px, calc(100vw - 20px)); padding: 28px 40px 36px; }
     #campaign .modal.broad { width: 960px; }
     .broad .picker { grid-template-columns: repeat(6, 1fr); }
     .broad .picker .mission { padding: 8px 9px; }
@@ -845,6 +845,7 @@
           <button id="tabBattle" class="tab" role="tab">GREAT BATTLES</button>
           <button id="tabPeace" class="tab" role="tab">BLUE SKIES</button>
           <button id="tabStrange" class="tab" role="tab">STRANGE SKIES</button>
+          <button id="tabReal" class="tab" role="tab">REAL 3D</button>
         </div>
         <div class="sub" id="campaignSub"></div>
         <div id="missionList"></div>

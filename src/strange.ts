@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies: eighteen flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies and Real 3D: eighteen flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -137,9 +137,13 @@ export const STRANGE_SKIES: Mission[] = [
     { biome: 'meadow', time: 0.45 }, { land: 'mall', marks: [0, 35, 58] }),
 ];
 
-/** The same levels, sorted for the list. */
+/** The levels that are flown in full 3D: a category of their own in the campaign. */
+export const REAL_3D: { name: string; ids: Land[] }[] = [
+  { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall'] },
+];
+
+/** The other levels, Strange Skies, sorted for the list. */
 export const STRANGE_SETS: { name: string; ids: Land[] }[] = [
-  { name: 'Real 3D: fly anywhere', ids: ['caves', 'titanic', 'mall'] },
   { name: 'Strange places', ids: ['house', 'volcano', 'ice', 'mars', 'isles', 'jungle'] },
   { name: 'Strange rules', ids: ['canyon', 'storm', 'race', 'side', 'night', 'pacific'] },
   { name: 'For the joy of it', ids: ['andes', 'savanna', 'circus'] },
