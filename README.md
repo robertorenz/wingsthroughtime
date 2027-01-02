@@ -322,7 +322,7 @@ For The Midnight Fair, `src/scenery/fair.ts` has every ride, and the track of th
 the trains, `src/scenery/fairground.ts` the cloth, the neon, the lights that run and the fireworks, and `src/midnight.ts` the rules and
 the tunes.
 
-**3D Shooters:** the tab after Real 3D. The same free flying, but in the open and with guns: no way through to follow, a
+**World Against the Martians:** the tab after Real 3D. The same free flying, but in the open and with guns: no way through to follow, a
 whole city to fight over, and one goes where one is needed. Open from the start, with a lent aircraft and seven lives.
 
 | Level | What it is | Aircraft | Medals |

@@ -9,7 +9,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies, Real 3D and the 3D shooters: twenty-six flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies, Real 3D and World Against the Martians: twenty-six flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -177,9 +177,9 @@ export const REAL_3D: { name: string; ids: Land[] }[] = [
   { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak', 'clock', 'dinos', 'fair'] },
 ];
 
-/** The shooters in full 3D: fly where you like, and hunt. */
+/** World Against the Martians: shooters in full 3D, where one flies where one likes, and hunts. */
 export const SHOOTERS: { name: string; ids: Land[] }[] = [
-  { name: 'The Martian war', ids: ['london'] },
+  { name: 'The cities', ids: ['london'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */
