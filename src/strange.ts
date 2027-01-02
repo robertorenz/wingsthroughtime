@@ -8,7 +8,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies: seventeen flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies: eighteen flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -58,6 +58,7 @@ export const RULES: Record<Land, Rule> = {
   circus: { icon: '🎪', unit: ['trick', 'tricks'], pad: { name: 'the train', down: 'DOWN ON THE TRAIN!', again: 'MISSED IT. THERE IS ANOTHER TRAIN AHEAD', last: 'THE LAST TRAIN IS COMING UP' } },
   caves: { icon: '🔶', unit: ['gem', 'gems'], lives: 5, free: true },
   titanic: { icon: '🛟', unit: ['lifebelt', 'lifebelts'], lives: 5, free: true },
+  mall: { icon: '🛍️', unit: ['bag', 'bags'], lives: 5, free: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -131,11 +132,14 @@ export const STRANGE_SKIES: Mission[] = [
   level('titanic', 'The Giant Titanic', 1912, 'deperdussin', 'FIND THE WAY OUT OF THE SHIP BEFORE SHE IS GONE',
     'A Titanic ten times the size of the real one, and she is going down. Everybody is safe in the boats, and now you fly in. Dive through a cargo hatch and find the way out: along Scotland Road, up around the Grand Staircase, across the ballroom, down the lift shaft, between the boilers and the engines, and up the fourth funnel into the night. Space is faster, B is slower, and the map shows the rooms on your deck. The real ship had no ballroom, and about 1,500 people lost their lives with her on 15 April 1912. Her fourth funnel really was mostly there for air.',
     { biome: 'ocean', time: 0.6 }, { land: 'titanic', marks: [0, 30, 50] }),
+  level('mall', 'The Giant Mall', 1986, 'cub', 'FLY FROM THE FRONT DOORS TO THE FAR END BEFORE IT CLOSES',
+    'A shopping mall ten times as large as it should be, and everybody has gone home. In at the front doors, along three floors of shops, through the toy shop and up the moving stairs of a department store. Then books or electronics, around the carousel in the food court, across a cinema, and up the clock tower to a fair with a roller coaster. The way out is through the supermarket and the garage. The mall closes in five minutes; after that only half the lights stay on. Space is faster, B is slower, and the map shows your floor. Every shop in it is made up.',
+    { biome: 'meadow', time: 0.45 }, { land: 'mall', marks: [0, 35, 58] }),
 ];
 
 /** The same levels, sorted for the list. */
 export const STRANGE_SETS: { name: string; ids: Land[] }[] = [
-  { name: 'Real 3D: fly anywhere', ids: ['caves', 'titanic'] },
+  { name: 'Real 3D: fly anywhere', ids: ['caves', 'titanic', 'mall'] },
   { name: 'Strange places', ids: ['house', 'volcano', 'ice', 'mars', 'isles', 'jungle'] },
   { name: 'Strange rules', ids: ['canyon', 'storm', 'race', 'side', 'night', 'pacific'] },
   { name: 'For the joy of it', ids: ['andes', 'savanna', 'circus'] },

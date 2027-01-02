@@ -1,9 +1,10 @@
 import * as THREE from 'three';
-import { Inside, finishGate, freeFlight, type World } from './inside';
+import { Inside, finishGate, floorPlan, freeFlight, type World } from './inside';
 import { seeded } from './peace';
-import { Aboard, ship, title } from './scenery/aboard';
+import { Aboard, title } from './scenery/aboard';
 import { GATE, FORE, Liner, SINKS } from './scenery/liner';
 import type { Step } from './scenery/route';
+import { indoor } from './scenery/surfaces';
 import type { Mood, Oddity } from './strange';
 import type { Twist } from './twists';
 
@@ -12,8 +13,6 @@ import type { Twist } from './twists';
 const { lerp, damp, smoothstep } = THREE.MathUtils;
 type V3 = THREE.Vector3;
 const V = (x = 0, y = 0, z = 0): V3 => new THREE.Vector3(x, y, z);
-/** How far one may stray from the way out at sea, and how near it is brought back. */
-const STRAY = 210, BACK = 120;
 
 export class Titanic extends Inside<Liner, Aboard> {
   protected readonly sign = '🛟';
@@ -24,13 +23,14 @@ export class Titanic extends Inside<Liner, Aboard> {
   private nextSpray = 0; private nextSteam = 0; private nextRocket = 4;
   private rocket: { at: V3; v: V3; t: number } | null = null;
   private flicker = 0; private nextFlicker = 9;
-  private lost3 = false;
 
   constructor(world: World, seed: string) {
     const rock = new Liner();
     super(world, rock, new Aboard(rock, seeded(seed)));
     this.lid = 640;
-    ship.uPower.value = 1;
+    indoor.uPower.value = 1;
+    indoor.uRoom.value.setRGB(0.05, 0.043, 0.038);
+    indoor.uSky.value.setRGB(0.05, 0.075, 0.12);
     // The gate stands on the last deck, between two flagstaffs.
     const gate = finishGate(24), turn = new THREE.Matrix4().makeTranslation(0, FORE, -GATE);
     gate.matrixAutoUpdate = false;
@@ -49,10 +49,8 @@ export class Titanic extends Inside<Liner, Aboard> {
 
   /** Over the open sea there is nothing to keep one near the ship. */
   protected astray(p: V3): boolean {
-    const s = this.step, d = s.at.distanceTo(p);
-    if (s.zone !== 'sea' && s.zone !== 'out') return (this.lost3 = false);
-    if (!this.lost3 && d > STRAY) { this.lost3 = true; this.world.say('⟲ THE SHIP IS THE OTHER WAY'); } else if (d < BACK) this.lost3 = false;
-    return this.lost3;
+    const zone = this.step.zone;
+    return (zone === 'sea' || zone === 'out') && this.bring(p, p.z > 100 || zone === 'out' ? 210 : 150, zone === 'out' ? null : V(p.x * 0.9, 170, Math.max(300, p.z)), '⟲ THE SHIP IS THE OTHER WAY');
   }
 
   /** It skims over the water, inside as well as out. */
@@ -75,7 +73,7 @@ export class Titanic extends Inside<Liner, Aboard> {
     if (this.nextFlicker < 0) { this.flicker = 0.5; this.nextFlicker = (this.step.zone === 'engine' || this.step.zone === 'boilers' ? 3 : 9) + Math.random() * 6; }
     this.flicker = Math.max(0, this.flicker - dt);
     const burns = this.step.zone === 'funnel' ? 0.3 : this.step.zone === 'out' ? 0.55 : this.step.zone === 'engine' ? 0.85 : 1;
-    ship.uPower.value = damp(ship.uPower.value, burns * (this.flicker > 0 && Math.sin(this.flicker * 52) > 0 ? 0.35 : 1), 22, dt);
+    indoor.uPower.value = damp(indoor.uPower.value, burns * (this.flicker > 0 && Math.sin(this.flicker * 52) > 0 ? 0.35 : 1), 22, dt);
     if (w.now() > this.nextSteam) {
       this.nextSteam = w.now() + 55;
       const near = rock.vents.map((v) => ({ v, at: v.at.clone().applyMatrix4(rock.tilt) })).filter((e) => { const d = e.at.clone().sub(p); return d.length() < 190 && d.dot(this.fwd) > -12; });
@@ -110,9 +108,9 @@ export class Titanic extends Inside<Liner, Aboard> {
     // Under the hatch and near the top of the funnel the sky looks in.
     const k = out ? 1 : this.step.zone === 'funnel' ? smoothstep(q.y, 300, 500) * 0.7 : this.step.zone === 'hold' ? 0.4 * (1 - smoothstep(Math.abs(s - 560), 60, 190)) : 0;
     this.open = damp(this.open, k, 4, dt);
-    ship.uOpen.value = this.open;
-    ship.uAir.value.setHex(0x120e0b).lerp(C.setHex(0x0b1624), this.open);
-    ship.uThick.value = lerp(0.0021, 0.00052, this.open);
+    indoor.uOpen.value = this.open;
+    indoor.uAir.value.setHex(0x120e0b).lerp(C.setHex(0x0b1624), this.open);
+    indoor.uThick.value = lerp(0.0021, 0.00052, this.open);
   }
 
   mood(): Mood {
@@ -125,29 +123,10 @@ export class Titanic extends Inside<Liner, Aboard> {
   }
 
   /** The deck plan: the rooms at this height, and the way through them. */
-  protected plan(c: CanvasRenderingContext2D, k: number, near: (s: Step) => boolean): void {
-    const p = this.world.at, { rock } = this, q = rock.local(p, V()), now = this.step.q;
-    const path = (corners: [number, number, number][]): void => { c.beginPath(); for (const [x, h, s] of corners) { rock.world(x, h, s, T); c.lineTo((T.x - p.x) * k, (T.z - p.z) * k); } c.closePath(); };
-    const here = rock.rooms.filter((r) => r.y0 - 14 < q.y && r.y1 + 14 > q.y && Math.abs((r.s0 + r.s1) / 2 + q.z) < 520);
-    for (const edge of [true, false]) for (const r of here) {
-      const h = (r.y0 + r.y1) / 2;
-      path([[r.x0, h, r.s0], [r.x1, h, r.s0], [r.x1, h, r.s1], [r.x0, h, r.s1]]);
-      if (edge) { c.strokeStyle = '#7fa8c9'; c.lineWidth = 7; c.stroke(); } else { c.fillStyle = '#2c3f51'; c.fill(); }
-    }
-    c.lineWidth = 6;
-    for (const w of rock.ways) for (let i = w.from + 1; i <= w.to; i++) {
-      const a = rock.steps[i - 1], b = rock.steps[i];
-      if (!near(b) || b.q < now - 20 || b.q > now + 420) continue;
-      c.strokeStyle = Math.abs(b.at.y - p.y) > 60 ? '#4a667d' : '#a9c6dd';
-      c.beginPath();
-      c.moveTo((a.safe.x - p.x) * k, (a.safe.z - p.z) * k);
-      c.lineTo((b.safe.x - p.x) * k, (b.safe.z - p.z) * k);
-      c.stroke();
-    }
-  }
+  protected plan(c: CanvasRenderingContext2D, k: number, near: (s: Step) => boolean): void { floorPlan(c, k, near, this.rock, this.world.at, this.step.q); }
 }
 
-const C = new THREE.Color(), C2 = new THREE.Color(), T = V();
+const C = new THREE.Color(), C2 = new THREE.Color();
 
 /** The level as one of the strange ones. */
 export const titanic = <R>(o: Oddity<R>): Twist<R> => freeFlight(o, 'belts', (w) => new Titanic(w, 'the giant titanic'));

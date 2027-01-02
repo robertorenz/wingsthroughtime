@@ -605,7 +605,7 @@ const KILL_LABELS: Record<string, string> = {
   drops: 'Places supplied', rings: 'Rings', poles: 'Poles rounded', fires: 'Fires put out', slot: 'Seconds in place', fine: 'Perfect ones',
   stars: 'Gold stars', boosts: 'Blue hoops', sondes: 'Instruments dropped', bonfires: 'Bonfires', rocks: 'Rocks shot',
   flares: 'Flares followed', landers: 'Landers woken', naps: 'Pterosaurs asleep', king: 'Kings asleep', pylons: 'Tight turns', turrets: 'Guns shot out', marks: 'Targets hit', photos: 'Photographs',
-  gems: 'Gold found', belts: 'Lifebelts', flags: 'Flags', barns: 'Barns', balloons_: 'Balloons burst',
+  gems: 'Gold found', belts: 'Lifebelts', bags: 'Shopping bags', flags: 'Flags', barns: 'Barns', balloons_: 'Balloons burst',
 };
 
 /** Sortie report, biggest hauls first. */
@@ -805,7 +805,7 @@ function listPeace(list: HTMLElement): void {
   }
 }
 
-/** Seventeen strange levels in four sets, all of them open. */
+/** Eighteen strange levels in four sets, all of them open. */
 function listStrange(list: HTMLElement): void {
   let i = 0;
   for (const set of STRANGE_SETS) {
@@ -857,7 +857,7 @@ function openCampaign(): void {
   }
   document.querySelector('#campaign .modal')!.classList.toggle('broad', tab === 'battle');
   $('missionHistory').classList.toggle('hidden', tab !== 'battle');
-  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Seventeen flights where nobody flies. Each one has rules of its own.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
+  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Eighteen flights where nobody flies. Each one has rules of its own.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
   $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' || tab === 'strange' ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
   if (tab !== 'missions') {
     if (tab === 'time') listAges(list);

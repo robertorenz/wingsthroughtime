@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { seeded } from '../peace';
-import { Route, type Step, type Way } from './route';
+import { Building, Fitter, room, zoneBox, zoneCyl, type Coat, type Mover, type Room } from './rooms';
+import type { Way } from './route';
+import type { Look } from './surfaces';
 
 /**
  * The shape of the Giant Titanic: ten times the real ship, which makes her 2.7 kilometres long. Everything
@@ -11,7 +13,6 @@ import { Route, type Step, type Way } from './route';
  * from both, and so is what the aircraft runs into.
  */
 
-const { clamp, smoothstep } = THREE.MathUtils;
 type V3 = THREE.Vector3;
 const V = (x = 0, y = 0, z = 0): V3 => new THREE.Vector3(x, y, z);
 
@@ -50,15 +51,6 @@ const WAYS: Way<Zone>[] = [
 ];
 /** Where the gate stands, over the stern. */
 export const GATE = 2625;
-
-/** How a surface looks: the shader knows these by number. */
-export const LOOK = { plain: 0, steel: 1, oak: 2, gilt: 3, carpet: 4, check: 5, parquet: 6, coffer: 7, planks: 8, rust: 9, hull: 10, brass: 11, lamp: 12, night: 13, stained: 14, ice: 15, cloth: 16, tiles: 17, glass: 18 } as const;
-export type Look = keyof typeof LOOK;
-type Coat = [Look, number];
-
-/** A box of air with its walls: from and to in x, h and s, and how the walls, floor and ceiling look. */
-export interface Room { id: string; zone: Zone; x0: number; x1: number; y0: number; y1: number; s0: number; s1: number; wall: Coat; floor: Coat; roof: Coat; /** Water that has run together in there, as a depth over the middle of the floor. */ wet?: number }
-const room = (id: string, zone: Zone, [x0, x1]: [number, number], [y0, y1]: [number, number], [s0, s1]: [number, number], wall: Coat, floor: Coat, roof: Coat, wet?: number): Room => ({ id, zone, x0, x1, y0, y1, s0, s1, wall, floor, roof, wet });
 
 const IRON: Coat = ['rust', 0x6b625a], WHITE: Coat = ['steel', 0xd9d6cb], OAK: Coat = ['oak', 0x8a5a2e], MAHOGANY: Coat = ['oak', 0x6b3420], CREAM: Coat = ['gilt', 0xe9dfc8], COFFER: Coat = ['coffer', 0xe6dcc4];
 export const ROOMS: Room[] = [
@@ -99,72 +91,12 @@ export const FUNNELS = [830, 1210, 1590, SHAFT.s + (BOAT - SHAFT.h0) * SHAFT.lea
 
 // ---------------------------------------------------------------- what stands in the rooms
 
-/** Something solid, or only to be looked at: a box, an upright or lying cylinder (`r1` is the far end), or a ball. Half sizes. */
-export interface Piece { t: 'box' | 'cyl' | 'ball'; x: number; y: number; z: number; a: number; b: number; c: number; r1?: number; axis?: 'x' | 'y' | 'z'; yaw?: number; /** Leaning over; only for what is not solid. */ tip?: number; look: Look; color: number; ghost?: boolean }
-
-/** From a point to the side of it; below zero inside. */
-export function gapTo(q: Piece, x: number, y: number, z: number): number {
-  let u = x - q.x, v = y - q.y, w = z - q.z;
-  if (q.yaw) { const c = Math.cos(q.yaw), s = Math.sin(q.yaw), k = u; u = k * c - w * s; w = k * s + w * c; }
-  if (q.t === 'box') {
-    const a = Math.abs(u) - q.a, b = Math.abs(v) - q.b, c = Math.abs(w) - q.c, m = Math.max(a, b, c);
-    return m <= 0 ? m : Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(c, 0));
-  }
-  if (q.t === 'ball') return (Math.hypot(u / q.a, v / q.b, w / q.c) - 1) * Math.min(q.a, q.b, q.c);
-  if (q.axis === 'x') { const k = u; u = v; v = k; } else if (q.axis === 'z') { const k = w; w = v; v = k; }
-  const k = clamp(v / q.b / 2 + 0.5, 0, 1), side = Math.hypot(u, w) - (q.a + ((q.r1 ?? q.a) - q.a) * k), end = Math.abs(v) - q.b;
-  return Math.max(side, end) <= 0 ? Math.max(side, end) : Math.hypot(Math.max(side, 0), Math.max(end, 0));
-}
-
-/** Something that moves: its pieces are given from its own middle, and `set` puts it where it is now. */
-export interface Mover {
-  kind: 'swing' | 'slide' | 'pump' | 'door' | 'float' | 'lift'; room: string; x: number; y: number; z: number; pieces: Piece[];
-  /** How far it goes, how fast, and where in its round it begins. */
-  far: number; rate: number; phase: number;
-  /** All the room that it may take up, for those who lay the way. */
-  reach: Piece[];
-  /** 0 until somebody comes near, for what waits. */
-  t: number;
-  now: THREE.Matrix4; back: THREE.Matrix4; group: THREE.Group | null;
-}
-
-/** A lamp: its light stays in its own room. */
-export interface Lamp { x: number; y: number; z: number; r: number; g: number; b: number; far: number; room: string }
-/** Where steam comes out, or water. */
-export interface Vent { at: V3; dir: V3; room: string }
 /** A sheet of water running down a wall. */
 export interface Sheet { x: number; y0: number; y1: number; s: number; wide: number; turn: number }
 export const SHEETS: Sheet[] = [
   { x: -88, y0: 92, y1: 188, s: 600, wide: 20, turn: Math.PI / 2 }, { x: 84, y0: 136, y1: 232, s: 1360, wide: 22, turn: -Math.PI / 2 }, { x: -84, y0: 136, y1: 183, s: 1310, wide: 20, turn: Math.PI / 2 },
   { x: 120, y0: 26, y1: 128, s: 1390, wide: 24, turn: -Math.PI / 2 }, { x: -122, y0: 26, y1: 128, s: 1460, wide: 20, turn: Math.PI / 2 }, { x: 122, y0: 14, y1: 158, s: 1690, wide: 22, turn: -Math.PI / 2 }, { x: 58, y0: 56, y1: 290, s: 2380, wide: 16, turn: -Math.PI / 2 }, { x: -124, y0: 82, y1: 130, s: 2030, wide: 16, turn: Math.PI / 2 },
 ];
-
-type Opt = Partial<Pick<Piece, 'yaw' | 'tip' | 'ghost' | 'axis' | 'r1'>>;
-/** Puts things into rooms. Here `y` is where a thing stands, and `s` counts from the bow. */
-class Fitter {
-  pieces: Piece[] = []; movers: Mover[] = []; lamps: Lamp[] = []; vents: Vent[] = [];
-  private into: Piece[] | null = null;
-  box(look: Look, color: number, x: number, y: number, s: number, w: number, h: number, d: number, o: Opt = {}): this { return this.put({ t: 'box', x, y: y + h / 2, z: -s, a: w / 2, b: h / 2, c: d / 2, look, color, ...o }); }
-  cyl(look: Look, color: number, x: number, y: number, s: number, r: number, h: number, o: Opt = {}): this { return this.put({ t: 'cyl', x, y: o.axis && o.axis !== 'y' ? y : y + h / 2, z: -s, a: r, b: h / 2, c: r, look, color, ...o }); }
-  ball(look: Look, color: number, x: number, y: number, s: number, a: number, b = a, c = a, o: Opt = {}): this { return this.put({ t: 'ball', x, y, z: -s, a, b, c, look, color, ...o }); }
-  private put(p: Piece): this { (this.into ?? this.pieces).push(p); return this; }
-  lamp(room: string, x: number, y: number, s: number, far: number, color = 0xffc27a, k = 1.5): this {
-    const c = new THREE.Color(color);
-    this.lamps.push({ x, y, z: -s, r: c.r * k, g: c.g * k, b: c.b * k, far, room });
-    return this;
-  }
-  vent(room: string, x: number, y: number, s: number, dx: number, dy: number, ds: number): this { this.vents.push({ at: V(x, y, -s), dir: V(dx, dy, -ds), room }); return this; }
-  /** What is put in by `make` moves together, around the point x, y, s. */
-  move(kind: Mover['kind'], room: string, x: number, y: number, s: number, o: { far: number; rate?: number; phase?: number }, reach: Piece[], make: () => void): this {
-    const pieces: Piece[] = (this.into = []);
-    make();
-    this.into = null;
-    this.movers.push({ kind, room, x, y, z: -s, pieces, far: o.far, rate: o.rate ?? 1, phase: o.phase ?? 0, reach, t: 0, now: new THREE.Matrix4(), back: new THREE.Matrix4(), group: null });
-    return this;
-  }
-}
-const zoneBox = (x: number, y: number, s: number, w: number, h: number, d: number): Piece => ({ t: 'box', x, y: y + h / 2, z: -s, a: w / 2, b: h / 2, c: d / 2, look: 'plain', color: 0 });
-const zoneCyl = (x: number, y: number, s: number, r: number, h: number): Piece => ({ t: 'cyl', x, y: y + h / 2, z: -s, a: r, b: h / 2, c: r, look: 'plain', color: 0 });
 
 const GOLD = 0xd8a84a, WALNUT = 0x6a4226, LINEN = 0xf3efe4, GREEN = 0x3f7a46, BLACK = 0x24262a, BUFF = 0xc58a48;
 
@@ -427,70 +359,20 @@ function fit(): Fitter {
 
 // ---------------------------------------------------------------- the whole of it
 
-const CELL = 32;
-interface Near { rooms: Room[]; solids: Piece[]; big: Piece[] }
 const M = V(), N = V();
 
-export class Liner extends Route<Zone> {
-  readonly rooms = ROOMS;
-  readonly pieces: Piece[]; readonly movers: Mover[]; readonly lamps: Lamp[]; readonly vents: Vent[];
-  /** From the ship's measure to the world's, and back. */
-  readonly tilt = new THREE.Matrix4();
-  private level = new THREE.Matrix4();
+export class Liner extends Building<Zone> {
   /** How high the sea stands by now. */
   sea = 0;
-  private near = new Map<number, Near>();
-  /** The movers close by, or what they need, as long as the way is being laid. */
-  private live: Mover[] = [];
-  private laying = true;
-  private solid: Piece[];
 
   constructor() {
-    super();
-    this.tilt.makeRotationFromEuler(new THREE.Euler(PITCH, 0, LIST)).setPosition(0, 0, 0);
-    const sunk = V(0, DRAUGHT, 0).applyMatrix4(this.tilt);
-    this.tilt.setPosition(0, -sunk.y, -sunk.z);
-    this.level.copy(this.tilt).invert();
-    const f = fit();
-    this.pieces = f.pieces; this.movers = f.movers; this.lamps = f.lamps; this.vents = f.vents;
-    this.solid = [...f.pieces.filter((p) => !p.ghost), ...f.movers.flatMap((m) => m.reach)];
-    this.lay(WAYS, 1, (v) => v.applyMatrix4(this.tilt));
-    const out = this.ways[this.ways.length - 1];
-    for (let i = out.from, d = Infinity; i <= out.to; i++) { const s = this.steps[i], e = Math.abs(-this.local(s.at, M).z - GATE); if (e < d && s.at.z < this.steps[out.from].at.z) { d = e; this.length = s.q; } }
-    this.swing();
-    this.clear();
-    this.laying = false;
-    this.solid = f.pieces.filter((p) => !p.ghost);
-    this.near.clear();
+    const tilt = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(PITCH, 0, LIST)), sunk = V(0, DRAUGHT, 0).applyMatrix4(tilt);
+    super(ROOMS, fit(), tilt.setPosition(0, -sunk.y, -sunk.z));
+    this.lean = -LIST * 0.5;
+    this.open(WAYS, GATE);
   }
 
-  /** From the world into the ship. */
-  local(p: V3, out: V3): V3 { return out.copy(p).applyMatrix4(this.level); }
-  /** Out of the ship into the world: x, height over the keel, metres from the bow. */
-  world(x: number, h: number, s: number, out = V()): V3 { return out.set(x, h, -s).applyMatrix4(this.tilt); }
-
-  private around(x: number, y: number, z: number): Near {
-    const i = Math.floor(x / CELL), j = Math.floor(y / CELL), k = Math.floor(z / CELL), key = ((i + 64) * 256 + (j + 64)) * 1024 + (k + 512);
-    let n = this.near.get(key);
-    if (!n) {
-      const cx = (i + 0.5) * CELL, cy = (j + 0.5) * CELL, cz = (k + 0.5) * CELL, e = CELL / 2 + 16;
-      const solids = this.solid.filter((p) => gapTo(p, cx, cy, cz) < e * 1.74);
-      n = {
-        rooms: this.rooms.filter((r) => r.x0 < cx + e && r.x1 > cx - e && r.y0 < cy + e && r.y1 > cy - e && -r.s1 < cz + e && -r.s0 > cz - e),
-        solids, big: solids.filter((p) => Math.min(p.a, p.b, p.c) > 2.4),
-      };
-      this.near.set(key, n);
-    }
-    return n;
-  }
-
-  /** The bare ship without what stands in her, in her own measure: below zero in the air. */
-  shell(x: number, y: number, z: number, rooms: readonly Room[] = this.rooms): number {
-    let v = 40;
-    for (const r of rooms) v = Math.min(v, Math.max(r.x0 - x, x - r.x1, r.y0 - y, y - r.y1, -r.s1 - z, z + r.s0));
-    v = Math.min(v, this.flue(x, y, z));
-    return Math.min(v, -this.hull(x, y, z));
-  }
+  protected beyond(x: number, y: number, z: number): number { return Math.min(this.flue(x, y, z), -this.hull(x, y, z)); }
   /** The fourth funnel from inside. */
   flue(x: number, y: number, z: number): number {
     const { h0, h1, s, lean, r } = SHAFT;
@@ -506,27 +388,6 @@ export class Liner extends Route<Zone> {
     return v;
   }
 
-  private field(p: V3, big: boolean): number {
-    const { x, y, z } = this.local(p, M), n = this.around(x, y, z);
-    let v = this.shell(x, y, z, n.rooms);
-    for (const q of big ? n.big : n.solids) v = Math.max(v, -gapTo(q, x, y, z));
-    if (big || this.laying) return v;
-    for (const m of this.live) {
-      N.set(x, y, z).applyMatrix4(m.back);
-      for (const q of m.pieces) if (!q.ghost) v = Math.max(v, -gapTo(q, N.x, N.y, N.z));
-    }
-    return v;
-  }
-  at(x: number, y: number, z: number): number { return this.field(P.set(x, y, z), false); }
-  view(x: number, y: number, z: number): number { return this.field(P.set(x, y, z), true); }
-
-  /** The room that a place of the ship lies in. */
-  within(x: number, y: number, z: number): Room | null {
-    let best: Room | null = null, d = 0.5;
-    for (const r of this.rooms) { const v = Math.max(r.x0 - x, x - r.x1, r.y0 - y, y - r.y1, -r.s1 - z, z + r.s0); if (v < d) { d = v; best = r; } }
-    return best;
-  }
-
   /** How high the water stands there, in the world. */
   waterAt(p: V3): number {
     const q = this.local(p, M), r = this.within(q.x, q.y, q.z);
@@ -534,49 +395,17 @@ export class Liner extends Route<Zone> {
   }
   pool(r: Room): number { return this.world((r.x0 + r.x1) / 2, r.y0 + r.wet! * (1 + (this.sea / SINKS) * 0.5), (r.s0 + r.s1) / 2, N).y; }
 
-  /** Put everything where it is at this moment; `p` is where the aircraft is. */
   stir(time: number, dt: number, p: V3): void {
     this.sea = Math.min(SINKS, time * RATE);
-    this.live.length = 0;
-    const q = this.local(p, M).clone();
-    for (const m of this.movers) {
-      const d = Math.hypot(m.x - q.x, m.y - q.y, m.z - q.z);
-      if (d > 420) continue;
-      const w = Math.sin(time * m.rate * 2 + m.phase);
-      E.set(0, 0, 0);
-      M.set(m.x, m.y, m.z);
-      if (m.kind === 'swing') E.set(w * m.far * 0.4, 0, Math.cos(time * m.rate * 2 + m.phase) * m.far - LIST * 0.5);
-      else if (m.kind === 'slide') M.x += w * m.far;
-      else if (m.kind === 'pump') M.y += w * m.far;
-      else if (m.kind === 'lift') M.y += (1 - Math.cos(time * m.rate * 2)) * m.far;
-      else if (m.kind === 'door') {
-        if (d < 190) m.t = Math.min(1, m.t + dt * m.rate);
-        M.y -= m.far * smoothstep(m.t, 0, 1) - 0.5;
-      } else {
-        // Afloat: up to the water that is there, and level with it rather than with the ship.
-        const h = this.sea, r = this.rooms.find((k) => k.id === m.room)!, top = r.wet ? this.pool(r) : h, here = V(m.x, m.y, m.z).applyMatrix4(this.tilt);
-        M.y = m.y + (top - here.y) / Math.cos(PITCH) + w * m.far * 0.5;
-        E.set(-PITCH + w * 0.06, m.phase + time * 0.05, -LIST + w * 0.05);
-      }
-      m.now.makeRotationFromEuler(E).setPosition(M);
-      m.back.copy(m.now).invert();
-      if (d < 130) this.live.push(m);
-    }
+    super.stir(time, dt, p);
   }
-
-  /** Near where one was: through a wall there may be another room, much further on. */
-  find(p: V3, last?: Step<Zone>): Step<Zone> {
-    if (!last) return super.find(p);
-    const way = this.ways[last.way], ok = (w: number): boolean => w === last.way || way.next.includes(w) || this.ways[w].next.includes(last.way);
-    let best = last, d = Infinity;
-    for (const w of this.ways.keys()) if (ok(w)) for (let i = this.ways[w].from; i <= this.ways[w].to; i++) {
-      const s = this.steps[i], e = s.at.distanceToSquared(p);
-      if (e < d && Math.abs(s.q - last.q) < 80) { d = e; best = s; }
-    }
-    return best;
+  /** Up to the water that is there, and level with it rather than with the ship. */
+  protected float(m: Mover, time: number, w: number, at: V3, turn: THREE.Euler): void {
+    const r = this.rooms.find((k) => k.id === m.room)!, top = r.wet ? this.pool(r) : this.sea, here = V(m.x, m.y, m.z).applyMatrix4(this.tilt);
+    at.y = m.y + (top - here.y) / Math.cos(PITCH) + w * m.far * 0.5;
+    turn.set(-PITCH + w * 0.06, m.phase + time * 0.05, -LIST + w * 0.05);
   }
 }
-const P = V(), E = new THREE.Euler();
 
 /** Half her width at so many metres from the bow. */
 export const beam = (s: number): number => (s < 520 ? WIDE * (1 - Math.max(0, 1 - Math.max(0, s) / 520) ** 2.2) : s > 2250 ? WIDE - 75 * ((Math.min(s, LONG) - 2250) / 440) ** 2 : WIDE);

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { caves } from './cavern';
+import { mall } from './mall';
 import { titanic } from './titanic';
 import type { PlaneType } from './planes';
 import type { Mood, Oddity, Thing } from './strange';
@@ -617,7 +618,7 @@ const circus: Make = (o) => ({
   mood: () => ({ ...DAY, top: 0x3f7fc0, hor: 0xf0e3c4, sunColor: 0xffe6b4, glow: 0.6 }),
 });
 
-export const TWISTS: Record<Late, Make> = { ice, mars, isles, jungle, race, side, night, pacific, savanna, circus, caves, titanic };
+export const TWISTS: Record<Late, Make> = { ice, mars, isles, jungle, race, side, night, pacific, savanna, circus, caves, titanic, mall };
 
 // ---------------------------------------------------------------- where everything stands
 
@@ -692,6 +693,7 @@ export const PLACES: Record<Late, (rnd: () => number) => Thing[]> = {
   pacific: () => [],
   caves: () => [],
   titanic: () => [],
+  mall: () => [],
   savanna: (rnd) => {
     const list: Thing[] = [], what: [W.Beast, string, number][] = [['zebra', 'ZEBRA', 27], ['elephant', 'ELEPHANTS', 22], ['giraffe', 'GIRAFFES', 24], ['flamingo', 'FLAMINGOS', 30], ['lion', 'LIONS', 20], ['rhino', 'RHINOS', 19]];
     for (let i = 0; i < 18; i++) {

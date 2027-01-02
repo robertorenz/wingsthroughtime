@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { MEDALS } from './peace';
 import { cave, type Gem } from './scenery/cavern';
 import { pooled } from './scenery/kit';
+import type { Building } from './scenery/rooms';
 import type { Route, Step } from './scenery/route';
 import { makeFinish } from './scenery/strange';
 import type { Mood, Oddity } from './strange';
@@ -125,16 +126,16 @@ export abstract class Inside<R extends Route = Route, P extends Place = Place> {
   }
 
 
-  /** After the gate it flies itself. */
-  pilot(ahead = 4): Stick {
-    const p = this.world.at, to = this.rock.ahead(this.step, ahead, p.clone().addScaledVector(this.fwd, 60)).safe.clone().sub(p).normalize();
+  /** After the gate it flies itself, and wherever it has to be brought back: along the way, or straight to some place. */
+  pilot(ahead = 4, place: V3 | null = null): Stick {
+    const p = this.world.at, to = (place ?? this.rock.ahead(this.step, ahead, p.clone().addScaledVector(this.fwd, 60)).safe).clone().sub(p).normalize();
     const turn = Math.atan2(Math.sin(Math.atan2(-to.x, -to.z) - this.yaw), Math.cos(Math.atan2(-to.x, -to.z) - this.yaw)), tilt = Math.asin(to.y) - this.pitch;
     return { x: Math.abs(turn) < 0.05 ? 0 : clamp(-turn * 4, -1, 1), y: Math.abs(tilt) < 0.03 ? 0 : clamp(tilt * 4, -1, 1), fast: false, slow: false };
   }
 
   fly(dt: number, stick: Stick): void {
     const p = this.world.at, { rock } = this;
-    if (this.done || this.astray(p)) stick = this.pilot();
+    if (this.done) stick = this.pilot(); else if (this.astray(p)) stick = this.pilot(4, this.home);
     this.slowed = Math.max(0, this.slowed - dt / 1.8);
     this.speed = damp(this.speed, (stick.fast ? SPEED.fast : stick.slow ? SPEED.slow : SPEED.usual) * (1 - this.slowed * 0.45), 1.7, dt);
     // Slower is tighter, but not by much: nobody should have to think about it.
@@ -169,6 +170,24 @@ export abstract class Inside<R extends Route = Route, P extends Place = Place> {
 
   /** Too far from the way, where there are no walls to keep one on it: then it turns back by itself. */
   protected astray(_p: V3): boolean { return false; }
+  private away = false;
+  private home: V3 | null = null;
+  /**
+   * For the open parts of a level: whoever is further than `far` from the way is flown to `home`, which has to be
+   * clear of any walls, and from there along the way until they are back on it. Without a `home` it is the way at once.
+   */
+  protected bring(p: V3, far: number, home: V3 | null, text: string): boolean {
+    const d = this.step.at.distanceTo(p);
+    if (!this.away) {
+      if (d <= far) return false;
+      this.away = true;
+      this.home = home;
+      this.world.say(text);
+    }
+    if (this.home && this.home.distanceTo(p) < 50) this.home = null;
+    if (!this.home && d < 24 && this.fwd.dot(this.step.on) > 0.75) this.away = false;
+    return this.away;
+  }
 
   /** One point of the aircraft, `r` thick, against whatever is not part of the walls. */
   protected bump(_q: V3, _r: number, _hit: (deep: number, out: V3) => void): void { /* nothing else there */ }
@@ -327,6 +346,28 @@ export abstract class Inside<R extends Route = Route, P extends Place = Place> {
   text(have: number, marks: readonly number[]): string {
     const won = marks[2] <= have ? 3 : marks[1] <= have ? 2 : 1;
     return `${this.sign} ${have} · ${this.title(this.step.zone)} · ${this.done ? 'THROUGH!' : `${Math.round(this.left / 10) * 10} m TO GO`} · ${won === 3 ? '🥇 GOLD!' : `${MEDALS[won + 1]} AT ${marks[won]}`}`;
+  }
+}
+
+/** The plan of a building on the map: the rooms at the height of `p`, and the way through them from `now` on. */
+export function floorPlan(c: CanvasRenderingContext2D, k: number, near: (s: Step) => boolean, rock: Building, p: V3, now: number): void {
+  const q = rock.local(p, V()), t = V();
+  const path = (corners: [number, number, number][]): void => { c.beginPath(); for (const [x, h, s] of corners) { rock.world(x, h, s, t); c.lineTo((t.x - p.x) * k, (t.z - p.z) * k); } c.closePath(); };
+  const here = rock.rooms.filter((r) => r.y0 - 14 < q.y && r.y1 + 14 > q.y && Math.abs((r.s0 + r.s1) / 2 + q.z) < 520);
+  for (const edge of [true, false]) for (const r of here) {
+    const h = (r.y0 + r.y1) / 2;
+    path([[r.x0, h, r.s0], [r.x1, h, r.s0], [r.x1, h, r.s1], [r.x0, h, r.s1]]);
+    if (edge) { c.strokeStyle = '#7fa8c9'; c.lineWidth = 7; c.stroke(); } else { c.fillStyle = '#2c3f51'; c.fill(); }
+  }
+  c.lineWidth = 6;
+  for (const w of rock.ways) for (let i = w.from + 1; i <= w.to; i++) {
+    const a = rock.steps[i - 1], b = rock.steps[i];
+    if (!near(b) || b.q < now - 20 || b.q > now + 420) continue;
+    c.strokeStyle = Math.abs(b.at.y - p.y) > 60 ? '#4a667d' : '#a9c6dd';
+    c.beginPath();
+    c.moveTo((a.safe.x - p.x) * k, (a.safe.z - p.z) * k);
+    c.lineTo((b.safe.x - p.x) * k, (b.safe.z - p.z) * k);
+    c.stroke();
   }
 }
 

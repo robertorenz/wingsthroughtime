@@ -219,15 +219,16 @@ the truth. The bosses and the names of the aces are invented, for instance, and 
 `src/battles.ts` holds the missions and the history, `src/battlefield.ts` runs the scenery, escorts and raids, and
 `src/scenery/battles.ts` builds what stands there. The Val and the Kate fly only as enemies.
 
-**Strange Skies:** seventeen flights where nobody flies, each with rules of its own. All of them are open from the
+**Strange Skies:** eighteen flights where nobody flies, each with rules of its own. All of them are open from the
 start, the aircraft are lent, and fuel does not run out. The first group in the list, **Real 3D: fly anywhere**, holds
-the levels where the aircraft turns, climbs and dives freely with the camera behind its tail: The Hollow Mountain and
-The Giant Titanic. In those, Space is faster, B is slower, and a round map shows what is near.
+the levels where the aircraft turns, climbs and dives freely with the camera behind its tail: The Hollow Mountain, The
+Giant Titanic and The Giant Mall. In those, Space is faster, B is slower, and a round map shows what is near.
 
 | Level | What you do | Aircraft | Medals for |
 | --- | --- | --- | --- |
 | The Hollow Mountain | In full 3D: down a canyon and through a system of caves to daylight. In and around stalactites and stalagmites, two forks, a plunge, a black lake, waterfalls and a roof that comes down | Extra 300 | reaching the end, then gold crystals |
 | The Giant Titanic | In full 3D: a Titanic ten times the real size, going down. In through a cargo hatch, along Scotland Road under its closing doors, up around the Grand Staircase, through the ballroom, round the lift shaft, between the boilers and the engines, and out of the fourth funnel. Two forks, chandeliers and a grand piano on the loose | Deperdussin | getting out, then lifebelts |
+| The Giant Mall | In full 3D: a shopping mall ten times the real size, from the front doors to the garage. Up three floors of shop fronts, through a toy shop and a department store, past a carousel, across a cinema, twice round a clock tower and down through an indoor fair with a roller coaster. Two forks: books or electronics, arcade or ice rink. At closing time the lights go down | Piper Cub | getting out, then shopping bags |
 | The Giant's House | The size of a toy, through a kitchen, a dining room, a living room, a playroom and a study: under the tables, past the fans, the cat and a toy train, and down on a bookcase | Pitts Special | gold stars; a missed bookcase costs a medal, and there are three |
 | Canyon Run | No enemies, only the clock. It narrows, twists and gets faster. Low is fast, the blue hoops throw you forward, and touching rock costs a life and most of your speed | Gripen | the time |
 | Hurricane Hunter | Through the storm wall and its waterspouts into the eye, instruments over ten buoys with X, and out through the other wall | C-130 | instruments on their buoys |
@@ -254,6 +255,11 @@ up, down and sideways, while here the land stays put and the aircraft flies thro
 share: the flying, the camera, the map, hits and medals. `src/scenery/route.ts` is the way through, with its forks. A new
 one needs a shape, a look and a few rules, and belongs in the group `Real 3D` of `STRANGE_SETS`.
 
+The Giant Titanic and The Giant Mall are both buildings, and share how those work. In `src/scenery/rooms.ts` a building
+is a list of rooms, the things that stand in them and the things that move. Walls are drawn and run into from the same
+list, and a door is simply where two rooms overlap. `src/scenery/built.ts` turns that into what is on the screen, and
+`src/scenery/surfaces.ts` has the materials, from oak panels to neon.
+
 For The Hollow Mountain, `src/scenery/hollow.ts` describes
 the canyons and caves as one field of numbers, below zero in the air and above it in the rock. The rock on the screen is
 cut from that field, a few blocks a frame, and the aircraft is checked against the same field, so what you see is what
@@ -261,11 +267,15 @@ you hit. To change the route, edit the points in `WAYS`. `src/scenery/cavern.ts`
 water and light, and `src/cavern.ts` has the rules.
 
 For The Giant Titanic, `src/scenery/liner.ts` has the rooms (`ROOMS`), the way through them (`WAYS`) and everything that
-stands or moves in them, all in the ship's own measure; the whole ship is then tilted, while the sea stays level. Walls
-are drawn and run into from the same list, and a door is simply where two rooms overlap. `src/scenery/aboard.ts` is how
-it all looks, and `src/titanic.ts` has the rules. Scotland Road, the motor car in the hold and a fourth funnel that
+stands or moves in them, all in the ship's own measure; the whole ship is then tilted, while the sea stays level.
+`src/scenery/aboard.ts` is how it all looks, and `src/titanic.ts` has the rules. Scotland Road, the motor car in the hold and a fourth funnel that
 served mostly for air are real. The ballroom is not, nor is an aircraft aboard, and here everybody is safe in the boats:
 about 1,500 people lost their lives with the real ship on 15 April 1912.
+
+For The Giant Mall, `src/scenery/mall.ts` has the rooms, the way and the furniture, `src/scenery/shops.ts` the shops,
+`src/scenery/stores.ts` the look, and `src/mall.ts` the rules and the closing time. To add a shop, add a line to `SHOPS`
+with its name, its colors and what it sells: the sign and the goods behind the window follow from that. All the shop
+names are made up.
 
 Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
 night, the bonfires and the Breguet are the game's own. Whiteout was inspired by the flight that fetched a sick doctor
