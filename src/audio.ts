@@ -464,6 +464,54 @@ export class AudioFx {
     thump.stop(t + 0.45);
   }
 
+  /** Noise through a filter that moves: far explosions, heavy steps and guns. `from` and `to` are in Hz. */
+  rush(type: BiquadFilterType, from: number, to: number, dur: number, level: number, q = 0.7): void {
+    if (!this.ctx || level < 0.004) return;
+    const ctx = this.ctx, t = ctx.currentTime, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = this.noise;
+    src.loop = true;
+    f.type = type;
+    f.Q.value = q;
+    f.frequency.setValueAtTime(from, t);
+    f.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(level, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(f).connect(g).connect(this.sfx);
+    src.start(t, Math.random() * 0.5);
+    src.stop(t + dur + 0.05);
+  }
+
+  /** One voice that slides from note to note, trembling: howls and rays. Each step is a note and how long it takes to get there. */
+  slide(steps: [number, number][], type: OscillatorType, level: number, cutoff = 2400, shake = 0, rate = 7): void {
+    if (!this.ctx || level < 0.004) return;
+    const ctx = this.ctx, t0 = ctx.currentTime, lp = ctx.createBiquadFilter(), g = ctx.createGain(), long = steps.reduce((n, [, d]) => n + d, 0), wob = ctx.createOscillator(), deep = ctx.createGain();
+    lp.type = 'lowpass';
+    lp.frequency.value = cutoff;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(level, t0 + Math.min(0.12, long * 0.2));
+    g.gain.setValueAtTime(level, t0 + long * 0.65);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + long);
+    wob.frequency.value = rate;
+    deep.gain.value = shake;
+    wob.connect(deep);
+    for (const d of [-9, 9]) {
+      const o = ctx.createOscillator();
+      o.type = type;
+      o.detune.value = d;
+      deep.connect(o.detune);
+      let t = t0;
+      o.frequency.setValueAtTime(midiHz(steps[0][0]), t);
+      for (const [n, d2] of steps) o.frequency.exponentialRampToValueAtTime(midiHz(n), (t += d2));
+      o.connect(lp);
+      o.start(t0);
+      o.stop(t0 + long + 0.05);
+    }
+    wob.start(t0);
+    wob.stop(t0 + long + 0.05);
+    lp.connect(g).connect(this.sfx);
+  }
+
   bombWhistle(dur: number): void {
     if (!this.ctx || dur <= 0.1) return;
     const ctx = this.ctx;

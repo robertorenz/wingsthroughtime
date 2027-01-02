@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { BossKind } from './boss';
-import type { Inside, Tone, Voice } from './inside';
+import type { Flown } from './flyer';
+import type { Tone, Voice } from './inside';
 import type { Mission } from './missions';
 import { MEDALS, seeded, type Medal } from './peace';
 import type { PlaneType } from './planes';
@@ -8,7 +9,7 @@ import { FIRST_PASS, LENGTH, PASS, ROOM, ROOMS, WALL_X, heightAt, isPlain, pathA
 import * as S from './scenery/strange';
 import { PLACES, TWISTS, type Twist } from './twists';
 
-/** Strange Skies and Real 3D: twenty-five flights through places where nobody flies, each with rules of its own. */
+/** Strange Skies, Real 3D and the 3D shooters: twenty-six flights through places where nobody flies, each with rules of its own. */
 
 export interface Strange {
   land: Land;
@@ -39,6 +40,8 @@ interface Rule {
   lives?: number;
   /** Flown in full 3D, where the aircraft turns, climbs and dives through a place that stays where it is. */
   free?: boolean;
+  /** And with guns and rockets, in the open. */
+  hunt?: boolean;
 }
 export const RULES: Record<Land, Rule> = {
   house: { icon: '⭐', unit: ['star', 'stars'], count: 'star', pad: { name: 'one of the bookcases', down: 'DOWN ON THE BOOKCASE!', again: 'MISSED IT. THERE IS ANOTHER ONE AHEAD', last: 'ONE MORE BOOKCASE LEFT' } },
@@ -66,6 +69,7 @@ export const RULES: Record<Land, Rule> = {
   clock: { icon: '🗝️', unit: ['key', 'keys'], lives: 5, free: true },
   dinos: { icon: '🟠', unit: ['piece of amber', 'pieces of amber'], lives: 5, free: true },
   fair: { icon: '🎟️', unit: ['ticket', 'tickets'], lives: 5, free: true },
+  london: { icon: '🏛️', unit: ['percent of London saved', 'percent of London saved'], lives: 7, free: true, hunt: true },
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -76,9 +80,9 @@ export function figure(s: Strange, v: number): string {
 }
 /** The medals in words. */
 export function strangeTerms(s: Strange): [string, string, string] {
-  const { less, unit } = RULES[s.land], most = (n: number): string => (n === 0 ? 'not hit once' : n === 1 ? 'hit once at most' : `hit ${n} times at most`);
+  const { less, unit, hunt } = RULES[s.land], most = (n: number): string => (n === 0 ? 'not hit once' : n === 1 ? 'hit once at most' : `hit ${n} times at most`);
   if (less === 'hits') return ['any win', most(s.marks[1]), most(s.marks[2])];
-  return s.marks.map((m) => (m === 0 ? 'reach the end' : less === 'time' ? `under ${clock(m)}` : less === 'place' ? place(m) : `${m} ${unit![1]}`)) as [string, string, string];
+  return s.marks.map((m) => (m === 0 ? (hunt ? 'any win' : 'reach the end') : less === 'time' ? `under ${clock(m)}` : less === 'place' ? place(m) : `${m} ${unit![1]}`)) as [string, string, string];
 }
 export const clock = (t: number): string => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
@@ -163,11 +167,19 @@ export const STRANGE_SKIES: Mission[] = [
   level('fair', 'The Midnight Fair', 1923, 'jenny', 'FLY OUT UNDER THE FIREWORKS',
     'Everybody has gone home, and the rides start by themselves. Down the midway through the balloons, along the inside of a corkscrew with the roller coaster going round you, and between the spokes of the big wheel. The ghost train or the tunnel of love, then round the carousel with the horses, and after that the big top with its hoops of fire or the inside of a pinball machine. Under the pirate ship and out over the lake, where all the rockets go off. Ten tickets win a prize, and a prize mends a hit. Space is faster, B is slower. In the 1920s barnstormers took Jennies left over from the war from fair to fair, sold rides, and walked on the wings.',
     { biome: 'meadow', time: 0.6 }, { land: 'fair', marks: [0, 40, 65] }),
+  level('london', 'Martians over London', 1917, 'se5a', 'SAVE WHAT YOU CAN OF LONDON',
+    'In the book by H. G. Wells, of 1898, the Martians came and nobody had anything that could fly. Now they are back, it is 1917, and you have an S.E.5a. Shoot the tripods before they burn Parliament and St Paul’s, chase their flying machines between the barrage balloons, cover HMS Thunder Child, and then see what climbs out of the river. Space fires the guns, X the rockets, B brakes and Shift is full speed. When a tripod takes aim at you, turn away. A gasholder burns anything that stands near it.',
+    { biome: 'meadow', time: 0.41 }, { land: 'london', armed: true, marks: [0, 55, 72] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
 export const REAL_3D: { name: string; ids: Land[] }[] = [
   { name: 'Fly anywhere', ids: ['caves', 'titanic', 'mall', 'farm', 'sun', 'river', 'peak', 'clock', 'dinos', 'fair'] },
+];
+
+/** The shooters in full 3D: fly where you like, and hunt. */
+export const SHOOTERS: { name: string; ids: Land[] }[] = [
+  { name: 'The Martian war', ids: ['london'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */
@@ -287,8 +299,8 @@ export class Oddity<R> {
   place = 1;
   /** Watched from somewhere else than usual. */
   view: 'side' | null = null;
-  /** The one place that is flown in three dimensions: it has its own way of flying, and its own camera. */
-  cave: Inside | null = null;
+  /** A place that is flown in three dimensions: it has its own way of flying, and its own camera. */
+  cave: Flown | null = null;
   /** Extra guns. */
   spread = 0;
   /** Long, steady fire is asked for, as against a boss. */

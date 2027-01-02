@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { Game, OBJECTIVE_POOL, type Hud } from './game';
 import { AGES, drawPlane, stageOf, type Age, type AgeId } from './ages';
 import { BLUE_SKIES, MEDALS, PEACE_FLIGHTS, marksOf, type Medal } from './peace';
-import { REAL_3D, RULES, STRANGE_SETS, STRANGE_SKIES, figure, strangeTerms } from './strange';
+import { REAL_3D, RULES, SHOOTERS, STRANGE_SETS, STRANGE_SKIES, figure, strangeTerms } from './strange';
 import { BATTLE_MISSIONS, GREAT_BATTLES, termsOf, type GreatBattle } from './battles';
 import { CAMPAIGN, DAILY_SECONDS, MISSIONS, dailyFor, goalText, utcDay, type Mission } from './missions';
 import {
@@ -605,7 +605,7 @@ const KILL_LABELS: Record<string, string> = {
   drops: 'Places supplied', rings: 'Rings', poles: 'Poles rounded', fires: 'Fires put out', slot: 'Seconds in place', fine: 'Perfect ones',
   stars: 'Gold stars', boosts: 'Blue hoops', sondes: 'Instruments dropped', bonfires: 'Bonfires', rocks: 'Rocks shot',
   flares: 'Flares followed', landers: 'Landers woken', naps: 'Pterosaurs asleep', king: 'Kings asleep', pylons: 'Tight turns', turrets: 'Guns shot out', marks: 'Targets hit', photos: 'Photographs',
-  gems: 'Gold found', belts: 'Lifebelts', bags: 'Shopping bags', eggs: 'Golden eggs', ice: 'Ice crystals', leaves: 'Maple leaves', lanterns: 'Lanterns', keys: 'Winding keys', ambers: 'Amber', tickets: 'Tickets', flags: 'Flags', barns: 'Barns', balloons_: 'Balloons burst',
+  gems: 'Gold found', belts: 'Lifebelts', bags: 'Shopping bags', eggs: 'Golden eggs', ice: 'Ice crystals', leaves: 'Maple leaves', lanterns: 'Lanterns', keys: 'Winding keys', ambers: 'Amber', tickets: 'Tickets', tripods: 'Tripods', mantas: 'Flying machines', cylinders: 'Cylinders', lungs: 'Lungs of the Queen', queens: 'Queens', ships: 'Ironclads saved', crates: 'Crates', flags: 'Flags', barns: 'Barns', balloons_: 'Balloons burst',
 };
 
 /** Sortie report, biggest hauls first. */
@@ -672,8 +672,8 @@ const TIME_KEY = 'bluemax-time';
 interface Journey { /** How many ages have been won, in order. */ won: number; drawn: Partial<Record<AgeId, PlaneType>>; best: Partial<Record<AgeId, number>>; /** Times all the way to the end. */ ends: number }
 const journey: Journey = { won: 0, drawn: {}, best: {}, ends: 0, ...JSON.parse(localStorage.getItem(TIME_KEY) ?? '{}') as Partial<Journey> };
 const saveJourney = (): void => localStorage.setItem(TIME_KEY, JSON.stringify(journey));
-type Tab = 'missions' | 'time' | 'battle' | 'peace' | 'strange' | 'real';
-const TABS: [string, Tab][] = [['tabMissions', 'missions'], ['tabTime', 'time'], ['tabBattle', 'battle'], ['tabPeace', 'peace'], ['tabStrange', 'strange'], ['tabReal', 'real']];
+type Tab = 'missions' | 'time' | 'battle' | 'peace' | 'strange' | 'real' | 'shoot';
+const TABS: [string, Tab][] = [['tabMissions', 'missions'], ['tabTime', 'time'], ['tabBattle', 'battle'], ['tabPeace', 'peace'], ['tabStrange', 'strange'], ['tabReal', 'real'], ['tabShoot', 'shoot']];
 let tab = (TABS.find(([, t]) => t === localStorage.getItem('bluemax-campaign-tab')) ?? TABS[0])[1];
 
 /** The campaign without shooting: the best medal and score of every flight. */
@@ -685,10 +685,14 @@ let peaceAt: Mission = PEACE_FLIGHTS.find((m) => !medalOf(m)) ?? PEACE_FLIGHTS[0
 const STRANGE_KEY = 'bluemax-strange';
 const wonders: Record<string, { medal: Medal; best: number }> = JSON.parse(localStorage.getItem(STRANGE_KEY) ?? '{}');
 const wonderOf = (m: Mission): Medal => wonders[m.id]?.medal ?? 0;
-/** The levels in full 3D have a tab of their own, and each of the two tabs remembers which level is open. */
-const isReal = (m: Mission): boolean => REAL_3D.some((set) => set.ids.includes(m.strange!.land));
+/** The levels in full 3D have a tab of their own, and so have the shooters; each of the three tabs remembers which level is open. */
+const ODD_TABS = { strange: STRANGE_SETS, real: REAL_3D, shoot: SHOOTERS };
+type OddTab = keyof typeof ODD_TABS;
+const isOdd = (t: Tab): t is OddTab => t in ODD_TABS;
+const oddTab = (m: Mission): OddTab => (Object.keys(ODD_TABS) as OddTab[]).find((t) => ODD_TABS[t].some((set) => set.ids.includes(m.strange!.land)))!;
 const firstOf = (all: Mission[]): Mission => all.find((m) => !wonderOf(m)) ?? all[0];
-const strangeAt = { strange: firstOf(STRANGE_SKIES.filter((m) => !isReal(m))), real: firstOf(STRANGE_SKIES.filter(isReal)) };
+const openIn = (t: OddTab): Mission => firstOf(STRANGE_SKIES.filter((m) => oddTab(m) === t));
+const strangeAt: Record<OddTab, Mission> = { strange: openIn('strange'), real: openIn('real'), shoot: openIn('shoot') };
 /** That figure in words. */
 const feat = (m: Mission, v: number): string => figure(m.strange!, v);
 /** The six great battles: medals as above, kept apart, and the battle that is open in the list. */
@@ -808,7 +812,7 @@ function listPeace(list: HTMLElement): void {
   }
 }
 
-/** The strange levels, or those in full 3D, in their sets and all of them open. */
+/** The strange levels, those in full 3D or the shooters, in their sets and all of them open. */
 function listStrange(list: HTMLElement, sets: typeof STRANGE_SETS): void {
   let i = 0;
   for (const set of sets) {
@@ -818,7 +822,7 @@ function listStrange(list: HTMLElement, sets: typeof STRANGE_SETS): void {
 }
 function wonderCard(m: Mission, n: number): HTMLElement {
     const card = missionCard(m.id, `${n}. ${m.title}`, `${PLANE_MAP[m.plane].label}${wonderOf(m) ? ` · ${feat(m, wonders[m.id].best)}` : ''}`, false, false, () => {
-      strangeAt[isReal(m) ? 'real' : 'strange'] = m;
+      strangeAt[oddTab(m)] = m;
       brief(m);
     });
     if (wonderOf(m)) card.prepend(Object.assign(document.createElement('span'), { className: 'medal', textContent: MEDALS[wonderOf(m)] }));
@@ -860,15 +864,15 @@ function openCampaign(): void {
   }
   document.querySelector('#campaign .modal')!.classList.toggle('broad', tab === 'battle');
   $('missionHistory').classList.toggle('hidden', tab !== 'battle');
-  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Fifteen flights where nobody flies. Each one has rules of its own.' : tab === 'real' ? 'Turn, climb and dive wherever you like, with the camera behind your tail. Find the way out in one piece.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
-  $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' || tab === 'strange' || tab === 'real' ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
+  $('campaignSub').textContent = tab === 'battle' ? 'Six air battles that were really fought, in the order that they happened. Every one has its story to read.' : tab === 'strange' ? 'Fifteen flights where nobody flies. Each one has rules of its own.' : tab === 'real' ? 'Turn, climb and dive wherever you like, with the camera behind your tail. Find the way out in one piece.' : tab === 'shoot' ? 'The same freedom, with guns and rockets: a whole city to fight over, and you go where you like.' : tab === 'peace' ? 'No enemies and no guns: just flying, and a medal for doing it well.' : tab === 'time' ? 'One random aircraft from every age, a boss in each, and something enormous at the end.' : 'From the first fighter to the last. The aircraft are lent to you.';
+  $('missionBtn').textContent = tab === 'time' ? '▶\u00a0\u00a0FLY THIS AGE' : tab === 'peace' || isOdd(tab) ? '▶\u00a0\u00a0FLY' : '▶\u00a0\u00a0FLY MISSION';
   if (tab !== 'missions') {
     if (tab === 'time') listAges(list);
     else if (tab === 'battle') listBattles(list);
-    else if (tab === 'strange' || tab === 'real') listStrange(list, tab === 'real' ? REAL_3D : STRANGE_SETS);
+    else if (isOdd(tab)) listStrange(list, ODD_TABS[tab]);
     else listPeace(list);
     $('campaign').classList.remove('hidden');
-    brief(tab === 'time' ? stage(stageAt) : tab === 'battle' ? battleAt : tab === 'strange' || tab === 'real' ? strangeAt[tab] : peaceAt);
+    brief(tab === 'time' ? stage(stageAt) : tab === 'battle' ? battleAt : isOdd(tab) ? strangeAt[tab] : peaceAt);
     list.querySelector('.mission.selected')?.scrollIntoView({ block: 'nearest' });
     return;
   }
@@ -960,16 +964,16 @@ function strangeOver(m: Mission, won: boolean, reason: string, score: number, ta
     wonders[m.id] = { medal: Math.max(medal, had?.medal ?? 0) as Medal, best: better ? v : had.best };
     localStorage.setItem(STRANGE_KEY, JSON.stringify(wonders));
   }
-  title.textContent = won ? `${MEDALS[medal]} ${['', 'BRONZE', 'SILVER', 'GOLD'][medal]} MEDAL` : reason === 'CRASHED' || reason === 'SHOT DOWN' ? 'DOWN YOU WENT' : reason === 'YOU WERE SEEN' ? reason : 'NO MEDAL THIS TIME';
+  title.textContent = won ? `${MEDALS[medal]} ${['', 'BRONZE', 'SILVER', 'GOLD'][medal]} MEDAL` : reason === 'CRASHED' || reason === 'SHOT DOWN' ? 'DOWN YOU WENT' : reason === 'YOU WERE SEEN' || reason === 'LONDON HAS FALLEN' ? reason : 'NO MEDAL THIS TIME';
   title.classList.toggle('won', won);
   $('debriefText').textContent = won
     ? `${m.title}: ${feat(m, v)}.${better && had ? ' That is a new best.' : had && !better ? ` Your best is ${feat(m, had.best)}.` : ''}${bonus ? ` +${bonus.toLocaleString()} XP.` : ''}${medal < 3 ? ` For ${medal === 2 ? 'gold' : 'silver'}: ${strangeTerms(s)[medal as 1 | 2]}${pad ? ', and down at the first try' : ''}.` : ''}`
     : reason === 'CRASHED' || reason === 'SHOT DOWN' ? `${m.title}: that was the last of your lives. Have another go.`
-    : `${m.title}: ${reason === 'YOU WERE SEEN' ? 'fly low to shrink the rings, and keep out of the beams' : pad ? `you have to land on ${pad.name}` : `${feat(m, v)}, and bronze takes ${strangeTerms(s)[0]}`}.`;
+    : `${m.title}: ${reason === 'YOU WERE SEEN' ? 'fly low to shrink the rings, and keep out of the beams' : reason === 'LONDON HAS FALLEN' ? 'nothing is left to save. Go for the tripods that are burning something first' : pad ? `you have to land on ${pad.name}` : `${feat(m, v)}, and bronze takes ${strangeTerms(s)[0]}`}.`;
   $('debriefScore').textContent = score.toLocaleString();
   renderTally($('debriefStats'), tally);
   bankXp(score + bonus, $('debriefUnlocked'));
-  strangeAt[isReal(m) ? 'real' : 'strange'] = m;
+  strangeAt[oddTab(m)] = m;
   $('debriefGo').textContent = '↻\u00a0\u00a0FLY AGAIN';
   $('debriefGo').onclick = () => startGame();
   $('debrief').classList.remove('hidden');
@@ -1220,13 +1224,16 @@ let touchEnabled = false;
 function updateTouchVisibility(): void {
   const peace = flight.kind === 'mission' ? flight.mission.peace : undefined, odd = flight.kind === 'mission' ? flight.mission.strange : undefined, unarmed = !!peace || (!!odd && !odd.armed);
   touchEl.classList.toggle('hidden', !(touchEnabled && game.state === 'playing'));
-  $('specialBtn').classList.toggle('hidden', odd && (unarmed || odd.land === 'jungle' || odd.land === 'side') ? !RULES[odd.land].x : peace ? peace.kind !== 'drops' && peace.kind !== 'fires' : (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && !isCivil(PLANE_MAP[flownPlane()]));
-  // In the levels in full 3D the two triggers are the throttle.
+  const hunt = !!odd && !!RULES[odd.land].hunt;
+  $('specialBtn').textContent = hunt ? '🚀' : '✨';
+  $('specialBtn').classList.toggle('hidden', hunt ? false : odd && (unarmed || odd.land === 'jungle' || odd.land === 'side') ? !RULES[odd.land].x : peace ? peace.kind !== 'drops' && peace.kind !== 'fires' : (SPECIALS[flownPlane()]?.kind ?? 'gunners') === 'gunners' && !isCivil(PLANE_MAP[flownPlane()]));
+  // In the levels in full 3D the two triggers are the throttle; a shooter keeps its guns, and has a brake for the bombs.
   const free = !!odd && !!RULES[odd.land].free;
   for (const [id, sign, pedal, name] of [['bombBtn', '💣', '🐢', 'Slower'], ['fireBtn', '🔥', '⏩', 'Faster']]) {
     $(id).classList.toggle('hidden', unarmed && !free);
-    $(id).textContent = free ? pedal : sign;
-    $(id).setAttribute('aria-label', free ? name : id === 'bombBtn' ? 'Drop a bomb' : 'Fire the guns');
+    const throttle = free && !(hunt && id === 'fireBtn');
+    $(id).textContent = throttle ? pedal : sign;
+    $(id).setAttribute('aria-label', throttle ? name : id === 'bombBtn' ? 'Drop a bomb' : 'Fire the guns');
   }
 }
 

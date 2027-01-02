@@ -588,6 +588,15 @@ export class Game {
       else if (kind === 'whee') this.audio.chime([72, 76, 79, 82, 84, 83, 81, 78, 74], 0.1, 'triangle', 0.06);
       else if (kind === 'ghost') this.audio.chime([62, 63, 65, 66, 65, 63, 61, 58].map((n) => n + streak), 0.19, 'sine', 0.06);
       else if (kind === 'jackpot') { this.audio.chime([72, 76, 79, 84, 79, 84, 88, 91], 0.07, 'triangle', 0.12); this.audio.chime([96, 91, 96, 91, 96, 91, 96, 91], 0.07, 'sine', 0.05); }
+      else if (kind === 'launch') this.audio.rocket();
+      else if (kind === 'bang') { this.audio.rush('lowpass', 1100, 60, 0.5 + 0.5 * streak, 0.5 * streak); this.audio.slide([[34, 0.02], [20, 0.4 + 0.2 * streak]], 'sine', 0.42 * streak, 400); }
+      else if (kind === 'howl') this.audio.slide([[43, 0.05], [51, 0.5], [50, 0.5], [39, 1.1]], 'sawtooth', 0.17 * streak, 900, 45, 6);
+      else if (kind === 'thud') { this.audio.rush('lowpass', 320, 50, 0.34, 0.42 * streak); this.audio.slide([[30, 0.02], [18, 0.28]], 'sine', 0.4 * streak, 300); }
+      else if (kind === 'ray') { this.audio.slide([[86, 0.06], [79, 0.5], [74, 0.8]], 'sawtooth', 0.07 * streak, 5200, 160, 31); this.audio.rush('bandpass', 2400, 900, 1.35, 0.2 * streak, 1.2); }
+      else if (kind === 'zap') this.audio.slide([[60, 0.02], [91, 0.9]], 'triangle', 0.08 * streak, 5000, 90, 18);
+      else if (kind === 'cannon') { this.audio.rush('lowpass', 1700, 70, 0.9, 0.6 * streak); this.audio.slide([[40, 0.02], [19, 0.5]], 'sine', 0.5 * streak, 400); }
+      else if (kind === 'falling') this.audio.bombWhistle(5.6);
+      else if (kind === 'alarm') this.audio.slide([[57, 0.1], [69, 0.9], [69, 0.3], [57, 0.9]], 'triangle', 0.09, 2200);
       else if (kind === 'cuckoo') this.audio.chime([79, 75], 0.26, 'triangle', 0.11);
       else if (kind === 'meow') this.audio.chime([69, 74, 72, 66], 0.1, 'sawtooth', 0.07);
       else this.audio.chime([52, 47], 0.12, 'triangle', 0.12);
@@ -1620,7 +1629,7 @@ export class Game {
     this.seaFor = 0;
     this.nextCarrierAt = 0;
 
-    const special = this.unarmed || this.strange?.land === 'jungle' || this.strange?.land === 'side' ? null : SPECIALS[this.planeType] ?? null;
+    const special = this.unarmed || this.strange?.land === 'jungle' || this.strange?.land === 'side' || (this.strange && RULES[this.strange.land].hunt) ? null : SPECIALS[this.planeType] ?? null;
     this.ordnance.reset(special);
     this.course.reset();
     this.odd.reset();
@@ -1967,7 +1976,11 @@ export class Game {
 
   private flyCave(dt: number): void {
     const c = this.odd.cave!, on = (k: string): boolean => this.keys.has(k);
-    c.fly(dt, { x: (on('ArrowRight') ? 1 : 0) - (on('ArrowLeft') ? 1 : 0), y: (on('ArrowUp') ? 1 : 0) - (on('ArrowDown') ? 1 : 0), fast: on(' '), slow: on('b') });
+    const arms = c.arms;
+    if (arms) { // a shooter: Space is the trigger
+      c.fly(dt, { x: (on('ArrowRight') ? 1 : 0) - (on('ArrowLeft') ? 1 : 0), y: (on('ArrowUp') ? 1 : 0) - (on('ArrowDown') ? 1 : 0), fast: on('Shift'), slow: on('b'), fire: on(' '), rocket: on('x') });
+      if (arms.firing) this.audio.gun();
+    } else c.fly(dt, { x: (on('ArrowRight') ? 1 : 0) - (on('ArrowLeft') ? 1 : 0), y: (on('ArrowUp') ? 1 : 0) - (on('ArrowDown') ? 1 : 0), fast: on(' '), slow: on('b') });
     this.alt = this.player.position.y;
     this.speedFactor = c.speed / SPEED.usual;
     this.poseInCave();
@@ -4278,12 +4291,16 @@ export class Game {
     const bombCount = Math.floor(this.bombsLeft);
     this.hud.bombs.textContent = `💣 ${bombCount}`;
     this.hud.bombs.style.color = bombCount <= Math.min(5, this.maxBombs / 6) ? 'var(--danger)' : 'var(--text)';
-    const peace = this.unarmed, dropping = this.peace?.kind === 'drops' || this.peace?.kind === 'fires' || (!!this.strange && !!RULES[this.strange.land].x), fires = this.peace?.kind === 'fires', special = peace || this.strange?.land === 'jungle' || this.strange?.land === 'side' ? null : SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
+    const arms = this.odd.cave?.arms, peace = this.unarmed, dropping = this.peace?.kind === 'drops' || this.peace?.kind === 'fires' || (!!this.strange && !!RULES[this.strange.land].x), fires = this.peace?.kind === 'fires', special = peace || arms || this.strange?.land === 'jungle' || this.strange?.land === 'side' ? null : SPECIALS[this.planeType], ready = Math.floor(this.ordnance.ready);
     const armed = !!special && special.kind !== 'gunners', civil = peace ? dropping : isCivil(this.def);
-    this.hud.bombs.classList.toggle('hidden', peace);
+    this.hud.bombs.classList.toggle('hidden', peace || !!arms);
     this.hud.heatbar.closest('.gauge')?.classList.toggle('hidden', peace);
     this.hud.fuelbar.closest('.gauge')?.classList.toggle('hidden', (peace && !fires) || !!this.strange || this.fight?.thirst === 0);
-    this.hud.special.classList.toggle('hidden', !armed && !civil);
+    this.hud.special.classList.toggle('hidden', !armed && !civil && !arms);
+    if (arms) {
+      this.hud.special.textContent = arms.rockets ? `🚀 ${arms.rockets}` : `🚀 ${Math.floor(arms.next * 100)}%`;
+      this.hud.special.style.color = arms.rockets ? 'var(--accent)' : 'var(--text-dim)';
+    }
     if (civil) {
       this.hud.special.textContent = fires ? `💧 ${Math.floor(this.course.tank)}` : this.strange ? `${RULES[this.strange.land].x} X` : '📦 X';
       this.hud.special.style.color = this.now > this.nextGiftAt ? 'var(--accent)' : 'var(--text-dim)';
@@ -4302,8 +4319,9 @@ export class Game {
     (this.hud.altbar as HTMLElement).style.width = `${(gauge?.share ?? this.alt / MAX_ALT) * 100}%`;
     if (gauge && this.hud.altlabel.textContent !== gauge.label) this.hud.altlabel.textContent = gauge.label;
     this.hud.altval.textContent = gauge?.value ?? String(Math.round(this.alt));
-    (this.hud.heatbar as HTMLElement).style.width = `${this.gunHeat}%`;
+    const heat = arms?.heat ?? this.gunHeat;
+    (this.hud.heatbar as HTMLElement).style.width = `${heat}%`;
     (this.hud.heatbar as HTMLElement).style.background =
-      this.overheated ? 'var(--danger)' : this.gunHeat > 60 ? 'var(--accent)' : 'var(--steel)';
+      (arms ? arms.jammed : this.overheated) ? 'var(--danger)' : heat > 60 ? 'var(--accent)' : 'var(--steel)';
   }
 }

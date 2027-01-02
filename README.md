@@ -322,6 +322,33 @@ For The Midnight Fair, `src/scenery/fair.ts` has every ride, and the track of th
 the trains, `src/scenery/fairground.ts` the cloth, the neon, the lights that run and the fireworks, and `src/midnight.ts` the rules and
 the tunes.
 
+**3D Shooters:** the tab after Real 3D. The same free flying, but in the open and with guns: no way through to follow, a
+whole city to fight over, and one goes where one is needed. Open from the start, with a lent aircraft and seven lives.
+
+| Level | What it is | Aircraft | Medals |
+| --- | --- | --- | --- |
+| Martians over London | In the book by H. G. Wells, of 1898, nobody had anything that could fly. Now it is 1917, and somebody has. Five acts at dusk over the Thames: cylinders fall and tripods climb out of them; flying machines come in over the barrage balloons; HMS Thunder Child steams up through Tower Bridge and needs cover; smoke throwers fill the streets with black smoke; and at last the Queen rises out of the river, on five legs and as high as a cathedral. Shoot out her five lungs, then get underneath and shoot her heart. | S.E.5a | any win, then how much of London is left |
+
+| Key | What it does |
+| --- | --- |
+| Arrows | Turn, climb and dive |
+| Space | The guns. They get hot, and stop if they get too hot |
+| X | A rocket, which finds its own way to what the sights are on. Eight at most, and they come back one by one |
+| B | Brake, for a tight turn |
+| Shift | Full speed |
+
+Brackets show what there is to shoot at and how far off it is, a small ring where to aim at something that moves, and arrows
+what is out of sight. A tripod gathers itself for a moment before it fires its heat-ray, which is the time to turn away. Burning
+landmarks cost London, and at nothing it is lost. A gasholder takes everything near it along. Crates on parachutes mend a hit and
+fill the rockets, and one hit is mended after every act.
+
+`src/hunter.ts` has what such a level needs whatever it is about: guns, heat, rockets, the sights, the radar, fire and
+explosions. `src/flyer.ts` is the flying that it shares with Real 3D. `src/martians.ts` has the five acts and the enemies,
+`src/scenery/london.ts` the city (the Thames with its bridges, Parliament, the Abbey, St Paul's, the Tower and some two thousand
+blocks of houses), `src/scenery/martian.ts` the machines and how they walk, `src/scenery/mason.ts` walls, windows and how they burn,
+and `src/scenery/sparks.ts` smoke, fire, tracers and rays. A new one extends `Hunter` and belongs in `SHOOTERS` in `src/strange.ts`.
+London is not to scale: the sights stand closer together than they do, and the Crystal Palace has been moved a long way.
+
 Andes Mail takes liberties: the line's pilots crossed in Potez 25s, and the
 night, the bonfires and the Breguet are the game's own. Whiteout was inspired by the flight that fetched a sick doctor
 from the South Pole in April 2001, but the flares, whales and camp are invented; so are the course and rivals of the

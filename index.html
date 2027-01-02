@@ -154,7 +154,7 @@
     .gauge { display: flex; align-items: center; gap: 8px; }
     .gauge label {
       line-height: 1;
-      width: 36px; font-size: 10px; font-weight: 600;
+      min-width: 36px; font-size: 10px; font-weight: 600; white-space: nowrap;
       color: var(--text-dim); letter-spacing: 1px; text-align: right;
     }
     .bar {
@@ -188,6 +188,7 @@
     }
     /* The map in the levels in full 3D */
     #cavemap { position: absolute; right: 18px; bottom: 18px; width: 176px; height: 176px; pointer-events: none; z-index: 40; }
+    #sights { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     @media (pointer: coarse), (max-width: 760px) { #cavemap { right: auto; left: 20px; bottom: 170px; width: 108px; height: 108px; } }
     #boss {
       position: absolute;
@@ -369,6 +370,7 @@
 
     /* ---------- Campaign and daily challenge ---------- */
     #campaign .modal { width: min(800px, calc(100vw - 20px)); padding: 28px 40px 36px; }
+    #campaign .modal { width: 900px; max-width: calc(100vw - 20px); }
     #campaign .modal.broad { width: 960px; }
     .broad .picker { grid-template-columns: repeat(6, 1fr); }
     .broad .picker .mission { padding: 8px 9px; }
@@ -823,6 +825,7 @@
           Line up with a runway and dive to touch down, refuel, and take off again.
           Some aircraft have tricks of their own: the hangar tells you what each one can do.
           In the Real 3D flights, Space is faster and B is slower.
+          In the 3D Shooters, Space fires, X sends a rocket, B brakes and Shift is full speed.
         </div>
         <button id="keysClose">✕&nbsp;&nbsp;CLOSE</button>
       </div>
@@ -847,6 +850,7 @@
           <button id="tabPeace" class="tab" role="tab">BLUE SKIES</button>
           <button id="tabStrange" class="tab" role="tab">STRANGE SKIES</button>
           <button id="tabReal" class="tab" role="tab">REAL 3D</button>
+          <button id="tabShoot" class="tab" role="tab">3D SHOOTERS</button>
         </div>
         <div class="sub" id="campaignSub"></div>
         <div id="missionList"></div>
