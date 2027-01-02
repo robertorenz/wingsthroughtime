@@ -964,12 +964,12 @@ function strangeOver(m: Mission, won: boolean, reason: string, score: number, ta
     wonders[m.id] = { medal: Math.max(medal, had?.medal ?? 0) as Medal, best: better ? v : had.best };
     localStorage.setItem(STRANGE_KEY, JSON.stringify(wonders));
   }
-  title.textContent = won ? `${MEDALS[medal]} ${['', 'BRONZE', 'SILVER', 'GOLD'][medal]} MEDAL` : reason === 'CRASHED' || reason === 'SHOT DOWN' ? 'DOWN YOU WENT' : reason === 'YOU WERE SEEN' || reason === 'LONDON HAS FALLEN' ? reason : 'NO MEDAL THIS TIME';
+  title.textContent = won ? `${MEDALS[medal]} ${['', 'BRONZE', 'SILVER', 'GOLD'][medal]} MEDAL` : reason === 'CRASHED' || reason === 'SHOT DOWN' ? 'DOWN YOU WENT' : reason === 'YOU WERE SEEN' || reason.endsWith(' HAS FALLEN') ? reason : 'NO MEDAL THIS TIME';
   title.classList.toggle('won', won);
   $('debriefText').textContent = won
     ? `${m.title}: ${feat(m, v)}.${better && had ? ' That is a new best.' : had && !better ? ` Your best is ${feat(m, had.best)}.` : ''}${bonus ? ` +${bonus.toLocaleString()} XP.` : ''}${medal < 3 ? ` For ${medal === 2 ? 'gold' : 'silver'}: ${strangeTerms(s)[medal as 1 | 2]}${pad ? ', and down at the first try' : ''}.` : ''}`
     : reason === 'CRASHED' || reason === 'SHOT DOWN' ? `${m.title}: that was the last of your lives. Have another go.`
-    : `${m.title}: ${reason === 'YOU WERE SEEN' ? 'fly low to shrink the rings, and keep out of the beams' : reason === 'LONDON HAS FALLEN' ? 'nothing is left to save. Go for the tripods that are burning something first' : pad ? `you have to land on ${pad.name}` : `${feat(m, v)}, and bronze takes ${strangeTerms(s)[0]}`}.`;
+    : `${m.title}: ${reason === 'YOU WERE SEEN' ? 'fly low to shrink the rings, and keep out of the beams' : reason.endsWith(' HAS FALLEN') ? 'nothing is left to save. Go for the tripods that are burning something first' : pad ? `you have to land on ${pad.name}` : `${feat(m, v)}, and bronze takes ${strangeTerms(s)[0]}`}.`;
   $('debriefScore').textContent = score.toLocaleString();
   renderTally($('debriefStats'), tally);
   bankXp(score + bonus, $('debriefUnlocked'));

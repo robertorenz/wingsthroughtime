@@ -35,6 +35,8 @@ export interface Target {
   plain?: boolean;
   /** Not an enemy: something that is better hit when enemies are near it. */
   keg?: boolean;
+  /** Part of something large: the guns of a friend do less to it. */
+  soft?: boolean;
   hit(damage: number, at: V3): void;
 }
 interface Shot { p: V3; v: V3; t: number; ours: boolean; damage: number; color: number }
@@ -51,11 +53,13 @@ export abstract class Hunter extends Flyer implements Flown {
   abstract readonly scene: { readonly root: THREE.Group };
   readonly arms: Arms = { heat: 0, jammed: false, rockets: STOCK, next: 0, firing: false };
   readonly targets: Target[] = [];
+  /** Nothing that stands there is higher. */
+  protected get roof(): number { return 130; }
   readonly puffs = new Puffs();
   readonly lines = new Lines();
-  protected time = 0;
-  protected done = false;
-  protected lock: Target | null = null;
+  time = 0;
+  done = false;
+  lock: Target | null = null;
   private shots: Shot[] = [];
   private rockets: Rocket[] = [];
   private fires: Fire[] = [];
@@ -63,6 +67,8 @@ export abstract class Hunter extends Flyer implements Flown {
   private nextShot = 0; private nextRocket = 0; private safeUntil = 0; private nicks = 0; private barrel = 1;
   private sights: HTMLCanvasElement | null = null;
   private shake = 0; private red = 0; private dark = 0;
+  /** How thick the mist is that one is in, 0 to 1. */
+  mist = 0;
   private lost = false;
   protected shots_ = { fired: 0, struck: 0 };
 
@@ -115,7 +121,7 @@ export abstract class Hunter extends Flyer implements Flown {
   private rest(p: V3): Stick { const t = atan2(p.x, p.z) + 0.5; return this.towards(A.set(sin(t) * 620, 230, cos(t) * 620).sub(p).normalize()); }
 
   /** What it costs to be hit: a knock is half of what a blow is. */
-  protected wound(whole: boolean): boolean {
+  wound(whole: boolean): boolean {
     const w = this.world;
     if (this.done || w.now() < this.safeUntil) return false;
     this.red = 1; this.shake = 1;
@@ -126,15 +132,16 @@ export abstract class Hunter extends Flyer implements Flown {
     return true;
   }
   get weak(): boolean { return this.nicks % 2 === 1; }
-  protected mended(): void { this.nicks = 0; }
-  protected dim(k: number): void { this.dark = k; }
-  protected jolt(k: number): void { this.shake = max(this.shake, k); }
+  mended(): void { this.nicks = 0; }
+  dim(k: number): void { this.dark = k; }
+  jolt(k: number): void { this.shake = max(this.shake, k); }
 
   private touch(p: V3): void {
     const c = cos(this.yaw), s = -sin(this.yaw); let deep = 0;
     for (const k of [0, -1, 1]) { const d = this.solid(A.set(p.x + c * k * (HALF - 0.6), p.y + k * sin(this.roll) * (HALF - 0.6), p.z + s * k * (HALF - 0.6)), k ? 0.5 : 1.4, B); if (d > deep) { deep = d; C.copy(B); } }
     if (deep <= 0) return;
-    if (this.wound(true)) { this.slowed = 1; this.world.sound('miss', 0); this.burst('spark', p, 14, 26, 0.6, 0.8, 0.1, 0xffc060); }
+    // Between tall buildings a wing tip that scrapes along one costs half of what flying into it does.
+    if (this.wound(this.roof <= 130 || this.fwd.dot(C) < -0.55)) { this.slowed = 1; this.world.sound('miss', 0); this.burst('spark', p, 14, 26, 0.6, 0.8, 0.1, 0xffc060); }
     p.addScaledVector(C, min(deep, 40) + 0.8);
     // Off it, and up: nobody should have to guess which way is out.
     const into = min(0, this.fwd.dot(C)), go = this.fwd.clone().addScaledVector(C, -into * 1.5 + 0.35); go.y = max(go.y, 0.28);
@@ -184,7 +191,7 @@ export abstract class Hunter extends Flyer implements Flown {
   }
 
   /** A shot of theirs, or of a friend. */
-  protected bolt(from: V3, dir: V3, speed: number, ours = false, damage = 1): void { if (this.shots.length < 260) this.shots.push({ p: from.clone(), v: dir.clone().multiplyScalar(speed), t: 0, ours, damage, color: ours ? 0xffcf7a : 0x66ff7a }); }
+  bolt(from: V3, dir: V3, speed: number, ours = false, damage = 1): void { if (this.shots.length < 260) this.shots.push({ p: from.clone(), v: dir.clone().multiplyScalar(speed), t: 0, ours, damage, color: ours ? 0xffcf7a : 0x66ff7a }); }
 
   private fly_(dt: number): void {
     const me = this.world.at;
@@ -197,7 +204,7 @@ export abstract class Hunter extends Flyer implements Flown {
         if (hit) { gone = true; C.copy(was).lerp(s.p, near); this.ping(C, hit.keg ? 0xffb060 : 0xffe0a0); hit.hit(s.damage, C.clone()); if (s.damage === 1) this.shots_.struck++; }
         else if (this.armour(s.p, was)) { gone = true; this.ping(s.p, 0xc8d4dc); }
       } else if (!this.done && swept(was, s.p, me, 3) <= 1) { gone = true; this.wound(false); }
-      if (!gone && s.p.y < 120 && s.p.y < this.top(s.p.x, s.p.z, s.p.y)) { gone = true; if (!s.ours) this.landed(s.p); else this.puffs.add('smoke', s.p.x, s.p.y + 1, s.p.z, 0, 5, 0, 0.8, 1.5, 5, 0x8a7c68, 1); }
+      if (!gone && s.p.y < this.roof && s.p.y < this.top(s.p.x, s.p.z, s.p.y)) { gone = true; if (!s.ours) this.landed(s.p); else this.puffs.add('smoke', s.p.x, s.p.y + 1, s.p.z, 0, 5, 0, 0.8, 1.5, 5, 0x8a7c68, 1); }
       if (gone) { this.shots.splice(i, 1); continue; }
       const l = s.ours ? 15 : 9; B.copy(s.p).addScaledVector(s.v, -min(l / s.v.length(), s.t));
       this.lines.add('tracer', B, s.p, s.ours ? 0.35 : 1.1, s.ours ? 0.45 : 1.5, s.color, s.ours ? 1.3 : 1.6);
@@ -208,7 +215,7 @@ export abstract class Hunter extends Flyer implements Flown {
       if (t && r.t > 0.15) { this.lead(t, r.p, v, A).sub(r.p).normalize(); const off = acos(clamp(A.dot(dir), -1, 1)); if (off > 1e-3) dir.lerp(A, min(1, (3.1 * dt) / off)).normalize(); }
       const was = A.copy(r.p); r.v.copy(dir).multiplyScalar(v); r.p.addScaledVector(r.v, dt);
       for (const q of this.targets) if (!gone && q.alive && !q.shut && swept(was, r.p, q.at, q.r + 2) <= 1) { gone = true; }
-      if (!gone && (this.armour(r.p, was) || (r.p.y < 120 && r.p.y < this.top(r.p.x, r.p.z, r.p.y)))) gone = true;
+      if (!gone && (this.armour(r.p, was) || (r.p.y < this.roof && r.p.y < this.top(r.p.x, r.p.z, r.p.y)))) gone = true;
       if (gone) { this.rockets.splice(i, 1); this.blast(r.p.clone(), 1.1, 24, 11); continue; }
       this.lines.add('tracer', B.copy(r.p).addScaledVector(dir, -9), r.p, 0.6, 1.1, 0xff9a40, 2);
       this.puffs.add('smoke', r.p.x, r.p.y, r.p.z, -dir.x * 12, -dir.y * 12, -dir.z * 12, 0.8, 0.6, 2.6, 0x8f8a82, 1.5);
@@ -219,11 +226,11 @@ export abstract class Hunter extends Flyer implements Flown {
 
   // -------------------------------------------------------------- fire and noise
 
-  protected burst(kind: Puff, at: V3, n: number, speed: number, life: number, size0: number, size1: number, color: number, drag = 0, up = 0): void {
+  burst(kind: Puff, at: V3, n: number, speed: number, life: number, size0: number, size1: number, color: number, drag = 0, up = 0): void {
     for (let i = 0; i < n; i++) { const a = random() * PI * 2, c = random() * 2 - 1, s = Math.sqrt(1 - c * c), v = speed * (0.35 + 0.65 * random()); this.puffs.add(kind, at.x, at.y, at.z, cos(a) * s * v, c * v + up, sin(a) * s * v, life * (0.6 + random() * 0.6), size0, size1 * (0.7 + random() * 0.6), color, drag); }
   }
   /** An explosion; `damage` is what it does to everything of theirs within `reach`. */
-  protected blast(at: V3, size: number, reach = 0, damage = 0): void {
+  blast(at: V3, size: number, reach = 0, damage = 0): void {
     const d = at.distanceTo(this.world.at);
     this.burst('fire', at, ceil(7 + size * 4), 17 * size, 0.75 + size * 0.18, 5 * size, 15 * size, 0xff8a30, 2.4);
     this.burst('smoke', at, ceil(4 + size * 3), 11 * size, 2.6 + size * 0.7, 6 * size, 24 * size, 0x4a423c, 1.3, 5 * size);
@@ -235,8 +242,8 @@ export abstract class Hunter extends Flyer implements Flown {
     if (reach) for (const t of [...this.targets]) if (t.alive && !t.shut && t.at.distanceTo(at) < (t.keg ? min(reach, 75) : reach) + t.r) t.hit(damage, at);
   }
   /** Something bright: what stands round about is lit by it. */
-  protected light(at: V3, r: number, color: number, power: number, fade: number): void { this.fires.push({ at: at.clone(), r, color: new THREE.Color(color), power, fade }); if (this.fires.length > 40) this.fires.shift(); }
-  protected blaze(at: V3, size: number, long: number, smoke = 1): void { this.blazes.push({ at: at.clone(), size, until: this.time + long, next: 0, smoke }); if (this.blazes.length > 46) this.blazes.shift(); }
+  light(at: V3, r: number, color: number, power: number, fade: number): void { this.fires.push({ at: at.clone(), r, color: new THREE.Color(color), power, fade }); if (this.fires.length > 40) this.fires.shift(); }
+  blaze(at: V3, size: number, long: number, smoke = 1): void { this.blazes.push({ at: at.clone(), size, until: this.time + long, next: 0, smoke }); if (this.blazes.length > 46) this.blazes.shift(); }
 
   private burn(dt: number): void {
     const p = this.world.at;
@@ -282,6 +289,7 @@ export abstract class Hunter extends Flyer implements Flown {
     c.setTransform(k, 0, 0, k, 0, 0);
     c.clearRect(0, 0, W, H);
     if (this.dark > 0.01) { c.fillStyle = `rgba(8, 9, 10, ${0.86 * this.dark})`; c.fillRect(0, 0, W, H); }
+    if (this.mist > 0.01) { c.fillStyle = `rgba(190, 200, 203, ${0.8 * this.mist})`; c.fillRect(0, 0, W, H); }
     if (this.red > 0.01) { const g = c.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.62); g.addColorStop(0, 'rgba(196, 87, 74, 0)'); g.addColorStop(1, `rgba(196, 60, 44, ${0.55 * this.red})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
     if (this.done) return;
     const at = (p: V3): { x: number; y: number; ahead: boolean } => { P.set(p.x, p.y, p.z, 1).applyMatrix4(cam.matrixWorldInverse).applyMatrix4(cam.projectionMatrix); const ahead = P.w > 0, w = abs(P.w) || 1e-3; return { x: (P.x / w * 0.5 + 0.5) * W, y: (-P.y / w * 0.5 + 0.5) * H, ahead }; };

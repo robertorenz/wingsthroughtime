@@ -43,6 +43,7 @@ interface Rule {
   /** And with guns and rockets, in the open. */
   hunt?: boolean;
 }
+const city = (icon: string, name: string): Rule => ({ icon, unit: [`percent of ${name} saved`, `percent of ${name} saved`], lives: 7, free: true, hunt: true });
 export const RULES: Record<Land, Rule> = {
   house: { icon: '⭐', unit: ['star', 'stars'], count: 'star', pad: { name: 'one of the bookcases', down: 'DOWN ON THE BOOKCASE!', again: 'MISSED IT. THERE IS ANOTHER ONE AHEAD', last: 'ONE MORE BOOKCASE LEFT' } },
   canyon: { less: 'time', count: 'boost' },
@@ -69,7 +70,7 @@ export const RULES: Record<Land, Rule> = {
   clock: { icon: '🗝️', unit: ['key', 'keys'], lives: 5, free: true },
   dinos: { icon: '🟠', unit: ['piece of amber', 'pieces of amber'], lives: 5, free: true },
   fair: { icon: '🎟️', unit: ['ticket', 'tickets'], lives: 5, free: true },
-  london: { icon: '🏛️', unit: ['percent of London saved', 'percent of London saved'], lives: 7, free: true, hunt: true },
+  london: city('🏛️', 'London'), newyork: city('🗽', 'New York'), frisco: city('🌁', 'San Francisco'), chicago: city('🌬️', 'Chicago'),
 };
 const PLACE = ['', '1st', '2nd', '3rd'], place = (n: number): string => `${PLACE[n] ?? `${n}th`} place`;
 
@@ -170,6 +171,15 @@ export const STRANGE_SKIES: Mission[] = [
   level('london', 'Martians over London', 1917, 'se5a', 'SAVE WHAT YOU CAN OF LONDON',
     'In the book by H. G. Wells, of 1898, the Martians came and nobody had anything that could fly. Now they are back, it is 1917, and you have an S.E.5a. Shoot the tripods before they burn Parliament and St Paul’s, chase their flying machines between the barrage balloons, cover HMS Thunder Child, and then see what climbs out of the river. Space fires the guns, X the rockets, B brakes and Shift is full speed. When a tripod takes aim at you, turn away. A gasholder burns anything that stands near it.',
     { biome: 'meadow', time: 0.41 }, { land: 'london', armed: true, marks: [0, 55, 72] }),
+  level('newyork', 'Martians over New York', 1938, 'p26', 'SAVE WHAT YOU CAN OF NEW YORK',
+    'On the night before Halloween in 1938, Orson Welles put the Martians on the wireless as if it were the news, and some people who tuned in late believed it. This time it is the news.',
+    { biome: 'meadow', time: 0.6 }, { land: 'newyork', armed: true, marks: [0, 55, 72] }),
+  level('frisco', 'Martians over San Francisco', 1942, 'p38', 'SAVE WHAT YOU CAN OF SAN FRANCISCO',
+    'Fog lies in the Golden Gate, and something is walking through the water under it.',
+    { biome: 'meadow', time: 0.2 }, { land: 'frisco', armed: true, marks: [0, 55, 72] }),
+  level('chicago', 'Martians over Chicago', 1943, 'wildcat', 'SAVE WHAT YOU CAN OF CHICAGO',
+    'Lake Michigan is frozen along the shore, the Navy is training on a paddle steamer with a flight deck, and the clouds have begun to turn.',
+    { biome: 'meadow', time: 0.3 }, { land: 'chicago', armed: true, marks: [0, 55, 72] }),
 ];
 
 /** The levels that are flown in full 3D: a category of their own in the campaign. */
@@ -179,7 +189,7 @@ export const REAL_3D: { name: string; ids: Land[] }[] = [
 
 /** World Against the Martians: shooters in full 3D, where one flies where one likes, and hunts. */
 export const SHOOTERS: { name: string; ids: Land[] }[] = [
-  { name: 'The cities', ids: ['london'] },
+  { name: 'The cities', ids: ['london', 'newyork', 'frisco', 'chicago'] },
 ];
 
 /** The other levels, Strange Skies, sorted for the list. */

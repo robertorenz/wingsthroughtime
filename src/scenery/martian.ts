@@ -74,6 +74,17 @@ export function hoodGeometry(queen: boolean): THREE.BufferGeometry {
   }
   return join([...parts, [own], [feel]]);
 }
+/** The same hood in other colours, with whatever else belongs on it. */
+export function dressed(more: Mason | null, tint: readonly [number, number, number]): THREE.BufferGeometry {
+  const g = hoodGeometry(false), c = g.getAttribute('color'), w = g.getAttribute('aWall'); for (let i = 0; i < c.count; i++) if (Math.round(w.getZ(i)) !== 15) c.setXYZ(i, c.getX(i) * tint[0], c.getY(i) * tint[1], c.getZ(i) * tint[2]);
+  if (!more) return g;
+  const all = mergeGeometries([g, more.geometry()])!; all.computeBoundingSphere(); return all;
+}
+/** One that wades: low and wide, with a pair of claws in front. */
+export function crabGeometry(): THREE.BufferGeometry {
+  const m = new Mason(); for (const e of [-1, 1]) { m.coat('metal', 0x5d7a74).bar([e * 0.8, -0.05, -0.5], [e * 1.45, 0.1, -1.1], 0.13, 8, 0.1).ball(e * 1.45, 0.1, -1.1, 0.17, 0.17, 9).bar([e * 1.45, 0.1, -1.1], [e * 1.15, -0.02, -1.75], 0.12, 8, 0.15); for (const k of [-1, 1]) m.coat('metal', 0xb08a4e).bar([e * 1.15 + k * 0.1, -0.02, -1.72], [e * 1.12 + k * 0.24, -0.02, -2.05], 0.12, 7, 0.1).bar([e * 1.12 + k * 0.24, -0.02, -2.05], [e * 1.1 + k * 0.05, -0.02, -2.45], 0.1, 7, 0.015); m.coat('metal', 0x3c3a34).bar([e * 0.3, 0.42, -0.9], [e * 0.38, 0.8, -1.05], 0.04, 6).coat('glow', GREEN).ball(e * 0.38, 0.84, -1.05, 0.09, 0.09, 8); }
+  return dressed(m, [0.72, 1.05, 1.05]);
+}
 function tentacle(m: Mason, x: number, y0: number, z: number, y1: number, r0: number, r1: number, t0: number, t1: number, i: number): void {
   for (let s = 0; s < 5; s++) { const a = (s / 5) * PI * 2, b = ((s + 1) / 5) * PI * 2, v = [[a, y0, r0, t0], [b, y0, r0, t0], [b, y1, r1, t1], [a, y1, r1, t1]] as const; for (const q of [0, 2, 1, 0, 3, 2]) { const [g, y, r, t] = v[q]; m.coat('leaf', 0x6b665a).put([x + sin(g) * r, y, z + cos(g) * r], [sin(g), 0, cos(g)], t, i); } }
 }
@@ -136,31 +147,31 @@ export class Walker {
     this.bones = this.legs.flatMap(() => [[V(), V()], [V(), V()]] as [V3, V3][]);
   }
 
-  place(x: number, z: number, yaw: number): void {
-    this.at.set(x, 0, z); this.yaw = yaw; this.vel.set(0, 0, 0); this.fallen = 0; this.tilt.identity(); this.sway = 0;
+  place(x: number, z: number, yaw: number, y = 0): void {
+    this.at.set(x, y, z); this.yaw = yaw; this.vel.set(0, 0, 0); this.fallen = 0; this.tilt.identity(); this.sway = 0;
     for (const l of this.legs) { this.home(l, l.foot); l.t = -1; }
   }
-  private home(l: Leg, out: V3): V3 { const a = this.yaw + l.a; return out.set(this.at.x + sin(a) * this.out + this.vel.x * 0.9, 0, this.at.z + cos(a) * this.out + this.vel.z * 0.9); }
+  private home(l: Leg, out: V3): V3 { const a = this.yaw + l.a; return out.set(this.at.x + sin(a) * this.out + this.vel.x * 0.9, this.at.y, this.at.z + cos(a) * this.out + this.vel.z * 0.9); }
   topple(x: number, z: number): void { this.fallTo.set(x, 0, z).normalize(); }
 
-  /** `thud` is told where a foot has come down. */
-  step(dt: number, ground: (x: number, z: number) => number, thud: (at: V3) => void): void {
+  /** `thud` is told where a foot has come down; `floor` is how high the country itself is. */
+  step(dt: number, ground: (x: number, z: number) => number, thud: (at: V3) => void, floor?: (x: number, z: number) => number): void {
     const v = hypot(this.vel.x, this.vel.z), { legs } = this, free = legs.length > 3 ? 2 : 1;
     if (this.fallen <= 0) {
-      this.at.addScaledVector(this.vel, dt);
+      this.at.addScaledVector(this.vel, dt); if (floor) this.at.y += (floor(this.at.x, this.at.z) - this.at.y) * min(1, dt * 1.6);
       this.sway += dt * (0.5 + v * 0.1);
       let busy = legs.filter((l) => l.t >= 0).length;
-      const need = legs.map((l) => ({ l, d: this.home(l, A).distanceTo(l.foot) })).sort((a, b) => b.d - a.d);
+      const need = legs.map((l) => ({ l, d: floor ? hypot(this.home(l, A).x - l.foot.x, A.z - l.foot.z) : this.home(l, A).distanceTo(l.foot) })).sort((a, b) => b.d - a.d);
       for (const { l, d } of need) if (l.t < 0 && busy < free && d > this.out * 0.42) { l.t = 0; l.from.copy(l.foot); busy++; }
       for (const l of legs) if (l.t >= 0) {
         l.t += dt / (legs.length > 3 ? 1.15 : 0.72);
-        this.home(l, l.to); l.to.y = max(-6, ground(l.to.x, l.to.z) > 60 ? 0 : min(0, ground(l.to.x, l.to.z)));
+        this.home(l, l.to); { const b = floor?.(l.to.x, l.to.z) ?? 0, g = ground(l.to.x, l.to.z); l.to.y = max(-6, g > 60 + b ? b : min(b, g)); }
         const t = smoothstep(min(1, l.t), 0, 1); l.foot.lerpVectors(l.from, l.to, t); l.foot.y += sin(min(1, l.t) * PI) * this.h * 0.2;
         if (l.t >= 1) { l.t = -1; l.foot.copy(l.to); thud(l.foot); }
       }
     }
     const down = this.fallen ** 1.8, high = this.h * this.risen * (1 - down) + this.r * 0.2 * down + sin(this.sway * 2) * this.h * 0.012 * (1 - down);
-    this.hood.set(this.at.x + this.fallTo.x * down * this.h * 0.55 + sin(this.sway) * this.r * 0.1, high, this.at.z + this.fallTo.z * down * this.h * 0.55 + cos(this.sway * 0.8) * this.r * 0.1);
+    this.hood.set(this.at.x + this.fallTo.x * down * this.h * 0.55 + sin(this.sway) * this.r * 0.1, this.at.y + high, this.at.z + this.fallTo.z * down * this.h * 0.55 + cos(this.sway * 0.8) * this.r * 0.1);
     E.set(this.fallTo.z, 0, -this.fallTo.x);
     Q.setFromAxisAngle(E, down * 1.15);
     A.set(this.vel.z, 0, -this.vel.x).multiplyScalar(0.009 + 0); const lean = A.length();
@@ -172,17 +183,22 @@ export class Walker {
     const l1 = this.h * 0.44, l2 = this.h * 0.9, t = this.thick;
     this.legs.forEach((l, i) => {
       const a = l.a; A.set(sin(a) * this.r * 0.5, -this.r * 0.36, cos(a) * this.r * 0.5).applyQuaternion(this.tilt).add(this.hood); // the hip
-      B.copy(l.foot).setY(l.foot.y + t * 1.6);
-      D.subVectors(B, A); const far = clamp(D.length(), abs(l2 - l1) + 0.5, l1 + l2 - 0.5); D.normalize();
-      E.set(l.foot.x - this.at.x, 0, l.foot.z - this.at.z).normalize().multiplyScalar(0.9).add(UP); E.addScaledVector(D, -E.dot(D)).normalize();
-      const k = acos(clamp((l1 * l1 + far * far - l2 * l2) / (2 * l1 * far), -1, 1));
-      K.copy(A).addScaledVector(D, cos(k) * l1).addScaledVector(E, sin(k) * l1);
-      this.bones[i * 2][0].copy(A); this.bones[i * 2][1].copy(K); this.bones[i * 2 + 1][0].copy(K); this.bones[i * 2 + 1][1].copy(B);
-      part('thigh', limb(A, K, t * 1.15)); part('shin', limb(K, B, t));
-      part('knee', M.compose(K, Q.setFromUnitVectors(X, E.crossVectors(D, UP).normalize()), B.set(t, t, t)));
-      part('foot', M.compose(A.copy(l.foot).setY(l.foot.y - 0.2), Q.setFromAxisAngle(UP, this.yaw + l.a), B.set(t, t, t)));
+      E.set(l.foot.x - this.at.x, 0, l.foot.z - this.at.z).normalize().multiplyScalar(0.9).add(UP);
+      leg(A, l.foot, E, l1, l2, t, this.yaw + l.a, part, this.bones[i * 2], this.bones[i * 2 + 1]);
     });
   }
+}
+/** One leg, from the hip `A` to its foot, with the knee out the way `pole` points. */
+export function leg(hip: V3, foot: V3, pole: V3, l1: number, l2: number, t: number, turn: number, part: (kind: 'thigh' | 'shin' | 'knee' | 'foot', m: THREE.Matrix4) => void, thigh: [V3, V3], shin: [V3, V3]): void {
+  A.copy(hip); B.copy(foot).setY(foot.y + t * 1.6);
+  D.subVectors(B, A); const far = clamp(D.length(), abs(l2 - l1) + 0.5, l1 + l2 - 0.5); D.normalize();
+  E.copy(pole); E.addScaledVector(D, -E.dot(D)).normalize();
+  const k = acos(clamp((l1 * l1 + far * far - l2 * l2) / (2 * l1 * far), -1, 1));
+  K.copy(A).addScaledVector(D, cos(k) * l1).addScaledVector(E, sin(k) * l1);
+  thigh[0].copy(A); thigh[1].copy(K); shin[0].copy(K); shin[1].copy(B);
+  part('thigh', limb(A, K, t * 1.15)); part('shin', limb(K, B, t));
+  part('knee', M.compose(K, Q.setFromUnitVectors(X, E.crossVectors(D, UP).normalize()), B.set(t, t, t)));
+  part('foot', M.compose(A.copy(foot).setY(foot.y - 0.2), Q.setFromAxisAngle(UP, turn), B.set(t, t, t)));
 }
 const X = V(1, 0, 0), K2 = new THREE.Quaternion(), S = V(), F = V();
 function limb(a: V3, b: V3, r: number): THREE.Matrix4 { F.subVectors(b, a); const l = F.length(); return M.compose(a, Q.setFromUnitVectors(UP, F.divideScalar(l)), S.set(r, l, r)); }

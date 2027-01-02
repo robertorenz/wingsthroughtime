@@ -8,7 +8,7 @@ const { PI, cos, sin, hypot, max, abs } = Math;
 type V3 = THREE.Vector3;
 
 /** What a surface is; the shader paints it from how far along and how far up it one is, in metres. */
-export const WALL = { plain: 0, brick: 1, slate: 2, stone: 3, gothic: 4, lead: 5, iron: 6, crystal: 7, dial: 8, garden: 9, street: 10, lamp: 11, grass: 12, wood: 13, metal: 14, glow: 15, leaf: 16 } as const;
+export const WALL = { plain: 0, brick: 1, slate: 2, stone: 3, gothic: 4, lead: 5, iron: 6, crystal: 7, dial: 8, garden: 9, street: 10, lamp: 11, grass: 12, wood: 13, metal: 14, glow: 15, leaf: 16, deco: 17, plaster: 18 } as const;
 export type Wall = keyof typeof WALL;
 
 /** What every one of these shaders reads. `hot` are the fires that light up whatever is near them: where, how far, and in what colour. */
@@ -20,6 +20,8 @@ export const town = {
   uHotC: { value: Array.from({ length: HOT }, () => new THREE.Color(0)) },
   /** How many windows are lit. */
   uLit: { value: 0.16 },
+  /** How brightly the lamps in the streets burn, and how much snow lies. */
+  uLamp: { value: 1 }, uSnow: { value: 0 }, uBright: { value: 1 },
   /** How far the red weed has got. */
   uWeed: { value: 0 },
 };
@@ -44,7 +46,7 @@ export function stock(key: string, params: THREE.MeshLambertMaterialParameters, 
         #endif
         vAt = (modelMatrix * at4).xyz; vOut = mat3(modelMatrix) * out3;`);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\n${both}uniform sampler2D uNoise; uniform vec3 uSunDir, uSunCol, uTopC, uMidC, uHorC, uHotC[${HOT}]; uniform vec4 uHot[${HOT}]; uniform float uLit, uWeed;
+      .replace('#include <common>', `#include <common>\n${both}uniform sampler2D uNoise; uniform vec3 uSunDir, uSunCol, uTopC, uMidC, uHorC, uHotC[${HOT}]; uniform vec4 uHot[${HOT}]; uniform float uLit, uWeed, uLamp, uSnow, uBright;
         vec3 heavens(vec3 d){ return d.y > 0.0 ? mix(mix(uHorC, uMidC, smoothstep(0.0, 0.2, d.y)), uTopC, smoothstep(0.1, 0.7, d.y)) : uHorC * mix(0.55, 0.25, min(1.0, -d.y * 2.0)); }
         vec3 fires(vec3 n){ vec3 c = vec3(0.0); for (int i = 0; i < ${HOT}; i++) { vec3 d = uHot[i].xyz - vAt; float l = length(d) + 0.01, a = max(0.0, 1.0 - l / uHot[i].w); c += uHotC[i] * a * a * (0.3 + 0.7 * max(0.0, dot(n, d / l))); } return c; }
         float hash1(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
@@ -89,6 +91,14 @@ export function townMat(own = { uChar: { value: 0 }, uWhen: { value: 0 } }): THR
         x *= 1.0 - 0.75 * slot(-0.09, 0.09, f.x, fw.x) * (1.0 - far); x *= 1.0 - 0.6 * slot(4.1, 4.4, f.y, fw.y) * (1.0 - far);
         pane = mix(x, 0.3, far);
         c *= 1.0 + 0.35 * slot(1.25, 1.5, abs(f.x), fw.x) * (1.0 - far) + 0.25 * slot(8.1, 8.6, f.y, fw.y) * (1.0 - far);
+      } else if (k == 17.0) { // piers from the pavement to the top, with the windows between them
+        vec2 size = vec2(3.1, 3.8), f = fract(q / size) * size; cell = floor(q / size);
+        float gap = slot(0.75, 2.35, f.x, fw.x), x = gap * slot(1.0, 3.1, f.y, fw.y);
+        pane = mix(x, 0.3, far); c *= 1.0 - 0.5 * (gap - x) * (1.0 - far) + 0.12 * (1.0 - gap) * (1.0 - far);
+      } else if (k == 18.0) { // plaster or boards, with a pale frame round each window
+        vec2 size = vec2(3.9, 3.6), f = fract(q / size) * size; cell = floor(q / size);
+        float x = slot(1.25, 2.65, f.x, fw.x) * slot(0.85, 2.85, f.y, fw.y), rim = slot(1.0, 2.9, f.x, fw.x) * slot(0.6, 3.15, f.y, fw.y) - x;
+        pane = mix(x, 0.2, far); c = mix(c, vec3(0.72, 0.7, 0.64), rim * 0.7 * (1.0 - far)); c *= 1.0 + 0.3 * slot(3.3, 3.6, f.y, fw.y) * (1.0 - far);
       } else if (k == 2.0) {
         float row = q.y * 1.6, line = smoothstep(0.75, 1.0, fract(row)) * (1.0 - smoothstep(0.08, 0.5, w));
         c *= (0.82 + 0.36 * mix(hash1(vec2(floor(q.x * 1.1 + floor(row) * 0.5), floor(row)) + vSeed), 0.5, smoothstep(0.1, 0.7, w))) * (1.0 - 0.35 * line);
@@ -111,9 +121,9 @@ export function townMat(own = { uChar: { value: 0 }, uWhen: { value: 0 } }): THR
         c = mix(vec3(0.045, 0.085, 0.03), vec3(0.11, 0.085, 0.05), smoothstep(0.35, 0.7, id + grain)) * (0.8 + grain); c = mix(c, vec3(0.16, 0.12, 0.08), fence * (1.0 - far));
       } else if (k == 10.0) {
         float n = texture2D(uNoise, vAt.xz / 46.0).b, m = texture2D(uNoise, vAt.xz / 3.1).g; c *= 0.7 + 0.45 * n + (m - 0.5) * 0.3 * (1.0 - far);
-        { vec2 g = vAt.xz / 31.0, i = floor(g), f = (fract(g) - 0.3 - 0.4 * vec2(hash1(i), hash1(i.yx + 7.0))) * 31.0; float on = step(0.42, hash1(i + 3.0)), d = length(f); self += vec3(1.0, 0.66, 0.3) * on * (1.0 - burnt) * (0.35 + uLit * 2.2) * (0.42 * exp(-d * d / 30.0) + 1.4 * smoothstep(0.9 + fwidth(g.x) * 20.0, 0.3, d)); }
+        { vec2 g = vAt.xz / 31.0, i = floor(g), f = (fract(g) - 0.3 - 0.4 * vec2(hash1(i), hash1(i.yx + 7.0))) * 31.0; float on = step(0.42, hash1(i + 3.0)), d = length(f); self += vec3(1.0, 0.66, 0.3) * on * uLamp * (1.0 - burnt) * (0.35 + uLit * 2.2) * (0.42 * exp(-d * d / 30.0) + 1.4 * smoothstep(0.9 + fwidth(g.x) * 20.0, 0.3, d)); }
         self += heavens(vec3(0.0, 0.5, 0.0)) * 0.05 * smoothstep(0.55, 0.75, n) * pow(1.0 - max(eye.y, 0.0), 2.0);
-      } else if (k == 11.0) { self += diffuseColor.rgb * 2.2 * (1.0 - burnt); }
+      } else if (k == 11.0) { self += diffuseColor.rgb * mix(0.3, 2.2, uLamp) * (1.0 - burnt); }
       else if (k == 12.0) { float n = texture2D(uNoise, vAt.xz / 30.0).b, m = texture2D(uNoise, vAt.xz / 5.0).g; c *= 0.65 + 0.5 * n + (m - 0.5) * 0.5; }
       else if (k == 13.0) { c *= 1.0 - 0.3 * slot(0.0, 0.07, fract(q.y / 0.8) * 0.8, fw.y) * (1.0 - far); }
       else if (k == 6.0) { c *= 1.0 - 0.3 * step(0.9, fract(q.x * 0.45)) * (1.0 - far); self += heavens(reflect(-eye, nw)) * 0.07; }
@@ -125,7 +135,8 @@ export function townMat(own = { uChar: { value: 0 }, uWhen: { value: 0 } }): THR
         c = mix(c, vec3(0.018, 0.022, 0.026), pane * 0.94);
         self += pane * (heavens(reflect(-eye, nw)) * (0.05 + 0.6 * gl) * (1.0 - burnt) + lamp * mix(on, uLit, far) * (1.0 - burnt) + vec3(1.0, 0.28, 0.05) * ember * (0.9 + 0.5 * sin(uNow * 9.0 + cell.x * 3.0 + cell.y)));
       }
-      c *= mix(0.62, 1.0, smoothstep(0.0, 8.0, vAt.y + 2.0 * step(8.5, k))) * (0.84 + 0.3 * soot);
+      c *= mix(0.62, 1.0, smoothstep(0.0, 8.0, vAt.y + 2.0 * step(8.5, k))) * (0.84 + 0.3 * soot) * uBright;
+      if (uSnow > 0.0 && k != 11.0 && k != 15.0) { float lie = smoothstep(0.42, 0.78, nw.y + grain * 0.35) * uSnow; if (k == 10.0) lie *= 0.35 + 0.55 * smoothstep(0.35, 0.6, texture2D(uNoise, vAt.xz / 17.0).b); c = mix(c, vec3(0.6, 0.67, 0.74) * (0.9 + 0.2 * grain), lie * 0.94); }
       float scorch = smoothstep(0.1, 0.5, burnt * 1.25 - texture2D(uNoise, vAt.xz / 24.0 + vAt.y / 31.0).r * 0.7);
       c = mix(c, vec3(0.018, 0.016, 0.015), scorch * 0.93);
       { float glow = texture2D(uNoise, vAt.xz / 64.0 + vec2(vAt.y / 47.0, uNow * 0.006)).r, vein = 1.0 - abs(texture2D(uNoise, vAt.xz / 31.0 + vec2(vAt.y / 23.0, 0.0)).r * 2.0 - 1.0); self += vec3(1.0, 0.24, 0.035) * ember * scorch * (smoothstep(0.42, 0.85, glow) * 0.34 + pow(vein, 9.0) * 0.55) * (0.85 + 0.15 * sin(uNow * 5.0 + vAt.x * 0.3)); }
@@ -134,8 +145,8 @@ export function townMat(own = { uChar: { value: 0 }, uWhen: { value: 0 } }): THR
 }
 
 /** The river: ripples, the sky in it, the low sun, and the red weed along its banks. `aShore` is 1 at the edge. */
-export const thamesMat = (): THREE.MeshLambertMaterial => stock('thames', { color: 0x10191c }, {
-  vertPars: 'attribute float aShore; varying float vShore;', vert: 'vShore = aShore;', pars: 'varying float vShore;',
+export const waterMat = (color = 0x10191c, ice = 0): THREE.MeshLambertMaterial => stock('thames', { color }, {
+  vertPars: 'attribute float aShore; varying float vShore;', vert: 'vShore = aShore;', pars: 'varying float vShore; uniform float uIce;',
   color: `
     float dist = length(cameraPosition - vAt), calm = smoothstep(60.0, 900.0, dist); vec2 p = vAt.xz;
     vec2 r = vec2(texture2D(uNoise, p / vec2(37.0, 61.0) + uNow * vec2(0.011, 0.017)).b + texture2D(uNoise, p / vec2(11.0, 15.0) - uNow * vec2(0.02, 0.013)).b * 0.7, texture2D(uNoise, p.yx / vec2(41.0, 57.0) - uNow * vec2(0.014, 0.01)).b + texture2D(uNoise, p.yx / vec2(13.0, 9.0) + uNow * vec2(0.017, 0.021)).b * 0.7) - 0.85;
@@ -143,9 +154,13 @@ export const thamesMat = (): THREE.MeshLambertMaterial => stock('thames', { colo
     vec3 ray = reflect(-eye, n); ray.y = abs(ray.y); float fr = 0.05 + 0.95 * pow(1.0 - max(dot(n, eye), 0.0), 4.0);
     self += heavens(ray) * fr * 0.95 + uSunCol * (pow(max(dot(ray, normalize(uSunDir)), 0.0), 90.0) * 1.1 + pow(max(dot(ray, normalize(uSunDir)), 0.0), 9.0) * 0.1);
     float weed = smoothstep(1.02 - uWeed * 0.34, 1.06 - uWeed * 0.2, vShore + (texture2D(uNoise, p / 50.0).r - 0.5) * 0.35);
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.02, 0.015) * (0.5 + texture2D(uNoise, p / 9.0).g), weed); self *= 1.0 - weed * 0.8;`,
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.02, 0.015) * (0.5 + texture2D(uNoise, p / 9.0).g), weed); self *= 1.0 - weed * 0.8;
+    if (uIce > 0.0) { // floes: more of them near the shore
+      float a = texture2D(uNoise, p / 310.0).r, b = texture2D(uNoise, p / 83.0 + a * 0.3).b, crack = abs(texture2D(uNoise, p / 57.0).r * 2.0 - 1.0), on = smoothstep(0.0, 0.03, a * 0.5 + b * 0.5 - 0.62 + uIce * (0.1 + 0.34 * smoothstep(0.0, 1.0, vShore))) * smoothstep(0.02, 0.07, crack + 0.03 * b);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55, 0.63, 0.7) * (0.8 + 0.4 * texture2D(uNoise, p / 13.0).g), on); self *= 1.0 - on * 0.85; nw = normalize(mix(nw, vec3(0.0, 1.0, 0.0), on));
+    }`,
   light: `{ vec3 glow = vec3(0.0); for (int i = 0; i < ${HOT}; i++) { vec3 d = uHot[i].xyz - vAt; float a = max(0.0, 1.0 - length(d.xz) / uHot[i].w); glow += uHotC[i] * a * a * pow(max(0.0, dot(reflect(-eye, nw), normalize(d))), 6.0); } outgoingLight += glow * 0.9; }`,
-});
+}, { uIce: { value: ice } });
 
 type P3 = readonly [number, number, number];
 interface Spin { /** Turned about the upright, in radians. */ ry?: number }
@@ -188,7 +203,7 @@ export class Mason {
       this.quad(m(x0, 0, z0), m(x1, 0, z1), m(x1 * t, h, z1 * t), m(x0 * t, h, z0 * t), [[0, 0], [l, 0], [l, h], [0, h]]);
     }
     if (o.bare || t < 0.02) return this;
-    if (k === WALL.brick || k === WALL.stone || k === WALL.gothic || k === WALL.crystal) this.k = WALL.plain;
+    if (k === WALL.brick || k === WALL.stone || k === WALL.gothic || k === WALL.crystal || k === WALL.deco || k === WALL.plaster) this.k = WALL.plain;
     this.quad(m(-a * t, h, b * t), m(a * t, h, b * t), m(a * t, h, -b * t), m(-a * t, h, -b * t));
     this.k = k;
     return this;

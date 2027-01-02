@@ -1,31 +1,20 @@
 import * as THREE from 'three';
-import { Mason, thamesMat, town, townMat, type Wall } from './mason';
+import { City, type Kind, type Solid } from './city';
+import { Mason, townMat, waterMat, type Wall } from './mason';
 
 /** London in 1917, pushed together so that one can fly from Westminster to the Tower in a minute. Downriver is -z, and north is -x. */
 
-const { PI, abs, cos, floor, hypot, max, min, sin, sqrt } = Math;
-type V3 = THREE.Vector3;
-const V = (x = 0, y = 0, z = 0): V3 => new THREE.Vector3(x, y, z);
+const { PI, abs, cos, hypot, max, min, sin, sqrt } = Math;
+const V = (x = 0, y = 0, z = 0): THREE.Vector3 => new THREE.Vector3(x, y, z);
 
 /** The middle of the river, and half its width. */
 export const river = (z: number): number => 150 * sin(z / 560 + 0.5) + 46 * sin(z / 250 + 1);
 export const BANK = 72;
 const slant = (z: number): number => { const d = (river(z + 5) - river(z - 5)) / 10; return 1 / sqrt(1 + d * d); };
 /** Metres from the middle of the river, measured across it. */
-export const fromRiver = (x: number, z: number): number => abs(x - river(z)) * slant(z);
-/** How far out from the middle one can fly. */
-export const REACH = { x: 1500, z: 1750, top: 760 };
-
-/** Something one can run into. Boxes are half as wide as they are in real life, and turned by `ry`. */
-export interface Solid { x: number; z: number; y0: number; y1: number; /** Half its width and depth; `c` is 0 for what is round. */ a: number; c: number; ry: number; off?: boolean }
-export type Name = 'parliament' | 'abbey' | 'paul' | 'towerbridge' | 'tower' | 'palace' | 'nelson' | 'monument' | 'bridges' | 'gas';
-export interface Landmark { id: Name; name: string; at: V3; /** How far out it reaches. */ r: number; mesh: THREE.Mesh; /** What is left of it, 1 to 0. */ whole: number; /** What share of London it is. */ worth: number; char: { value: number }; when: { value: number } }
-/** One block of houses. */
-export interface Lot { x: number; z: number; ry: number; kind: number; h: number; burnt: number; mesh: THREE.InstancedMesh; i: number }
-export interface Gasholder { at: V3; r: number; h: number; mesh: THREE.Object3D; gone: boolean; solid: Solid }
+const fromRiver = (x: number, z: number): number => abs(x - river(z)) * slant(z);
 
 const STONE = 0x8d8372, PALE = 0xa79c86, SLATE = 0x2c343b, LEAD = 0x56666a, BRICK = [0x6b3626, 0x77452f, 0x5a3226, 0x7d5236], GOLD = 0xe0a83c, IRON = 0x3d5260;
-const CELL = 90;
 
 /** The rows of houses, a block at a time: 92 metres by 46. */
 const LOT = { w: 92, d: 46 };
@@ -71,80 +60,37 @@ function block(kind: number, plain: boolean): THREE.BufferGeometry {
   }
   return m.geometry();
 }
-const HEIGHT = [14, 16, 23, 26, 19, 12];
+const ROWS = (h: number): Kind['walls'] => [[0, 15, 46, 5.2, h], [0, -15, 46, 5.2, h]];
+const KINDS: Kind[] = ([[14, ROWS(12.2)], [16, ROWS(14.4)], [23, [[0, 0, 46, 23, 23]]], [26, [[0, 0, 44, 21, 24]]], [19, [[8, 0, 22, 8.5, 16], [-20, 0, 5.5, 5.5, 40]]], [12, [[0, 0, 17, 17, 11]]]] as [number, Kind['walls']][]).map(([h, walls], kind) => ({ h, walls, make: (plain) => block(kind, plain) }));
 
-export class London {
-  readonly root = new THREE.Group();
-  readonly solids: Solid[] = [];
-  readonly landmarks: Landmark[] = [];
-  readonly lots: Lot[] = [];
-  readonly holders: Gasholder[] = [];
-  /** Where balloons hang on their cables. */
-  readonly balloons: { at: V3; foot: V3; gone: boolean; mesh: THREE.Mesh; seed: number }[] = [];
-  readonly chimneys: V3[] = [];
-  private grid = new Map<number, Solid[]>();
+export class London extends City {
+  readonly start = { at: V(river(1500), 150, 1520), to: V(river(1000) - river(1500), -6, -500), mates: [V(river(1560) - 34, 168, 1600), V(river(1560) + 34, 168, 1616)] };
   private bascules: { mesh: THREE.Mesh; side: number }[] = [];
   private decks: Solid[] = []; private leaves: Solid[] = [];
   /** How far Tower Bridge is open, 0 to 1, and how far it should be. */
   lift = 0; raise = 0;
   private buses: { mesh: THREE.InstancedMesh; at: { s: number; side: number; v: number }[] };
-  private keep: { x: number; z: number; r: number }[] = [];
 
-  constructor(private rnd: () => number) {
+  constructor(rnd: () => number) {
+    super(rnd);
     this.land();
-    this.westminster(); this.abbey(); this.nelson(); this.paul(); this.monument(); this.tower(); this.towerBridge(); this.palace(); this.bridges(); this.gasworks(); this.parks();
-    this.houses();
-    this.apron();
+    this.westminster(); this.abbey(); this.nelson(); this.paul(); this.monument(); this.tower_(); this.towerBridge(); this.palace(); this.bridges(); this.gasworks();
+    const along: [number, number, number][] = []; for (let z = -1500; z < 1500; z += 26) for (const e of [-1, 1]) along.push([river(z) + e * (BANK + 9) / slant(z), z, 0.62]);
+    this.parks([[-830, 620, 230], [-470, 480, 120], [560, -520, 130], [-700, -500, 110], [900, 620, 170], [-640, 1300, 190], [640, 1250, 130]], along);
+    this.houses({
+      lot: LOT, gap: [17, 15], n: [16, 32], within: [2700, 3000], filler: 5, kinds: KINDS,
+      districts: Array.from({ length: 46 }, () => ({ x: (rnd() - 0.5) * 5600, z: (rnd() - 0.5) * 6200, ry: (rnd() - 0.5) * 1.5 })),
+      pick: (x, z, r) => { const wet = fromRiver(x, z), north = x < river(z), city = hypot(x - river(0) + 250, z * 0.6) < 620; return r < 0.045 ? 4 : wet < BANK + 120 && z < 100 ? (r < 0.75 ? 3 : 2) : north && city ? (r < 0.72 ? 2 : 1) : north && z > 200 ? (r < 0.6 ? 1 : r < 0.75 ? 2 : 0) : r < 0.93 ? 0 : 3; },
+    });
+    // London really had these from the autumn of 1917.
+    this.apron(Array.from({ length: 9 }, (_, i) => ({ x: -560 + i * 140, y: 250 + 26 * sin(i * 2.3), z: -640 + 60 * sin(i * 1.7) })));
     this.buses = this.traffic();
-    this.root.traverse((o) => { o.matrixAutoUpdate = false; o.updateMatrix(); });
-    for (const b of [...this.balloons.map((q) => q.mesh), ...this.bascules.map((q) => q.mesh)]) b.matrixAutoUpdate = true;
+    this.seal(this.bascules.map((q) => q.mesh));
+    for (const [x, z] of [[-240, 820], [300, 620], [-420, 180], [360, 120], [-330, -330], [420, -420], [-260, -820], [330, -900], [-560, 420], [120, -1150]]) this.lamps.push({ at: V(x, 3, z), dir: V(0, 1, 0), seed: rnd() * 9 });
   }
 
-  // -------------------------------------------------------------- what one can run into
-
-  private index(s: Solid): void {
-    const r = s.c ? hypot(s.a, s.c) : s.a;
-    for (let i = floor((s.x - r) / CELL); i <= floor((s.x + r) / CELL); i++) for (let j = floor((s.z - r) / CELL); j <= floor((s.z + r) / CELL); j++) { const k = i * 4096 + j, list = this.grid.get(k); if (list) list.push(s); else this.grid.set(k, [s]); }
-  }
-  private wall(x: number, z: number, a: number, c: number, y0: number, y1: number, ry = 0): Solid { const s = { x, z, y0, y1, a, c, ry }; this.solids.push(s); this.index(s); return s; }
-  private near(x: number, z: number): readonly Solid[] { return this.grid.get(floor(x / CELL) * 4096 + floor(z / CELL)) ?? []; }
-
-  /** How deep a ball is in something, and the way out; nothing if it is in the clear. */
-  hit(p: V3, r: number, out: V3): number {
-    let deep = 0;
-    const floor0 = fromRiver(p.x, p.z) < BANK ? -2.4 : 0;
-    if (p.y - r < floor0) { deep = floor0 - p.y + r; out.set(0, 1, 0); }
-    if (p.y > 130) return deep;
-    for (const s of this.near(p.x, p.z)) {
-      if (s.off || p.y - r > s.y1 || p.y + r < s.y0) continue;
-      const dx = p.x - s.x, dz = p.z - s.z, h = (s.y1 - s.y0) / 2, dy = p.y - s.y0 - h;
-      let lx = dx, lz = dz, d: number, nx = 0, ny = 0, nz = 0;
-      if (s.c) { const c = cos(s.ry), n = sin(s.ry); lx = dx * c - dz * n; lz = dx * n + dz * c; }
-      const flat = hypot(dx, dz), qx = s.c ? abs(lx) - s.a : flat - s.a, qz = s.c ? abs(lz) - s.c : -1e9, qy = abs(dy) - h;
-      if (qx > 0 || qy > 0 || qz > 0) {
-        const ax = max(qx, 0), ay = max(qy, 0), az = max(qz, 0); d = hypot(ax, ay, az);
-        nx = ax / d; ny = (ay / d) * Math.sign(dy || 1); nz = az / d;
-      } else { d = max(qx, qy, qz); if (d === qy) ny = Math.sign(dy || 1); else if (d === qx) nx = 1; else nz = 1; }
-      if (r - d <= deep) continue;
-      deep = r - d;
-      if (!s.c) out.set((dx / (flat || 1)) * nx, ny, (dz / (flat || 1)) * nx);
-      else { const c = cos(s.ry), n = sin(s.ry), x = nx * Math.sign(lx || 1), z = nz * Math.sign(lz || 1); out.set(x * c + z * n, ny, -x * n + z * c); }
-    }
-    return deep;
-  }
-
-  /** How high whatever stands there is; for somebody at `under`, what is over their head does not count. */
-  top(x: number, z: number, under = Infinity): number {
-    let y = fromRiver(x, z) < BANK ? -2.6 : 0;
-    for (const s of this.near(x, z)) {
-      if (s.off || s.y1 <= y || s.y0 > under) continue;
-      const dx = x - s.x, dz = z - s.z;
-      if (s.c ? abs(dx * cos(s.ry) - dz * sin(s.ry)) < s.a && abs(dx * sin(s.ry) + dz * cos(s.ry)) < s.c : hypot(dx, dz) < s.a) y = s.y1;
-    }
-    return y;
-  }
-
-  // -------------------------------------------------------------- the ground and the river
+  shore(x: number, z: number): number { return fromRiver(x, z) - BANK; }
+  chart(c: CanvasRenderingContext2D, at: (x: number, z: number) => [number, number], k: number): void { c.strokeStyle = '#3f6a88'; c.lineWidth = BANK * 2 * k; c.beginPath(); for (let z = -1900; z <= 1900; z += 80) c.lineTo(...at(river(z), z)); c.stroke(); }
 
   private land(): void {
     const ground = new Mason(), far = 5200, step = 50, wet: number[] = [], shore: number[] = [];
@@ -171,27 +117,13 @@ export class London {
     g.setAttribute('position', new THREE.Float32BufferAttribute(wet, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(wet.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
     g.setAttribute('aShore', new THREE.Float32BufferAttribute(shore, 1));
-    const water = new THREE.Mesh(g, thamesMat());
+    const water = new THREE.Mesh(g, waterMat());
     water.receiveShadow = true;
     mesh.frustumCulled = water.frustumCulled = false;
     this.root.add(mesh, water);
   }
 
   // -------------------------------------------------------------- the sights
-
-  private sight(id: Name, name: string, m: Mason, at: V3, r: number, worth: number): Landmark {
-    const char = { value: 0 }, when = { value: 0 }, mesh = new THREE.Mesh(m.geometry(), townMat({ uChar: char, uWhen: when }));
-    mesh.castShadow = mesh.receiveShadow = true;
-    const l = { id, name, at, r, mesh, whole: 1, worth, char, when };
-    this.root.add(mesh);
-    this.landmarks.push(l);
-    this.keep.push({ x: at.x, z: at.z, r: r + 22 });
-    return l;
-  }
-  /** A thin square turret with a spike on it. */
-  private pinnacle(m: Mason, x: number, y: number, z: number, w: number, h: number, spike: number, look: Wall = 'gothic', color = STONE): void {
-    m.coat(look, color).box(x, y, z, w, h, w).coat('slate', 0x3c464a).box(x, y + h, z, w * 1.12, spike, w * 1.12, { top: 0.01, bare: true });
-  }
 
   private westminster(): void {
     const z = 700, x = river(z) - BANK - 44, m = new Mason(), front = x + 24, W = 0x9a8a68;
@@ -275,7 +207,7 @@ export class London {
     this.wall(x, z, 2.8, 0, 0, 63); this.wall(x, z, 4.5, 4.5, 0, 12);
   }
 
-  private tower(): void {
+  private tower_(): void {
     const z = -735, x = river(z) - BANK - 92, m = new Mason(), P = 0xa39a87;
     m.coat('grass', 0x2c4020).box(x, 0, z, 140, 0.6, 130);
     m.coat('stone', P).box(x, 0, z, 36, 27, 33).coat('plain', P);
@@ -359,121 +291,13 @@ export class London {
   }
 
   private gasworks(): void {
-    const put = (x: number, z: number, r: number, h: number): void => {
-      const m = new Mason(), n = 12;
-      m.coat('iron', 0x6b4a3c).cyl(0, 0, 0, r, h * 0.62, 28).coat('iron', 0x80604e).cyl(0, h * 0.62, 0, r * 0.97, h * 0.16, 28).coat('lead', 0x7a6355).dome(0, h * 0.78, 0, r * 0.97, 3.4, 28);
-      for (let i = 0; i < n; i++) { const a = (i / n) * PI * 2, b = ((i + 1) / n) * PI * 2, q = r + 1.6; m.coat('iron', 0x3f5158).cyl(sin(a) * q, 0, cos(a) * q, 0.6, h, 6); for (const y of [0.5, 0.75, 1]) m.bar([sin(a) * q, h * y, cos(a) * q], [sin(b) * q, h * y, cos(b) * q], 0.35, 4); m.bar([sin(a) * q, h * 0.5, cos(a) * q], [sin(b) * q, h * 0.75, cos(b) * q], 0.16, 3); }
-      const mesh = new THREE.Mesh(m.geometry(), townMat());
-      mesh.castShadow = mesh.receiveShadow = true; mesh.position.set(x, 0, z);
-      this.root.add(mesh);
-      this.holders.push({ at: V(x, h * 0.45, z), r, h, mesh, gone: false, solid: this.wall(x, z, r + 2, 0, 0, h) });
-      this.keep.push({ x, z, r: r + 24 });
-    };
-    for (const [dx, z, r, h] of [[170, -250, 24, 36], [232, -200, 20, 30], [225, -290, 22, 42]] as const) put(river(z) + BANK + dx, z, r, h);
-    for (const [dx, z, r, h] of [[-330, -560, 24, 40], [-390, -520, 20, 32]] as const) put(river(z) - dx * -1 - BANK, z, r, h);
-    put(river(900) + BANK + 190, 900, 24, 38); put(river(900) + BANK + 250, 950, 20, 30);
+    for (const [dx, z, r, h] of [[170, -250, 24, 36], [232, -200, 20, 30], [225, -290, 22, 42]] as const) this.gasholder(river(z) + BANK + dx, z, r, h);
+    for (const [dx, z, r, h] of [[-330, -560, 24, 40], [-390, -520, 20, 32]] as const) this.gasholder(river(z) - dx * -1 - BANK, z, r, h);
+    this.gasholder(river(900) + BANK + 190, 900, 24, 38); this.gasholder(river(900) + BANK + 250, 950, 20, 30);
     // Mills and breweries on the south bank, for the smoke.
     const m = new Mason();
-    for (const [dx, z, h] of [[120, 480, 52], [150, 500, 46], [210, 760, 58], [130, -620, 60], [176, -640, 50], [300, -820, 64], [120, -1180, 58], [-210, -1160, 55], [-260, -1190, 62], [330, 300, 48]] as const) { const x = river(z) + Math.sign(dx) * BANK + dx; m.coat('brick', 0x6a3f2e).cyl(x, 0, z, 2.9, h, 10, 1.9).coat('plain', 0x4c3327).cyl(x, h - 2, z, 2.4, 2, 10); this.wall(x, z, 2.6, 0, 0, h); this.chimneys.push(V(x, h + 1, z)); this.keep.push({ x, z, r: 8 }); }
+    for (const [dx, z, h] of [[120, 480, 52], [150, 500, 46], [210, 760, 58], [130, -620, 60], [176, -640, 50], [300, -820, 64], [120, -1180, 58], [-210, -1160, 55], [-260, -1190, 62], [330, 300, 48]] as const) this.chimney(m, river(z) + Math.sign(dx) * BANK + dx, z, h);
     const mesh = new THREE.Mesh(m.geometry(), townMat()); mesh.castShadow = true; this.root.add(mesh);
-  }
-
-  private parks(): void {
-    const m = new Mason(), leaf = new Mason().coat('leaf', 0xffffff).ball(0, 5, 0, 4.6, 5.4, 8).ball(2.4, 4, 1.6, 3, 3.6, 7).ball(-2, 3.8, -1.8, 3.2, 3.6, 7).coat('wood', 0x3a2c20).cyl(0, 0, 0, 0.55, 5, 5), spots: [number, number, number][] = [];
-    for (const [x, z, r] of [[-830, 620, 230], [-470, 480, 120], [560, -520, 130], [-700, -500, 110], [900, 620, 170], [-640, 1300, 190], [640, 1250, 130]] as const) {
-      m.coat('grass', 0x33481f);
-      for (let i = 0; i < 24; i++) { const a = (i / 24) * PI * 2, b = ((i + 1) / 24) * PI * 2, k = (t: number): number => r * (0.9 + 0.1 * sin(t * 3 + x)); m.quad([x, 0.25, z], [x + sin(a) * k(a), 0.25, z + cos(a) * k(a)], [x + sin(b) * k(b), 0.25, z + cos(b) * k(b)], [x + sin(b) * k(b), 0.25, z + cos(b) * k(b)]); }
-      this.keep.push({ x, z, r: r + 14 });
-      for (let i = 0; i < r * 0.55; i++) { const a = this.rnd() * 7, q = r * (0.3 + 0.62 * sqrt(this.rnd())); spots.push([x + sin(a) * q, z + cos(a) * q, 0.8 + this.rnd() * 0.9]); }
-    }
-    for (let z = -1500; z < 1500; z += 26) for (const e of [-1, 1]) { const x = river(z) + e * (BANK + 9) / slant(z); if (!this.keep.some((k) => hypot(k.x - x, k.z - z) < k.r)) spots.push([x, z, 0.62]); }
-    const grass = new THREE.Mesh(m.geometry(), townMat()); grass.receiveShadow = true;
-    const trees = new THREE.InstancedMesh(leaf.geometry(), townMat(), spots.length), t = new THREE.Object3D(), lot = new Float32Array(spots.length * 3), c = new THREE.Color();
-    spots.forEach(([x, z, s], i) => { t.position.set(x, 0, z); t.scale.set(s, s * (0.9 + this.rnd() * 0.4), s); t.rotation.y = this.rnd() * 7; t.updateMatrix(); trees.setMatrixAt(i, t.matrix); lot[i * 3] = 1; trees.setColorAt(i, c.setHSL(0.2 + this.rnd() * 0.07, 0.4, 0.13 + this.rnd() * 0.07)); });
-    trees.geometry.setAttribute('aLot', new THREE.InstancedBufferAttribute(lot, 3));
-    trees.castShadow = true; trees.frustumCulled = false;
-    this.root.add(grass, trees);
-  }
-
-  // -------------------------------------------------------------- streets
-
-  private houses(): void {
-    const { rnd } = this, SIZE = 1000, districts = Array.from({ length: 46 }, () => ({ x: (rnd() - 0.5) * 5600, z: (rnd() - 0.5) * 6200, ry: (rnd() - 0.5) * 1.5 })), px = LOT.w + 17, pz = LOT.d + 15;
-    const lists = new Map<string, { x: number; z: number; ry: number; kind: number }[]>();
-    districts.forEach((d) => {
-      const c = cos(d.ry), s = sin(d.ry), n = 16;
-      for (let i = -n; i <= n; i++) for (let j = -n * 2; j <= n * 2; j++) {
-        const u = i * px, v = j * pz, x = d.x + u * c + v * s, z = d.z - u * s + v * c;
-        if (abs(x) > 2700 || abs(z) > 3000) continue;
-        const mine = (qx: number, qz: number): boolean => { const e = hypot(qx - d.x, qz - d.z); return districts.every((o) => o === d || hypot(qx - o.x, qz - o.z) > e - 1); };
-        let ok = true;
-        for (const [a, b] of [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const qx = x + (a * LOT.w / 2) * c + (b * LOT.d / 2) * s, qz = z - (a * LOT.w / 2) * s + (b * LOT.d / 2) * c; if (fromRiver(qx, qz) < BANK + 20 || !mine(qx, qz) || this.keep.some((k) => hypot(k.x - qx, k.z - qz) < k.r)) { ok = false; break; } }
-        if (!ok) continue;
-        const wet = fromRiver(x, z), north = x < river(z), r = rnd(), city = hypot(x - river(0) + 250, z * 0.6) < 620;
-        const kind = r < 0.045 ? 4 : wet < BANK + 120 && z < 100 ? (r < 0.75 ? 3 : 2) : north && city ? (r < 0.72 ? 2 : 1) : north && z > 200 ? (r < 0.6 ? 1 : r < 0.75 ? 2 : 0) : r < 0.93 ? 0 : 3;
-        const far = max(abs(x), abs(z)) > 1750 ? 1 : 0, key = `${kind}/${far}/${floor((x + 5000) / SIZE)}/${floor((z + 5000) / SIZE)}`, list = lists.get(key) ?? [];
-        list.push({ x, z, ry: d.ry + (rnd() < 0.5 ? PI : 0), kind }); lists.set(key, list);
-      }
-    });
-    // The corners that are left over between them.
-    const near = new Map<string, { x: number; z: number; r: number }[]>(), cell = (x: number, z: number): string => `${floor(x / 90)}/${floor(z / 90)}`, put = (x: number, z: number, r: number): void => { const k = cell(x, z), l = near.get(k); if (l) l.push({ x, z, r }); else near.set(k, [{ x, z, r }]); };
-    for (const list of lists.values()) for (const l of list) for (const e of [-29, 0, 29]) put(l.x + e * cos(l.ry), l.z - e * sin(l.ry), 31);
-    for (let x0 = -1740; x0 < 1740; x0 += 26) for (let z0 = -1740; z0 < 1740; z0 += 26) {
-      const x = x0 + rnd() * 10, z = z0 + rnd() * 10; let free = fromRiver(x, z) > BANK + 40 && !this.keep.some((k) => hypot(k.x - x, k.z - z) < k.r + 8);
-      for (let i = -1; i <= 1 && free; i++) for (let j = -1; j <= 1 && free; j++) for (const q of near.get(cell(x + i * 90, z + j * 90)) ?? []) if (hypot(q.x - x, q.z - z) < q.r + 18) { free = false; break; }
-      if (!free) continue;
-      put(x, z, 21); const key = `5/0/${floor((x + 5000) / SIZE)}/${floor((z + 5000) / SIZE)}`, list = lists.get(key) ?? []; list.push({ x, z, ry: rnd() * PI * 2, kind: 5 }); lists.set(key, list);
-    }
-    const made = new Map<string, THREE.BufferGeometry>(), mat = townMat(), t = new THREE.Object3D(), C = new THREE.Color();
-    for (const [key, list] of lists) {
-      const [kind, far] = key.split('/').map(Number), id = `${kind}/${far}`;
-      let g = made.get(id); if (!g) made.set(id, (g = block(kind, !!far)));
-      const own = new THREE.BufferGeometry(); for (const n of ['position', 'normal', 'color', 'aWall']) own.setAttribute(n, g.getAttribute(n));
-      const mesh = new THREE.InstancedMesh(own, mat, list.length), lot = new Float32Array(list.length * 3);
-      list.forEach((l, i) => {
-        const h = 0.85 + rnd() * 0.35; t.position.set(l.x, 0, l.z); t.rotation.y = l.ry; t.scale.set(1, h, 1); t.updateMatrix(); mesh.setMatrixAt(i, t.matrix);
-        lot[i * 3] = 0.72 + rnd() * 0.5; lot[i * 3 + 2] = -1000;
-        mesh.setColorAt(i, C.setRGB(0.92 + rnd() * 0.16, 0.94 + rnd() * 0.1, 0.92 + rnd() * 0.16));
-        if (far) return;
-        this.lots.push({ x: l.x, z: l.z, ry: l.ry, kind, h: HEIGHT[kind] * h, burnt: 0, mesh, i });
-        const c = cos(l.ry), s = sin(l.ry), wall = (u: number, v: number, a: number, b: number, y: number): unknown => this.wall(l.x + u * c + v * s, l.z - u * s + v * c, a, b, 0, y * h, l.ry);
-        if (kind < 2) { wall(0, 15, 46, 5.2, kind ? 14.4 : 12.2); wall(0, -15, 46, 5.2, kind ? 14.4 : 12.2); }
-        else if (kind === 5) wall(0, 0, 17, 17, 11);
-        else if (kind === 4) { wall(8, 0, 22, 8.5, 16); wall(-20, 0, 5.5, 5.5, 40); } else wall(0, 0, kind === 3 ? 44 : 46, kind === 3 ? 21 : 23, kind === 3 ? 24 : 23);
-      });
-      own.setAttribute('aLot', new THREE.InstancedBufferAttribute(lot, 3));
-      mesh.computeBoundingSphere();
-      mesh.castShadow = !far; mesh.receiveShadow = true;
-      this.root.add(mesh);
-    }
-  }
-
-  /** Set a block alight, or knock it down. */
-  burn(l: Lot, down = false): boolean {
-    const v = down ? 2 : 1;
-    if (l.burnt >= v) return false;
-    const first = !l.burnt, a = l.mesh.geometry.getAttribute('aLot') as THREE.InstancedBufferAttribute;
-    l.burnt = v;
-    a.setY(l.i, v);
-    if (first) a.setZ(l.i, town.uNow.value);
-    a.needsUpdate = true;
-    return first;
-  }
-  lotAt(x: number, z: number, r = 40): Lot | null { let best: Lot | null = null, d = r; for (const l of this.lots) { const e = hypot(l.x - x, l.z - z); if (e < d) { d = e; best = l; } } return best; }
-
-  // -------------------------------------------------------------- what hangs over it and moves about in it
-
-  /** London really had these from the autumn of 1917: balloons in a row, with wires between them. */
-  private apron(): void {
-    const m = new Mason().coat('lead', 0x8f8f78);
-    m.turned(0, 0, 0, Array.from({ length: 11 }, (_, i) => { const t = i / 10; return [4.6 * sin(PI * t ** 0.72) ** 0.8, t * 19 - 9.5] as const; }), 14);
-    for (const a of [0, 2.1, 4.2]) m.turned(sin(a) * 4, 4.6, cos(a) * 4, Array.from({ length: 7 }, (_, i) => [1.9 * sin(PI * i / 6), i * 1.15] as const), 8);
-    const g = m.geometry().rotateX(-PI / 2), mat = townMat();
-    for (let i = 0; i < 9; i++) {
-      const x = -560 + i * 140, z = -640 + 60 * sin(i * 1.7), mesh = new THREE.Mesh(g, mat), at = V(x, 250 + 26 * sin(i * 2.3), z);
-      mesh.castShadow = true; mesh.position.copy(at); mesh.rotation.y = 0.5;
-      this.root.add(mesh); this.balloons.push({ at, foot: V(x, 0, z), gone: false, mesh, seed: i });
-    }
   }
 
   private traffic(): { mesh: THREE.InstancedMesh; at: { s: number; side: number; v: number }[] } {
@@ -485,8 +309,8 @@ export class London {
     return { mesh, at: Array.from({ length: N }, (_, i) => ({ s: -1500 + (i / N) * 3000 + this.rnd() * 40, side: i % 2 ? 1 : -1, v: 9 + this.rnd() * 7 })) };
   }
 
-  /** Everything that moves by itself; `fear` sends the buses out of town. */
   update(dt: number, now: number): void {
+    super.update(dt, now);
     const t = new THREE.Object3D(), { mesh, at } = this.buses;
     at.forEach((b, i) => {
       b.s += b.v * dt; if (b.s > 1700) b.s = -1700;
@@ -494,7 +318,6 @@ export class London {
       t.position.set(x, 0.1, b.s); t.rotation.y = Math.atan2(river(b.s + 4) - river(b.s - 4), 8); t.updateMatrix(); mesh.setMatrixAt(i, t.matrix);
     });
     mesh.instanceMatrix.needsUpdate = true;
-    for (const b of this.balloons) { if (b.gone) continue; b.at.y = 250 + 26 * sin(b.seed * 2.3) + 3 * sin(now * 0.4 + b.seed); b.mesh.position.copy(b.at); b.mesh.rotation.y = 0.5 + 0.2 * sin(now * 0.23 + b.seed); }
     if (this.lift === this.raise) return;
     this.lift = THREE.MathUtils.clamp(this.lift + Math.sign(this.raise - this.lift) * dt / 7, min(this.lift, this.raise), max(this.lift, this.raise));
     for (const b of this.bascules) b.mesh.rotation.z = -b.side * this.lift * 1.32;
@@ -502,14 +325,4 @@ export class London {
     for (const s of this.leaves) s.off = this.lift < 0.75;
   }
 
-  /** The cables of the balloons, and the wires between them with more wires hanging down. */
-  wires(line: (a: V3, b: V3) => void): void {
-    this.balloons.forEach((b, i) => {
-      if (b.gone) return;
-      const a = b.at.clone().add(V(0, -5, 0)); line(a, b.foot);
-      const n = this.balloons[i + 1]; if (!n || n.gone) return;
-      const e = n.at.clone().add(V(0, -5, 0)); let was = a;
-      for (let k = 1; k <= 6; k++) { const q = a.clone().lerp(e, k / 6); q.y -= 14 * sin((k / 6) * PI); line(was, q); if (k < 6) line(q, V(q.x, q.y - 70, q.z)); was = q; }
-    });
-  }
 }
